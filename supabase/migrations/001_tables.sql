@@ -2,23 +2,75 @@
 -- Every table starts with dc_. Row level security is on everywhere; file 3 says who may see and change what.
 -- A list that people put in order themselves has a sort_order: the lowest number comes first.
 
-create sequence public.dc_task_key_seq;
+-- Every agency is an organisation and never sees the rows of another one. The main tables say in organisation_id whose
+-- row it is. The others belong to such a row: a comment to its task, a call to its lead.
+
+-- Organisations
+
+-- The function below reads tables that come later, so Postgres looks inside it only when it runs
+set check_function_bodies = off;
+
+-- The organisation of the person who is signed in. Null without access, and while the organisation is paused.
+-- It stands here because organisation_id fills itself with it
+create or replace function public.dc_current_organisation_id()
+returns uuid
+language sql
+stable security definer
+set search_path = public
+as $$
+  select o.id
+  from public.dc_profiles p
+  left join public.dc_team_members t on t.id = p.team_member_id
+  left join public.dc_clients c on c.id = p.client_id and c.is_active
+  join public.dc_organisations o on o.id = coalesce(t.organisation_id, c.organisation_id)
+  where p.id = auth.uid() and o.is_active;
+$$;
+
+-- The agencies. Task keys are task_prefix with the next number, such as TASK-12. Only the owner of the app changes
+-- task_prefix and is_active: false means paused
+create table public.dc_organisations (
+  id uuid primary key default gen_random_uuid(),
+  organisation_name text not null check (btrim(organisation_name) <> ''),
+  email text,
+  phone text,
+  whatsapp text,
+  address text,
+  working_hours text,
+  logo_url text,
+  task_prefix text not null default 'TASK',
+  last_task_number integer not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.dc_organisations enable row level security;
+
+-- The Meta and Google keys of an organisation. The server encrypts them
+create table public.dc_organisation_keys (
+  organisation_id uuid primary key default public.dc_current_organisation_id()
+    references public.dc_organisations (id) on delete cascade,
+  meta_key text,
+  google_ads_key text,
+  updated_at timestamptz not null default now()
+);
+alter table public.dc_organisation_keys enable row level security;
 
 -- People and clients
 
 -- The roles that admins make in Settings. permissions says what a role may do, such as {"tasks": {"read": "own"}}.
--- The one role with is_admin may do everything
+-- The one role of an organisation with is_admin may do everything
 create table public.dc_roles (
   id uuid primary key default gen_random_uuid(),
   name text not null check (btrim(name) <> ''),
   is_admin boolean not null default false,
   permissions jsonb not null default '{}' check (jsonb_typeof(permissions) = 'object'),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_roles enable row level security;
 
--- Everyone who works at the agency. Without a role a person may do nothing yet
+-- Everyone who works at an agency. Without a role a person may do nothing yet
 create table public.dc_team_members (
   id uuid primary key default gen_random_uuid(),
   member_name text not null,
@@ -27,11 +79,12 @@ create table public.dc_team_members (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   on_leave boolean not null default false,
-  role_id uuid references public.dc_roles (id) on delete restrict
+  role_id uuid references public.dc_roles (id) on delete restrict,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_team_members enable row level security;
 
--- The clients of the agency
+-- The clients of an agency
 create table public.dc_clients (
   id uuid primary key default gen_random_uuid(),
   client_name text not null,
@@ -52,7 +105,8 @@ create table public.dc_clients (
   renewal_date date,
   lifecycle text not null default 'active'
     check (lifecycle in ('onboarding', 'active', 'at_risk', 'paused', 'churned')),
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_clients enable row level security;
 
@@ -87,7 +141,8 @@ create table public.dc_sm_projects (
   committed_reels integer not null default 0 check (committed_reels >= 0),
   committed_stories integer not null default 0 check (committed_stories >= 0),
   committed_videos integer not null default 0 check (committed_videos >= 0),
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_sm_projects enable row level security;
 
@@ -118,7 +173,8 @@ create table public.dc_dev_projects (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   status text not null default 'active' check (status in ('active', 'inactive', 'completed')),
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_dev_projects enable row level security;
 
@@ -146,7 +202,8 @@ create table public.dc_other_projects (
   is_active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_other_projects enable row level security;
 
@@ -179,7 +236,8 @@ create table public.dc_production_plans (
   manager_id uuid references public.dc_team_members (id) on delete restrict,
   shoot_incharge_id uuid references public.dc_team_members (id) on delete restrict,
   share_token text unique,
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_production_plans enable row level security;
 
@@ -219,7 +277,8 @@ create table public.dc_posts (
   shoot_date date,
   shoot_notes text,
   source_production_plan_item_id uuid,
-  created_by uuid references public.dc_team_members (id) on delete set null
+  created_by uuid references public.dc_team_members (id) on delete set null,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_posts enable row level security;
 
@@ -262,11 +321,13 @@ create table public.dc_post_approval_requests (
   rejection_reason text,
   approved_post_id uuid references public.dc_posts (id) on delete set null,
   post_payload jsonb not null,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_post_approval_requests enable row level security;
 
--- Booked shoots. Two shoots need 30 minutes between them
+-- Booked shoots. Two shoots of an organisation need 30 minutes between them. The extension lets the rule compare ids
+create extension if not exists btree_gist with schema extensions;
 create table public.dc_shoot_bookings (
   id uuid primary key default gen_random_uuid(),
   client_id uuid not null references public.dc_clients (id) on delete restrict,
@@ -278,8 +339,10 @@ create table public.dc_shoot_bookings (
   status text not null default 'booked' check (status in ('booked', 'completed', 'cancelled')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id),
   check (end_time > start_time),
   exclude using gist (
+    organisation_id with =,
     tsrange(shoot_date + start_time, shoot_date + end_time + interval '30 minutes') with &&
   ) where (status <> 'cancelled')
 );
@@ -301,7 +364,7 @@ create table public.dc_tasks (
   updated_at timestamptz not null default now(),
   dev_project_id uuid references public.dc_dev_projects (id) on delete cascade,
   other_project_id uuid references public.dc_other_projects (id) on delete cascade,
-  key text not null default ('DC-' || nextval('public.dc_task_key_seq')) unique,
+  key text not null,
   parent_id uuid references public.dc_tasks (id) on delete cascade,
   type text not null default 'other'
     check (type in ('design', 'video_edit', 'copy', 'ads', 'posting', 'report', 'meeting', 'admin', 'other')),
@@ -316,7 +379,9 @@ create table public.dc_tasks (
   cancelled_at timestamptz,
   reopened_count integer not null default 0,
   version integer not null default 1,
-  check (num_nonnulls(sm_project_id, dev_project_id, other_project_id) = 1)
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id),
+  check (num_nonnulls(sm_project_id, dev_project_id, other_project_id) = 1),
+  unique (organisation_id, key)
 );
 alter table public.dc_tasks enable row level security;
 
@@ -410,7 +475,8 @@ create table public.dc_task_saved_views (
   name text not null check ((char_length(btrim(name)) >= 1) and (char_length(btrim(name)) <= 60)),
   query text not null default '',
   shared boolean not null default false,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_task_saved_views enable row level security;
 
@@ -470,7 +536,8 @@ create table public.dc_leads (
       'website_contact_page', 'website_contact_popup', 'website_enquiry_popup',
       'website_growth_audit_page', 'website_growth_audit_popup', 'website_quote_form',
       'website_quote_popup')),
-  source_url text
+  source_url text,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_leads enable row level security;
 
@@ -587,7 +654,8 @@ create table public.dc_assignment_rules (
   active boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  sort_order integer not null default 0
+  sort_order integer not null default 0,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_assignment_rules enable row level security;
 
@@ -602,13 +670,13 @@ create table public.dc_crm_picklists (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   category text,
-  unique (type, key)
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id),
+  unique (organisation_id, type, key)
 );
 alter table public.dc_crm_picklists enable row level security;
 
--- The settings of the CRM. There is only one row
+-- The settings of the CRM, one row for each organisation
 create table public.dc_crm_settings (
-  id boolean primary key default true check (id),
   stage_config jsonb not null default '[]',
   fallback_owner_id uuid references public.dc_team_members (id) on delete set null,
   follow_up_offset_days integer not null default 1
@@ -616,7 +684,8 @@ create table public.dc_crm_settings (
   no_answer_nudge_attempts integer not null default 3
     check (no_answer_nudge_attempts >= 1 and no_answer_nudge_attempts <= 10),
   updated_at timestamptz not null default now(),
-  cold_after_days integer not null default 14 check (cold_after_days >= 1 and cold_after_days <= 90)
+  cold_after_days integer not null default 14 check (cold_after_days >= 1 and cold_after_days <= 90),
+  organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_crm_settings enable row level security;
 
@@ -651,7 +720,8 @@ create table public.dc_growth_ad_accounts (
   client_id uuid references public.dc_clients (id) on delete set null,
   platform text not null default 'meta_ads' check (platform in ('meta_ads', 'google_ads')),
   manager_id text,
-  last_synced_at timestamptz
+  last_synced_at timestamptz,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_growth_ad_accounts enable row level security;
 
@@ -798,14 +868,15 @@ create table public.dc_growth_organic_accounts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   client_id uuid references public.dc_clients (id) on delete set null,
-  last_synced_at timestamptz
+  last_synced_at timestamptz,
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_growth_organic_accounts enable row level security;
 
 -- The Instagram profile of a connected account
 create table public.dc_growth_organic_profiles (
   id uuid primary key default gen_random_uuid(),
-  instagram_id text not null unique,
+  instagram_id text not null,
   username text not null,
   followers_count integer not null default 0,
   organic_account_id uuid references public.dc_growth_organic_accounts (id) on delete cascade unique,
@@ -886,7 +957,8 @@ create table public.dc_audit_log (
   old_value text,
   new_value text,
   actor_id uuid references public.dc_team_members (id) on delete set null,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id)
 );
 alter table public.dc_audit_log enable row level security;
 
@@ -894,10 +966,11 @@ alter table public.dc_audit_log enable row level security;
 alter table public.dc_clients add foreign key (source_lead_id) references public.dc_leads (id) on delete set null;
 alter table public.dc_posts add foreign key (source_production_plan_item_id) references public.dc_production_plan_items (id) on delete set null;
 
--- Indexes: only for lookups that the app or the access rules really do
+-- Indexes: only for lookups that the app or the access rules really do. For organisation_id, a unique index that starts
+-- with it is enough
 
-create unique index on public.dc_roles (lower(trim(name)));
-create unique index on public.dc_roles (is_admin) where (is_admin);
+create unique index on public.dc_roles (organisation_id, lower(trim(name)));
+create unique index on public.dc_roles (organisation_id) where (is_admin);
 create unique index on public.dc_team_members (lower(trim(email)));
 create index on public.dc_team_members (role_id);
 create unique index on public.dc_clients (lower(trim(email))) where (email is not null);
@@ -956,7 +1029,7 @@ create index on public.dc_lead_stage_history (lead_id, changed_at);
 create index on public.dc_lead_stage_history (to_stage, changed_at);
 create index on public.dc_crm_saved_views (team_member_id);
 create index on public.dc_growth_ad_accounts (client_id);
-create unique index on public.dc_growth_ad_accounts (platform, ad_account_id);
+create unique index on public.dc_growth_ad_accounts (organisation_id, platform, ad_account_id);
 create index on public.dc_growth_adsets (ad_account_id, campaign_id);
 create index on public.dc_growth_ads (ad_account_id, adset_id);
 create index on public.dc_growth_campaign_daily_metrics (ad_account_id, metric_date desc);
@@ -967,10 +1040,23 @@ create index on public.dc_growth_ad_daily_metrics (ad_account_id, adset_id, metr
 create unique index on public.dc_growth_benchmarks (ad_account_id, level, item_id) where status = 'active';
 create index on public.dc_growth_benchmarks (ad_account_id, level, item_id, created_at desc);
 create index on public.dc_growth_organic_accounts (client_id);
-create unique index on public.dc_growth_organic_accounts (platform, account_id);
+create unique index on public.dc_growth_organic_accounts (organisation_id, platform, account_id);
 create index on public.dc_growth_organic_posts (account_id, created_at desc);
 create index on public.dc_notifications (recipient_id, created_at desc);
 create index on public.dc_notifications (recipient_id) where (read_at is null);
 create index on public.dc_audit_log (actor_id, created_at desc);
 create index on public.dc_audit_log (created_at desc);
 create index on public.dc_audit_log (entity_type, entity_id, created_at desc);
+create index on public.dc_team_members (organisation_id);
+create index on public.dc_clients (organisation_id);
+create index on public.dc_sm_projects (organisation_id);
+create index on public.dc_dev_projects (organisation_id);
+create index on public.dc_other_projects (organisation_id);
+create index on public.dc_production_plans (organisation_id);
+create index on public.dc_posts (organisation_id);
+create index on public.dc_post_approval_requests (organisation_id);
+create index on public.dc_shoot_bookings (organisation_id);
+create index on public.dc_task_saved_views (organisation_id);
+create index on public.dc_leads (organisation_id);
+create index on public.dc_assignment_rules (organisation_id);
+create index on public.dc_audit_log (organisation_id);
