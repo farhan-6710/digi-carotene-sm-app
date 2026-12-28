@@ -1,6 +1,6 @@
 # Digi Carotene
 
-Team and client portal for Digi Carotene, a digital marketing agency.
+Team and client portal for digital marketing agencies. Each agency registers its own organisation and sees only its own data.
 
 ## Features
 
@@ -9,6 +9,7 @@ Team and client portal for Digi Carotene, a digital marketing agency.
 - Sales CRM
 - Instagram, Facebook, Meta Ads and Google Ads analytics, with an assistant (Pulse)
 - Separate portals for the team and for each client
+- Organisations: own team, clients, roles, settings and keys for each agency
 
 ## Stack
 
@@ -22,7 +23,7 @@ Needs only Bun. The server reads `server/.env`; the client reads no `.env`.
 cp server/.env.example server/.env
 ```
 
-Fill in the Supabase URL and publishable key (see [Keys](#keys)). The app starts without the other keys; Growth and Pulse need theirs. Then start the server:
+Fill in the Supabase URL and publishable key (see [Keys](#keys)). The app starts without the other values ([what then does not work](docs/DEPLOY.md#the-server)). To work without live data, use a [test project](docs/DEPLOY.md#test-project). Then start the server:
 
 ```bash
 bun install --cwd server
@@ -56,10 +57,11 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `META_SYSTEM_USER_TOKEN` | `server/.env` | Meta data | [Set up Meta](docs/CONNECTED_ACCOUNTS.md#set-up-meta-once) |
-| `GOOGLE_SERVICE_ACCOUNT_KEY` | `server/.env` | Google Ads data | [Set up Google Ads](docs/CONNECTED_ACCOUNTS.md#set-up-google-ads-once) |
+| `ORGANISATION_KEYS_SECRET` | `server/.env` | encrypts the keys of the organisations | `openssl rand -hex 32`, another one for each environment |
 
 Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
+
+The Meta and Google Ads keys are not here: each organisation enters its own in the app ([how](docs/CONNECTED_ACCOUNTS.md#the-keys)).
 
 ## Database
 
@@ -96,7 +98,7 @@ bunx supabase link --project-ref zobqjcjljathvastszep
 | [PRD](docs/PRD.md) | what the product does |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | how it works, code layout, data, decisions |
 | [DESIGN](docs/DESIGN.md) | UI components and patterns |
-| [SECURITY](docs/SECURITY.md) | login, roles, access rules |
+| [SECURITY](docs/SECURITY.md) | organisations, login, roles, access rules |
 | [EDGE_CASES](docs/EDGE_CASES.md) | what can go wrong, and how the app deals with it |
 | [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations |
 | [CONNECTED_ACCOUNTS](docs/CONNECTED_ACCOUNTS.md) | Instagram, Facebook, Meta Ads and Google Ads: setup, loading, errors |

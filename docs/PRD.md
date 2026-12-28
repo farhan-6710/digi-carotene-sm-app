@@ -1,6 +1,6 @@
 # Product
 
-Service management for **Digi Carotene**, a digital marketing agency. The team plans and publishes social content, runs projects, shoots and sales, and reports on organic and ads performance. Each client has a portal for their own brand.
+Service management for digital marketing agencies. Every agency has its own [organisation](#organisations) in the same app; **Digi Carotene** is the first one and gives the product its name. The team of an agency plans and publishes social content, runs projects, shoots and sales, and reports on organic and ads performance. Each client has a portal for their own brand.
 
 Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](./product/specs/).
 
@@ -10,11 +10,22 @@ Roles and access: [SECURITY.md](./SECURITY.md). Manager specs: [product/specs/](
 |------|----------|
 | Team member | `/team-portal` |
 | Client | `/client-portal` |
-| Signed up, not yet linked | `/user-portal` |
+| Signed up, without a portal | `/user-portal`: create an organisation, or wait until an agency adds the email |
 | Guest with a link | view-only shared project or plan |
 | Visitor | public site and sign in |
 
 Planned: a desktop app for macOS and Windows with the same portals ([steps](./DEPLOY.md#desktop-app)).
+
+## Organisations
+
+- **Creating one:** "New agency? Create your organisation" on the sign-in page. After the account comes one form (`/create-organisation`) with the name of the organisation and of the person, who becomes its admin. Everyone with a confirmed email may do it, without approval.
+- **What it starts with:** six roles, the CRM settings and the choices in the lead form. Admins change them in Settings. All else is empty.
+- **What is its own:** team, clients, roles, settings, keys, all data and live updates. Nobody sees anything of another organisation.
+- **One email belongs to one organisation,** as a team member or as a client. Someone who works with two agencies uses two emails.
+- **Settings → Organisation** (admins): name, email, phone, WhatsApp, address and working hours, which clients see in their portal, and the keys for [Meta and Google Ads](./CONNECTED_ACCOUNTS.md#the-keys).
+- **The name on the screen:** "Digi Carotene" on the website and the sign-in page. Inside the portals, on shared pages, in reports and in emails it is the name of the organisation. Without a logo its first letter stands there.
+- **Pausing:** only the owner of the app can pause an organisation. Its team and clients then see "Your organisation is paused", and its share links stop. No data is lost.
+- Made for agencies in India: India time, rupees and Indian phone numbers.
 
 ## Team portal
 
@@ -33,7 +44,7 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 | Ads | `ads` | campaigns, ad sets, ads, learning benchmarks, Pulse |
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity; posts per client for a date range; sales numbers; PDF report for a client |
 | Team | `team` | roster by role; a member's current work and project history |
-| Settings | `settings/general`, `/roles`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, the roles of the team, CRM, social media and ad accounts, changes in the CRM |
+| Settings | `settings/general`, `/organisation`, `/roles`, `/crm`, `/connected-accounts`, `/audit-log` | light or dark and the sidebar, the organisation and its keys, the roles of the team, CRM, social media and ad accounts, changes in the CRM |
 | Notifications | `notifications` | posts for a past day to approve, then mentions, tasks, plans, shoots and leads |
 | Account | `account` | role, current work, sign-in, password |
 
@@ -49,8 +60,8 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 
 ## Public pages
 
-- Home and About say what the agency does, for whom, and how to get in touch. The contact form sends nothing itself: it opens the visitor's email app or WhatsApp with the message filled in.
-- Guests of a share link can only read.
+- Home and About are the website of Digi Carotene. They say what it does, for whom, and how to get in touch. The contact form sends nothing itself: it opens the visitor's email app or WhatsApp with the message filled in.
+- Guests of a share link can only read. The page shows which organisation shares it.
 
 ## Projects and posts
 
@@ -61,7 +72,7 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 
 ## Tasks
 
-- A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
+- A task belongs to one SM, Dev or Other project. Its key counts in its organisation: `DC-142` at Digi Carotene, `TASK-142` everywhere else. A key in a comment is a link. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
 - **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due date (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
@@ -108,7 +119,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - Learning says in words how the key metric does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
 - A new benchmark waits for approval, unless the role may decide on benchmarks.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything. An answer can be stopped and asked again.
-- **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.
+- **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses, with the name, logo and email of the organisation. The page shows first what is in it, and why something is missing.
 
 ## Production plans and shoots
 
@@ -125,4 +136,4 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Out of scope (V1)
 
-Facebook login, scheduled emails, share-token rotation, Sales CRM R2.
+Facebook login, scheduled emails, share-token rotation, Sales CRM R2. For organisations: payments, a page for the owner of the app, switching between organisations, own domains or colours, uploading a logo, deleting an organisation in the app, invites for team members, other countries.

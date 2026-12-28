@@ -16,17 +16,26 @@ Small text, soft corners and a lot of quiet space. The cut lines of the logo com
 
 ## Logo and pictures
 
+This is our own logo. Inside the portals and on shared pages stands the [organisation](#the-organisation) instead.
+
 The source is `client/brand/logo-source.png`. When the logo changes, replace it and make all other files again. Paths are inside `client/`.
 
 | File | Use |
 |------|-----|
 | `brand/` | the logo source. Not part of the website |
-| `public/brand/logo-horizontal.png` | website header and footer |
-| `public/brand/logo-mark.png` | the symbol alone: sidebar, header on a phone |
+| `public/brand/logo-horizontal.png` | website, sign-in page and the pages of people without a portal |
+| `public/brand/logo-mark.png` | the symbol alone: the logo of the organisation Digi Carotene |
 | `public/favicon.ico`, `public/icons/apple-touch-icon.png` | browser tab, iPhone and iPad home screen |
 | `public/illustrations/` | pictures of empty, waiting and error screens. 272 × 272 px WebP, transparent |
 
-In the sidebar the name next to the symbol is text in Merriweather (`font-logo`), the only other font. In the app, take the path from `BRAND.logo`.
+In the app, take the path from `BRAND.logo`.
+
+### The organisation
+
+- `OrganisationLogo` shows its small logo, 32 px high. Without one, or when it does not load, it is the first letter of the name on teal.
+- `OrganisationName` is the name next to it, in Merriweather (`font-logo`), the only other font: the first word teal, the others orange. A long name is cut off.
+- They stand in the sidebar and on shared pages; the header on a phone has only the logo. The client report has the same logo or letter with the name, and the email in the footer.
+- The browser tab has the name of the organisation in the portals and on shared pages.
 
 ## Tokens
 

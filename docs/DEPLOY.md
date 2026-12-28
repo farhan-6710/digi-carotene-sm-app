@@ -1,6 +1,6 @@
 # Deploy and setup
 
-**Live since 2026-12-23** at [digicarotene.in](https://digicarotene.in). The client runs on Vercel, the Express server on Render, and the data is in Supabase.
+**Live since 2026-12-23** at [digicarotene.in](https://digicarotene.in). The client runs on Vercel, the Express server on Render, and the data is in Supabase. Organisations are not live yet ([status](./TASKS.md)).
 
 ## Where everything runs
 
@@ -38,7 +38,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | Health Check Path | `/health` |
 | Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
-| Instances | 1. Live connections, which Growth account is being loaded, who got a lead email in the last 10 minutes, and who got an email about which task comment are kept in memory |
+| Instances | 1. Live connections, which Growth account is being loaded, who got a lead email in the last 10 minutes, who got an email about which task comment, and how many emails each organisation sent today are kept in memory |
 | Environment | the values below ([where to get them](../README.md#keys)). Do not set `PORT`: Render does that |
 
 | Value on Render | Without it |
@@ -46,10 +46,11 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | the server does not start |
 | `CLIENT_ORIGIN=https://digicarotene.in` | the browser blocks every request, and nobody can sign in. The buttons in emails open the first address |
 | `BUN_VERSION` (the local `bun --version`) | Render picks its own version |
-| `META_SYSTEM_USER_TOKEN` | no new Instagram, Facebook and Meta Ads numbers |
 | `GEMINI_API_KEY` | Pulse does not answer |
 | `RESEND_API_KEY`, `EMAIL_FROM` | no meeting invites, email alerts and reports by email |
-| `GOOGLE_SERVICE_ACCOUNT_KEY` | no Google Ads |
+| `ORGANISATION_KEYS_SECRET` | organisations can't save their Meta and Google Ads keys, and no numbers load |
+
+`ORGANISATION_KEYS_SECRET` is made with `openssl rand -hex 32`, another one for each environment. Keep a copy in a safe place: when it is lost or changed, every organisation has to enter its keys again.
 
 A free Render workspace gets 750 hours a month for all its free services together, and one server that never sleeps uses about 744. So add no second free service to this workspace.
 
@@ -109,9 +110,11 @@ To copy for Google sign-in: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platfor
 
 ## Database migrations
 
-The four files in `supabase/migrations/` build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` starting data. The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
+The four files in `supabase/migrations/` build the whole database: `001` tables, `002` functions and triggers, `003` access rules, `004` what a new organisation starts with. **They are only for an empty database.** The files from before are in Git (`git log --diff-filter=D -- supabase/migrations scripts/migrations`).
 
-During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `002` also turns on the extension `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+During the refactor no others are added (owner, 2026-12-24). A change goes straight into them, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same database. `001` also turns on the extension `btree_gist` for the shoot times, and `002` `pg_cron` for the morning job. `supabase db push` does not see such a change, because it knows only the numbers of the files.
+
+**Organisations** come to the live database with a script of its own. It is not in the repository (Git ignores `*.private.sql`). `server/test/database/liveScript.test.js` compares its result with the four files, and is skipped where the script is missing.
 
 The tables from before the `dc_` tables were deleted on 2026-12-26. Their data is only in the owner's backup: never delete it without asking the owner.
 
@@ -135,11 +138,38 @@ The site from before the refactor (last commit `86cd68ff`, in the branch `archiv
 
 ## New database, first data
 
-Sign up, then add yourself as the first admin in the SQL Editor, with your own name and email. The login links itself:
+Run the four files in their order in the SQL Editor. Then sign up in the app and choose "Create organisation": it makes the organisation with its first roles, CRM settings and picklists, and you as its admin.
 
-```sql
-insert into dc_team_members (member_name, email, role_id)
-select 'Your name', 'you@example.com', id from dc_roles where is_admin;
+Then in the app: Settings → Organisation → Team → Clients → Projects → Posts.
+
+## Test project
+
+Try changes of the database, and everything with two organisations, in a second Supabase project, never on the live data.
+
+1. Fill the new project as [above](#new-database-first-data). In Authentication, set the Site URL to `http://localhost:5173` and keep **Confirm email** on.
+2. Copy `server/.env.example` to `server/.env.testproject` (Git ignores it), and fill in the values of the test project and an `ORGANISATION_KEYS_SECRET` of its own.
+3. Start the server in `server/`:
+
+```bash
+bun --env-file=.env.testproject index.js
 ```
 
-Then in the app: Team → Clients → Projects → Posts.
+4. Start the client in `client/`. With `--strictPort` it stops when port 5173 is in use, because the server accepts only that address:
+
+```bash
+VITE_API_URL=http://localhost:4000 bun run dev --strictPort
+```
+
+## Pause an organisation
+
+Only the owner of the app can do it, in the SQL Editor. Find the id first, because two organisations can have the same name:
+
+```sql
+select id, organisation_name, email, is_active from dc_organisations order by created_at;
+```
+
+```sql
+update dc_organisations set is_active = false where id = 'the id';
+```
+
+`true` opens it again. What happens meanwhile: [EDGE_CASES](./EDGE_CASES.md#organisations).
