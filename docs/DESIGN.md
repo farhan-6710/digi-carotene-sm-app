@@ -32,7 +32,7 @@ In the app, take the path from `BRAND.logo`.
 
 ### The organisation
 
-- **In the portals** the sidebar and the header on a phone show our logo and name. The small line under it is the name of the organisation; for Digi Carotene itself it is the name of the portal, "Team portal" or "Client portal".
+- **In the portals** the sidebar shows our symbol and name, also as the menu on a phone. The small line under the name is the organisation (`sidebarSmallText.js`); for Digi Carotene itself it is the name of the portal, "Team portal" or "Client portal". A long name is cut off. The collapsed sidebar and the header on a phone have only the symbol.
 - **On shared pages** its own logo and name stand in the header. The client report has the same logo or letter with the name, and the email in the footer.
 - **The browser tab** has the name of the organisation, in the portals and on shared pages.
 - `OrganisationLogo` shows its small logo, 32 px high. Without one, or when it does not load, it is the first letter of the name on teal.
