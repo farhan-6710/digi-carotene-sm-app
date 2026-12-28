@@ -91,7 +91,7 @@ export function PicklistItemRow({ item, readOnly }) {
             })
           }
           disabled={disabled}
-          aria-label={`${item.label} is in use`}
+          aria-label={`In use: ${item.label}`}
         />
       </label>
     </div>

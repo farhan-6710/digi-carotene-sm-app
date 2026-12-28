@@ -28,7 +28,7 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
 
   return (
     <div className="mb-2 max-w-sm space-y-2 pb-2">
-      <span className="block text-xs font-semibold text-muted-foreground">Fallback owner, when no rule fits *</span>
+      <span className="block text-xs font-semibold text-muted-foreground">Fallback owner *</span>
       {readOnly ? (
         <p className="font-medium">{isLoading ? "Loading…" : (ownerName ?? "—")}</p>
       ) : (
@@ -43,11 +43,11 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
           listTitle="Select fallback owner"
         />
       )}
-      {!ownerId ? (
-        <p className="text-xs text-muted-foreground">
-          Not set. These leads go to the first admin until somebody is picked.
-        </p>
-      ) : null}
+      <p className="text-xs text-muted-foreground">
+        {ownerId
+          ? "Gets a new lead when no rule fits."
+          : "Not set. When no rule fits, a new lead goes to the first admin until somebody is picked."}
+      </p>
     </div>
   );
 }

@@ -15,8 +15,9 @@ export function AssignmentRuleConditionFields({
   return (
     <fieldset className="grid gap-4 rounded-xl border border-border p-4 sm:grid-cols-2">
       <legend className="px-1 text-xs font-semibold text-muted-foreground">
-        Conditions (leave empty to match any lead)
+        Conditions
       </legend>
+      <p className="text-xs text-muted-foreground sm:col-span-2">Leave empty to match any lead.</p>
       <MultiSelect
         label="Sources"
         value={values.sources}

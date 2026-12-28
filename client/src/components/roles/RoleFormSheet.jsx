@@ -63,9 +63,9 @@ export function RoleFormSheet({ role, onClose }) {
       </label>
 
       <fieldset disabled={isSaving} className="border-t pt-5">
-        <legend className="sr-only">What this role may do</legend>
+        <legend className="sr-only">Permissions</legend>
         <div className="flex items-center justify-between gap-4">
-          <h3 className="font-semibold" aria-hidden="true">What this role may do</h3>
+          <h3 className="font-semibold" aria-hidden="true">Permissions</h3>
           <Button
             type="button"
             variant="link"

@@ -36,7 +36,10 @@ export function ClientsTableFilters({
       />
       <label className="flex min-h-10 cursor-pointer items-center gap-2">
         <Switch checked={renewalOnly} onCheckedChange={onRenewalOnlyChange} disabled={isLoading} />
-        Renewal late or in the next 30 days
+        <span>
+          Renewal due
+          <span className="block text-xs text-muted-foreground">Late or in the next 30 days</span>
+        </span>
       </label>
     </TableFilters>
   );

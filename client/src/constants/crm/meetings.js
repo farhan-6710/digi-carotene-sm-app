@@ -17,10 +17,10 @@ export const MEETINGS_TEXTS = {
 export const MEETINGS_TABLE = {
   gridClass: "md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,0.8fr)_13rem]",
   columns: [
-    { label: "When" },
+    { label: "Date" },
     { label: "Lead" },
     { label: "Meeting" },
-    { label: "Led by" },
+    { label: "Host" },
     { label: "Actions", align: "right" },
   ],
 };

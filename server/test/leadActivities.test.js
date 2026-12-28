@@ -108,7 +108,7 @@ describe("scheduling a meeting", () => {
     [{ to_time: "11:00 AM" }, "The meeting must end after it starts."],
     [{ to_time: "9:30 AM" }, "The meeting must end after it starts."],
     [{ to_date: "2026-12-30", to_time: "11:30 PM" }, "The meeting must end after it starts."],
-    [{ venue: "moon" }, "Pick a venue from the list."],
+    [{ venue: "moon" }, "Pick a location from the list."],
     [{ meeting_link: "meet.google.com/abc" }, "Enter a full link starting with https://"],
     [{ meeting_link: "javascript:alert(1)" }, "Enter a full link starting with https://"],
     [{ owner_id: "me" }, "Pick an assignee from the list."],
@@ -143,7 +143,7 @@ describe("adding a task", () => {
   });
 
   test.each([
-    [{ title: " " }, "Task title is required."],
+    [{ title: " " }, "Task name is required."],
     [{ eta_date: "soon" }, "Pick when the task is due."],
     [{ priority: "urgent" }, "Pick a priority from the list."],
     [{ owner_id: "me" }, "Pick an assignee from the list."],

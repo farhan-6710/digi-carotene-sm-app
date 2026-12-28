@@ -22,7 +22,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
 
   return (
     <ChartCard
-      title="Rep activity"
+      title="Activity by owner"
       description="Calls, meetings, notes and follow-ups completed in the period; open book right now."
       contentOf={page}
       isEmpty={metrics.reps.length === 0}
@@ -32,7 +32,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
         <table className={SALES_TABLE_CLASS}>
           <thead className="border-b border-border">
             <tr>
-              {["Owner", "Calls", "Meetings", "Notes", "Follow-ups done", "Open leads", "Overdue"].map((label) => (
+              {["Owner", "Calls", "Meetings", "Notes", "Follow-ups done", "Open leads", "Late follow-ups"].map((label) => (
                 <th key={label} className={SALES_TH_CLASS}>{label}</th>
               ))}
             </tr>

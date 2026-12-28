@@ -55,7 +55,7 @@ export function LeadFormMainFields({ values, onFieldChange, duplicates, onContac
       </label>
       <LeadDuplicateWarning duplicates={duplicates} />
       <LeadSelectField
-        label="Where do they come from? *"
+        label="Source *"
         value={values.source}
         onChange={(source) => onFieldChange("source", source)}
         options={picklistOptions("source").map((item) => ({ value: item.key, label: item.label }))}

@@ -59,7 +59,7 @@ describe("saving the CRM settings", () => {
   test("refuses values that are not valid before asking the database", async () => {
     const calls = fakeSupabase();
     const incomplete = "The list of stages is not complete. Reload the page and try again.";
-    const probability = "Win % must be a whole number from 0 to 100.";
+    const probability = "Win chance must be a whole number from 0 to 100.";
     const problems = [
       [incomplete, { stage_config: "new" }],
       [incomplete, { stage_config: STAGES.slice(1) }],
@@ -70,10 +70,10 @@ describe("saving the CRM settings", () => {
       [probability, { stage_config: withStage(2, { probability: 101 }) }],
       [probability, { stage_config: withStage(2, { probability: 1.5 }) }],
       ["Pick for every stage if it shows on the Leads board.", { stage_config: withStage(2, { visible: "yes" }) }],
-      ["Default next-step offset must be 0–30 days.", { follow_up_offset_days: 31 }],
-      ["Default next-step offset must be 0–30 days.", { follow_up_offset_days: null }],
-      ["No-answer attempts must be 1–10.", { no_answer_nudge_attempts: 0 }],
-      ["Days before a lead goes cold must be 1–90.", { cold_after_days: 2.5 }],
+      ["Next follow-up must be 0–30 days.", { follow_up_offset_days: 31 }],
+      ["Next follow-up must be 0–30 days.", { follow_up_offset_days: null }],
+      ["Unanswered calls must be 1–10.", { no_answer_nudge_attempts: 0 }],
+      ["Cold after must be 1–90 days.", { cold_after_days: 2.5 }],
       ["Pick a fallback owner from the list.", { fallback_owner_id: null }],
     ];
     for (const [error, body] of problems) {

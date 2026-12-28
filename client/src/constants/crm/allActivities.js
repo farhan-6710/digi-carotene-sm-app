@@ -19,5 +19,5 @@ export const ACTIVITY_STATUS_OPTIONS = [
 
 export const ACTIVITIES_TABLE = {
   gridClass: "md:grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)_minmax(0,0.6fr)_minmax(0,1.3fr)_minmax(0,0.8fr)]",
-  columns: [{ label: "What" }, { label: "Lead" }, { label: "Kind" }, { label: "When" }, { label: "Status" }],
+  columns: [{ label: "Activity" }, { label: "Lead" }, { label: "Type" }, { label: "Date" }, { label: "Status" }],
 };

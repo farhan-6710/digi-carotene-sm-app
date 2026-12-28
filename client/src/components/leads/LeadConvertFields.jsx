@@ -21,14 +21,15 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
       ))}
       <label className="flex items-center gap-2">
         <Checkbox checked={values.makeProject} onCheckedChange={(checked) => onFieldChange("makeProject", checked === true)} />
-        Also create the first project
+        Create first project
       </label>
       {values.makeProject ? (
         <LeadConvertProjectFields values={values} onFieldChange={onFieldChange} memberOptions={memberOptions} />
       ) : null}
       <label className="flex items-center gap-2">
         <Checkbox checked={values.invite} onCheckedChange={(checked) => onFieldChange("invite", checked === true)} />
-        Invite them to the client portal by email
+        Invite to portal
+        <span className="text-xs text-muted-foreground">They get an email.</span>
       </label>
       <label className="block text-xs font-semibold text-muted-foreground">
         Account owner

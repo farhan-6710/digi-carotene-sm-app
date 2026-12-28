@@ -7,7 +7,7 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 export function LeadDealValueField({ dealType, amount, required, disabled, onDealTypeChange, onAmountChange }) {
   return (
     <div className={cn(LEAD_FIELD_LABEL_CLASS, "space-y-2")}>
-      <span className="block">Deal{required ? " *" : ""}</span>
+      <span className="block">Deal value{required ? " *" : ""}</span>
       <ViewSwitch label="Deal type" items={LEAD_DEAL_TYPE_OPTIONS} value={dealType} onChange={onDealTypeChange} />
       <label className="block">
         {LEAD_DEAL_AMOUNT_LABEL[dealType]}

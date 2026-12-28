@@ -30,7 +30,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       </div>
 
       <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-        Leads that are already here (same phone or email):
+        Duplicate leads
         <Select value={duplicateMode} onValueChange={(value) => onDuplicateModeChange(value)}>
           <SelectTrigger className="w-full sm:w-64">
             <SelectValue />
@@ -43,6 +43,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
             ))}
           </SelectContent>
         </Select>
+        <span className="text-xs">Already here, with the same phone or email.</span>
       </label>
 
       {/* The key starts every page at its first row */}

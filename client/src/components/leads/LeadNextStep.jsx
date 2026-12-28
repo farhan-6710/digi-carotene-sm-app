@@ -15,7 +15,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
   const isWon = lead.stage === "won";
   const nextItem = isOpen ? openItems[0] : null;
   const hasFollowUp = openItems.some((item) => item.kind === "follow_up");
-  const openText = canEdit ? "Nothing planned yet. Call them, then log what happened and when to talk again." : "Nothing planned yet.";
+  const openText = canEdit ? "Nothing planned yet. Call them, then log the call and the next follow-up." : "Nothing planned yet.";
   const text = isOpen
     ? openText
     : getClosedLeadText(lead, picklistLabel);
@@ -36,7 +36,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
           <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
             {isWon ? (
               <Button type="button" variant="accent" className="max-sm:w-full" onClick={() => onOpen("convert")}>
-                Make it a client
+                Convert to client
               </Button>
             ) : null}
             <Button
@@ -45,7 +45,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
               className={isOpen ? "max-sm:w-full" : "max-sm:flex-1"}
               onClick={() => onOpen("log")}
             >
-              Log what happened
+              Log call
             </Button>
             {isOpen ? (
               <Button type="button" variant="outline" className="max-sm:flex-1" onClick={() => onOpen("followUp")}>
@@ -55,7 +55,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
             ) : null}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" size="icon" aria-label="Plan something else">
+                <Button type="button" variant="outline" size="icon" aria-label="More actions">
                   <Ellipsis aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>

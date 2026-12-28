@@ -12,14 +12,14 @@ export function FollowUpsFilters({ search, onSearchChange, order, onOrderChange,
       search={<TableSearchInput value={search} onChange={onSearchChange} placeholder="Search leads and notes" />}
     >
       <FilterSelect
-        label="Order"
+        label="Sort by"
         value={order}
         options={FOLLOW_UPS_ORDER_OPTIONS}
         onChange={onOrderChange}
         isActive={order !== "urgent"}
       />
       <DatePicker
-        label="Another day"
+        label="Date"
         value={day ?? ""}
         onChange={onDayChange}
         placeholder="Today"

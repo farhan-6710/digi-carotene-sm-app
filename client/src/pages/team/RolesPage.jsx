@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchRoles } from "@/services/roles/rolesService";
 
 const GRID_CLASS = "grid-cols-[minmax(0,1fr)_6rem_minmax(0,3fr)_5rem]";
-const COLUMNS = [{ label: "Role" }, { label: "People" }, { label: "What it opens" }, { label: "" }];
+const COLUMNS = [{ label: "Role" }, { label: "People" }, { label: "Permissions" }, { label: "" }];
 
 // Settings → Roles: what each role may see and do. Only for admins
 export function RolesPage() {

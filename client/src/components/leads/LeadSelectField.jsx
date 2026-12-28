@@ -6,6 +6,7 @@ export function LeadSelectField({
   value,
   onChange,
   options,
+  placeholder = "Select",
   disabled = false,
 }) {
   return (
@@ -16,7 +17,7 @@ export function LeadSelectField({
           value={value}
           onChange={onChange}
           options={options}
-          placeholder="Select"
+          placeholder={placeholder}
           listTitle={label}
           disabled={disabled}
           openDownward

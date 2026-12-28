@@ -31,10 +31,11 @@ export function LeadFormStageFields({ values, onFieldChange, disabled }) {
       ) : null}
       {isLost && values.lostReason === OTHER_LOST_REASON ? (
         <label className={LEAD_FIELD_LABEL_CLASS}>
-          What happened?
+          Lost note
           <input
             value={values.lostNote}
             onChange={(event) => onFieldChange("lostNote", event.target.value)}
+            placeholder="What happened?"
             className={formFieldClassName}
             disabled={disabled}
           />

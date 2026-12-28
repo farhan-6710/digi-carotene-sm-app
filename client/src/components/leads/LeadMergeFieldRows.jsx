@@ -9,12 +9,12 @@ const VALUE_CLASS =
 export function LeadMergeFieldRows({ lead, other, picked, onPick }) {
   return (
     <div className="space-y-3">
-      <h3 className="font-semibold">Which values stay?</h3>
+      <h3 className="font-semibold">Values to keep</h3>
       {LEAD_MERGE_FIELDS.map((field) => (
         <div key={field} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span className="text-xs text-muted-foreground">{LEAD_MERGE_FIELD_LABELS[field]}</span>
           <Select value={picked[field] ?? "keep"} onValueChange={(value) => onPick(field, value)}>
-            <SelectTrigger className={VALUE_CLASS} aria-label={`${LEAD_MERGE_FIELD_LABELS[field]} that stays`}>
+            <SelectTrigger className={VALUE_CLASS} aria-label={`${LEAD_MERGE_FIELD_LABELS[field]} to keep`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

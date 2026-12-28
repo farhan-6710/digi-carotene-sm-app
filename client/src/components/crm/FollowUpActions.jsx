@@ -39,7 +39,7 @@ export function FollowUpActions({ row, onOpen }) {
           size="sm"
           variant="outline"
           className="max-md:flex-1"
-          aria-label={`${canLog ? "Log what happened" : doneLabel}: ${name}`}
+          aria-label={`${canLog ? "Log call" : doneLabel}: ${name}`}
           onClick={() => onOpen(canLog ? "log" : "done")}
         >
           {canLog ? "Log" : doneLabel}

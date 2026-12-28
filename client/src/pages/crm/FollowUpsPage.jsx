@@ -53,7 +53,7 @@ export function FollowUpsPage() {
 
   const ownerPicker =
     canViewAll && tab !== "all" ? (
-      <FilterSelect label="Leads of" value={scope} options={scopeOptions} onChange={setScope} disabled={isLoadingSettings} />
+      <FilterSelect label="Owner" value={scope} options={scopeOptions} onChange={setScope} disabled={isLoadingSettings} />
     ) : null;
 
   return (

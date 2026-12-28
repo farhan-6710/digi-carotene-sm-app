@@ -54,7 +54,7 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
 
   return (
     <FormSheet
-      title={meeting ? "Change meeting" : "Plan a meeting"}
+      title={meeting ? "Change meeting" : "Plan meeting"}
       description={lead?.name}
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
@@ -65,10 +65,11 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
     >
       {lead ? null : (
         <LeadSelectField
-          label={leadsQuery.isError ? "Lead * (the leads did not load)" : "Lead *"}
+          label="Lead *"
           value={leadId}
           onChange={(next) => next && pickLead(next)}
           options={leadOptions}
+          placeholder={leadsQuery.isError ? "The leads did not load" : undefined}
           disabled={isSaving}
         />
       )}
@@ -79,7 +80,7 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
       <PostDateTimePicker label="From (IST)" value={from} onChange={(next) => changeField("from", next)} required disabled={isSaving} />
       <PostDateTimePicker label="To (IST)" value={to} onChange={(next) => changeField("to", next)} required disabled={isSaving} />
       <LeadSelectField
-        label="Where"
+        label="Location"
         value={venue}
         onChange={(next) => next && changeField("venue", next)}
         options={VENUE_SELECT_OPTIONS}
@@ -96,16 +97,19 @@ export function LeadMeetingFormSheet({ lead, meeting, onClose }) {
           className={formFieldClassName}
         />
       </label>
-      <MultiSelect
-        label={`Team members who come along (they get an email${meeting ? " about the change" : ""})`}
-        value={attendeeIds}
-        onChange={(next) => changeField("attendeeIds", next)}
-        options={memberOptions}
-        placeholder="Pick team members"
-        disabled={isSaving}
-      />
+      <div className="space-y-2">
+        <MultiSelect
+          label="Attendees"
+          value={attendeeIds}
+          onChange={(next) => changeField("attendeeIds", next)}
+          options={memberOptions}
+          placeholder="Pick team members"
+          disabled={isSaving}
+        />
+        <p className="text-xs text-muted-foreground">They get an email{meeting ? " about the change" : ""}.</p>
+      </div>
       <LeadSelectField
-        label="Who leads it"
+        label="Host"
         value={ownerId}
         onChange={(next) => next && changeField("ownerId", next)}
         options={ownerOptions}

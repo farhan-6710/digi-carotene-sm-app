@@ -8,7 +8,7 @@ export const CLIENTS_TABLE_COLUMNS = [
   { label: "Client" },
   { label: "Account owner" },
   { label: "Monthly retainer" },
-  { label: "Renewal" },
+  { label: "Renewal date" },
   { label: "Status" },
 ];
 

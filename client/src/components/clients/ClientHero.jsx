@@ -45,7 +45,7 @@ export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDel
           </RecordFact>
           {owner ? (
             <RecordFact label="Account owner">
-              <span className="text-muted-foreground">Looked after by</span>
+              <span className="text-muted-foreground" aria-hidden="true">Account owner</span>
               <PersonName name={owner} />
             </RecordFact>
           ) : null}
