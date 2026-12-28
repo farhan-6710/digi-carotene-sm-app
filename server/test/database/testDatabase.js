@@ -70,7 +70,7 @@ export async function signUp(db, email, { confirmed = true } = {}) {
 }
 
 // From here to the end of the transaction this login asks, as through our server. Without one it is a guest
-export async function signIn(tx, login) {
+async function signIn(tx, login) {
   await tx.query("select set_config('request.jwt.claims', $1, true)", [login ? JSON.stringify({ sub: login }) : ""]);
   await tx.exec(`set local role ${login ? "authenticated" : "anon"}`);
 }

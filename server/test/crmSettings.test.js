@@ -42,8 +42,8 @@ describe("saving the CRM settings", () => {
     const parts = [
       [{ fallback_owner_id: OWNER, id: false }, { fallback_owner_id: OWNER }],
       [
-        { follow_up_offset_days: 0, no_answer_nudge_attempts: 10, cold_after_days: 90 },
-        { follow_up_offset_days: 0, no_answer_nudge_attempts: 10, cold_after_days: 90 },
+        { follow_up_offset_days: 0, cold_after_days: 90, unknown_column: 3 },
+        { follow_up_offset_days: 0, cold_after_days: 90 },
       ],
       [{ stage_config: withStage(0, { extra: 1 }) }, { stage_config: STAGES.map((s) => ({ ...s, label: s.key })) }],
     ];
@@ -72,7 +72,6 @@ describe("saving the CRM settings", () => {
       ["Pick for every stage if it shows on the Leads board.", { stage_config: withStage(2, { visible: "yes" }) }],
       ["Next follow-up must be 0–30 days.", { follow_up_offset_days: 31 }],
       ["Next follow-up must be 0–30 days.", { follow_up_offset_days: null }],
-      ["Unanswered calls must be 1–10.", { no_answer_nudge_attempts: 0 }],
       ["Cold after must be 1–90 days.", { cold_after_days: 2.5 }],
       ["Pick a fallback owner from the list.", { fallback_owner_id: null }],
     ];
