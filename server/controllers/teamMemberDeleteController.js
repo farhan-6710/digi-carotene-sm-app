@@ -1,5 +1,6 @@
 import { getAdmins, isLastAdmin, LAST_ADMIN } from "../lib/admins";
 import { handOverTasks } from "../lib/handOverTasks";
+import { emailNewOwners } from "../lib/leadEmails";
 import { isAdmin } from "../lib/signedInUser";
 import { io } from "../lib/socket";
 
@@ -18,7 +19,6 @@ const toHandOffs = (newOwnerId) => [
   ["dc_dev_projects", "manager_id", { status: "inactive", manager_id: newOwnerId }],
   ["dc_production_plans", "manager_id", { manager_id: newOwnerId }],
   ["dc_production_plans", "shoot_incharge_id", { shoot_incharge_id: null }],
-  ["dc_leads", "owner_id", { owner_id: newOwnerId }],
   ["dc_tasks", "created_by_team_member_id", { created_by_team_member_id: newOwnerId }],
 ];
 
@@ -46,8 +46,20 @@ async function findNewOwnerId(supabase, memberId) {
   return members[0]?.id;
 }
 
+// Give their leads to the new owner, who gets an email. Not for leads in the bin
+async function handOverLeads(locals, memberId, newOwnerId) {
+  const { data: leads } = await locals.supabase
+    .from("dc_leads")
+    .update({ owner_id: newOwnerId })
+    .eq("owner_id", memberId)
+    .select("deleted_at")
+    .throwOnError();
+  if (leads.some((lead) => !lead.deleted_at)) emailNewOwners(locals, [newOwnerId], "gave you new leads");
+}
+
 // End the member's seats, hand over their work and delete what is only theirs. Each step waits for the one before
-async function endWork(supabase, memberId, newOwnerId) {
+async function endWork(locals, memberId, newOwnerId) {
+  const { supabase } = locals;
   const ended_at = new Date().toISOString();
   for (const table of SEAT_TABLES) {
     await supabase.from(table).update({ ended_at }).eq("member_id", memberId).is("ended_at", null).throwOnError();
@@ -55,6 +67,7 @@ async function endWork(supabase, memberId, newOwnerId) {
   for (const [table, column, values] of toHandOffs(newOwnerId)) {
     await supabase.from(table).update(values).eq(column, memberId).throwOnError();
   }
+  await handOverLeads(locals, memberId, newOwnerId);
   await handOverTasks(supabase, memberId, newOwnerId);
   for (const [table, column] of ROWS_TO_DELETE) {
     await supabase.from(table).delete().eq(column, memberId).throwOnError();
@@ -78,7 +91,7 @@ export async function deleteTeamMember(req, res) {
     if (!newOwnerId) {
       return res.status(409).json({ error: "Add another team member first so ownership can be reassigned." });
     }
-    await endWork(supabase, id, newOwnerId);
+    await endWork(res.locals, id, newOwnerId);
     io.emit("tasks-changed"); // their tasks were handed over
   } else {
     // Approval requests would block the delete

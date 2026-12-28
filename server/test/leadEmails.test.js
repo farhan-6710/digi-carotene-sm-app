@@ -84,6 +84,26 @@ describe("the new owner of a lead gets an email", () => {
     expect(emails[0].html).toContain('/team-portal/leads"');
   });
 
+  test("of the leads of a deleted team member, but not when all of those were in the bin", async () => {
+    const remove = () => send("DELETE", `/team-members/${RAVI}?force=true`, { token });
+    const answers = (lead) => ({
+      "/rest/v1/rpc/dc_fetch_admins": [200, [{ id: ASHA }, { id: RAVI }]],
+      "GET /rest/v1/dc_task_assignees": [200, []],
+      [`PATCH ${LEADS}`]: [200, [lead]],
+    });
+    const emails = fakeEmail();
+    fakeDatabase(answers({ deleted_at: "2026-12-01T10:00:00Z" }));
+    expect((await remove()).statusCode).toBe(200);
+    await waitABit();
+    expect(emails).toEqual([]);
+
+    fakeDatabase(answers({ deleted_at: null }));
+    expect((await remove()).statusCode).toBe(200);
+    await waitForEmails(emails, 1);
+    expect(addresses(emails)).toEqual(["asha@example.com"]);
+    expect(emails[0].subject).toBe("Farhan gave you new leads");
+  });
+
   test("of imported leads: one email for each owner that the assignment rules picked", async () => {
     const emails = fakeEmail();
     const owners = [ASHA, RAVI, ASHA].map((owner_id) => ({ owner_id }));

@@ -24,6 +24,7 @@ const token = await makeToken();
 const signedInAs = (role, admins = [CALLER_ID, OTHER_ID]) => ({
   "/rest/v1/dc_profiles": [200, { team_members: memberWith(CALLER_ID, role) }],
   [ADMINS]: [200, admins.map((id) => ({ id, member_name: id }))],
+  "PATCH /rest/v1/dc_leads": [200, []],
 });
 // A row of the member on a task. `ids`: everyone on the task, the first assignee first
 const assignee = (task_id, ids) => ({
@@ -216,8 +217,8 @@ describe("deleting a team member", () => {
       "PATCH dc_dev_projects manager_id",
       "PATCH dc_production_plans manager_id",
       "PATCH dc_production_plans shoot_incharge_id",
-      "PATCH dc_leads owner_id",
       "PATCH dc_tasks created_by_team_member_id",
+      "PATCH dc_leads owner_id",
       "PATCH dc_tasks id",
       "POST dc_task_assignees on_conflict",
       "DELETE dc_task_assignees team_member_id",
@@ -234,8 +235,8 @@ describe("deleting a team member", () => {
       { status: "inactive", manager_id: OTHER_ID },
       { manager_id: OTHER_ID },
       { shoot_incharge_id: null },
-      { owner_id: OTHER_ID },
       { created_by_team_member_id: OTHER_ID },
+      { owner_id: OTHER_ID },
       { status: "done" },
       [{ task_id: TASK, team_member_id: OTHER_ID, created_at: SINCE }],
     ]);
