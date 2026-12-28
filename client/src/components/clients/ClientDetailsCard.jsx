@@ -32,14 +32,14 @@ export function ClientDetailsCard({ client, canEdit, onEdit }) {
   const details = [
     { label: "Portal access", value: portal.label, hint: portal.hint, action: portalAction, icon: KeyRound },
     client.retainer_monthly !== null && {
-      label: "Retainer",
+      label: "Monthly retainer",
       value: `${formatRupees(client.retainer_monthly)} a month`,
       icon: Wallet,
     },
     client.contract_start && { label: "Contract start", value: formatClientDate(client.contract_start), icon: FileSignature },
-    client.primary_contact_name && { label: "Contact", value: client.primary_contact_name, icon: UserRound },
+    client.primary_contact_name && { label: "Contact person", value: client.primary_contact_name, icon: UserRound },
     (client.secondary_contact_name || client.secondary_mobile_number) && {
-      label: "Second contact",
+      label: "Second contact person",
       value: client.secondary_contact_name || "No name",
       hint: client.secondary_mobile_number ? (
         <a href={`tel:${client.secondary_mobile_number}`} className="text-primary hover:underline">
@@ -50,9 +50,9 @@ export function ClientDetailsCard({ client, canEdit, onEdit }) {
     },
     { label: "Added", value: formatClientDate(client.created_at), icon: CalendarPlus },
     // With access to the CRM the lead has its own card, "Sales history"
-    client.source_lead_id && !client.source_lead && { label: "Came from", value: "A lead", icon: Funnel },
+    client.source_lead_id && !client.source_lead && { label: "Source", value: "A lead", icon: Funnel },
     canEdit && missing.length > 0 && {
-      label: "Not filled in",
+      label: "Missing details",
       value: <span className="block text-muted-foreground first-letter:uppercase">{missing.join(", ")}</span>,
       action: (
         <Button type="button" variant="outline" size="sm" onClick={onEdit}>

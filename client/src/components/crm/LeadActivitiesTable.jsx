@@ -63,7 +63,7 @@ export function LeadActivitiesTable() {
               activeCount={activeCount}
               search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search titles and leads" />}
             >
-              <FilterSelect label="Kind" value={kind} options={ACTIVITY_KIND_OPTIONS} onChange={setKind} isActive={kind !== "all"} />
+              <FilterSelect label="Type" value={kind} options={ACTIVITY_KIND_OPTIONS} onChange={setKind} isActive={kind !== "all"} />
               <FilterSelect
                 label="Status"
                 value={status}

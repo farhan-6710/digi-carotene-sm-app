@@ -68,7 +68,7 @@ export function AssignmentRuleFormSheet({ rule, memberOptions, onClose }) {
           onCheckedChange={(checked) => changeField("active", checked)}
           disabled={isSaving}
         />
-        The rule is on
+        Active
       </label>
     </FormSheet>
   );

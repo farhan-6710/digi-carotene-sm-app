@@ -86,8 +86,8 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
               gridClass={gridClass}
               columns={[
                 { label: "Lead" },
-                { label: "When" },
-                { label: "About" },
+                { label: "Date" },
+                { label: "Note" },
                 ...(showsOwner ? [{ label: "Owner" }] : []),
                 { label: "Actions", align: "right" },
               ]}

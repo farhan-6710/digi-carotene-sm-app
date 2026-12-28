@@ -72,11 +72,11 @@ export function MeetingsPage() {
       actions={
         <PermissionButton permission="leads.update" variant="accent" type="button" onClick={() => setOpened({ form: "add" })}>
           <Plus aria-hidden="true" />
-          Add meeting
+          Plan meeting
         </PermissionButton>
       }
       dialog={<MeetingForms opened={opened} onClose={() => setOpened(null)} />}
-      controls={meetingsQuery.isLoadingError ? null : <ViewSwitch label="Which meetings" items={views} value={when} onChange={setWhen} />}
+      controls={meetingsQuery.isLoadingError ? null : <ViewSwitch label="Meeting status" items={views} value={when} onChange={setWhen} />}
     >
       {meetingsQuery.isLoadingError ? null : (
         <TabFadeIn tab={when}>
@@ -88,7 +88,7 @@ export function MeetingsPage() {
                 activeCount={person === "all" ? 0 : 1}
                 search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
               >
-                <FilterSelect label="With" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
+                <FilterSelect label="Host or attendee" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
               </TableFilters>
             }
             gridClass={MEETINGS_TABLE.gridClass}
@@ -98,7 +98,7 @@ export function MeetingsPage() {
             emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
             emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
             emptyAction={
-              isFiltered || when !== "upcoming" || !canPlan ? undefined : { label: "Add meeting", onClick: () => setOpened({ form: "add" }) }
+              isFiltered || when !== "upcoming" || !canPlan ? undefined : { label: "Plan meeting", onClick: () => setOpened({ form: "add" }) }
             }
           >
             {meetings.map((meeting) => (

@@ -60,7 +60,7 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
         disabled={members.isLoading}
       />
       <FilterSelect
-        label="Follow-up"
+        label="Next follow-up"
         value={filters.followUp}
         options={FOLLOW_UP_OPTIONS}
         isActive={filters.followUp !== "all"}
@@ -73,7 +73,7 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
         onChange={(sources) => onChange({ sources })}
       />
       <FilterMenu label="Industry" options={options("industry")} value={filters.industries} onChange={(industries) => onChange({ industries })} />
-      <FilterMenu label="Service" options={options("service")} value={filters.services} onChange={(services) => onChange({ services })} />
+      <FilterMenu label="Services" options={options("service")} value={filters.services} onChange={(services) => onChange({ services })} />
       <FilterSelect
         label="Created"
         value={filters.created}

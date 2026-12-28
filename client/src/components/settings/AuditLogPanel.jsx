@@ -65,7 +65,7 @@ export function AuditLogPanel() {
           emptyPicture={isFiltered ? "nothing-found" : "no-history"}
           emptyMessage={
             isFiltered
-              ? "Nothing matches. Change the days or the filters."
+              ? "Nothing matches. Change the date or the filters."
               : "Nothing yet. Changes to leads and clients will appear here."
           }
           paginated={false}

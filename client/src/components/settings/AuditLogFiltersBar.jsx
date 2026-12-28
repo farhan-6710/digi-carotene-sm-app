@@ -9,8 +9,8 @@ const ALL = { value: "all", label: "All" };
 // The filters above the audit log: the days, and behind "Filter" who, what on and which change
 export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
   const selects = [
-    { name: "actor", label: "Who", options: memberOptions },
-    { name: "entity", label: "On", options: AUDIT_ENTITY_OPTIONS },
+    { name: "actor", label: "User", options: memberOptions },
+    { name: "entity", label: "Record", options: AUDIT_ENTITY_OPTIONS },
     { name: "action", label: "Change", options: AUDIT_ACTION_OPTIONS },
   ];
 
@@ -20,7 +20,7 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
       {/* On a small phone the text is smaller, so two long dates fit beside the Filter button */}
       <div className="max-[374px]:*:px-2 max-[374px]:*:text-xs">
         <PeriodPicker
-          label="Days"
+          label="Date"
           value={auditDaysToPeriod(filters)}
           onChange={(period) => onChange(periodToAuditDays(period))}
         />

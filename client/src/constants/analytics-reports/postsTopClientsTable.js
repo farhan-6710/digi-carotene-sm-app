@@ -5,7 +5,7 @@ export const POSTS_TOP_CLIENTS_TABLE = {
   emptyMessage: "No posts in this period yet.",
   gridClass: "grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.8fr)_minmax(0,0.6fr)]",
   columns: [
-    { label: "Client name" },
+    { label: "Client" },
     { label: "Total posts", align: "right" },
     { label: "Posted", align: "right" },
     { label: "Not posted", align: "right" },

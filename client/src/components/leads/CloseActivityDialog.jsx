@@ -36,7 +36,7 @@ export function CloseActivityDialog({ activity, onClose }) {
     <ConfirmDialog
       open={activity !== null}
       onOpenChange={close}
-      title={isMeeting ? "How did the meeting go?" : `Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
+      title={isMeeting ? "Meeting result" : `Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
       description={
         isMeeting ? "The meeting is marked as done. The result stays in the timeline of the lead." : "It stays in the timeline of the lead."
       }

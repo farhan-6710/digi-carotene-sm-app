@@ -56,7 +56,7 @@ export function AssignmentRuleRow({ rule, number, readOnly, members, onEdit, onD
             checked={rule.active}
             onCheckedChange={(active) => statusMutation.mutate(active)}
             disabled={statusMutation.isPending}
-            aria-label={`${rule.name} is on`}
+            aria-label={`Active: ${rule.name}`}
           />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

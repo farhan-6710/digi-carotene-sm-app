@@ -62,7 +62,7 @@ export function LogCallSheet({ lead, onClose }) {
   const isSaving = callMutation.isPending;
   return (
     <FormSheet
-      title="Log what happened"
+      title="Log call"
       description={lead.name}
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
@@ -71,11 +71,11 @@ export function LogCallSheet({ lead, onClose }) {
       onClose={onClose}
     >
       <div className="space-y-2">
-        <span className={LEAD_FIELD_LABEL_CLASS}>How did it go? *</span>
+        <span className={LEAD_FIELD_LABEL_CLASS}>Outcome *</span>
         <LeadOutcomePicker value={outcome} onChange={(next) => changeField("outcome", next)} disabled={isSaving} />
       </div>
       <label className={LEAD_FIELD_LABEL_CLASS}>
-        What was said
+        Call notes
         <textarea
           value={note}
           onChange={(event) => changeField("note", event.target.value)}
@@ -96,7 +96,7 @@ export function LogCallSheet({ lead, onClose }) {
       ) : null}
       <MoreDetails>
         <label className={LEAD_FIELD_LABEL_CLASS}>
-          Minutes
+          Duration (minutes)
           <input
             type="number"
             min={1}
@@ -108,7 +108,7 @@ export function LogCallSheet({ lead, onClose }) {
           />
         </label>
         <LeadSelectField
-          label="Who talked to them"
+          label="Called by"
           value={ownerId}
           onChange={(next) => changeField("ownerId", next)}
           options={ownerOptions}

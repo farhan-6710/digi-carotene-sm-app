@@ -46,7 +46,7 @@ export function findMeetingProblem(body) {
   if (toExactTime({ date: to_date, time: to_time }) <= toExactTime({ date: from_date, time: from_time })) {
     return "The meeting must end after it starts.";
   }
-  if (!VENUES.includes(venue)) return "Pick a venue from the list.";
+  if (!VENUES.includes(venue)) return "Pick a location from the list.";
   if (isFilled(meeting_link) && !isWebAddress(meeting_link)) return "Enter a full link starting with https://";
   if (owner_id != null && !isId(owner_id)) return PICK_ASSIGNEE;
   if (!isIdList(attendee_ids)) return "Pick attendees from the list.";
@@ -68,7 +68,7 @@ export const toMeetingColumns = (body) => ({
 
 // Why this task can't be saved, or null when it can
 export function findTaskProblem({ title, eta_date, eta_time, priority, owner_id }) {
-  if (!isFilled(title)) return "Task title is required.";
+  if (!isFilled(title)) return "Task name is required.";
   if (!isDayAndTime(eta_date, eta_time)) return "Pick when the task is due.";
   if (!PRIORITIES.includes(priority)) return "Pick a priority from the list.";
   if (owner_id != null && !isId(owner_id)) return PICK_ASSIGNEE;

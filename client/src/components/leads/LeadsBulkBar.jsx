@@ -65,7 +65,7 @@ export function LeadsBulkBar({ selection, showDeleted }) {
   }
 
   const moreOptions = [
-    updatable.length > 0 && { value: "tag", label: "Add a tag" },
+    updatable.length > 0 && { value: "tag", label: "Add tag" },
     can("leads.import") && { value: "export", label: `Export ${countLeads(count)}` },
     deletable.length > 0 && { value: "delete", label: `Delete ${countLeads(deletable.length)}` },
   ].filter(Boolean);

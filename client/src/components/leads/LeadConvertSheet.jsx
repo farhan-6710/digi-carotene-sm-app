@@ -57,7 +57,7 @@ export function LeadConvertSheet({ lead, onClose }) {
 
   return (
     <FormSheet
-      title="Make it a client"
+      title="Convert to client"
       description={`Starts from what is known about ${lead.name}.`}
       hasUnsavedChanges={existingId !== null || JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}

@@ -21,7 +21,7 @@ export function ClientsReportTable({ summaries, isLoading, hasRange, periodLabel
       title={CLIENTS_REPORT_TABLE.title}
       description={
         hasRange
-          ? `Posts with to-be-posted dates between ${periodLabel}, sorted by most posted clients first.`
+          ? `Posts planned for ${periodLabel}, sorted by most posted clients first.`
           : "Select a date range above to view client posts."
       }
       gridClass={CLIENTS_REPORT_TABLE.gridClass}

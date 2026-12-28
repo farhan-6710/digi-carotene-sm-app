@@ -24,7 +24,7 @@ export const LEAD_DEAL_TYPE_OPTIONS = [
   { id: "one_time", label: "One-time project" },
 ];
 
-export const LEAD_DEAL_AMOUNT_LABEL = { retainer: "Monthly fee (₹)", one_time: "Project value (₹)" };
+export const LEAD_DEAL_AMOUNT_LABEL = { retainer: "Monthly retainer (₹)", one_time: "Project value (₹)" };
 
 // Shown after a deal amount: "₹25,000/mo" or "₹1,50,000 one-time"
 export const LEAD_DEAL_SUFFIX = { retainer: "/mo", one_time: " one-time" };

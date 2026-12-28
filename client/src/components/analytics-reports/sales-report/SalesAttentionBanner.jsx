@@ -8,7 +8,7 @@ import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
 export function SalesAttentionBanner({ metrics, scope }) {
   const { overdue, dueToday, noNextStep } = metrics.health;
   const items = [
-    { label: "overdue", count: overdue, href: buildSalesLeadsLink(scope, { followUp: "overdue" }) },
+    { label: "late", count: overdue, href: buildSalesLeadsLink(scope, { followUp: "overdue" }) },
     { label: "due today", count: dueToday, href: buildSalesLeadsLink(scope, { followUp: "today" }) },
     { label: "with no next step", count: noNextStep, href: buildSalesLeadsLink(scope, { followUp: "none" }) },
   ].filter((item) => item.count > 0);

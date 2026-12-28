@@ -44,10 +44,10 @@ export function SalesKpiCards({ metrics, scope }) {
     {
       id: "speed",
       icon: Timer,
-      label: "Speed to lead",
+      label: "Lead response time",
       value: formatHours(speed),
       change: speed === null ? null : { text: isFast ? "On target" : "Too slow", isGood: isFast },
-      description: `Median, target under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
+      description: `Median time to first contact, target under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
       href: createdLink,
     },
     {

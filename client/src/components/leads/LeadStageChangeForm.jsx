@@ -37,7 +37,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
             Lost reason *
             <div className="mt-2">
               <ComboBox
-                listTitle="Reason"
+                listTitle="Lost reason"
                 mode="value"
                 value={lostReason}
                 onChange={setLostReason}
@@ -50,7 +50,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
         ) : null}
         {askLostReason && lostReason === OTHER_LOST_REASON ? (
           <label className="block text-xs font-semibold text-muted-foreground">
-            Note
+            Lost note
             <textarea
               value={lostNote}
               onChange={(event) => setLostNote(event.target.value)}

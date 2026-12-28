@@ -17,7 +17,7 @@ function findProblem({ name, conditions, strategy, member_ids, active }) {
   if (![sources, cities, services].every(isTextList) || typeof campaign !== "string") {
     return "Pick the conditions from the lists.";
   }
-  if (!STRATEGIES.includes(strategy)) return "Pick a strategy from the list.";
+  if (!STRATEGIES.includes(strategy)) return "Pick an assignment method from the list.";
   if (!isIdList(member_ids) || !member_ids.length) return "Pick at least one member.";
   if (strategy === "fixed" && member_ids.length > 1) return "A fixed rule assigns to exactly one member.";
   if (typeof active !== "boolean") return "Pick active or not.";

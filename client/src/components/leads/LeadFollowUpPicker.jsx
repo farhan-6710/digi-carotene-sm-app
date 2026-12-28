@@ -18,7 +18,7 @@ export function LeadFollowUpPicker({
 }) {
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">When do you talk again? *</span>
+      <span className="block text-xs font-semibold text-muted-foreground">Next follow-up *</span>
       <div className="flex flex-wrap gap-2 max-sm:*:grow">
         {FOLLOW_UP_QUICK_PICKS.map((pick) => (
           <Button
@@ -42,7 +42,7 @@ export function LeadFollowUpPicker({
       />
       {onNoteChange ? (
         <label className="block text-xs font-semibold text-muted-foreground">
-          What to talk about then
+          Follow-up note
           <textarea
             value={note}
             onChange={(event) => onNoteChange(event.target.value)}

@@ -46,7 +46,7 @@ test("a rule with values that are not valid is refused before asking the databas
     ["Rule name is required.", { name: " " }],
     ["Pick the conditions from the lists.", { conditions: undefined }],
     ["Pick the conditions from the lists.", { conditions: { ...RULE.conditions, cities: "pune" } }],
-    ["Pick a strategy from the list.", { strategy: "random" }],
+    ["Pick an assignment method from the list.", { strategy: "random" }],
     ["Pick at least one member.", { member_ids: [] }],
     ["Pick at least one member.", { member_ids: ["ravi"] }],
     ["A fixed rule assigns to exactly one member.", { strategy: "fixed" }],

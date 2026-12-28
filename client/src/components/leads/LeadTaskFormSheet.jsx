@@ -45,7 +45,7 @@ export function LeadTaskFormSheet({ lead, onClose }) {
 
   return (
     <FormSheet
-      title="Add a task"
+      title="Add task"
       description={lead.name}
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
@@ -55,7 +55,7 @@ export function LeadTaskFormSheet({ lead, onClose }) {
       onClose={onClose}
     >
       <label className={LEAD_FIELD_LABEL_CLASS}>
-        What to do *
+        Task name *
         <input
           value={title}
           onChange={(event) => changeField("title", event.target.value)}
@@ -73,7 +73,7 @@ export function LeadTaskFormSheet({ lead, onClose }) {
         disabled={isSaving}
       />
       <LeadSelectField
-        label="Who does it"
+        label="Assign to"
         value={ownerId}
         onChange={(next) => changeField("ownerId", next)}
         options={ownerOptions}

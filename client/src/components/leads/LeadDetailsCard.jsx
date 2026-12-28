@@ -9,7 +9,7 @@ export function LeadDetailsCard({ lead }) {
   const details = [
     ...buildLeadDetails(lead, picklistLabel),
     ...(missing.length > 0
-      ? [{ label: "Still missing", value: <span className="text-muted-foreground">{missing.join(", ")}</span> }]
+      ? [{ label: "Missing details", value: <span className="text-muted-foreground">{missing.join(", ")}</span> }]
       : []),
   ];
 

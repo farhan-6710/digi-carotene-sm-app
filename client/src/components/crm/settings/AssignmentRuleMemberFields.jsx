@@ -14,7 +14,7 @@ export function AssignmentRuleMemberFields({
   return (
     <>
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Who gets the lead</span>
+        <span className="block text-xs font-semibold text-muted-foreground">Assignment method</span>
         <ComboBox
           value={values.strategy}
           onChange={(next) =>
@@ -23,7 +23,7 @@ export function AssignmentRuleMemberFields({
           options={ASSIGNMENT_STRATEGY_OPTIONS}
           disabled={disabled}
           mode="value"
-          listTitle="Who gets the lead"
+          listTitle="Assignment method"
         />
       </div>
 
@@ -41,14 +41,17 @@ export function AssignmentRuleMemberFields({
           />
         </div>
       ) : (
-        <MultiSelect
-          label="Members * (anyone on leave is skipped)"
-          value={values.memberIds}
-          onChange={(next) => onFieldChange("memberIds", next)}
-          options={memberOptions}
-          placeholder="Select members"
-          disabled={disabled}
-        />
+        <div className="space-y-2">
+          <MultiSelect
+            label="Members *"
+            value={values.memberIds}
+            onChange={(next) => onFieldChange("memberIds", next)}
+            options={memberOptions}
+            placeholder="Select members"
+            disabled={disabled}
+          />
+          <p className="text-xs text-muted-foreground">Anyone on leave is skipped.</p>
+        </div>
       )}
     </>
   );

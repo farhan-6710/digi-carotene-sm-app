@@ -20,7 +20,7 @@ export function LeadFormDetailFields({ values, onFieldChange, isEditing, disable
   return (
     <>
       <MultiSelect
-        label="Services they want"
+        label="Services"
         value={values.serviceInterest}
         onChange={(services) => onFieldChange("serviceInterest", services)}
         options={toOptions("service")}

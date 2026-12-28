@@ -34,7 +34,7 @@ export function GeneralSettingsPage() {
               onCheckedChange={setDarkMode}
             />
             <SettingSwitch
-              label="Start with a small sidebar"
+              label="Compact sidebar"
               description="On a computer the sidebar shows only icons when you open the portal. Works from the next time you open it."
               checked={isSidebarCompact}
               onCheckedChange={changeSidebar}

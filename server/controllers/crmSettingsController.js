@@ -16,7 +16,7 @@ function findStagesProblem(stages) {
   }
   if (!stages.every((stage) => isFilled(stage.label))) return "Every stage needs a label.";
   if (!stages.every((stage) => isBetween(stage.probability, 0, 100))) {
-    return "Win % must be a whole number from 0 to 100.";
+    return "Win chance must be a whole number from 0 to 100.";
   }
   if (!stages.every((stage) => typeof stage.visible === "boolean")) return "Pick for every stage if it shows on the Leads board.";
   return null;
@@ -32,13 +32,13 @@ function findProblem(settings) {
     if (problem) return problem;
   }
   if (follow_up_offset_days !== undefined && !isBetween(follow_up_offset_days, 0, 30)) {
-    return "Default next-step offset must be 0–30 days.";
+    return "Next follow-up must be 0–30 days.";
   }
   if (no_answer_nudge_attempts !== undefined && !isBetween(no_answer_nudge_attempts, 1, 10)) {
-    return "No-answer attempts must be 1–10.";
+    return "Unanswered calls must be 1–10.";
   }
   if (cold_after_days !== undefined && !isBetween(cold_after_days, 1, 90)) {
-    return "Days before a lead goes cold must be 1–90.";
+    return "Cold after must be 1–90 days.";
   }
   if (fallback_owner_id !== undefined && !isId(fallback_owner_id)) return "Pick a fallback owner from the list.";
   return null;

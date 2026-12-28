@@ -20,7 +20,7 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
     onLeftOutChange(isIncluded ? leftOutIds.filter((one) => one !== accountId) : [...leftOutIds, accountId]);
 
   return (
-    <FadeIn as="section" aria-label="Choices" className="space-y-5 raised-card p-4 sm:p-5">
+    <FadeIn as="section" aria-label="Report options" className="space-y-5 raised-card p-4 sm:p-5">
       <div className="space-y-2">
         <label htmlFor={`${id}-client`} className="text-sm font-semibold">
           Client
@@ -40,7 +40,7 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
 
       {accounts.length > 0 ? (
         <fieldset>
-          <legend className="text-sm font-semibold">What to include</legend>
+          <legend className="text-sm font-semibold">Accounts</legend>
           <ul className="mt-1 divide-y">
             {accounts.map((account) => (
               <li key={account.id}>
