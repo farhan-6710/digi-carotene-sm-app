@@ -79,7 +79,7 @@ export async function createTaskComment(req, res) {
     .single()
     .throwOnError();
   io.emit("tasks-changed");
-  emailAboutComment(res.locals, task_id, mentioned_team_member_ids, repliedToId);
+  emailAboutComment(res.locals, { commentId: data.id, task_id, mentioned_team_member_ids, repliedToId });
   res.status(201).json(data);
 }
 
@@ -100,7 +100,7 @@ export async function updateTaskComment(req, res) {
     .throwOnError();
   if (!data) return res.status(404).json(NOT_FOUND);
   io.emit("tasks-changed");
-  emailNewMentions(res.locals, before, mentioned_team_member_ids);
+  emailNewMentions(res.locals, data.id, before, mentioned_team_member_ids);
   res.json(data);
 }
 

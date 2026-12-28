@@ -305,6 +305,16 @@ describe("a comment", () => {
     await expectEmails([]);
   });
 
+  test("tells nobody twice, also when a name is taken out and added again", async () => {
+    fakeDatabase(database({ id: PARENT, author_team_member_id: BINA }));
+    await write({ parent_comment_id: PARENT, mentioned_team_member_ids: [ASHA] });
+    await vi.waitFor(() => expect(emails).toHaveLength(2));
+    fakeDatabase(database({ task_id: TASK, author_team_member_id: ME, mentioned_team_member_ids: [] }));
+    expect(await change({ mentioned_team_member_ids: [ASHA, BINA] })).toBe(200);
+    await pause();
+    expect(emails).toHaveLength(2);
+  });
+
   test("is changed also when who it mentioned before can't be read, without an email", async () => {
     fakeDatabase({ ...database(), [`GET ${COMMENTS}`]: [500, { code: "XX000", message: "broken" }] });
     expect(await change({ mentioned_team_member_ids: [ASHA] })).toBe(200);
