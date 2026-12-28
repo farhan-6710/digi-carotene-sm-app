@@ -38,7 +38,7 @@ Locally: copy `server/.env.example` to `server/.env`, then `bun run dev` in `ser
 | Health Check Path | `/health` |
 | Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Supabase in Tokyo. It cannot be changed later |
-| Instances | 1. Live connections, which Growth account is being loaded, and who got a lead email in the last 10 minutes are kept in memory |
+| Instances | 1. Live connections, which Growth account is being loaded, who got a lead email in the last 10 minutes, and who got an email about which task comment are kept in memory |
 | Environment | the values below ([where to get them](../README.md#keys)). Do not set `PORT`: Render does that |
 
 | Value on Render | Without it |
