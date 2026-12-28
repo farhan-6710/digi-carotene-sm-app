@@ -8,6 +8,7 @@ import { sendEmail } from "./sendEmail";
 // fails is logged and never stops what they saved. Without the key of the email service there are no alerts
 export function sendInBackground(sendAlerts) {
   if (!process.env.RESEND_API_KEY) return;
+  if (!process.env.EMAIL_FROM) return console.error("An email alert was not sent: EMAIL_FROM is missing");
   sendAlerts().catch((error) => console.error(`An email alert failed: ${error.message}`));
 }
 

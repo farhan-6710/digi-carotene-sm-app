@@ -88,6 +88,16 @@ test("in the background, a failure is only logged, and without a key nothing run
   expect(sendAlerts).not.toHaveBeenCalled();
 
   vi.stubEnv("RESEND_API_KEY", "key");
+  vi.stubEnv("EMAIL_FROM", "hello@example.com");
   sendInBackground(sendAlerts);
   await vi.waitFor(() => expect(logged).toHaveBeenCalledWith("An email alert failed: broken"));
+});
+
+test("without a sender address nothing runs, and the log says what is missing", () => {
+  const sendAlerts = vi.fn().mockResolvedValue();
+  vi.stubEnv("RESEND_API_KEY", "key");
+  vi.stubEnv("EMAIL_FROM", "");
+  sendInBackground(sendAlerts);
+  expect(sendAlerts).not.toHaveBeenCalled();
+  expect(logged).toHaveBeenCalledWith("An email alert was not sent: EMAIL_FROM is missing");
 });
