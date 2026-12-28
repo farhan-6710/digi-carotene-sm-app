@@ -3,6 +3,7 @@ import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/leadContact";
+import { getOrganisationId } from "../lib/organisation";
 import { sendInvite } from "../lib/sendInvite";
 
 const PROJECT_TYPES = ["social", "ads", "website"];
@@ -79,7 +80,7 @@ export async function convertLead(req, res) {
   let invite_failed = false;
   if (invite) {
     try {
-      await sendInvite(client.email, redirect_to);
+      await sendInvite(await getOrganisationId(supabase), client.email, redirect_to);
     } catch (inviteError) {
       console.error(`The invite of a converted lead failed: ${inviteError.message}`);
       invite_failed = true;

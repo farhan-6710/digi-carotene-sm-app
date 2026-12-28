@@ -9,7 +9,7 @@ if (!address) {
 }
 
 try {
-  await sendAlertEmail(address, "This is a test of the email alerts", "/team-portal/notifications", "Test organisation");
+  await sendAlertEmail(address, "This is a test of the email alerts", "/team-portal/notifications", { id: "test", name: "Test organisation" });
   console.log("The email service accepted the email.");
 } catch (error) {
   console.error(error.publicMessage ?? error.message);

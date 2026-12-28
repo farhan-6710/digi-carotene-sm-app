@@ -1,7 +1,7 @@
 import { buildAlertEmailHtml } from "./alertEmailHtml";
 import { cleanEmail } from "./cleanText";
 import { CLIENT_ORIGINS } from "./clientOrigins";
-import { getOrganisationName } from "./organisation";
+import { getOrganisationId, getOrganisationName } from "./organisation";
 import { can } from "./permissions";
 import { sendEmail } from "./sendEmail";
 
@@ -40,9 +40,15 @@ async function getEmails(supabase, memberIds, permission, actor) {
   return [...new Set(members.map((member) => cleanEmail(member.email)).filter(Boolean))];
 }
 
-// Send one alert, to one address: the sentence is the subject and the text, and the button opens the path
-export const sendAlertEmail = (to, sentence, path, organisationName) =>
-  sendEmail({ to, subject: sentence, html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path, organisationName) });
+// Send one alert, to one address: the sentence is the subject and the text, and the button opens the path.
+// organisation: { id, name }
+export const sendAlertEmail = (to, sentence, path, organisation) =>
+  sendEmail({
+    organisationId: organisation.id,
+    to,
+    subject: sentence,
+    html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path, organisation.name),
+  });
 
 // Email these team members what the signed-in person did: "Asha" and `words`, such as "gave you a new lead".
 // permission: what a role needs to open it, such as "leads.read". Call it inside sendInBackground
@@ -52,14 +58,17 @@ export async function emailTeam({ locals, memberIds, permission, words, path }) 
   const actor = await getActor(locals);
   const emails = await getEmails(locals.supabase, ids, permission, actor);
   if (!emails.length) return;
-  const organisationName = await getOrganisationName(locals.supabase);
+  const organisation = {
+    id: await getOrganisationId(locals.supabase),
+    name: await getOrganisationName(locals.supabase),
+  };
 
   // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
   for (const to of emails) {
     try {
-      await sendAlertEmail(to, `${actor.name} ${words}`, path, organisationName);
+      await sendAlertEmail(to, `${actor.name} ${words}`, path, organisation);
     } catch (error) {
-      if (error.isNoConnection) return; // sendEmail has logged why
+      if (error.isNoConnection || error.isLimitReached) return; // it is logged already
     }
   }
 }

@@ -2,7 +2,7 @@ import { buildCalendarFile } from "./calendarFile";
 import { cleanEmail } from "./cleanText";
 import { formatDay } from "./dates";
 import { isPastInIndia } from "./indiaTime";
-import { getOrganisationName } from "./organisation";
+import { getOrganisationId, getOrganisationName } from "./organisation";
 import { escapeHtml, sendEmail } from "./sendEmail";
 
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
@@ -45,16 +45,17 @@ export async function sendMeetingInvites(supabase, meeting, { isChanged = false 
   let invite_error = null;
   try {
     emails = await getEmails(supabase, meeting.attendee_ids);
+    const organisationId = await getOrganisationId(supabase);
     const invite = buildInvite(meeting, isChanged, await getOrganisationName(supabase));
 
     // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
     for (const to of emails) {
       try {
-        await sendEmail({ to, ...invite });
+        await sendEmail({ organisationId, to, ...invite });
         invites_sent += 1;
       } catch (error) {
         invite_error = error.publicMessage;
-        if (error.isNoConnection) break;
+        if (error.isNoConnection || error.isLimitReached) break;
       }
     }
   } catch (error) {
@@ -76,12 +77,13 @@ export async function emailCancelledMeeting(supabase, meeting) {
 To: ${formatDay(to_date)}, ${to_time} (India time)</p>
 <p>Please remove it from your calendar.</p>`;
 
+  const organisationId = await getOrganisationId(supabase);
   // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
   for (const to of await getEmails(supabase, attendee_ids)) {
     try {
-      await sendEmail({ to, subject, html });
+      await sendEmail({ organisationId, to, subject, html });
     } catch (error) {
-      if (error.isNoConnection) return; // sendEmail has logged why
+      if (error.isNoConnection || error.isLimitReached) return; // it is logged already
     }
   }
 }
