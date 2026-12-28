@@ -23,7 +23,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
   return (
     <ChartCard
       title="Activity by owner"
-      description="Calls, meetings, notes and follow-ups completed in the period; open book right now."
+      description="What each person did in this period. Open leads and late follow-ups are as of today."
       contentOf={page}
       isEmpty={metrics.reps.length === 0}
       emptyMessage="No sales owners yet."

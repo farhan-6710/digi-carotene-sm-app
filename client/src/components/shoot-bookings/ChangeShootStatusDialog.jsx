@@ -35,7 +35,7 @@ export function ChangeShootStatusDialog({ change, onClose }) {
       description={
         isCancel
           ? `${shoot}. The slot will be freed for others to book. This can't be undone.`
-          : `${shoot}. The booking moves to completed.`
+          : `${shoot}. You then find it under Completed.`
       }
       confirmLabel={isCancel ? "Cancel shoot" : "Mark completed"}
       cancelLabel={isCancel ? "Keep booking" : "Cancel"}

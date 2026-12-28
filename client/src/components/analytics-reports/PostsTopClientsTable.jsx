@@ -12,7 +12,6 @@ export function PostsTopClientsTable({ clients }) {
   return (
     <DataTable
       title={POSTS_TOP_CLIENTS_TABLE.title}
-      description={POSTS_TOP_CLIENTS_TABLE.description}
       gridClass={POSTS_TOP_CLIENTS_TABLE.gridClass}
       columns={POSTS_TOP_CLIENTS_TABLE.columns}
       emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}

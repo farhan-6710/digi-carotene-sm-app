@@ -32,7 +32,7 @@ export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onCha
   return (
     <CrmSettingsCard
       title="Follow-up defaults"
-      description="For everyone who works with leads."
+      description="Choose when your team contacts a lead again, and when a lead counts as cold."
       actions={
         readOnly ? null : (
           <SaveSettingsButtons

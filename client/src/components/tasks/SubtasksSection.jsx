@@ -37,7 +37,6 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
     <SectionCard
       title="Subtasks"
       count={counted.length > 0 ? `${doneCount} of ${counted.length} done` : undefined}
-      description={readOnly ? "The parts of this task." : null}
       aside={
         readOnly ? null : (
           <PermissionButton permission="tasks.create" type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onOpenForm({ subtask: null, parentTask })}>

@@ -40,7 +40,7 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>Saved views</SheetTitle>
-            <SheetDescription>A view is a set of filters with its order.</SheetDescription>
+            <SheetDescription>Open a view to see your leads with its filters and order.</SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
             <section className="space-y-2">

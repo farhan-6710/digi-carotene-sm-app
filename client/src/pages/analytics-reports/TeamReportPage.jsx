@@ -11,7 +11,7 @@ export function TeamReportPage() {
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="How the work is spread over the team."
+      description="See how the work is spread over your team."
       tabs={<AnalyticsReportsTabs activeId="team" />}
       wideAction={<PeriodPicker {...periodProps} size="default" />}
     >

@@ -15,11 +15,11 @@ const POST_COLUMNS = ["Reach", "Views", "Likes", "Comments", "Saves", "Shares"];
 
 const FACEBOOK_NOTE = {
   text: "Only the followers of this page are included.",
-  hint: "Posts of a Facebook page are not stored. See them on the Social media page.",
+  hint: "You find its posts on the Social media page.",
 };
 const NOT_LOADED_NOTE = {
   text: "The posts of this account are not included.",
-  hint: 'Its numbers were never loaded. Choose "Update numbers" on the Social media page.',
+  hint: 'Choose "Update numbers" on the Social media page to add them.',
 };
 const NO_FOLLOWER_DAYS_NOTE = {
   text: "Followers gained are not available for this period.",
@@ -75,7 +75,7 @@ function buildInstagramNotes(account, posts, followerDays, { from, to }) {
   const firstDay = firstLoadedDay(account);
   const notes = getOldDataNotes(account, to, "Social media");
   if (firstDay && from < firstDay) {
-    notes.push({ text: `Posts before ${formatReportDay(firstDay)} are not included.`, hint: "An update keeps the posts of 90 days." });
+    notes.push({ text: `Posts before ${formatReportDay(firstDay)} are not included.`, hint: "You can only report on the 90 days before the last update." });
   }
   if (posts.length === 0 && notes.length === 0) notes.push({ text: "No posts were published in this period." });
   if (followerDays.length === 0) notes.push(NO_FOLLOWER_DAYS_NOTE);

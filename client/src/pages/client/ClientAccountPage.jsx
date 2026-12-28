@@ -32,7 +32,7 @@ export function ClientAccountPage() {
   return (
     <PageLayout
       heading="Account"
-      description="Your brand, your contact with us and how you sign in."
+      description="See your brand details and how to reach us, and manage how you sign in."
       actions={<SignOutButton />}
       error={problem ?? clientQuery.error?.message ?? projectsQuery.error?.message}
       onRetry={problem ? undefined : reload}

@@ -25,14 +25,14 @@ export function TeamReportCharts({ posts, projects, teamMembers, periodLabel }) 
       <div className="grid gap-6 lg:grid-cols-2">
         <HorizontalBarChart
           title="Team by role"
-          description="Who is on the team now."
+          description="Your team as it is today, whatever period you choose."
           data={view.roleDistribution}
           valueLabel="Members"
           emptyMessage="No team members yet."
         />
         <HorizontalBarChart
           title="Manager workload"
-          description={`Posts on managed projects, ${periodLabel.toLowerCase()}.`}
+          description={`Posts in the projects of each manager, ${periodLabel.toLowerCase()}.`}
           data={view.workloadChart}
           emptyMessage="No managed posts in this period."
         />

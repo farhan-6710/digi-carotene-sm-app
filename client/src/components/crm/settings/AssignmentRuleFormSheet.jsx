@@ -35,7 +35,7 @@ export function AssignmentRuleFormSheet({ rule, memberOptions, onClose }) {
   return (
     <FormSheet
       title={rule ? "Edit assignment rule" : "Add assignment rule"}
-      description="For new leads without an owner, for example from an import. A new rule is checked last. Drag it in the list to change that."
+      description="Choose who gets new leads without an owner, for example from an import. A new rule comes last; drag it up in the list to use it sooner."
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
       canSave={Boolean(values.name.trim())}

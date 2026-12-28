@@ -30,7 +30,7 @@ export function PostsPage() {
   return (
     <PageLayout
       heading="Posts"
-      description="What goes out when, and what is left to do."
+      description="See when each post goes out, and what is left to do."
       tabs={<PostsTabs activeId={show || "schedule"} projects={canReadProjects ? projects.data : []} filters={filters} />}
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}

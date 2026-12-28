@@ -47,7 +47,7 @@ export function SocialMediaProjectFormSheet({ project, onClose }) {
         namePlaceholder="e.g. Summer campaign"
         disabled={isSaving}
       />
-      <ProjectFormGroup title="Promised posts per month" description="The tab Promised posts shows how far each month is.">
+      <ProjectFormGroup title="Promised posts per month" description="See under Promised posts how many are done each month.">
         <PromisedPostsFields form={form} onChange={setForm} disabled={isSaving} />
       </ProjectFormGroup>
       <ProjectFormGroup title="Social links">

@@ -79,7 +79,7 @@ export function MyTasksPage() {
       tasksQuery={show ? waitingQuery : myTasks}
       list={list}
       quickViews={quickViews}
-      description={teammateId ? "The tasks of a teammate, as they see them." : "What you do and what you review."}
+      description={teammateId ? "See the tasks this teammate has to do, and those they review." : "See the tasks you have to do, and those you have to review."}
       personPicker={
         canViewAs ? (
           <ViewAsPicker

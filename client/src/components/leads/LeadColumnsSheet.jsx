@@ -48,7 +48,7 @@ export function LeadColumnsSheet({ columns, onClose }) {
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Choose columns</SheetTitle>
-          <SheetDescription>What your list shows about each lead, besides the name. Saved at once.</SheetDescription>
+          <SheetDescription>Pick what you want to see about each lead.</SheetDescription>
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {LEAD_COLUMN_CHOICES.map((column) => (

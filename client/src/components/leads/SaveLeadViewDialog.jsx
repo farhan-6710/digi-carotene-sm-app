@@ -39,7 +39,7 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Save view</DialogTitle>
-          <DialogDescription>Saves the current filters and sort so you can reapply them later.</DialogDescription>
+          <DialogDescription>Save your filters and order to use them again.</DialogDescription>
         </DialogHeader>
         <label className="block text-xs font-semibold text-muted-foreground">
           View name

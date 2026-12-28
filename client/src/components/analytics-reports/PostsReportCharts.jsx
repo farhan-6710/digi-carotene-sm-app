@@ -39,7 +39,7 @@ export function PostsReportCharts({ posts, allPosts, period, periodLabel }) {
         />
         <HorizontalBarChart
           title="Posts by platform"
-          description={`Platform split for ${periodLabel.toLowerCase()}.`}
+          description={`Posts on each platform, ${periodLabel.toLowerCase()}.`}
           data={view.platforms}
           emptyMessage="No platform data for this period."
         />

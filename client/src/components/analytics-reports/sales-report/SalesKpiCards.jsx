@@ -47,7 +47,7 @@ export function SalesKpiCards({ metrics, scope }) {
       label: "Lead response time",
       value: formatHours(speed),
       change: speed === null ? null : { text: isFast ? "On target" : "Too slow", isGood: isFast },
-      description: `Median time to first contact, target under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
+      description: `Typical time to first contact. Aim for under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
       href: createdLink,
     },
     {
@@ -55,7 +55,7 @@ export function SalesKpiCards({ metrics, scope }) {
       icon: CalendarRange,
       label: "Sales cycle",
       value: formatDays(kpis.salesCycleDays),
-      description: "Median, from created to won",
+      description: "Typical time from new lead to won",
       href: wonLink,
     },
   ];

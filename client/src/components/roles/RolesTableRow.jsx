@@ -23,7 +23,7 @@ export function RolesTableRow({ role, gridClass, onEdit, onDelete }) {
       </div>
       <div className="text-muted-foreground max-md:basis-full!">
         {describeRole(role)}
-        {role.is_admin ? " This role always stays as it is." : null}
+        {role.is_admin ? " This role can't be changed." : null}
       </div>
       <div className="flex justify-end">
         {role.is_admin ? null : (

@@ -72,7 +72,7 @@ export function ProjectsBehind() {
       empty="Every project is on track this month."
     >
       <p className="px-4 pb-1 text-xs text-muted-foreground max-sm:last:pb-4 sm:px-5">
-        Posts promised to the client for this month. The line shows where the project should be today.
+        A project is behind when its bar ends before the line.
       </p>
     </DashboardCard>
   );

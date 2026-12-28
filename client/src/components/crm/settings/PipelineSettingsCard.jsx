@@ -32,7 +32,7 @@ export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onCh
   return (
     <CrmSettingsCard
       title="Pipeline stages"
-      description="The win chance decides the likely value of open leads. Every stage with “Show on Leads board” is a column there. Switched off, its leads stay in the Leads list."
+      description="Set the win chance of each stage to see what your open leads are likely worth. Turn off “Show on Leads board” to hide a stage there; its leads stay in the Leads list."
       actions={
         readOnly ? null : (
           <SaveSettingsButtons

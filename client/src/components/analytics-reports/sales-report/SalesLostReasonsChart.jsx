@@ -15,7 +15,7 @@ export function SalesLostReasonsChart({ metrics, scope }) {
   return (
     <HorizontalBarChart
       title="Lost reasons"
-      description="Leads lost in the period, by reason."
+      description="See why you lost leads in this period."
       data={data}
       valueLabel="Leads"
       color="var(--destructive)"

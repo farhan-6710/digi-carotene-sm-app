@@ -16,7 +16,7 @@ export function DevelopmentProjectsPage() {
     <ProjectsList
       activeTab="development"
       title="Development projects"
-      description="Websites and apps we build for clients."
+      description="Open a website or app project to see its tasks, team and links."
       projects={projects}
       AddSheet={DevProjectFormSheet}
       statusOptions={DEV_PROJECT_STATUS_FILTER_OPTIONS}

@@ -12,7 +12,7 @@ export function SalesFunnelCard({ metrics, scope }) {
   return (
     <ChartCard
       title="Funnel"
-      description="Leads created in the period that ever reached each stage."
+      description="See how far the new leads of this period got."
       isEmpty={top === 0}
       emptyMessage="No leads created in this period."
     >

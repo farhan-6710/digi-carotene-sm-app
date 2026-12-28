@@ -33,9 +33,9 @@ export const BENCHMARK_MODE_OPTIONS = [
 
 // One line below the choice of the mode
 export const BENCHMARK_MODE_TEXT = {
-  auto: "Worked out from the best periods of its own history.",
-  manual: "You type in what the numbers should be.",
-  client_target: "What you agreed with the client.",
+  auto: "Compare with the best results so far.",
+  manual: "Enter the numbers you want to reach.",
+  client_target: "Enter the numbers you agreed with the client.",
 };
 
 export const BENCHMARK_METHOD_OPTIONS = [

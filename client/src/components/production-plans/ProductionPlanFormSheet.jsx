@@ -37,7 +37,7 @@ export function ProductionPlanFormSheet({ plan, onClose }) {
   return (
     <FormSheet
       title={plan ? "Edit plan" : "Add production plan"}
-      description={plan ? undefined : "What one shoot is for. You add the contents on the next page."}
+      description={plan ? undefined : "Say what the shoot is for. You add the contents on the next page."}
       hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
       isSaving={isSaving}
       canSave={hasRequiredPlanFields(form)}

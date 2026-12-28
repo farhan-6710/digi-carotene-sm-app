@@ -27,7 +27,7 @@ export function GrowthRefetchModal({ open, percent, label, onCancel, footnote, t
         <div className="flex items-end justify-between gap-4">
           <div className="space-y-1 text-xs text-muted-foreground">
             <DialogDescription className="text-xs">
-              Loads the last 90 days. This can take a few minutes, so keep this tab open.
+              You get the numbers of the last 90 days. This can take a few minutes, so keep this tab open.
             </DialogDescription>
             {footnote ? <p>{footnote}</p> : null}
           </div>

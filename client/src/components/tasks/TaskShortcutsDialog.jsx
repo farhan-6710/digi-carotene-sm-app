@@ -25,7 +25,7 @@ export function TaskShortcutsDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>Shortcuts are ignored while you type in a field.</DialogDescription>
+          <DialogDescription>Shortcuts don't work while you type in a field.</DialogDescription>
         </DialogHeader>
         <ul className="space-y-2">
           {TASK_SHORTCUTS.map((shortcut) => (

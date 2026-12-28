@@ -34,7 +34,7 @@ export function ClientShootsPage() {
   return (
     <PageLayout
       heading="Shoots"
-      description="When we come to film or take photos. Book a free time here, or cancel a shoot before it starts."
+      description="Book a time for us to film or take photos. You can cancel a shoot before it starts."
       error={bookings.error?.message}
       onRetry={() => void bookings.refetch()}
       actions={

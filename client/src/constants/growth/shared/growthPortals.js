@@ -9,8 +9,8 @@ export const TEAM_GROWTH_PORTAL = {
   paths: TEAM_GROWTH_PATHS,
   headings: { social: "Social media", ads: "Ads" },
   descriptions: {
-    social: "How the social media accounts of your clients are doing: followers, reach and posts.",
-    ads: "What the ads of your clients cost, and what they bring in.",
+    social: "See how the accounts of your clients grow, and which posts do well.",
+    ads: "See what the ads of your clients cost, and what they bring in.",
   },
   tabs: [
     { ...OVERVIEW_TAB, to: TEAM_GROWTH_PATHS.overviewPath },
@@ -24,8 +24,8 @@ export const CLIENT_GROWTH_PORTAL = {
   paths: CLIENT_GROWTH_PATHS,
   headings: { social: "Results", ads: "Results" },
   descriptions: {
-    social: "Followers, reach and posts of your accounts.",
-    ads: "What your ads cost, and what they bring in.",
+    social: "See how your accounts grow, and which posts do well.",
+    ads: "See what your ads cost, and what they bring in.",
   },
   tabs: [
     { ...OVERVIEW_TAB, to: CLIENT_GROWTH_PATHS.overviewPath },

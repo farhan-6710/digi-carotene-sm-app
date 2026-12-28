@@ -25,7 +25,7 @@ export function DeleteAssignmentRuleDialog({ rule, onClose }) {
       open={rule !== null}
       onOpenChange={onClose}
       title="Delete assignment rule?"
-      description={`"${rule?.name ?? ""}" will stop routing leads. Existing owners are not changed.`}
+      description={`"${rule?.name ?? ""}" no longer gives new leads to your team. Leads that have an owner keep them.`}
       confirmLabel="Delete rule"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}

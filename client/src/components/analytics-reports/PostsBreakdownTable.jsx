@@ -15,7 +15,7 @@ export function PostsBreakdownTable({
   return (
     <DataTable
       title={title}
-      description="Post volume by status for the selected period."
+      description="See how many posts are out, and how many are still to come."
       gridClass={POSTS_BREAKDOWN_GRID_CLASS}
       columns={buildPostsBreakdownColumns(nameHeader)}
       emptyMessage={emptyMessage}

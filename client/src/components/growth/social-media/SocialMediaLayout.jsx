@@ -54,7 +54,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
               />
             ) : (
               <p className="text-xs text-muted-foreground">
-                Straight from Facebook, always up to yesterday. The numbers go back 90 days.
+                You see the numbers up to yesterday. You can look back 90 days.
               </p>
             )}
           </div>

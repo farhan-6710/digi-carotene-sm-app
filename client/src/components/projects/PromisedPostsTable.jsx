@@ -7,7 +7,7 @@ export function PromisedPostsTable({ rows, isLoading, filters, emptyPicture, emp
   return (
     <DataTable
       title="Promised posts"
-      description="The line in the bar is where the project should be today."
+      description="A project is behind when its bar ends before the line."
       gridClass={PROMISED_POSTS_GRID_CLASS}
       columns={PROMISED_POSTS_COLUMNS}
       count={isLoading ? undefined : rows.length}

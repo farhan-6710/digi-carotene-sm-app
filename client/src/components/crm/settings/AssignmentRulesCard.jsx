@@ -53,7 +53,7 @@ export function AssignmentRulesCard({ readOnly }) {
   return (
     <CrmSettingsCard
       title="Assignment rules"
-      description="Who gets a new lead without an owner, for example from an import. The rules are checked from top to bottom, and the first that fits decides."
+      description="Choose who gets a new lead without an owner, for example from an import. The first rule that fits counts, so put the most important one on top."
       actions={
         readOnly ? null : (
           <Button type="button" size="sm" onClick={() => openForm(null)} disabled={!rulesQuery.data}>

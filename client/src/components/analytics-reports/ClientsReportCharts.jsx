@@ -22,7 +22,7 @@ export function ClientsReportCharts({ posts, clients, periodLabel }) {
     <PageContent className="space-y-6">
       <HorizontalBarChart
         title="Top clients by posts"
-        description={`Post volume per client, ${periodLabel.toLowerCase()}.`}
+        description={`Number of posts for each client, ${periodLabel.toLowerCase()}.`}
         data={view.topClients}
         emptyMessage="No client posts in this period."
       />

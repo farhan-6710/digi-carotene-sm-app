@@ -69,7 +69,7 @@ export function LeadsPage() {
   return (
     <PageLayout
       heading="Leads"
-      description="Everyone who may become a client, and what to do next."
+      description="Follow everyone who may become a client, and see what to do next."
       tabs={<LeadsTabs activeId="list" />}
       error={(leadsQuery.error ?? byHistory.error)?.message}
       onRetry={() => {

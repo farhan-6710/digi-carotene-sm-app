@@ -39,7 +39,7 @@ export function RolesPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="What each role may see and do."
+      description="Choose what each role may see and do."
       tabs={<SettingsTabs activeId="roles" />}
       error={rolesQuery.error?.message}
       onRetry={() => void rolesQuery.refetch()}
