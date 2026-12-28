@@ -86,7 +86,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Meetings | upcoming, result missing, done. Attendees get an email with a calendar file. A planned meeting can be changed; when done, it keeps its result |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
-| Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
+| Lead page | contacts, next step with "Log call", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). They can be renamed, dragged into another order and hidden on the Leads board, each with a win %.
 - Fallback owner: the one in settings, else the oldest admin.
@@ -105,7 +105,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **One post, one ad:** first in words if it did well, then the numbers. A post is compared with the middle of the other stored posts of its account (from 3 days after posting and with at least 3 others), an ad with its benchmark over the last 7 days.
 - **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
-- Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
+- Learning says in words how the key metric does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
 - A new benchmark waits for approval, unless the role may decide on benchmarks.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything. An answer can be stopped and asked again.
 - **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.
