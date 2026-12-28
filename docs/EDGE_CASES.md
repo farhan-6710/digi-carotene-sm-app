@@ -105,7 +105,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 
 ## Social media, Ads and Pulse
 
-Loading the numbers: [CONNECTED_ACCOUNTS](./CONNECTED_ACCOUNTS.md#when-it-fails).
+When the numbers don't load: [CONNECT_META_AND_GOOGLE](./CONNECT_META_AND_GOOGLE.md#when-it-fails).
 
 - **A new benchmark can't be saved:** it is first saved as waiting, so the active one stays. When two people approve at once, only one becomes active.
 - **A period has just begun:** it is compared with as many days as it has numbers for.

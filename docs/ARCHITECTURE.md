@@ -152,7 +152,7 @@ Triggers in the database write them (`dc_notify_*` in `002_functions.sql`), so n
 
 ## Social media and Ads
 
-"Connect" and "Update numbers" make our server load the data and store it; the pages read the stored rows. The setup, the loading and its errors: [CONNECTED_ACCOUNTS](./CONNECTED_ACCOUNTS.md).
+"Connect" and "Update numbers" make our server load the data and store it; the pages read the stored rows. How that works: [CONNECTED_ACCOUNTS](./CONNECTED_ACCOUNTS.md).
 
 - A field has the name of its database column everywhere. `growthDays` is the only place that turns text into numbers.
 - A benchmark is always saved as waiting. For who may decide, the server then activates it the same way as "Approve". An ad has none of its own: it uses the goal of its ad set and a default from its own history.

@@ -61,7 +61,7 @@ Open http://localhost:5173. Google sign-in works only on that port.
 
 Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
 
-The Meta and Google Ads keys are not here: each organisation enters its own in the app ([how](docs/CONNECTED_ACCOUNTS.md#the-keys)).
+The Meta and Google Ads keys are not here: each organisation enters its own in the app ([how](docs/CONNECT_META_AND_GOOGLE.md)).
 
 ## Commands
 
@@ -87,7 +87,8 @@ The Meta and Google Ads keys are not here: each organisation enters its own in t
 | [SECURITY](docs/SECURITY.md) | organisations, login, roles, access rules |
 | [EDGE_CASES](docs/EDGE_CASES.md) | what can go wrong, and how the app deals with it |
 | [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations |
-| [CONNECTED_ACCOUNTS](docs/CONNECTED_ACCOUNTS.md) | Instagram, Facebook, Meta Ads and Google Ads: setup, loading, errors |
+| [CONNECT_META_AND_GOOGLE](docs/CONNECT_META_AND_GOOGLE.md) | the setup guide for an agency: keys, client accounts, what to do when it fails |
+| [CONNECTED_ACCOUNTS](docs/CONNECTED_ACCOUNTS.md) | how Instagram, Facebook, Meta Ads and Google Ads are built: loading, storing, errors |
 | [TASKS](docs/TASKS.md) | status and to-dos |
 
 This repository is public: never commit secrets.
