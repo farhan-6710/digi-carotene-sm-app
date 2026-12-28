@@ -62,7 +62,11 @@ To replace the key, add a new one, save it in Settings → Organisation, check "
 | You see | Do this |
 |---------|---------|
 | "Add your Meta key in Settings → Organisation first.", or the same with "Google Ads" | An admin enters the [key](#the-keys) |
-| "This is not a Meta key." or "This is not a Google Ads key." while saving | Paste the whole token, or the whole JSON file |
+| "This is not a Meta access token. Paste the whole token of your system user." | Copy the whole token again, without spaces or line breaks |
+| "This is a Google key. Paste it as the Google Ads key." | The JSON file is in the Meta field. Paste it in the Google Ads field |
+| "This is not a complete JSON key file. Paste the whole file from Google Cloud." | Copy everything in the file, from the first `{` to the last `}` |
+| "This key is in base64. Paste the JSON key file from Google Cloud instead." | Paste the text of the file itself, not an encoded copy |
+| "This JSON file is not a service account key. Create a JSON key for your service account in Google Cloud." | It is another file of Google, such as an OAuth client. Make the [right one](#set-up-google-ads-once) |
 | "The Meta key can't be read. Replace it in Settings → Organisation.", or the same with "Google Ads" | `ORGANISATION_KEYS_SECRET` of the server was changed. Enter the key again |
 | "Something went wrong" while saving a key or loading numbers, and the log names `ORGANISATION_KEYS_SECRET` | Set it on [Render](./DEPLOY.md#the-server) |
 | "The Meta key is wrong or expired. Replace it in Settings → Organisation." (`#190`) | Create a new token of the system user and enter it |

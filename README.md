@@ -57,25 +57,11 @@ Open http://localhost:5173. Google sign-in works only on that port.
 | `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
 | Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
 | `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `ORGANISATION_KEYS_SECRET` | `server/.env` | encrypts the keys of the organisations | `openssl rand -hex 32`, another one for each environment |
+| `ORGANISATION_KEYS_SECRET` | `server/.env` | encrypts the keys of the organisations | `openssl rand -hex 32`, or [the one of Render](docs/DEPLOY.md#the-server) with the live database |
 
 Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
 
 The Meta and Google Ads keys are not here: each organisation enters its own in the app ([how](docs/CONNECTED_ACCOUNTS.md#the-keys)).
-
-## Database
-
-Run `bunx supabase` in the project root, next to `supabase/`, and the `db:*` scripts in `client/`. Once per machine:
-
-```bash
-bunx supabase login
-```
-
-```bash
-bunx supabase link --project-ref zobqjcjljathvastszep
-```
-
-`bun run db:status` compares migrations; `bun run db:push` applies them **to production**. There is no local database. Rules for new migrations: [DEPLOY](docs/DEPLOY.md#database-migrations).
 
 ## Commands
 

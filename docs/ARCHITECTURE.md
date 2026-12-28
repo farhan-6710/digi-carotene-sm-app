@@ -296,7 +296,6 @@ In `server/lib/`:
 
 - `client/bunfig.toml` and `server/bunfig.toml` set `env = false`. Only Vite reads `client/.env`; `bun run dev` in `server/` names its file itself, so lint, tests and `bun run start` need none.
 - `/health` sends no CORS headers: it is for Render and UptimeRobot, not for the browser.
-- Supabase CLI 3 targets a local database by default; the `db:*` scripts pass `--remote`, and `--workdir ..` because `supabase/` is in the project root.
 - Recharts children must be direct children of the chart.
 - `cn` lets a later class win, so pass overrides last.
 - Post times must come from `constants/posts/postSchedule.js`, in tests too.
