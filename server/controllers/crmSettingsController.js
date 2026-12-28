@@ -4,7 +4,7 @@ import { isFilled } from "../lib/isFilled";
 import { LEAD_STAGES } from "../lib/leadStages";
 import { getOrganisationId } from "../lib/organisation";
 
-const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, no_answer_nudge_attempts, cold_after_days";
+const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days";
 const PICKLIST_COLUMNS = "id, type, key, label, sort_order, active, category";
 
 const isBetween = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -25,8 +25,7 @@ function findStagesProblem(stages) {
 
 // Why these settings can't be saved, or null when they can. A value that was not sent is skipped
 function findProblem(settings) {
-  const { stage_config, fallback_owner_id } = settings;
-  const { follow_up_offset_days, no_answer_nudge_attempts, cold_after_days } = settings;
+  const { stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days } = settings;
 
   if (stage_config !== undefined) {
     const problem = findStagesProblem(stage_config);
@@ -34,9 +33,6 @@ function findProblem(settings) {
   }
   if (follow_up_offset_days !== undefined && !isBetween(follow_up_offset_days, 0, 30)) {
     return "Next follow-up must be 0–30 days.";
-  }
-  if (no_answer_nudge_attempts !== undefined && !isBetween(no_answer_nudge_attempts, 1, 10)) {
-    return "Unanswered calls must be 1–10.";
   }
   if (cold_after_days !== undefined && !isBetween(cold_after_days, 1, 90)) {
     return "Cold after must be 1–90 days.";
@@ -55,7 +51,6 @@ function toColumns(settings) {
       probability,
     })),
     follow_up_offset_days: settings.follow_up_offset_days,
-    no_answer_nudge_attempts: settings.no_answer_nudge_attempts,
     cold_after_days: settings.cold_after_days,
     fallback_owner_id: settings.fallback_owner_id,
   };

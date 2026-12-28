@@ -79,7 +79,7 @@ describe("saving a key", () => {
 
   test("keeps only the two parts of a Google key file that we use", async () => {
     const calls = fakeProviders({ supabase: saved });
-    await put({ google_ads_key: GOOGLE_KEY });
+    await put({ google_ads_key: `\n ${GOOGLE_KEY} \n` });
     const [{ body }] = writes(calls);
     expect(Object.keys(body)).toEqual(["google_ads_key"]);
     const { client_email, private_key } = JSON.parse(GOOGLE_KEY);
@@ -93,25 +93,38 @@ describe("saving a key", () => {
   });
 
   const googleFile = (change) => JSON.stringify({ ...JSON.parse(GOOGLE_KEY), ...change });
-  const NOT_META = "This is not a Meta key. Paste the whole token of your system user.";
-  const NOT_GOOGLE = "This is not a Google Ads key. Paste the whole JSON key file of your service account.";
+  const toBase64 = (text) => Buffer.from(text).toString("base64");
+  const NOT_META = "This is not a Meta access token. Paste the whole token of your system user.";
+  const IS_GOOGLE = "This is a Google key. Paste it as the Google Ads key.";
+  const IN_BASE64 = "This key is in base64. Paste the JSON key file from Google Cloud instead.";
+  const NOT_WHOLE = "This is not a complete JSON key file. Paste the whole file from Google Cloud.";
+  const NOT_SERVICE =
+    "This JSON file is not a service account key. Create a JSON key for your service account in Google Cloud.";
   test.each([
-    [{ meta_key: "" }, NOT_META],
-    [{ meta_key: "short" }, NOT_META],
-    [{ meta_key: `${KEY} ${KEY}` }, NOT_META],
-    [{ meta_key: [KEY] }, NOT_META],
-    [{ google_ads_key: KEY }, NOT_GOOGLE],
-    [{ google_ads_key: "null" }, NOT_GOOGLE],
-    [{ google_ads_key: JSON.parse(GOOGLE_KEY) }, NOT_GOOGLE],
-    [{ google_ads_key: googleFile({ type: "authorized_user" }) }, NOT_GOOGLE],
-    [{ google_ads_key: googleFile({ client_email: undefined }) }, NOT_GOOGLE],
-    [{ google_ads_key: googleFile({ private_key: "abc" }) }, NOT_GOOGLE],
-    [{}, "Send one key at a time."],
-    [{ meta_key: KEY, google_ads_key: null }, "Send one key at a time."],
-  ])("refuses a wrong body (%#)", async (body, error) => {
+    ["an empty Meta key", { meta_key: "" }, NOT_META],
+    ["a Meta key that is too short", { meta_key: "short" }, NOT_META],
+    ["two Meta keys", { meta_key: `${KEY} ${KEY}` }, NOT_META],
+    ["a Meta key that is no text", { meta_key: [KEY] }, NOT_META],
+    ["a Google key file as the Meta key", { meta_key: `\n${GOOGLE_KEY}\n` }, IS_GOOGLE],
+    ["a Google key file in base64", { google_ads_key: toBase64(GOOGLE_KEY) }, IN_BASE64],
+    ["base64 in several lines", { google_ads_key: ` ${toBase64(GOOGLE_KEY).replace(/.{76}/g, "$&\n")}\n` }, IN_BASE64],
+    ["a Meta key as the Google key", { google_ads_key: KEY }, NOT_WHOLE],
+    ["a file that is cut off", { google_ads_key: GOOGLE_KEY.slice(0, -20) }, NOT_WHOLE],
+    ["an empty Google key", { google_ads_key: " " }, NOT_WHOLE],
+    ["the word null", { google_ads_key: "null" }, NOT_WHOLE],
+    ["a Google key that is no text", { google_ads_key: JSON.parse(GOOGLE_KEY) }, NOT_WHOLE],
+    ["an OAuth client file", { google_ads_key: '{"installed":{"client_id":"1","client_secret":"x"}}' }, NOT_SERVICE],
+    ["another type of key", { google_ads_key: googleFile({ type: "authorized_user" }) }, NOT_SERVICE],
+    ["a file without the email", { google_ads_key: googleFile({ client_email: undefined }) }, NOT_SERVICE],
+    ["a file without the private key", { google_ads_key: googleFile({ private_key: undefined }) }, NOT_SERVICE],
+    ["a file with a broken private key", { google_ads_key: googleFile({ private_key: "abc" }) }, NOT_SERVICE],
+    ["no key", {}, "Send one key at a time."],
+    ["both keys", { meta_key: KEY, google_ads_key: null }, "Send one key at a time."],
+  ])("refuses %s and says what is wrong", async (_name, body, error) => {
     const calls = fakeProviders({ supabase: ADMIN });
     expect(await put(body)).toEqual([400, { error }]);
     expect(writes(calls)).toHaveLength(0);
+    expect(console.error).not.toHaveBeenCalled();
   });
 
   test("without our secret it fails, says why only in the log, and removing still works", async () => {

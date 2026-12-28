@@ -5,7 +5,7 @@ export const USER_ID = "6f1c1d5e-0000-4000-8000-000000000001";
 
 // The organisation of the signed-in user
 export const ORGANISATION_ID = "6f1c1d5e-0000-4000-8000-0000000000f0";
-export const ORGANISATION_NAME = "Sunrise & Co Media";
+const ORGANISATION_NAME = "Sunrise & Co Media";
 
 // Nearly every change asks for the id, and every email for the name. So both have an answer already, and are not in the
 // calls, unless a test gives an answer of its own with the same address
