@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { emailError, fakeEmail } from "./fakeEmail";
@@ -7,8 +8,8 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
-const [ME, ASHA, BINA, TASK, TASK_2, TASK_3, COMMENT, PARENT, PROJECT] =
-  ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "d1"].map(id);
+const [ME, ASHA, BINA, TASK, TASK_2, TASK_3, PARENT, PROJECT] =
+  ["a1", "a2", "a3", "b1", "b2", "b3", "c2", "d1"].map(id);
 const TASKS = "/rest/v1/dc_tasks";
 const ASSIGNEES = "/rest/v1/dc_task_assignees";
 const COMMENTS = "/rest/v1/dc_task_comments";
@@ -105,6 +106,20 @@ describe("someone who is put on a task gets an email", () => {
     }
     fakeDatabase({ [`PATCH ${TASKS}`]: [200, []], [`GET ${TASKS}`]: [200, [task()]] });
     expect(await request("PUT", `/tasks/${TASK}`, { title: "New", version: 1, assignee_ids: [ASHA] })).toBe(409);
+    await expectEmails([]);
+  });
+
+  test("not when the people before the change can't be read, but the change is saved", async () => {
+    const calls = fakeDatabase({ [`PATCH ${TASKS}`]: [200, [{ id: TASK }]], [`GET ${TASKS}`]: [200, [task()]] });
+    const answer = globalThis.fetch;
+    let isFirst = true;
+    vi.stubGlobal("fetch", (input, options) => {
+      if (!isFirst || !String(input).includes(ASSIGNEES)) return answer(input, options);
+      isFirst = false;
+      return Promise.resolve(Response.json({ code: "XX000", message: "broken" }, { status: 500 }));
+    });
+    expect(await request("PUT", `/tasks/${TASK}`, { title: "New", assignee_ids: [ASHA] })).toBe(200);
+    expect(calls.find((call) => call.method === "PATCH").body).toEqual({ title: "New" });
     await expectEmails([]);
   });
 
@@ -230,13 +245,18 @@ describe("a change of many tasks sends one email per person", () => {
 
 describe("a comment", () => {
   const COMMENTS_PATH = `/${TASK}#comments`;
+  // Each test has another comment, because the server remembers who was told about one
+  let commentId;
+  beforeEach(() => {
+    commentId = randomUUID();
+  });
   const write = (body) => request("POST", `/tasks/${TASK}/comments`, { body: "Secret text", ...body });
-  const change = (body) => request("PUT", `/task-comments/${COMMENT}`, { body: "Secret text", ...body });
+  const change = (body) => request("PUT", `/task-comments/${commentId}`, { body: "Secret text", ...body });
   const database = (comment) => ({
     [`GET ${TASKS}`]: [200, task()],
-    [`POST ${COMMENTS}`]: [201, { id: COMMENT }],
+    [`POST ${COMMENTS}`]: [201, { id: commentId }],
     [`GET ${COMMENTS}`]: [200, [comment]],
-    [`PATCH ${COMMENTS}`]: [200, [{ id: COMMENT }]],
+    [`PATCH ${COMMENTS}`]: [200, [{ id: commentId }]],
   });
 
   test("emails who it mentions, without the title of the task or the text", async () => {
@@ -278,6 +298,7 @@ describe("a comment", () => {
     await expectEmails([["bina: Ravi mentioned you in a comment on DC-12", COMMENTS_PATH]]);
 
     emails.length = 0;
+    commentId = randomUUID();
     fakeDatabase(database({ ...before, author_team_member_id: BINA }));
     expect(await change({ mentioned_team_member_ids: [ASHA, BINA] })).toBe(200);
     expect(await change({})).toBe(200);

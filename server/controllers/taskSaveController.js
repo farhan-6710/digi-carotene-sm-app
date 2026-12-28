@@ -65,7 +65,7 @@ export async function updateTask(req, res) {
 
   const { supabase } = res.locals;
   const { assignee_ids = [] } = req.body;
-  const oldAssigneeIds = assignee_ids.length ? await getAssigneeIds(supabase, id) : [];
+  const oldAssigneeIds = assignee_ids.length ? await getAssigneeIds(supabase, id) : null;
 
   // The task goes before its people, so an old version changes nothing
   const columns = { ...toTaskColumns(req.body), ...(hasProject && toTaskProjectColumns(req.body)) };
@@ -78,7 +78,9 @@ export async function updateTask(req, res) {
 
   const isEveryoneSaved = await saveTaskPeople(supabase, id, req.body);
   io.emit("tasks-changed"); // also when someone could not be taken off: the rest is saved
-  emailNewAssignees(res.locals, [id], assignee_ids.filter((memberId) => !oldAssigneeIds.includes(memberId)));
+  if (oldAssigneeIds) {
+    emailNewAssignees(res.locals, [id], assignee_ids.filter((memberId) => !oldAssigneeIds.includes(memberId)));
+  }
   if (!isEveryoneSaved) {
     return res.status(409).json({ error: "Not everyone could be taken off this task. Reload the page and try again." });
   }

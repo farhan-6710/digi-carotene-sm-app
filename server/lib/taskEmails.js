@@ -4,10 +4,13 @@ const TASKS_PATH = "/team-portal/tasks";
 const COLUMNS = `id, title, status, parent_id, reviewer_id,
   task_assignees:dc_task_assignees ( team_member_id )`;
 
-// The teammates on a task now. Read them before a change, to know who is new after it
+// The teammates on a task now. Read them before a change, to know who is new after it. Null when there are no emails,
+// and after an error, which is only logged, because the change itself can still be saved
 export async function getAssigneeIds(supabase, taskId) {
-  const { data } = await supabase.from("dc_task_assignees").select("team_member_id").eq("task_id", taskId).throwOnError();
-  return data.map((row) => row.team_member_id);
+  if (!process.env.RESEND_API_KEY) return null;
+  const { data, error } = await supabase.from("dc_task_assignees").select("team_member_id").eq("task_id", taskId);
+  if (error) console.error(`The people of a task could not be read: ${error.message}`);
+  return data?.map((row) => row.team_member_id) ?? null;
 }
 
 async function getTasks({ supabase }, taskIds) {
