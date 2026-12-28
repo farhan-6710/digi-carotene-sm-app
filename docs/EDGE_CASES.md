@@ -12,7 +12,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **A link holds the id or task key of another organisation:** "not found". When both have a task with this key, each opens its own.
 - **Two agencies connect the same account:** both can, each with its own key and numbers.
 - **Two agencies book a shoot at the same time:** both can. Taken times come only from the own organisation.
-- **An organisation has no logo, or it does not load:** the first letter of its name stands there.
+- **An organisation has no logo, or it does not load:** the first letter of its name stands there, on shared pages and in the client report.
 - **The daily limit of emails is reached:** alerts stop until the next day, and Notifications still shows them. Who sends an invite or a report hears it at once. A meeting is saved, and the app says how many invites failed.
 
 ## Login and portals

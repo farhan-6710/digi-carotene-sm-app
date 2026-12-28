@@ -49,7 +49,7 @@ Every agency is an organisation (`dc_organisations`), with its own team, clients
 - `POST /organisations` calls `dc_create_organisation`. In one transaction it makes the organisation, what it starts with (`dc_add_starting_data`: roles, CRM settings, picklists) and the person as its admin.
 - **Most queries need no filter.** The database shows only rows of the own organisation, and `organisation_id` of a new row fills itself.
 - The profile brings the id, name and logo: `useOrganisation()`. `GET /organisation` adds the contact details, which clients see on their Account page.
-- **Whose name shows:** the organisation's inside the portals, on shared pages, in the client report, in emails and calendar files, and to Pulse. Ours, "Digi Carotene", on the website, the sign-in page and the pages of people without a portal. The sender address of the emails stays ours too.
+- **Whose name shows:** ours, "Digi Carotene", on the website, the sign-in page, the pages of people without a portal, and in the sidebar and the phone header of both portals, with the organisation in [the small line under it](./DESIGN.md#the-organisation). The organisation's in the browser tab, on shared pages, on the contact card, in the client report, in emails and calendar files, and to Pulse. The sender address of the emails stays ours too.
 - **Task keys** count per organisation: `task_prefix` and the next number (`dc_set_task_key`). Digi Carotene has `DC-`, every other one `TASK-`. In comments only these two become links, so "COVID-19" stays text.
 - Every organisation works in India time, and Pulse writes money in rupees.
 
@@ -237,7 +237,7 @@ UI components: [DESIGN](./DESIGN.md#components). In `client/src/`:
 
 | Need | Use |
 |------|-----|
-| The organisation of the person: name and logo | `useOrganisation`, with `OrganisationLogo` and `OrganisationName` |
+| The organisation of the person: name and logo | `useOrganisation` |
 | What the role may do | `usePermission`, `PermissionButton`, `PermissionLink` ([how](./SECURITY.md#in-the-code)) |
 | Filter, tab or sort in the address | `useUrlParam` |
 | Period filter | `usePeriod` with `PeriodPicker` |
