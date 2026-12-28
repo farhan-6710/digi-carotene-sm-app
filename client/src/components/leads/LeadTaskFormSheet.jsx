@@ -64,7 +64,7 @@ export function LeadTaskFormSheet({ lead, onClose }) {
           className={formFieldClassName}
         />
       </label>
-      <PostDateTimePicker label="Due (IST)" value={due} onChange={(next) => changeField("due", next)} required disabled={isSaving} />
+      <PostDateTimePicker label="Due date (IST)" value={due} onChange={(next) => changeField("due", next)} required disabled={isSaving} />
       <LeadSelectField
         label="Priority"
         value={priority}
