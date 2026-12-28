@@ -62,7 +62,7 @@ export function OrganicAccountFormSheet({ account, clientName, onClose }) {
   return (
     <FormSheet
       title={account ? "Edit account" : "Connect account"}
-      description={account ? undefined : "An Instagram account or a Facebook Page, for the results in Social media."}
+      description={account ? undefined : "Add an Instagram account or a Facebook Page to see its results in Social media."}
       hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
       isSaving={isSaving}
       canSave={canSaveOrganicAccount(form)}

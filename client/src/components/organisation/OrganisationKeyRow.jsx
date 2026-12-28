@@ -68,7 +68,7 @@ export function OrganisationKeyRow({ name, label, placeholder, isSaved }) {
         open={isRemoveOpen}
         onOpenChange={setIsRemoveOpen}
         title={`Remove ${label}?`}
-        description="Numbers can't be updated without it. The numbers that are saved already stay."
+        description="New results can't be loaded without this key. Results you already have stay."
         confirmLabel="Remove key"
         confirmVariant="destructive"
         loading={saveMutation.isPending}

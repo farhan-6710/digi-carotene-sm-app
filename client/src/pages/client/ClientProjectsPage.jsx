@@ -60,7 +60,7 @@ export function ClientProjectsPage() {
   return (
     <PageLayout
       heading="Projects"
-      description="Everything we do for you. Open a project for its posts, its tasks and the people who work on it."
+      description="Open a project to see its posts, its tasks and the people who work on it."
       error={problem ?? failed[0]?.error.message}
       onRetry={problem ? undefined : () => failed.forEach((query) => void query.refetch())}
     >

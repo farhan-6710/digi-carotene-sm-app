@@ -62,7 +62,7 @@ export const ACCOUNTS_COLUMNS = [
 
 // What is wrong with an account and what to do about it. Old numbers say how old they are in place of a hint
 export const ACCOUNT_PROBLEMS = {
-  "no-numbers": { label: "No numbers yet", hint: "Load them, then the results show this account.", button: "Load numbers" },
+  "no-numbers": { label: "No numbers yet", hint: "Load the numbers to see the results of this account.", button: "Load numbers" },
   "no-client": { label: "No client", hint: "The client can't see these numbers.", button: "Choose client" },
   "old-numbers": { label: "Old numbers", button: "Update numbers" },
 };

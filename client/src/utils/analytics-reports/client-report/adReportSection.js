@@ -20,8 +20,8 @@ function buildAdNotes(account, rows, { from, to }) {
     if (mayMissDays && rows[0].metric_date > from) notes.push({ text: `Numbers from ${formatReportDay(rows[0].metric_date)}.` });
     return notes;
   }
-  if (!firstDay) return [{ text: "No numbers are loaded yet.", hint: 'Choose "Update numbers" on the Ads page.' }];
-  if (mayMissDays) return [...notes, { text: "No numbers are stored for this period.", hint: "An update loads the last 90 days." }];
+  if (!firstDay) return [{ text: "There are no numbers yet.", hint: 'Choose "Update numbers" on the Ads page.' }];
+  if (mayMissDays) return [...notes, { text: "There are no numbers for this period.", hint: "Choose a period in the last 90 days." }];
   return notes.length > 0 ? notes : [{ text: "No ads ran in this period." }];
 }
 

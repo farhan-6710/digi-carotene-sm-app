@@ -53,7 +53,7 @@ export function ClientsPage() {
   return (
     <PageLayout
       heading="Clients"
-      description="Every brand we work for. Open one to see how it stands and what comes next."
+      description="Open a client to see their projects, contact details and what comes next."
       error={clients.error?.message}
       onRetry={() => void clients.refetch()}
       actions={

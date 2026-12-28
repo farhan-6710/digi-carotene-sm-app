@@ -65,7 +65,7 @@ export function ProductionPlansPage() {
   return (
     <PageLayout
       heading="Production plans"
-      description="What we shoot for each client, and what still has to be approved before the shoot."
+      description="See what to shoot for each client, and what still needs approval before the shoot."
       error={(plans.error ?? clients.error)?.message}
       onRetry={reload}
       actions={

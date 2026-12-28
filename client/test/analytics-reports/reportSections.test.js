@@ -103,7 +103,7 @@ describe("an ad account", () => {
   test("without numbers says why", async () => {
     fetchCampaigns.mockResolvedValue([]);
     expect(textsOf(await load("meta_ads"))).toEqual(["No ads ran in this period."]);
-    expect(textsOf(await load("meta_ads", { last_synced_at: null }))).toEqual(["No numbers are loaded yet."]);
-    expect(textsOf(await load("meta_ads", { last_synced_at: "2027-04-01T08:00:00Z" }))).toEqual(["No numbers are stored for this period."]);
+    expect(textsOf(await load("meta_ads", { last_synced_at: null }))).toEqual(["There are no numbers yet."]);
+    expect(textsOf(await load("meta_ads", { last_synced_at: "2027-04-01T08:00:00Z" }))).toEqual(["There are no numbers for this period."]);
   });
 });

@@ -63,7 +63,7 @@ export function SetPostsStatusMenu({ selectedIds, onDone }) {
         title={`Set ${count} to "${statusLabels[status] ?? ""}"?`}
         description={
           status === "posted"
-            ? "Now is saved as the time they were posted. If a post went out earlier, open it and change that time."
+            ? "They count as posted now. If a post went out earlier, open it and change the time."
             : "Posts that were already posted lose their posted date."
         }
         confirmLabel="Set status"

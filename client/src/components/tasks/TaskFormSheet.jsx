@@ -67,7 +67,7 @@ export function TaskFormSheet({ task, projectKey = "", onClose }) {
     <>
       <FormSheet
         title={task ? "Edit task" : "Add a task"}
-        description={task ? `${task.key} · ${task.title}` : "Work for someone, on a project. The team can follow it."}
+        description={task ? `${task.key} · ${task.title}` : "Give work to someone on a project. Your team can follow it."}
         hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
         isSaving={isSaving}
         canSave={taskData.ok}

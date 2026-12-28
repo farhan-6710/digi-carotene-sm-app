@@ -57,7 +57,7 @@ export function AdAccountFormSheet({ account, onClose }) {
   return (
     <FormSheet
       title={account ? "Edit ad account" : "Connect ad account"}
-      description={account ? undefined : "A Meta or Google ad account, for the results in Ads."}
+      description={account ? undefined : "Add a Meta or Google ad account to see its results in Ads."}
       hasUnsavedChanges={JSON.stringify(form) !== JSON.stringify(savedForm)}
       isSaving={isSaving}
       canSave={canSaveAdAccount(form)}

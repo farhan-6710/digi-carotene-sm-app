@@ -9,12 +9,12 @@ export const POSTS_TABLE = {
 export const WAITING_POSTS_TEXTS = {
   late: {
     title: "Late posts",
-    description: "The planned time is over and they are not posted yet. The oldest first.",
+    description: "These posts should be out already. The oldest comes first.",
     emptyMessage: "Nothing is late.",
   },
   changes: {
     title: "Changes to make",
-    description: "Make the changes, then send the post for approval again. The oldest first.",
+    description: "Make the changes, then send the post for approval again. The oldest comes first.",
     emptyMessage: "No changes to make.",
   },
 };

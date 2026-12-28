@@ -24,7 +24,7 @@ export function NotificationsPage() {
   return (
     <PageLayout
       heading="Notifications"
-      description="Who mentioned you, and what is new in your tasks, plans and leads."
+      description="See who mentioned you, and what is new in your tasks, plans and leads."
       error={approvals.error?.message}
       onRetry={() => void approvals.refetch()}
     >

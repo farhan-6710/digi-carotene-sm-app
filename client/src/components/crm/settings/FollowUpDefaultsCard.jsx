@@ -10,7 +10,7 @@ import { updateCrmSettings } from "@/services/crm/crmSettingsService";
 import { toFollowUpDefaults } from "@/utils/crm/crmSettingsUtils";
 import { showToast } from "@/utils/shared/showToast";
 
-// The three numbers behind follow-ups: the next step, the calls without an answer and when a lead goes cold.
+// The two numbers behind follow-ups: the next step and when a lead goes cold.
 // draft: only the changed fields, as they were typed
 export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onChange }) {
   const queryClient = useQueryClient();
@@ -32,7 +32,7 @@ export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onCha
   return (
     <CrmSettingsCard
       title="Follow-up defaults"
-      description="For everyone who works with leads."
+      description="Choose when your team contacts a lead again, and when a lead counts as cold."
       actions={
         readOnly ? null : (
           <SaveSettingsButtons

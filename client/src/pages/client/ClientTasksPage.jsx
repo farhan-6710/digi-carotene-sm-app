@@ -42,7 +42,7 @@ export function ClientTasksPage() {
   return (
     <PageLayout
       heading="Tasks"
-      description="Tasks that are “Waiting for you” need your answer. We do all the others: you see them so that you know what happens."
+      description="Answer the tasks that are “Waiting for you”. We take care of all the others."
       error={tasksQuery.error?.message}
       onRetry={() => void tasksQuery.refetch()}
       controls={tasksQuery.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}

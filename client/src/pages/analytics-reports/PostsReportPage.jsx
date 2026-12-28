@@ -11,7 +11,7 @@ export function PostsReportPage() {
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="How many posts go out, and their status."
+      description="See how many posts go out, and which are still to do."
       tabs={<AnalyticsReportsTabs activeId="posts" />}
       wideAction={<PeriodPicker {...periodProps} size="default" />}
     >

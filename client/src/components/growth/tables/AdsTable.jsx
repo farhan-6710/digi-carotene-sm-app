@@ -10,7 +10,7 @@ export function AdsTable({ view, adAccountId, columnChoice }) {
   return (
     <MetricsTable
       title="Ads"
-      description="The pictures and videos people saw. The most spend comes first."
+      description="See how each ad did. What cost the most comes first."
       leadingColumns={[{ label: "Ad" }, { label: "Status" }]}
       isNamed
       rows={view.adRows.map((row) => ({

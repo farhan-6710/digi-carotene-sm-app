@@ -49,7 +49,7 @@ export function TeamPage() {
   return (
     <PageLayout
       heading="Team"
-      description="Everyone who works here and what they may do. Open a person to see their work."
+      description="See who is on your team and what they may do. Open a person to see their work."
       error={members.error?.message}
       onRetry={() => void members.refetch()}
       actions={

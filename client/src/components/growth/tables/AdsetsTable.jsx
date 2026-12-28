@@ -10,7 +10,7 @@ export function AdsetsTable({ view, adAccountId, columnChoice, itemLabel }) {
   return (
     <MetricsTable
       title={itemLabel.plural}
-      description="Where the money of this campaign went. The most spend comes first."
+      description="See where the money of this campaign went. What cost the most comes first."
       leadingColumns={[{ label: itemLabel.singular }, { label: "Status" }]}
       isNamed
       rows={view.adsetRows.map((row) => ({

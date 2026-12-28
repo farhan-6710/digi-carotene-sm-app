@@ -45,7 +45,7 @@ export function TaskSavedViewsSheet({ page: currentPage, onClose }) {
         <SheetContent>
           <SheetHeader>
             <SheetTitle>Saved views</SheetTitle>
-            <SheetDescription>A view is a set of filters with its order and groups.</SheetDescription>
+            <SheetDescription>Open a view to see your tasks with its filters, order and groups.</SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
             <TaskViewsSection title="Ready-made" views={READY_MADE_TASK_VIEWS} onOpen={openReadyMade} />

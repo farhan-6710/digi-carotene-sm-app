@@ -20,7 +20,7 @@ export function AccountPage() {
   return (
     <PageLayout
       heading="Account"
-      description="Your role, your work and how you sign in."
+      description="See your role and your work, and manage how you sign in."
       actions={<SignOutButton />}
     >
       <AccountPersonCard about={access?.role_id ? describeRole(access) : null}>

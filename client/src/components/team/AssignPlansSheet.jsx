@@ -31,7 +31,7 @@ export function AssignPlansSheet({ member, currentPlanIds, onClose }) {
   return (
     <FormSheet
       title="Assign plans"
-      description={`${member.member_name} works on these plans. The plan manager and shoot incharge are set on the plan.`}
+      description={`Choose the plans ${member.member_name} works on. To make them manager or shoot incharge, edit the plan.`}
       hasUnsavedChanges={planIds.length > 0}
       isSaving={assignMutation.isPending}
       canSave={planIds.length > 0}

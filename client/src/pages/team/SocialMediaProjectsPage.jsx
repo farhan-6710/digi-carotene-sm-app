@@ -15,7 +15,7 @@ export function SocialMediaProjectsPage() {
     <ProjectsList
       activeTab="social-media"
       title="Social media projects"
-      description="Posts and social profiles we run for clients."
+      description="Open a project to see its posts, tasks and team."
       projects={projects}
       AddSheet={SocialMediaProjectFormSheet}
       hasLinks

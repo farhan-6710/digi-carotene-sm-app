@@ -33,7 +33,7 @@ export function DeleteLeadDialog({ lead, open, onClose }) {
       open={open}
       onOpenChange={onClose}
       title="Delete this lead?"
-      description="It moves to the deleted leads, where an admin can restore it."
+      description="An admin can restore this lead under More, Deleted leads."
       confirmLabel="Delete"
       confirmVariant="destructive"
       loading={deleteMutation.isPending}

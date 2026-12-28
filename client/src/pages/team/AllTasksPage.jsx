@@ -51,7 +51,7 @@ export function AllTasksPage() {
       tasksQuery={tasksQuery}
       list={list}
       quickViews={quickViews}
-      description="Every task you can see, of all people and projects."
+      description="Find a task of any person or project you have access to."
     />
   );
 }

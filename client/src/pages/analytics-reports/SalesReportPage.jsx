@@ -52,7 +52,7 @@ export function SalesReportPage() {
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="How the pipeline is doing, and where to act."
+      description="See how many leads you win, and where you lose them."
       tabs={<AnalyticsReportsTabs activeId="sales" />}
       wideAction={
         <div className="flex items-center gap-2 max-sm:[&>button]:flex-1 max-sm:[&>div]:flex-none">

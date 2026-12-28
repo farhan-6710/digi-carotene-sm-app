@@ -15,7 +15,7 @@ export function OrganisationKeysCard() {
   return (
     <CrmSettingsCard
       title="Keys"
-      description="They load the numbers of your connected accounts. A saved key is encrypted and never shown again."
+      description="Connect Meta and Google Ads to see results for your clients."
     >
       {keysQuery.isPending ? <RowsSkeleton rows={2} /> : null}
       {keysQuery.isError ? <ErrorBanner message={keysQuery.error.message} onRetry={() => void keysQuery.refetch()} /> : null}
@@ -24,13 +24,13 @@ export function OrganisationKeysCard() {
           <OrganisationKeyRow
             name="meta_key"
             label="Meta key"
-            placeholder="Paste the token of your system user"
+            placeholder="Paste your Meta access token"
             isSaved={keysQuery.data.has_meta_key}
           />
           <OrganisationKeyRow
             name="google_ads_key"
             label="Google Ads key"
-            placeholder="Paste the whole JSON key file"
+            placeholder="Paste your JSON key file"
             isSaved={keysQuery.data.has_google_ads_key}
           />
         </div>

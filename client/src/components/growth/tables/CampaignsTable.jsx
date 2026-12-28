@@ -20,7 +20,7 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
   return (
     <DataTable
       title="Campaigns"
-      description="Active ones first, then the most spend."
+      description="Active campaigns come first, then those that cost the most."
       count={isLoading ? undefined : shown.length}
       gridClass={CAMPAIGNS_TABLE_GRID_CLASS}
       columns={[

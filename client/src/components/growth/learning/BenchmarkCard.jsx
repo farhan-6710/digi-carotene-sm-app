@@ -7,7 +7,7 @@ import { benchmarkSourceText } from "@/utils/growth/learning/learningWords";
 import { formatDay } from "@/utils/growth/learning/learningRange";
 
 const USUAL_DAY_TEXT =
-  "No benchmark is set, so the numbers are compared with a usual day: where most days of the whole history are, moved a little toward a better result.";
+  "No benchmark is set, so the numbers are compared with a usual good day so far.";
 
 // What the numbers are compared with, where it comes from, and the buttons to change it.
 // onEdit: undefined for an ad, which has no benchmarks of its own

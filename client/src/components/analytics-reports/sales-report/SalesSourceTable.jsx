@@ -26,7 +26,7 @@ export function SalesSourceTable({ metrics, scope }) {
   return (
     <ChartCard
       title="Source performance"
-      description="Leads created in the period, by source. Sorted by won value."
+      description="See which sources bring you clients. The highest won value comes first."
       contentOf={page}
       isEmpty={metrics.sources.length === 0}
       emptyMessage="No leads created in this period."

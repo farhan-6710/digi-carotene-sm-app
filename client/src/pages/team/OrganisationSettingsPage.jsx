@@ -17,7 +17,7 @@ export function OrganisationSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="The name, contact details and keys of your organisation."
+      description="Keep the name, contact details and keys of your organisation up to date."
       tabs={<SettingsTabs activeId="organisation" />}
       error={organisationQuery.error?.message}
       onRetry={() => void organisationQuery.refetch()}

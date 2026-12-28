@@ -18,7 +18,7 @@ export function PostNumbersCard({ post, usual }) {
   return (
     <SectionCard
       title="All numbers"
-      description={usual ? `Usual is the middle of the ${usual.count} other posts of this account.` : null}
+      description={usual ? `Usual is what a typical post of this account gets, based on ${usual.count} other posts.` : null}
     >
       <table className="w-full tabular-nums">
         <thead className="text-xs text-muted-foreground">

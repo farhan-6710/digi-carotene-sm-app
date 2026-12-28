@@ -66,7 +66,7 @@ export function MeetingsPage() {
   return (
     <PageLayout
       heading="Meetings"
-      description="What is planned with your leads, and how it went."
+      description="See the meetings with your leads, and note how they went."
       error={meetingsQuery.error?.message}
       onRetry={() => void meetingsQuery.refetch()}
       actions={

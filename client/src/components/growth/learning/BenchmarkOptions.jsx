@@ -6,10 +6,10 @@ export function BenchmarkOptions({ values, onFieldChange, disabled }) {
     {
       field: "suggest_updates",
       label: "Update suggestions",
-      text: "Says so when the last 7 days beat this benchmark.",
+      text: "See a message when the last 7 days beat this benchmark.",
     },
     ...(values.mode === "auto"
-      ? [{ field: "auto_advance", label: "Auto-update", text: "Uses the new best without asking." }]
+      ? [{ field: "auto_advance", label: "Auto-update", text: "The new best becomes the benchmark without asking you." }]
       : []),
   ];
 

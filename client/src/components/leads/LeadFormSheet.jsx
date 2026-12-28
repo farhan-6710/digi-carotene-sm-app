@@ -67,7 +67,7 @@ export function LeadFormSheet({ lead, onClose }) {
   return (
     <FormSheet
       title={lead ? "Edit lead" : "Add lead"}
-      description={lead ? lead.name : "A name, a phone number or email, and a source. The rest can wait."}
+      description={lead ? lead.name : "Fill in a name, a phone number or email, and a source. You can add the rest later."}
       hasUnsavedChanges={JSON.stringify(values) !== JSON.stringify(savedValues)}
       isSaving={isSaving}
       canSave={values.name.trim() !== ""}

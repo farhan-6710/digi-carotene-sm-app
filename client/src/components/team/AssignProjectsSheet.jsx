@@ -33,7 +33,7 @@ export function AssignProjectsSheet({ member, currentProjectKeys, onClose }) {
   return (
     <FormSheet
       title="Assign projects"
-      description={`${member.member_name} joins the team of these projects. Who manages a project is set on the project.`}
+      description={`Choose the projects ${member.member_name} works on. To make them manager, edit the project.`}
       hasUnsavedChanges={projectKeys.length > 0}
       isSaving={assignMutation.isPending}
       canSave={projectKeys.length > 0}

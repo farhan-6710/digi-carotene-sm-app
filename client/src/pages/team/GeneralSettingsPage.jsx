@@ -21,11 +21,11 @@ export function GeneralSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="How the portal looks for you."
+      description="Choose how the portal looks for you."
       tabs={<SettingsTabs activeId="general" />}
     >
       <FadeIn className="max-w-2xl">
-        <CrmSettingsCard title="Appearance" description="Saved in this browser only. Nobody else sees a change.">
+        <CrmSettingsCard title="Appearance" description="This only changes the portal for you, on this device.">
           <div className="-my-3 divide-y">
             <SettingSwitch
               label="Dark mode"
@@ -35,7 +35,7 @@ export function GeneralSettingsPage() {
             />
             <SettingSwitch
               label="Compact sidebar"
-              description="On a computer the sidebar shows only icons when you open the portal. Works from the next time you open it."
+              description="Show only icons in the sidebar on a computer, from the next time you open the portal."
               checked={isSidebarCompact}
               onCheckedChange={changeSidebar}
             />

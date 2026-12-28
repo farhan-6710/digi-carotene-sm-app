@@ -30,7 +30,7 @@ export function CrmSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="How the CRM works for your sales team."
+      description="Set up the stages, choices and follow-ups your sales team works with."
       tabs={<SettingsTabs activeId="crm" />}
       error={error}
       onRetry={() => void reload()}

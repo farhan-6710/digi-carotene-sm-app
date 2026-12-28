@@ -15,8 +15,8 @@ export function ActiveStatusSwitchField({
           <p className="text-sm font-medium text-foreground">Status</p>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {checked
-              ? `This ${entityLabel} is active and visible in pickers.`
-              : `Inactive ${entityLabel}s stay in history but are hidden from pickers.`}
+              ? `You can choose this ${entityLabel} for new work.`
+              : `You can't choose this ${entityLabel} for new work. Their history stays.`}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2 pt-0.5 text-muted-foreground">

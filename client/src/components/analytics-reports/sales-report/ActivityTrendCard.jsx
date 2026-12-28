@@ -39,7 +39,7 @@ export function ActivityTrendCard({ filters }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="section-title">Activity trend</h2>
-          <p className="mt-1 text-xs text-muted-foreground">Work logged in recent periods.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Compare the last days, weeks or months.</p>
         </div>
         <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />
       </div>

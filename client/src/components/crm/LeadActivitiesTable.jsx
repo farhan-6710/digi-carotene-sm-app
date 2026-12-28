@@ -56,7 +56,7 @@ export function LeadActivitiesTable() {
       {activitiesQuery.isLoadingError ? null : (
         <DataTable
           title="Tasks, calls and meetings"
-          description="The open ones first, then what is done."
+          description="What is still open comes first."
           count={activitiesQuery.isPending ? undefined : activities.length}
           actions={
             <TableFilters

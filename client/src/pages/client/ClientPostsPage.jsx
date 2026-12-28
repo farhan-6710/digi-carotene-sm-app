@@ -38,7 +38,7 @@ export function ClientPostsPage() {
   return (
     <PageLayout
       heading="Posts"
-      description="What we post for you, and when. You only look here: we make, check and post everything."
+      description="See what we post for you, and when. You don't have to do anything here."
       error={problem ?? posts.error?.message}
       onRetry={problem ? undefined : () => void posts.refetch()}
       controls={problem || posts.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}

@@ -46,7 +46,7 @@ export function ClientProductionPlansPage() {
   return (
     <PageLayout
       heading="Plans"
-      description="What we want to shoot for you. Open a plan to approve each content, or to ask for a change."
+      description="Open a plan to see what we want to shoot, then approve each content or ask for a change."
       error={problem ?? plans.error?.message}
       onRetry={problem ? undefined : () => void plans.refetch()}
       controls={problem || plans.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}

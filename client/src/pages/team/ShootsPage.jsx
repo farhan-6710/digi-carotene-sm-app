@@ -51,7 +51,7 @@ export function ShootsPage() {
   return (
     <PageLayout
       heading="Shoots"
-      description="Clients book a shoot in their portal. Here you see which come next."
+      description="See which shoots come next. Your clients book them in their portal."
       error={bookings.error?.message}
       onRetry={() => void bookings.refetch()}
       dialog={

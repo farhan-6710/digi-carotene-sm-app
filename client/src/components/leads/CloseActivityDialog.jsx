@@ -38,7 +38,7 @@ export function CloseActivityDialog({ activity, onClose }) {
       onOpenChange={close}
       title={isMeeting ? "Meeting result" : `Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
       description={
-        isMeeting ? "The meeting is marked as done. The result stays in the timeline of the lead." : "It stays in the timeline of the lead."
+        isMeeting ? "Write down what came out of it. You find it again in the timeline of the lead." : "You find it again in the timeline of the lead."
       }
       confirmLabel="Mark as done"
       loading={closeMutation.isPending}

@@ -62,7 +62,7 @@ export function ClientsReportPage() {
   return (
     <PageLayout
       heading="Analytics & Reports"
-      description="The posts of each client, most posted first."
+      description="Compare how many posts your clients get."
       tabs={<AnalyticsReportsTabs activeId="clients" />}
       wideAction={
         <PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />

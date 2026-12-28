@@ -21,16 +21,16 @@ export function ClientsReportTable({ summaries, isLoading, hasRange, periodLabel
       title={CLIENTS_REPORT_TABLE.title}
       description={
         hasRange
-          ? `Posts planned for ${periodLabel}, sorted by most posted clients first.`
-          : "Select a date range above to view client posts."
+          ? `Posts planned for ${periodLabel}. The clients with the most posts out come first.`
+          : null
       }
       gridClass={CLIENTS_REPORT_TABLE.gridClass}
       columns={CLIENTS_REPORT_TABLE.columns}
       emptyPicture="no-results"
       emptyMessage={
         hasRange
-          ? "No client posts found for the selected range and filters."
-          : "Select a date range above to populate this table."
+          ? "No posts match this period and status."
+          : "Choose a period above to see the posts of your clients."
       }
       isLoading={isLoading}
       contentOf={`${periodLabel} ${page}`}
