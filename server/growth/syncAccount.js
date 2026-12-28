@@ -8,8 +8,9 @@ const SYNCS = { meta_ads: syncMetaAds, google_ads: syncGoogleAds, instagram: syn
 // The accounts that are loading now, by their id. One server runs, so this list is complete
 const loading = new Set();
 
-// Loads the last 90 days of an account and saves them. `table` is where the account itself is stored
-export async function syncAccount(supabase, table, account, { signal, onStep }) {
+// Loads the last 90 days of an account and saves them. `table` is where the account itself is stored,
+// and `key` the Meta or Google key of the organisation
+export async function syncAccount(supabase, table, account, { key, signal, onStep }) {
   // Two at once would each remove what the other one saved
   if (loading.has(account.id)) {
     throw providerError("This account is being refreshed right now. Try again in a few minutes.");
@@ -18,7 +19,7 @@ export async function syncAccount(supabase, table, account, { signal, onStep }) 
   loading.add(account.id);
   try {
     const sync = SYNCS[account.platform];
-    await sync(supabase, account, { signal, onStep });
+    await sync(supabase, account, { key, signal, onStep });
     // The database lets only the team change an account. A client's Refetch saves the numbers but keeps the old time
     await supabase
       .from(table)

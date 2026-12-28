@@ -1,5 +1,3 @@
-import { BRAND_NAME } from "../lib/brand";
-
 // Meta's own text for people when it sends one, otherwise its technical message
 function metaRawMessage(error) {
   if (typeof error === "string") return error.trim();
@@ -35,7 +33,6 @@ export function formatMetaApiError(errorOrMessage) {
   const message = metaRawMessage(errorOrMessage);
   const text = message.toLowerCase();
   const code = typeof errorOrMessage === "object" ? errorOrMessage.code : undefined;
-  const systemUser = `${BRAND_NAME}’s system user`;
 
   if (code === 803 || includesAny(text, NOT_FOUND)) {
     return `Meta could not find this account id. Check the Account ID and try again.`;
@@ -44,20 +41,20 @@ export function formatMetaApiError(errorOrMessage) {
   // (#190) means a bad token, or that the call needs a Page token
   const isTokenError = code === 190 || includesAny(text, BAD_TOKEN);
   if (text.includes("page access token") || (isTokenError && text.includes("page access"))) {
-    return `Facebook Page Insights need a Page Access Token. Assign the Page to ${systemUser} (ANALYZE or higher).`;
+    return `Facebook Page Insights need a Page Access Token. Assign the Page to your agency’s system user (ANALYZE or higher).`;
   }
   if (isTokenError) {
-    return `Meta access token expired. An admin needs to set a new system user token as META_SYSTEM_USER_TOKEN on the server.`;
+    return "The Meta key is wrong or expired. Replace it in Settings → Organisation.";
   }
 
   // (#10) almost always means the asset is not assigned to the agency system user
   if (code === 10 || text.includes("application does not have permission")) {
-    return `${BRAND_NAME}’s token cannot access this Meta account. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to ${systemUser} (full control). Regenerating the same token will not fix it. Meta said: ${message}`;
+    return `Your agency’s key cannot access this Meta account. In Business Manager: accept partner access, then assign this Page / Instagram / Ad Account to your agency’s system user (full control). A new key will not fix it. Meta said: ${message}`;
   }
 
   if (code === 200 || text.includes("permission")) {
     return includesAny(text, NOT_ASSIGNED)
-      ? `This Meta account id is not available with the pasted token. Confirm the Account ID is correct and assigned to ${systemUser}.`
+      ? `This Meta account id is not available with your agency’s key. Confirm the Account ID is correct and assigned to your agency’s system user.`
       : `Missing Meta permissions. Use a token with insights access for this account. Meta said: ${message}`;
   }
 

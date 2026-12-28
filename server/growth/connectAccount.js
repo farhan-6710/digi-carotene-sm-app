@@ -39,14 +39,15 @@ async function loadNumbers(supabase, table, account, steps) {
   }
 }
 
-// Saves an ad account with the name and currency from the form, or else from Meta or Google, and loads its numbers
+// Saves an ad account with the name and currency from the form, or else from Meta or Google, and loads its numbers.
+// `steps` has the key of the organisation, and what sendSteps gives
 export async function connectAd(supabase, form, steps) {
   const { platform, client_id } = form;
   const isGoogle = platform === "google_ads";
   const ids = isGoogle ? getGoogleIds(form) : null;
   const found = isGoogle
-    ? await readGoogleAdAccount(ids, steps.signal)
-    : await readMetaAdAccount(form.ad_account_id, steps.signal);
+    ? await readGoogleAdAccount(ids, steps)
+    : await readMetaAdAccount(form.ad_account_id, steps);
 
   steps.signal.throwIfAborted();
   const account = await saveAccount(supabase, "dc_growth_ad_accounts", AD_ACCOUNT_COLUMNS, {
@@ -64,7 +65,7 @@ export async function connectAd(supabase, form, steps) {
 // Saves an Instagram account and loads its numbers, or saves a Facebook Page, whose numbers are never stored
 export async function connectOrganic(supabase, form, steps) {
   const { platform, account_id, client_id } = form;
-  const found = await readOrganicAccount(platform, account_id, steps.signal);
+  const found = await readOrganicAccount(platform, account_id, steps);
 
   steps.signal.throwIfAborted();
   const account = await saveAccount(supabase, "dc_growth_organic_accounts", ORGANIC_ACCOUNT_COLUMNS, {

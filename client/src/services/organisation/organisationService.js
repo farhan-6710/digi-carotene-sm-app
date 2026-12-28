@@ -19,3 +19,19 @@ export async function updateOrganisation(data) {
   const res = await axios({ url: API_URL.UPDATE_ORGANISATION.url, method: API_URL.UPDATE_ORGANISATION.type, data });
   return res.data;
 }
+
+// Get which keys are saved: { has_meta_key, has_google_ads_key }. The keys themselves never come back
+export async function fetchOrganisationKeys() {
+  const res = await axios({ url: API_URL.GET_ORGANISATION_KEYS.url, method: API_URL.GET_ORGANISATION_KEYS.type });
+  return res.data;
+}
+
+// Save or remove one key. data: { meta_key } or { google_ads_key }, null removes it
+export async function updateOrganisationKeys(data) {
+  const res = await axios({
+    url: API_URL.UPDATE_ORGANISATION_KEYS.url,
+    method: API_URL.UPDATE_ORGANISATION_KEYS.type,
+    data,
+  });
+  return res.data;
+}

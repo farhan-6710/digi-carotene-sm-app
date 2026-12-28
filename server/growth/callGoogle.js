@@ -1,11 +1,13 @@
 import { importPKCS8, SignJWT } from "jose";
 
-import { getKey, providerError } from "../lib/providerError";
+import { providerError } from "../lib/providerError";
 
 const SEARCH_ADDRESS = "https://googleads.googleapis.com/v25/customers";
 const SIGN_IN_ADDRESS = "https://oauth2.googleapis.com/token";
 const ADS_SCOPE = "https://www.googleapis.com/auth/adwords";
 const TIMEOUT_MS = 60_000;
+
+const BAD_KEY = "Google does not accept the Google Ads key. Replace it in Settings → Organisation.";
 
 // Sends one request to Google. Gives { ok, status, answer }
 async function callGoogle(address, options, signal) {
@@ -20,12 +22,11 @@ async function callGoogle(address, options, signal) {
   }
 }
 
-// Writes the note that proves to Google who we are, signed with the key file of our service account
-async function signNote() {
-  const keyFile = getKey("Google Ads", "GOOGLE_SERVICE_ACCOUNT_KEY");
+// Writes the note that proves to Google who we are, signed with the key file of the organisation. Nothing else in the file
+// is used: an agency typed it in, so an address in it (token_uri) could lead anywhere
+async function signNote(keyFile) {
   try {
-    // The key file is saved as base64, so it fits on one line
-    const { client_email, private_key } = JSON.parse(Buffer.from(keyFile, "base64").toString());
+    const { client_email, private_key } = JSON.parse(keyFile);
     const privateKey = await importPKCS8(private_key, "RS256");
     return await new SignJWT({ scope: ADS_SCOPE })
       .setProtectedHeader({ alg: "RS256" })
@@ -36,22 +37,24 @@ async function signNote() {
       .sign(privateKey);
   } catch {
     // The error itself is not logged: it can hold a part of the key
-    console.error("GOOGLE_SERVICE_ACCOUNT_KEY could not be read.");
-    throw providerError("The Google Ads key on the server is not valid. An admin needs to set GOOGLE_SERVICE_ACCOUNT_KEY again.");
+    console.error("A Google Ads key file could not be used.");
+    throw providerError(BAD_KEY);
   }
 }
 
-// Signs in to Google as our service account. The answer works for an hour
-export async function signInToGoogle(signal) {
+// Signs in to Google with the key file of an organisation. The answer works for an hour. Never keep it for the next load:
+// that can be for another organisation, or come after the key was replaced
+export async function signInToGoogle(keyFile, signal) {
   const body = new URLSearchParams({
     grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-    assertion: await signNote(),
+    assertion: await signNote(keyFile),
   });
-  const { answer } = await callGoogle(SIGN_IN_ADDRESS, { body }, signal);
+  const { status, answer } = await callGoogle(SIGN_IN_ADDRESS, { body }, signal);
   if (answer.access_token) return answer.access_token;
 
   console.error(`Google sign-in failed: ${answer.error}`);
-  throw providerError(answer.error_description || answer.error || "Google sign-in failed. Check GOOGLE_SERVICE_ACCOUNT_KEY.");
+  const isBadKey = status === 400 || status === 401;
+  throw providerError(isBadKey ? BAD_KEY : "Google sign-in failed. Try again in a moment.");
 }
 
 // Runs a Google Ads query and follows its pages until the end. The ids are checked in accountIds

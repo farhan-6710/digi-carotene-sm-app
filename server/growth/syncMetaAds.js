@@ -18,12 +18,12 @@ const isRow = (row) => row !== null;
 
 // Loads the last 90 days of a Meta ad account, then saves them.
 // `signal` stops it until saving starts, and `onStep(completed, total, label)` tells how far it is
-export async function syncMetaAds(supabase, account, { signal, onStep }) {
+export async function syncMetaAds(supabase, account, { key, signal, onStep }) {
   const adAccountId = cleanMetaId(account.ad_account_id);
   const days = getSyncDays();
   const parts = splitDays(days);
   const total = parts.length + 1;
-  const getList = (name, params) => getAllFromMeta(ADS_VERSION, `${adAccountId}/${name}`, params, { signal });
+  const getList = (name, params) => getAllFromMeta(ADS_VERSION, `${adAccountId}/${name}`, params, { key, signal });
 
   // The numbers per day of all campaigns, ad sets or ads
   const getDays = (level, { from, to }) =>

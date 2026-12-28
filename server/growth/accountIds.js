@@ -1,4 +1,3 @@
-import { BRAND_NAME } from "../lib/brand";
 import { providerError } from "../lib/providerError";
 
 const GOOGLE_ID_PATTERN = /^\d{6,12}$/;
@@ -20,7 +19,7 @@ export function getGoogleIds({ ad_account_id, manager_id }) {
   if (!GOOGLE_ID_PATTERN.test(customerId)) {
     throw providerError("Google Ads Customer ID should be digits only (e.g. 1234567890).");
   }
-  if (!managerId) throw providerError(`Manager ID is required when connecting via ${BRAND_NAME}’s MCC.`);
+  if (!managerId) throw providerError("Manager ID is required: the ID of your agency’s manager account.");
   if (!GOOGLE_ID_PATTERN.test(managerId)) {
     throw providerError("Google Ads Manager ID should be digits only (e.g. 1234567890).");
   }

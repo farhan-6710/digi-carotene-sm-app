@@ -1,10 +1,11 @@
 import { AD_ACCOUNT_COLUMNS, ORGANIC_ACCOUNT_COLUMNS } from "../growth/accountColumns";
 import { getAdBreakdown } from "../growth/adBreakdown";
 import { getFacebookNumbers } from "../growth/facebookPage";
+import { readKey } from "../growth/readKey";
 import { isCalendarDate } from "../lib/dates";
 
 // Numbers that are not stored: each request asks Meta. The ids for Meta come from our own row, which row level security
-// lets the user see or not, because our key can read every client's account
+// lets the user see or not, because the key of the organisation can read the accounts of all its clients
 
 const BREAKDOWNS = ["age", "gender", "placement"];
 const NOT_VALID = { error: "The request is not valid." };
@@ -32,7 +33,8 @@ export const getBreakdown = (level) => async (req, res) => {
   if (!account) return res.status(404).json({ error: "Ad account not found." });
   if (account.platform !== "meta_ads") return res.status(400).json({ error: "Only Meta has these numbers." });
 
-  res.json(await getAdBreakdown(account, { level, itemId, breakdowns, from, to }));
+  const key = await readKey(res.locals.supabase, account.platform);
+  res.json(await getAdBreakdown(account, { level, itemId, breakdowns, from, to, key }));
 };
 
 // Get the daily numbers and the posts of a Facebook Page
@@ -49,5 +51,6 @@ export async function getFacebookPageNumbers(req, res) {
   if (!account) return res.status(404).json({ error: "Account not found." });
   if (account.platform !== "facebook") return res.status(400).json({ error: "This account is not a Facebook Page." });
 
-  res.json(await getFacebookNumbers(account, { from, to }));
+  const key = await readKey(res.locals.supabase, account.platform);
+  res.json(await getFacebookNumbers(account, { from, to }, key));
 }

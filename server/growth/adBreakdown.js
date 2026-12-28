@@ -16,8 +16,8 @@ export function orderBreakdowns(breakdowns) {
 }
 
 // Asks Meta for the numbers of a campaign, ad set or ad by age, gender or placement: { rows, total }.
-// `level` is campaign, adset or ad, and `itemId` is Meta's id of it
-export async function getAdBreakdown(account, { level, itemId, breakdowns, from, to }) {
+// `level` is campaign, adset or ad, `itemId` is Meta's id of it, and `key` the Meta key
+export async function getAdBreakdown(account, { level, itemId, breakdowns, from, to, key }) {
   const adAccountId = cleanMetaId(account.ad_account_id);
   const days = getBreakdownDays({ from, to });
   const ordered = orderBreakdowns(breakdowns);
@@ -30,12 +30,11 @@ export async function getAdBreakdown(account, { level, itemId, breakdowns, from,
     };
     if (by) params.breakdowns = by;
     // Meta refuses `results` for a placement
-    if (by === PLACEMENT) return getAllFromMeta(ADS_VERSION, `${adAccountId}/insights`, { ...params, fields: NUMBERS });
-    return getAllFromMeta(ADS_VERSION, `${adAccountId}/insights`, {
-      ...params,
-      fields: `${NUMBERS},results`,
-      use_unified_attribution_setting: "true",
-    });
+    const fields =
+      by === PLACEMENT
+        ? { fields: NUMBERS }
+        : { fields: `${NUMBERS},results`, use_unified_attribution_setting: "true" };
+    return getAllFromMeta(ADS_VERSION, `${adAccountId}/insights`, { ...params, ...fields }, { key });
   };
   const toCells = (insights, resultTypes) => insights.map((row) => toCell(row, resultTypes)).filter(Boolean);
 
