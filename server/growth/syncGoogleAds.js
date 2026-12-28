@@ -22,14 +22,14 @@ const isRow = (row) => row !== null;
 
 // Loads the last 90 days of a Google ad account, then saves them.
 // `signal` stops it until saving starts, and `onStep(completed, total, label)` tells how far it is
-export async function syncGoogleAds(supabase, account, { signal, onStep }) {
+export async function syncGoogleAds(supabase, account, { key, signal, onStep }) {
   const days = getSyncDays();
   const inDays = `WHERE segments.date BETWEEN '${days.from}' AND '${days.to}'`;
   const toDays = (rows, toRow) => rows.map((row) => toRow(row, days.to)).filter(isRow);
 
   onStep(0, TOTAL, "Connecting to Google Ads…");
   const ids = getGoogleIds(account);
-  const token = await signInToGoogle(signal);
+  const token = await signInToGoogle(key, signal);
   const search = (query) => searchGoogle({ token, ...ids, signal }, query);
 
   onStep(1, TOTAL, "Loading campaigns and ads…");

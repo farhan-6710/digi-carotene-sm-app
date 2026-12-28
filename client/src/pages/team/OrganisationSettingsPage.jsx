@@ -2,13 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { OrganisationForm } from "@/components/organisation/OrganisationForm";
+import { OrganisationKeysCard } from "@/components/organisation/OrganisationKeysCard";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchOrganisation } from "@/services/organisation/organisationService";
 
-// Settings → Organisation: the name and contact details of the agency. Only for admins
+// Settings → Organisation: the name, contact details and keys of the agency. Only for admins
 export function OrganisationSettingsPage() {
   // Fetch the organisation using the organisation API
   const organisationQuery = useQuery({ queryKey: QUERY_KEYS.ORGANISATION, queryFn: fetchOrganisation });
@@ -16,7 +17,7 @@ export function OrganisationSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="The name and contact details of your organisation."
+      description="The name, contact details and keys of your organisation."
       tabs={<SettingsTabs activeId="organisation" />}
       error={organisationQuery.error?.message}
       onRetry={() => void organisationQuery.refetch()}
@@ -32,7 +33,9 @@ export function OrganisationSettingsPage() {
             <OrganisationForm organisation={organisationQuery.data} />
           </FadeIn>
         ) : null}
-        {/* The card with the keys of Meta and Google Ads comes here */}
+        <FadeIn>
+          <OrganisationKeysCard />
+        </FadeIn>
       </div>
     </PageLayout>
   );

@@ -1,9 +1,11 @@
 import { AD_ACCOUNT_COLUMNS, ORGANIC_ACCOUNT_COLUMNS } from "../growth/accountColumns";
+import { readKey } from "../growth/readKey";
 import { syncAccount } from "../growth/syncAccount";
 import { sendSteps } from "../lib/sendSteps";
 
 // The Refetch button: load the last 90 days of an account again. Whoever may see the account may do this. The ids for
-// Meta and Google come from our own row, never from the request, because our keys can read every client's account
+// Meta and Google come from our own row, never from the request, because the key of the organisation can read
+// the accounts of all its clients
 
 // Refetch a Meta or Google ad account
 export async function syncAdAccount(req, res) {
@@ -16,8 +18,9 @@ export async function syncAdAccount(req, res) {
     .throwOnError();
   if (!account) return res.status(404).json({ error: "Ad account not found." });
 
+  const key = await readKey(supabase, account.platform);
   await sendSteps(res, async (steps) => {
-    await syncAccount(supabase, "dc_growth_ad_accounts", account, steps);
+    await syncAccount(supabase, "dc_growth_ad_accounts", account, { ...steps, key });
     return { success: true };
   });
 }
@@ -37,8 +40,9 @@ export async function syncOrganicAccount(req, res) {
     return res.status(400).json({ error });
   }
 
+  const key = await readKey(supabase, account.platform);
   await sendSteps(res, async (steps) => {
-    await syncAccount(supabase, "dc_growth_organic_accounts", account, steps);
+    await syncAccount(supabase, "dc_growth_organic_accounts", account, { ...steps, key });
     return { success: true };
   });
 }

@@ -12,10 +12,10 @@ const STOP_CODES = [2, 4, 17, 32, 190, 613, 80002];
 
 // One number of a post. Meta refuses some for some posts, which counts as 0. Asked one by one, because one
 // refused number would refuse them all. Any other failure stops the sync, or it would save wrong zeros
-async function getPostNumber(postId, metric, signal) {
+async function getPostNumber(postId, metric, steps) {
   try {
     const params = { metric, period: "lifetime" };
-    const answer = await getFromMeta(INSTAGRAM_VERSION, `${postId}/insights`, params, { signal });
+    const answer = await getFromMeta(INSTAGRAM_VERSION, `${postId}/insights`, params, steps);
     const value = answer.data?.find((one) => one.name === metric)?.values?.[0]?.value;
     return typeof value === "number" ? value : 0;
   } catch (error) {
@@ -24,10 +24,10 @@ async function getPostNumber(postId, metric, signal) {
   }
 }
 
-async function getPostNumbers(postId, signal) {
+async function getPostNumbers(postId, steps) {
   const [reach, impressions, saves, shares, reposts] = await Promise.all(
     // Newer posts have no impressions, so the views are saved as impressions
-    ["reach", "views", "saved", "shares", "reposts"].map((metric) => getPostNumber(postId, metric, signal)),
+    ["reach", "views", "saved", "shares", "reposts"].map((metric) => getPostNumber(postId, metric, steps)),
   );
   return { reach, impressions, saves, shares, reposts };
 }
@@ -54,20 +54,20 @@ async function saveProfile(supabase, account, { username, followers_count }) {
 
 // Loads the last 90 days of posts and 30 days of followers of an Instagram account, then saves them.
 // `signal` stops it until saving starts, and `onStep(completed, total, label)` tells how far it is
-export async function syncInstagram(supabase, account, { signal, onStep }) {
-  // Our key can read every account, so the id comes from the account, which only the team can change.
+export async function syncInstagram(supabase, account, { key, signal, onStep }) {
+  // The key can read every client's account, so the id comes from the account, which only the team can change.
   // A client may change their own profile row
   const instagramId = account.account_id;
   const days = getSyncDays();
   const followerDays = getFollowerDays();
 
   onStep(0, 1, "Reading your Instagram profile…");
-  const profile = await getFromMeta(INSTAGRAM_VERSION, instagramId, { fields: "followers_count,username" }, { signal });
+  const profile = await getFromMeta(INSTAGRAM_VERSION, instagramId, { fields: "followers_count,username" }, { key, signal });
   const allPosts = await getAllFromMeta(
     INSTAGRAM_VERSION,
     `${instagramId}/media`,
     { fields: POST_FIELDS, limit: "100" },
-    { signal },
+    { key, signal },
   );
   const recentPosts = allPosts.filter((post) => isInDays(post.timestamp, days));
 
@@ -75,7 +75,7 @@ export async function syncInstagram(supabase, account, { signal, onStep }) {
   onStep(0, total, "Updating recent posts…");
   const posts = [];
   for (const [index, post] of recentPosts.entries()) {
-    posts.push(toPost(post, await getPostNumbers(post.id, signal)));
+    posts.push(toPost(post, await getPostNumbers(post.id, { key, signal })));
     onStep(index + 1, total, "Updating recent posts…");
   }
 
@@ -89,7 +89,7 @@ export async function syncInstagram(supabase, account, { signal, onStep }) {
       until: startOfDay(followerDays.to),
       metric: "follower_count",
     },
-    { signal },
+    { key, signal },
   );
 
   // From here on it is finished, even when the user cancels

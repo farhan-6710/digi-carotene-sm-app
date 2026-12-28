@@ -1,13 +1,14 @@
 import { AD_PLATFORMS, ORGANIC_PLATFORMS } from "../growth/accountColumns";
 import { cleanGoogleId, cleanMetaId, getGoogleIds, isMetaAdAccountId, isOrganicId } from "../growth/accountIds";
 import { connectAd, connectOrganic, findConnected } from "../growth/connectAccount";
+import { readKey } from "../growth/readKey";
 import { isId } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
 import { can } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
 import { getTeamMember } from "../lib/signedInUser";
 
-// Connecting can read any account our keys may read, so only those with that permission may do it
+// Connecting can read any account that the key of the organisation may read, so only those with that permission may do it
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Why this ad account can't be connected, or null when it can
@@ -45,7 +46,9 @@ export async function connectAdAccount(req, res) {
   const existing = await findConnected(supabase, platform, externalId);
   if (existing) return res.status(409).json({ error: `"${existing.account_name}" is already connected.` });
 
-  await sendSteps(res, (steps) => connectAd(supabase, { ...req.body, ad_account_id: externalId }, steps));
+  const key = await readKey(supabase, platform);
+  const form = { ...req.body, ad_account_id: externalId };
+  await sendSteps(res, (steps) => connectAd(supabase, form, { ...steps, key }));
 }
 
 // Connect an Instagram account and load its last 90 days, or connect a Facebook Page
@@ -59,5 +62,7 @@ export async function connectOrganicAccount(req, res) {
   const existing = await findConnected(supabase, req.body.platform, externalId);
   if (existing) return res.status(409).json({ error: `"${existing.account_name}" is already connected.` });
 
-  await sendSteps(res, (steps) => connectOrganic(supabase, { ...req.body, account_id: externalId }, steps));
+  const key = await readKey(supabase, req.body.platform);
+  const form = { ...req.body, account_id: externalId };
+  await sendSteps(res, (steps) => connectOrganic(supabase, form, { ...steps, key }));
 }

@@ -137,12 +137,6 @@ describe("Refetch of a Meta ad account", () => {
     expect(writes(calls).some(({ method }) => method !== "POST")).toBe(false);
   });
 
-  test("without our key the last line says what an admin must set", async () => {
-    fakeProviders({ supabase: database(META) });
-    vi.stubEnv("META_SYSTEM_USER_TOKEN", "");
-    expect(lastLine(await syncAd()).error).toContain("META_SYSTEM_USER_TOKEN");
-  });
-
   test("two at once: the second one is refused, and a later one works again", async () => {
     const slowMeta = (url) => new Promise((resolve) => setTimeout(() => resolve(metaAds(url)), 5));
     fakeProviders({ supabase: database(META), meta: slowMeta });
@@ -231,7 +225,7 @@ describe("Refetch of an Instagram account", () => {
 describe("closing the reply", () => {
   const supabase = createUserClient(token);
   const makeReply = () => Object.assign(new EventEmitter(), { type: vi.fn(), flushHeaders: vi.fn(), write: vi.fn(), end: vi.fn() });
-  const run = (res) => sendSteps(res, (steps) => syncAccount(supabase, "dc_growth_ad_accounts", META, steps));
+  const run = (res) => sendSteps(res, (steps) => syncAccount(supabase, "dc_growth_ad_accounts", META, { ...steps, key: META_KEY }));
 
   test("before saving it stops, saves nothing and frees the account", async () => {
     const res = makeReply();
