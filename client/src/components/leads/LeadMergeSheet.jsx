@@ -50,6 +50,7 @@ export function LeadMergeSheet({ lead, onClose }) {
       onClose={onClose}
     >
       <Input
+        autoComplete="off"
         value={search}
         onChange={(event) => {
           setOther(null);

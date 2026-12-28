@@ -180,7 +180,7 @@ A person opens such a page with three questions: what is this, how is it going, 
 | Failed | a toast with the message of the server. The sheet stays open |
 
 - **Every list that can grow has pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. Never "Show more". "Select all" and the number in a title count all pages. A summary shows a few rows and a link. Only a `SortableList` shows all rows, so that every place can be reached.
-- **A `ComboBox`** never opens by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`.
+- **A `ComboBox`** never opens by itself when a form opens: it would cover the form. Without a visible label it needs a `listTitle`. A field with our own list has `autoComplete="off"`.
 - **Two fields next to each other** in a form that can be narrow: `@container` with `@sm:` columns, so the width of the form decides.
 - **Settings cards** use `CrmSettingsCard` and `SaveSettingsButtons`. Undo and Save are always there, so nothing moves.
 - **Dashboard:** every card starts with `DashboardCardHeading`. The whole row is a link; a button stands there only when it does something right here, such as Approve.

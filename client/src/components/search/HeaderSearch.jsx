@@ -72,6 +72,7 @@ export function HeaderSearch({ pages, findsRecords = false }) {
           <Input
             autoFocus
             role="combobox"
+            autoComplete="off"
             aria-expanded="true"
             aria-controls="search-results"
             aria-activedescendant={results[activeIndex] ? `search-result-${activeIndex}` : undefined}

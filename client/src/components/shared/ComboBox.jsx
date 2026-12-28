@@ -32,6 +32,7 @@ export function ComboBox({
           <input
             id={id}
             role="combobox"
+            autoComplete="off"
             aria-expanded={combo.open}
             aria-label={id ? undefined : listTitle}
             value={combo.inputValue}

@@ -17,6 +17,7 @@ export function TableSearchInput({
       />
       <Input
         type="search"
+        autoComplete="off"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
