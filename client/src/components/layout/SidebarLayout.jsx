@@ -11,7 +11,8 @@ import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
-// portalName: the small text under the logo. phoneBar: the addresses in that bar. newMenu: true shows the New button. header: what Header needs
+// portalName: the small text under the logo for Digi Carotene, others see their organisation. phoneBar: the addresses in that bar.
+// newMenu: true shows the New button. header: what Header needs
 export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu = false, header }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);

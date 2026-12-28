@@ -4,12 +4,11 @@ import { Link } from "react-router";
 import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
 import { NewMenu } from "@/components/layout/NewMenu";
 import { NotificationsHeaderButton } from "@/components/notifications/NotificationsHeaderButton";
-import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { HeaderSearch } from "@/components/search/HeaderSearch";
 import { Button } from "@/components/ui/button";
-import { useOrganisation } from "@/hooks/organisation/useOrganisation";
+import { BRAND } from "@/constants/shared/brand";
 
 // The top of every page: search, New, light or dark, notifications and your account. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team
@@ -23,16 +22,10 @@ export function Header({
   isSidebarCollapsed,
   onToggleSidebar,
 }) {
-  const organisation = useOrganisation();
-
   return (
     <FadeIn as="header" kind="header" className="flex h-16 shrink-0 items-center gap-2 border-b bg-card px-4 sm:px-6">
-      <Link
-        to={homePath}
-        aria-label={`${organisation.organisation_name}, start page`}
-        className="mr-1 shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
-      >
-        <OrganisationLogo organisation={organisation} />
+      <Link to={homePath} className="mr-1 shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden">
+        <img src={BRAND.logo.mark} alt={`${BRAND.name}, start page`} className="h-8 w-auto" />
       </Link>
       <Button
         type="button"
