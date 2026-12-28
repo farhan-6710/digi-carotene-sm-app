@@ -1,7 +1,7 @@
 import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
 import { SUPABASE_URL } from "../lib/supabase";
-import { callAuth, createCodeSecret, toSession, toUser } from "../lib/supabaseAuth";
+import { callAuth, createCodeSecret, toSession } from "../lib/supabaseAuth";
 
 // Sign in with email and password
 export async function login(req, res) {
@@ -68,9 +68,4 @@ export async function logout(_req, res) {
     if (![401, 403, 404].includes(error.status)) throw error;
   }
   res.json({ success: true });
-}
-
-// Get the signed-in user as Supabase knows them now
-export async function getUser(_req, res) {
-  res.json(toUser(await callAuth("/user", { method: "GET", token: res.locals.token })));
 }

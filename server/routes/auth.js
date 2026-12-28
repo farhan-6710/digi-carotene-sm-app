@@ -3,7 +3,6 @@ import { Router } from "express";
 import { requestPasswordReset, updatePassword } from "../controllers/accountController";
 import {
   exchangeCode,
-  getUser,
   login,
   logout,
   refreshSession,
@@ -17,7 +16,6 @@ const router = Router();
 
 // These run by themselves or must always work, so they come before the login limit
 router.post("/refresh", refreshLimit, refreshSession);
-router.get("/user", requireUser, getUser);
 router.post("/logout", requireUser, logout);
 
 router.use(loginLimit);

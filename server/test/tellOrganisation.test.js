@@ -62,7 +62,7 @@ test("a failure is logged and never thrown", async () => {
 
 test("no controller sends a live message to everyone", () => {
   const folder = new URL("../controllers/", import.meta.url);
-  for (const file of readdirSync(folder)) {
+  for (const file of readdirSync(folder).filter((name) => name.endsWith(".js"))) {
     const code = readFileSync(new URL(file, folder), "utf8");
     expect(code, `${file} must use tellOrganisation`).not.toMatch(/\bio\s*\.|lib\/socket/);
   }
