@@ -50,7 +50,7 @@ export function NotificationsList() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <ViewSwitch label="Kind of notification" items={tabs} value={tab} onChange={setTab} />
+        <ViewSwitch label="Notification type" items={tabs} value={tab} onChange={setTab} />
         <Button
           type="button"
           variant="outline"

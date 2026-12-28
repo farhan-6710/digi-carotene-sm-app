@@ -31,7 +31,7 @@ export function findBenchmarkProblem(body) {
 
   const counts = [body.window_days, body.lookback_days, body.min_results];
   if (counts.some((count) => !isEmpty(count) && !isCount(count))) {
-    return "The days and the minimum results must be whole numbers above 0.";
+    return "Period length, date range and minimum conversions must be whole numbers above 0.";
   }
   if (!isTargets(values) || !Object.keys(values).length) {
     return "The target values must be numbers.";
@@ -39,7 +39,7 @@ export function findBenchmarkProblem(body) {
   if (values.frequency_min > values.frequency_max) return "The lowest frequency can't be above the highest.";
   if (!Array.isArray(best_windows) || !best_windows.every(isWindow)) return "The best periods are not valid.";
   if ([reason, agreed_with].some((text) => !isEmpty(text) && typeof text !== "string")) return "The notes must be text.";
-  if (!isEmpty(agreed_on) && !isCalendarDate(agreed_on)) return "Pick a valid date for the agreement.";
+  if (!isEmpty(agreed_on) && !isCalendarDate(agreed_on)) return "Enter a valid agreement date.";
   return null;
 }
 

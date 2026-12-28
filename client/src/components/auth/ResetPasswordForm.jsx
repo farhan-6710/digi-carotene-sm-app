@@ -66,7 +66,7 @@ export function ResetPasswordForm() {
         />
         <AuthPasswordField
           id="reset-password-confirm"
-          label="The same password again"
+          label="Confirm password"
           autoComplete="new-password"
           value={confirm}
           onChange={setConfirm}

@@ -24,7 +24,7 @@ export function ProjectFacts({ project, hasDueDate = false }) {
         </RecordFact>
       ) : null}
       {hasDueDate && project.eta_date ? (
-        <RecordFact icon={CalendarCheck} label="Due">
+        <RecordFact icon={CalendarCheck} label="Due date">
           <ProjectDueDate project={project} />
         </RecordFact>
       ) : null}

@@ -32,7 +32,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
             ) : null}
             <span className="text-sm text-muted-foreground">
               {kpi.label}
-              {kpi.primary ? " · main number" : ""}
+              {kpi.primary ? " · key metric" : ""}
             </span>
             <span className="big-number tabular-nums">{formatKpiValue(kpi.key, kpi.current, view.currencyCode)}</span>
             <GapLabel status={kpi.status} gap={kpi.gap} />

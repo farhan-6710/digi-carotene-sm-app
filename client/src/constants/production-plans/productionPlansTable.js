@@ -5,9 +5,9 @@ export const PRODUCTION_PLANS_TABLE = {
     "grid-cols-[2.5rem_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1.1fr)]",
   columns: [
     { label: "Plan" },
-    { label: "Shoot" },
+    { label: "Shoot date" },
     { label: "Progress" },
-    { label: "Waits for" },
-    { label: "Planned" },
+    { label: "Waiting for" },
+    { label: "Deliverables" },
   ],
 };

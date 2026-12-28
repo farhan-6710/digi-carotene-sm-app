@@ -7,7 +7,7 @@ export function ContentDetails({ content, plan }) {
   const shootDate = content.shoot_date ?? plan.shoot_date;
   const facts = [
     { label: "Type", value: postTypeLabels[content.post_type || DEFAULT_POST_TYPE] },
-    { label: "Shoot", value: shootDate ? formatShootDay(shootDate) : null },
+    { label: "Shoot date", value: shootDate ? formatShootDay(shootDate) : null },
     { label: "Content pillar", value: content.content_pillar },
     { label: "Platforms", value: content.socials?.join(", ") },
   ].filter(({ value }) => value);
@@ -34,7 +34,7 @@ export function ContentDetails({ content, plan }) {
       ))}
       {content.reference_link ? (
         <div className="col-span-2">
-          <dt className="text-xs text-muted-foreground">Reference</dt>
+          <dt className="text-xs text-muted-foreground">Reference link</dt>
           <dd className="mt-0.5">
             <a
               href={toExternalUrl(content.reference_link)}

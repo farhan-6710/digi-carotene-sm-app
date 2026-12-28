@@ -14,6 +14,6 @@ export const PROMISED_POSTS_GRID_CLASS =
 export const PROMISED_POSTS_COLUMNS = [
   { label: "Project" },
   { label: "This month" },
-  { label: "On track?" },
+  { label: "Progress" },
   ...PROMISED_POST_TYPES.map(({ label }) => ({ label, align: "right" })),
 ];

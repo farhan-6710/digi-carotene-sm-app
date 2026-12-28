@@ -21,7 +21,7 @@ export const SCREENS = [
       { id: "create", label: "Create posts" },
       { id: "update", label: "Edit posts", all: "All posts they can see", own: "Only posts they created" },
       { id: "delete", label: "Delete posts", all: "All posts they can see", own: "Only posts they created" },
-      { id: "approve", label: "Add posts for a past day without approval" },
+      { id: "approve", label: "Approve backdated posts" },
     ],
   },
   {
@@ -33,7 +33,7 @@ export const SCREENS = [
       { id: "update", label: "Edit plans", all: "All plans they can see", own: "Only plans they created" },
       { id: "delete", label: "Delete plans", all: "All plans they can see", own: "Only plans they created" },
       { id: "contents", label: "Add, edit and delete contents" },
-      { id: "approve", label: "Give the approvals" },
+      { id: "approve", label: "Approve contents" },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const SCREENS = [
       { id: "create", label: "Create leads" },
       { id: "update", label: "Edit leads", all: "All leads they can see", own: "Only leads they own" },
       { id: "delete", label: "Delete leads", all: "All leads they can see", own: "Only leads they own" },
-      { id: "assign", label: "Give leads to others and merge them" },
+      { id: "assign", label: "Assign and merge leads" },
       { id: "import", label: "Import and export leads" },
     ],
   },

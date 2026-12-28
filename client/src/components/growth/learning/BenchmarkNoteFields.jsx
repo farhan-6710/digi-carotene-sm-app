@@ -12,17 +12,17 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
       {values.mode === "client_target" ? (
         <>
           <div className="space-y-2">
-            <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-agreed-with">Agreed with</Label>
+            <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-agreed-with">Client contact</Label>
             <Input
               id="benchmark-agreed-with"
               value={values.agreed_with}
               disabled={disabled}
-              placeholder="Name of the client contact"
+              placeholder="Who agreed to the target"
               onChange={(event) => onFieldChange("agreed_with", event.target.value)}
             />
           </div>
           <DatePicker
-            label="Agreed on"
+            label="Agreement date"
             value={values.agreed_on}
             onChange={(day) => onFieldChange("agreed_on", day)}
             clearable

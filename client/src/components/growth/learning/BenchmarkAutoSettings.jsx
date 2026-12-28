@@ -34,30 +34,30 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
         </p>
       )}
 
-      <MoreDetails label="How the best periods are chosen">
+      <MoreDetails label="Calculation method">
         <LeadSelectField
-          label="Use"
+          label="Method"
           value={values.method}
           onChange={(method) => method && onFieldChange("method", method)}
           options={BENCHMARK_METHOD_OPTIONS}
           disabled={disabled}
         />
         <LeadSelectField
-          label="Length of a period"
+          label="Period length"
           value={String(values.window_days)}
           onChange={(days) => days && onFieldChange("window_days", Number(days))}
           options={WINDOW_OPTIONS}
           disabled={disabled}
         />
         <LeadSelectField
-          label="Look back"
+          label="Date range"
           value={String(values.lookback_days)}
           onChange={(days) => days && onFieldChange("lookback_days", Number(days))}
           options={LOOKBACK_OPTIONS}
           disabled={disabled}
         />
         <div className="space-y-2">
-          <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Fewest conversions in a period</Label>
+          <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Minimum conversions</Label>
           <Input
             id="benchmark-min-results"
             type="number"

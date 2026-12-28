@@ -24,7 +24,7 @@ describe("Today", () => {
     expect(ids(lists)).toEqual(["shoot", "meeting", "post", "task", "no-time"]);
   });
 
-  test("leaves out what already stands in What needs you", () => {
+  test("leaves out what already stands in Needs attention", () => {
     const posts = [post("late", { to_be_posted_time: "1:30 PM" }), post("changes", { status: "changes_suggested" })];
     expect(ids({ posts, tasks: [task("late-task", { eta_time: "11:00 AM" })] })).toEqual([]);
   });

@@ -14,7 +14,7 @@ export function PlanContentsFilter({ contents, access, show, onShowChange }) {
   }));
   const otherChoices = access.isClient
     ? [
-        { id: "changes", label: "Change asked" },
+        { id: "changes", label: "Change requested" },
         { id: "team", label: "With our team" },
       ]
     : [...APPROVALS.filter((approval) => !isOwn(approval)), { id: "rejected", label: "Rejected" }];
@@ -28,7 +28,7 @@ export function PlanContentsFilter({ contents, access, show, onShowChange }) {
   return (
     <div className="border-b px-4 py-3 sm:px-5">
       <ViewSwitch
-        label="Whose turn it is"
+        label="Waiting for"
         items={[{ id: "all", label: "All", count: contents.length }, ...choices]}
         value={show}
         onChange={onShowChange}

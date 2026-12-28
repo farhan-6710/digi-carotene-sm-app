@@ -9,7 +9,7 @@ export function AccountClientField({ clientId, clientName, disabled, onChange })
         value={clientId}
         onChange={onChange}
         disabled={disabled}
-        placeholder="Whose account is it?"
+        placeholder="Select client"
         seedClient={clientId && clientName ? { id: clientId, client_name: clientName } : null}
       />
     </label>

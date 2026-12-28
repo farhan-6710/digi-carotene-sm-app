@@ -31,7 +31,7 @@ export function NeedsYou({ rows, parts }) {
   return (
     <DashboardCard
       icon={BellRing}
-      title="What needs you"
+      title="Needs attention"
       parts={parts}
       rows={shownRows}
       resetKey={area}
@@ -47,7 +47,7 @@ export function NeedsYou({ rows, parts }) {
       {areas.length > 1 ? (
         <div className="px-4 pb-1 sm:px-5">
           <ViewSwitch
-            label="Kind of work"
+            label="Work type"
             items={[{ id: "all", label: "All" }, ...areas]}
             value={area}
             onChange={setChosenArea}

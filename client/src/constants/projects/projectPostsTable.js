@@ -5,7 +5,7 @@ export const PROJECT_POSTS_TABLE = {
   columns: [
     { label: "Post" },
     { label: "Status" },
-    { label: "Planned for" },
+    { label: "Planned date" },
     { label: "Posted on" },
     { label: "Platforms" },
   ],

@@ -6,7 +6,7 @@ export const TODOS_PATH = `${TASKS_PATH}/to-dos`;
 
 // Only the tasks that wait for the person looking: ?show=reviews, late or followed
 export const TASKS_SHOW_PARAM = "show";
-export const WAITING_TASKS_LABELS = { reviews: "To review", late: "Late", followed: "Late, you follow" };
+export const WAITING_TASKS_LABELS = { reviews: "To review", late: "Late", followed: "Late, following" };
 export const buildWaitingTasksPath = (show) => `${TASKS_PATH}?${TASKS_SHOW_PARAM}=${show}`;
 
 export function buildTaskDetailPath(taskId) {

@@ -12,7 +12,7 @@ export function FormatResultsCard({ posts }) {
   return (
     <FadeIn as="section" aria-labelledby="format-results" className="raised-card px-4 py-4 sm:px-5">
       <h2 id="format-results" className="section-title">
-        What works best
+        Best formats
       </h2>
       <p className="mt-0.5 text-xs text-muted-foreground">
         Engagement: of the people a post reached, how many liked, commented, saved or shared it.

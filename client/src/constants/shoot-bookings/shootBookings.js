@@ -27,7 +27,7 @@ export const shootBookingStatusFilterOptions = [
 
 // The choices above the list of the team
 export const SHOOTS_SHOW_OPTIONS = [
-  { value: "booked", label: "Coming up", emptyMessage: "No shoots coming up. Clients book them in their portal." },
+  { value: "booked", label: "Upcoming", emptyMessage: "No shoots coming up. Clients book them in their portal." },
   { value: "to-complete", label: "To complete", emptyMessage: "No past shoot is still open." },
   { value: "completed", label: "Completed", emptyMessage: "No completed shoots yet." },
   { value: "cancelled", label: "Cancelled", emptyMessage: "No cancelled shoots." },

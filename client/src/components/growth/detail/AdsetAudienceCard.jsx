@@ -12,5 +12,5 @@ export function AdsetAudienceCard({ adset }) {
     { label: "Detailed targeting", value: adset.detailed_targeting_summary?.trim() },
   ].filter(({ value }) => value);
 
-  return details.length > 0 ? <DetailsCard title="Who sees it" details={details} /> : null;
+  return details.length > 0 ? <DetailsCard title="Audience" details={details} /> : null;
 }

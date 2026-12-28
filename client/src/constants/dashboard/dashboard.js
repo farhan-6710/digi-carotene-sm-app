@@ -5,13 +5,13 @@ import {
 // Two cards next to each other, equally high. The same columns in every row, so the edges line up
 export const DASHBOARD_ROW_CLASS = "grid gap-x-4 gap-y-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]";
 
-// "What needs you" shows up to this many things of one kind one by one. More of them become one row
+// "Needs attention" shows up to this many things of one kind one by one. More of them become one row
 export const MAX_SINGLE_ROWS = 3;
 
 // How many rows a card shows on a page
 export const DASHBOARD_PAGE_SIZE = 5;
 
-// The kinds of work in "What needs you", in the order of its switch
+// The kinds of work in "Needs attention", in the order of its switch
 export const NEEDS_YOU_AREAS = [
   { id: "tasks", label: "Tasks" },
   { id: "posts", label: "Posts" },

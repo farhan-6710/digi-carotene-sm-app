@@ -23,7 +23,7 @@ export function PostNumbersCard({ post, usual }) {
       <table className="w-full tabular-nums">
         <thead className="text-xs text-muted-foreground">
           <tr className="border-b text-right">
-            <th className="py-2 text-left font-normal">Number</th>
+            <th className="py-2 text-left font-normal">Metric</th>
             <th className="py-2 font-normal">This post</th>
             {usual ? <th className="py-2 font-normal">Usual</th> : null}
             {usual ? <th className="py-2 font-normal">Difference</th> : null}

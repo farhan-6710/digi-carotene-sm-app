@@ -10,20 +10,20 @@ export function PostContent({ content }) {
   const hasText = ([, text]) => text?.trim();
   const texts = [
     ["Script", content?.script],
-    ["Idea", content?.contextDescription],
+    ["Context", content?.contextDescription],
     ["Shoot notes", content?.shootNotes],
   ].filter(hasText);
   const facts = [
     ["Content pillar", content?.contentPillar],
     ["Shoot date", content?.shootDate ? toDayAndTimeText(content.shootDate) : null],
-    ["Reference", content?.referenceLink],
+    ["Reference link", content?.referenceLink],
   ].filter(hasText);
 
   if (texts.length + facts.length === 0) {
     return (
       <FadeIn>
         <SectionCard
-          title="What to make"
+          title="Content"
           description="No script or notes. A post that comes from a production plan shows them here."
         />
       </FadeIn>
@@ -31,7 +31,7 @@ export function PostContent({ content }) {
   }
   return (
     <FadeIn>
-      <SectionCard title="What to make">
+      <SectionCard title="Content">
         {texts.map(([label, text]) => (
           <div key={label} className="pb-2">
             <h3 className="text-xs text-muted-foreground">{label}</h3>
@@ -51,7 +51,7 @@ export function PostContent({ content }) {
               <div key={label} className="min-w-0">
                 <dt className="text-xs text-muted-foreground">{label}</dt>
                 <dd className="mt-0.5 wrap-anywhere">
-                  {label === "Reference" ? (
+                  {label === "Reference link" ? (
                     <a href={toExternalUrl(text)} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                       {text.trim()}
                     </a>

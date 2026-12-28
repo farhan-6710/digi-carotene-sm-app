@@ -24,7 +24,7 @@ export function PlanHero({ plan, contents, access, back, eyebrow, actions, onAdd
       eyebrow={eyebrow}
       title={plan.plan_name}
       facts={
-        <RecordFact icon={Camera} label="Shoot">
+        <RecordFact icon={Camera} label="Shoot date">
           {plan.shoot_date ? (
             <span>
               <span className="font-semibold">{formatShootDay(plan.shoot_date)}</span>

@@ -2,7 +2,7 @@
 export const POSTS_TABLE = {
   gridClass: "grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.1fr)]",
   bulkGridClass: "grid-cols-[1.25rem_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.1fr)]",
-  columns: [{ label: "Post" }, { label: "Planned for" }, { label: "Status" }],
+  columns: [{ label: "Post" }, { label: "Planned date" }, { label: "Status" }],
 };
 
 // The texts of the lists of all dates

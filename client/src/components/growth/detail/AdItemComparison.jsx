@@ -31,7 +31,7 @@ export function AdItemComparison({ level, itemId, account, learningPath }) {
   else if (query.isError) text = "The comparison did not load. Open Learning to try again.";
 
   return (
-    <section aria-label="Compared with the benchmark" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+    <section aria-label="Performance" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 flex-1 basis-60">
         <h2 className="text-xs text-muted-foreground">
           Last {COMPARED_DAYS} days{view ? `. ${view.rangeNote}` : null}

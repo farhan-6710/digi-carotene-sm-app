@@ -32,7 +32,7 @@ export function SharedProjectDetailsCard({ project }) {
   const hasChannels = SOCIAL_PLATFORMS.some(({ key }) => project.socials?.[key]?.trim());
   const details = [
     { label: "Channels", value: hasChannels ? <ChannelLinks socials={project.socials} /> : null, icon: Link2 },
-    { label: "Start", value: formatDay(project.start_date), icon: CalendarDays },
+    { label: "Start date", value: formatDay(project.start_date), icon: CalendarDays },
   ].filter(({ value }) => value);
 
   return details.length > 0 ? <DetailsCard details={details} /> : null;

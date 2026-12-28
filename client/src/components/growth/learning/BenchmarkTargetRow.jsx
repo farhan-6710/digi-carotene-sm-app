@@ -33,7 +33,7 @@ export function BenchmarkTargetRow({ kpiKey, isMain, targets, lastWeek, currency
       <div className="flex min-h-10 items-center justify-between gap-3">
         <p className="min-w-0 font-semibold">
           {label}
-          {isMain ? <span className="block text-xs font-normal text-muted-foreground">main number</span> : null}
+          {isMain ? <span className="block text-xs font-normal text-muted-foreground">key metric</span> : null}
         </p>
         {!onChange ? (
           <span className="shrink-0 text-right tabular-nums">{targetText(kpiKey, targets, currencyCode) ?? "—"}</span>

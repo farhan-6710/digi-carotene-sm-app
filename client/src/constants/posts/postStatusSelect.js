@@ -11,6 +11,6 @@ export const POST_STATUS_SELECT_OPTIONS = [
 ];
 
 export const POST_STATUS_SELECT_LABELS = {
-  all: "All Posts",
+  all: "All posts",
   ...statusLabels,
 };

@@ -17,7 +17,7 @@ export function ProjectTabs({ posts, tasks, postsPeriod }) {
   return (
     <div className="min-w-0 space-y-3">
       <FadeIn className="flex flex-wrap items-center justify-between gap-3 empty:hidden">
-        {tabs.length > 1 ? <ViewSwitch label="Parts of the project" items={tabs} value={tab} onChange={setTab} /> : null}
+        {tabs.length > 1 ? <ViewSwitch label="Project sections" items={tabs} value={tab} onChange={setTab} /> : null}
         {tab === "posts" ? postsPeriod : null}
       </FadeIn>
       {tab === "posts" ? posts : null}

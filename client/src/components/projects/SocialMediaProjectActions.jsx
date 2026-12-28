@@ -20,11 +20,11 @@ export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
 
   const links = [
     hasOrganic && {
-      label: "Results on social media",
+      label: "Social media results",
       to: buildProjectSocialMediaPath("team", organic[0].id),
       Icon: BarChart3,
     },
-    hasAds && { label: "Results of ads", to: buildProjectAdsPath("team", ads[0].id), Icon: Megaphone },
+    hasAds && { label: "Ad results", to: buildProjectAdsPath("team", ads[0].id), Icon: Megaphone },
   ].filter(Boolean);
 
   return (

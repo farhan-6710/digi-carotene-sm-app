@@ -39,7 +39,7 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
       title={getPostTitle(post)}
       facts={
         <>
-          <RecordFact icon={CalendarClock} label={isPosted ? "Posted on" : "Planned for"}>
+          <RecordFact icon={CalendarClock} label={isPosted ? "Posted on" : "Planned date"}>
             <span className="flex flex-wrap gap-x-2">
               <span className="font-semibold">
                 {isPosted ? `Posted ${toDayAndTimeText(post.posted_date, post.posted_time)}` : plannedDay}

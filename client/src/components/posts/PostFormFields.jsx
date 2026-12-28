@@ -55,7 +55,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
       </div>
 
       <PostDateTimePicker
-        label="Planned for *"
+        label="Planned date *"
         value={form.toBePostedOn}
         onChange={(toBePostedOn) => change({ toBePostedOn })}
         required

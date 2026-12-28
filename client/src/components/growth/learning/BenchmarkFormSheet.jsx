@@ -68,7 +68,7 @@ export function BenchmarkFormSheet({ view, days, item, onClose }) {
     >
       <div className="space-y-2">
         <ViewSwitch
-          label="Where the targets come from"
+          label="Target source"
           items={BENCHMARK_MODE_OPTIONS.map((option) => ({ ...option, disabled: isSaving }))}
           value={mode}
           onChange={(next) => changeField("mode", next)}

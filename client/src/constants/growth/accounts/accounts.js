@@ -56,7 +56,7 @@ export const ACCOUNTS_GRID_CLASS =
 export const ACCOUNTS_COLUMNS = [
   { label: "Account" },
   { label: "Client" },
-  { label: "Numbers" },
+  { label: "Status" },
   { label: "Actions", align: "right" },
 ];
 

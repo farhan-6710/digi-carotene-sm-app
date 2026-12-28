@@ -181,7 +181,7 @@ describe("a new post", () => {
       "Pick a post type from the list.": [{ postType: "poem" }, { postType: undefined }],
       "Pick platforms from the list.": [{ socials: ["MySpace"] }, { socials: "Instagram" }],
       "Pick a status from the list.": [{ status: "Posted" }],
-      "To be posted on requires both date and time.": [
+      "Planned date requires both date and time.": [
         { toBePostedOn: null }, { toBePostedOn: { date: "2026-12-23", time: "" } }, { toBePostedOn: { date: "2026-12-23", time: "13:00 PM" } },
       ],
       "Posted on requires both date and time, or leave both empty.": [{ posted: { date: "2026-12-23" } }],

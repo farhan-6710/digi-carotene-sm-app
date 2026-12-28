@@ -6,7 +6,7 @@ export const PROJECTS_TABLE = {
   columns: [
     { label: "Project" },
     { label: "Status" },
-    { label: "Due" },
+    { label: "Due date" },
     { label: "Manager" },
     { label: "Team" },
     { label: "Links" },

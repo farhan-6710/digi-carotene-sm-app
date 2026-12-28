@@ -35,7 +35,7 @@ export function findPostProblem(post) {
   if (!isTextOrEmpty(post.postTitle)) return "Enter a valid post title.";
   if (!isPostType(post.postType)) return "Pick a post type from the list.";
   if (post.socials != null && !isPlatformList(post.socials)) return "Pick platforms from the list.";
-  if (!isDateTime(post.toBePostedOn)) return "To be posted on requires both date and time.";
+  if (!isDateTime(post.toBePostedOn)) return "Planned date requires both date and time.";
   if (!isPostStatus(post.status)) return "Pick a status from the list.";
   if (post.posted != null && !isDateTime(post.posted)) {
     return "Posted on requires both date and time, or leave both empty.";

@@ -17,7 +17,7 @@ export const POST_TYPES = [
 export const DEFAULT_POST_TYPE = "single_post";
 
 export const postTypeLabels = {
-  single_post: "Single Post",
+  single_post: "Single post",
   carousel: "Carousel",
   reel: "Reel",
   story: "Story",

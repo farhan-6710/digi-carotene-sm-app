@@ -28,8 +28,8 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
         { label: "Status" },
         { label: "Spend", align: "right" },
         { label: "Conversions", align: "right" },
-        { label: "Main number", align: "right", title: "The number that matters most for this kind of campaign" },
-        { label: "Against benchmark", title: "How far the main number is from the benchmark, or from a usual day" },
+        { label: "Key metric", align: "right", title: "The number that matters most for this kind of campaign" },
+        { label: "Performance", title: "How far the key metric is from the benchmark, or from a usual day" },
       ]}
       actions={
         <TableFilters
@@ -44,7 +44,7 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
             isActive={status !== ALL}
           />
           <FilterSelect
-            label="Against benchmark"
+            label="Performance"
             value={result}
             options={CAMPAIGN_RESULT_OPTIONS}
             onChange={filters.setResult}
