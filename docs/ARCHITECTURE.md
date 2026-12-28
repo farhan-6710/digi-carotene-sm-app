@@ -165,10 +165,10 @@ An alert is one sentence with a button, only for the team, and never for the per
 | When | Who gets it | Their role needs |
 |------|-------------|------------------|
 | someone is put on an open task | that person | `tasks.read` |
-| a task is sent for review | the reviewer | `tasks.read` |
+| a task is sent for review, or gets another reviewer then | the reviewer | `tasks.read` |
 | the reviewer asks for changes | the assignees | `tasks.read` |
 | a comment names someone, or is answered | the people named, and who wrote the comment | `tasks.read` |
-| leads get a new owner | the new owner | `leads.read` |
+| leads get a new owner, also when their old one is deleted from the team | the new owner | `leads.read` |
 | a post for a past day waits for approval | who may answer it | `posts.approve` |
 | that request is approved or rejected | who asked | `posts.read` |
 | plan content is rejected, or the last approval of a plan is given | the manager, shoot incharge and team of the plan, without the admins who are on every plan | `productionPlans.read` |
@@ -177,6 +177,7 @@ An alert is one sentence with a button, only for the team, and never for the per
 - `emailTeam` sends them, always inside `sendInBackground`, so nobody waits for an email. One that fails is logged and never stops the change.
 - The controllers send them, not the database, because only the server has the key. So a lead from the website and the morning job send no email. Blocked tasks, new seats on a plan and shoots are only in Notifications, to stay under the limit below.
 - A bulk change is one email per person. Leads from the same person to the same owner are one email in 10 minutes. That time is kept in memory, so it needs one server.
+- A comment emails each person once, also when a name is taken out and added again. That is kept in memory too.
 - An import emails the new owners only when the person who imports may read all leads. The database would refuse to tell others who the owners are.
 - The button opens the first address in `CLIENT_ORIGIN`.
 - `bun run test-email you@example.com` in `server/` sends a test the same way.
