@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 
+import { countEmails } from "./dailyEmailLimit";
 import { getKey, providerError } from "./providerError";
 
 // So a dead connection does not hold a request for minutes
@@ -27,8 +28,9 @@ function toPublicError({ code, response = "" }) {
 }
 
 // Send one email through Resend. `to` is one address or a list, and everyone in a list sees the others.
+// Each address counts for the daily limit of the organisation that sends it.
 // Port 2465, because Render blocks 465 and 587 on free servers
-export async function sendEmail({ to, subject, html, attachments }) {
+export async function sendEmail({ organisationId, to, subject, html, attachments }) {
   const connection = nodemailer.createTransport({
     host: "smtp.resend.com",
     port: 2465,
@@ -43,6 +45,7 @@ export async function sendEmail({ to, subject, html, attachments }) {
     html,
     attachments,
   };
+  countEmails(organisationId, email.to.length);
 
   let answer;
   try {

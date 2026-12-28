@@ -1,7 +1,7 @@
 import { cleanEmail } from "../lib/cleanText";
 import { formatDay, isCalendarDate } from "../lib/dates";
 import { isEmail } from "../lib/leadContact";
-import { getOrganisationName } from "../lib/organisation";
+import { getOrganisationId, getOrganisationName } from "../lib/organisation";
 import { can } from "../lib/permissions";
 import { buildReportEmailHtml } from "../lib/reportEmailHtml";
 import { sendEmail } from "../lib/sendEmail";
@@ -52,8 +52,10 @@ export async function emailReport(req, res) {
   }
 
   const period = `${formatDay(from_date)} – ${formatDay(to_date)}`;
-  const organisationName = await getOrganisationName(res.locals.supabase);
+  const { supabase } = res.locals;
+  const organisationName = await getOrganisationName(supabase);
   await sendEmail({
+    organisationId: await getOrganisationId(supabase),
     to: emails,
     subject: `${organisationName} Growth Report — ${period}`,
     html: buildReportEmailHtml(period, account_count, organisationName),

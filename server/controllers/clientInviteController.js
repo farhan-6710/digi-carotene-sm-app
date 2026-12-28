@@ -1,4 +1,5 @@
 import { isOwnAddress } from "../lib/clientOrigins";
+import { getOrganisationId } from "../lib/organisation";
 import { can } from "../lib/permissions";
 import { sendInvite } from "../lib/sendInvite";
 import { getTeamMember } from "../lib/signedInUser";
@@ -24,6 +25,6 @@ export async function inviteClient(req, res) {
   if (!client.is_active) return res.status(409).json({ error: "This client is inactive. Make it active first." });
   if (!client.email) return res.status(409).json({ error: "Add a portal email to this client first." });
 
-  await sendInvite(client.email, redirect_to);
+  await sendInvite(await getOrganisationId(res.locals.supabase), client.email, redirect_to);
   res.json({ success: true });
 }
