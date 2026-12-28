@@ -304,6 +304,12 @@ describe("a comment", () => {
     expect(await change({})).toBe(200);
     await expectEmails([]);
   });
+
+  test("is changed also when who it mentioned before can't be read, without an email", async () => {
+    fakeDatabase({ ...database(), [`GET ${COMMENTS}`]: [500, { code: "XX000", message: "broken" }] });
+    expect(await change({ mentioned_team_member_ids: [ASHA] })).toBe(200);
+    await expectEmails([]);
+  });
 });
 
 test("an email that fails does not fail the save", async () => {

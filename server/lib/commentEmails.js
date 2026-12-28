@@ -1,13 +1,15 @@
 import { emailTeam, sendInBackground } from "./emailTeam";
 
-// Who a comment mentions, who wrote it and on which task. Read it before a change, to know who is new after it
+// Who a comment mentions, who wrote it and on which task. Read it before a change, to know who is new after it.
+// Null when there are no emails, and after an error, which is only logged, because the change itself can still be saved
 export async function getMentions(supabase, commentId) {
-  const { data } = await supabase
+  if (!process.env.RESEND_API_KEY) return null;
+  const { data, error } = await supabase
     .from("dc_task_comments")
     .select("task_id, author_team_member_id, mentioned_team_member_ids")
     .eq("id", commentId)
-    .maybeSingle()
-    .throwOnError();
+    .maybeSingle();
+  if (error) console.error(`The mentions of a comment could not be read: ${error.message}`);
   return data;
 }
 
