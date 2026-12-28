@@ -29,19 +29,19 @@ export function ContactForm() {
   return (
     <FadeIn as="form" onSubmit={openApp} className="space-y-5 self-start raised-card p-4 sm:p-6">
       <div className="space-y-2">
-        <Label htmlFor="contact-name">Your name</Label>
+        <Label htmlFor="contact-name">Name</Label>
         <Input
           id="contact-name"
           autoComplete="name"
           required
           pattern=".*\S.*"
-          title="Your name"
+          title="Name"
           value={form.name}
           onChange={(event) => changeField("name", event.target.value)}
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="contact-topic">What is it about?</Label>
+        <Label htmlFor="contact-topic">Subject</Label>
         <Select value={form.topic} onValueChange={(topic) => changeField("topic", topic)}>
           <SelectTrigger id="contact-topic" className="w-full">
             <SelectValue />
@@ -56,7 +56,7 @@ export function ContactForm() {
         </Select>
       </div>
       <div>
-        <Label htmlFor="contact-message">Your message</Label>
+        <Label htmlFor="contact-message">Message</Label>
         <textarea
           id="contact-message"
           required

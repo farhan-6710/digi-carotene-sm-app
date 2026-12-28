@@ -78,7 +78,7 @@ export function PostsOnTime() {
             <dl className="grid grid-cols-3 divide-x">
               <ChartNumber
                 value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
-                label="Posted on the planned day"
+                label="Posted on time"
               />
               <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-(--chart-1)" />
               <ChartNumber

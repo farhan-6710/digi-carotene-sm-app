@@ -53,7 +53,7 @@ export function ContentFormFields({ plan, form, onFieldChange, disabled }) {
         <input {...textProps("referenceLink", "https://...")} />
       </label>
       <DatePicker
-        label="Other shoot date"
+        label="Shoot date"
         value={form.shootDate}
         onChange={(day) => onFieldChange("shootDate", day)}
         placeholder={plan.shoot_date ? `Same as the plan: ${formatShootDay(plan.shoot_date)}` : "Select date"}

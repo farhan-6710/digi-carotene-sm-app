@@ -30,7 +30,7 @@ const plan = (id, shoot_date, contents, shoot_incharge_id = "other") => ({
 });
 const OTHERS = [{ team_member_id: "other", team_member: { member_name: "Ben" } }];
 
-describe("What needs you", () => {
+describe("Needs attention", () => {
   test("is empty when nothing waits or nothing has loaded", () => {
     expect(ids({}, MANAGER)).toEqual([]);
   });
@@ -108,7 +108,7 @@ describe("What needs you", () => {
   });
 });
 
-describe("production plans in What needs you", () => {
+describe("production plans in Needs attention", () => {
   test("the shoot incharge sees the contents that wait for their approval, nobody else", () => {
     const contents = [content({ shoot_incharge_approval: "pending" }), content({ shoot_incharge_approval: "pending" })];
     const [row] = buildNeedsYou({ plans: [plan("p", "2026-12-28", contents, "me")] }, EDITOR, NOW);

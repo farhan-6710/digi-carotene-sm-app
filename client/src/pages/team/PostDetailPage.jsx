@@ -60,7 +60,7 @@ export function PostDetailPage() {
 
   const links = listPostLinks(post.socials ?? [], post.post_links ?? {});
   const details = [
-    ...(links.length > 0 ? [{ label: "Where to see it", value: <PostLinksList links={links} /> }] : []),
+    ...(links.length > 0 ? [{ label: "Links", value: <PostLinksList links={links} /> }] : []),
     ...(post.client_name?.trim() ? [{ label: "Client", value: post.client_name.trim() }] : []),
     { label: "Added", value: toDayAndTimeText(post.created_at) },
   ];

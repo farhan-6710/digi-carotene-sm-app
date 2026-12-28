@@ -9,7 +9,7 @@ export function AdCreativeCard({ ad }) {
 
   return (
     <FadeIn>
-      <SectionCard title="What people read">
+      <SectionCard title="Ad text">
         {headline ? <p className="font-semibold wrap-anywhere">{headline}</p> : null}
         {text ? <p className="max-w-prose leading-relaxed whitespace-pre-line wrap-anywhere">{text}</p> : null}
       </SectionCard>

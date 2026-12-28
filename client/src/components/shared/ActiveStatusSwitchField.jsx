@@ -32,7 +32,7 @@ export function ActiveStatusSwitchField({
             checked={checked}
             onCheckedChange={onCheckedChange}
             disabled={disabled}
-            aria-label={`Toggle ${entityLabel} active status`}
+            aria-label="Active"
             className="cursor-pointer"
           />
           <span

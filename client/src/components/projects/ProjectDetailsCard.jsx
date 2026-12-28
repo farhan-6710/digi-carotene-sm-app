@@ -42,7 +42,7 @@ export function ProjectDetailsCard({ project, teamMembers }) {
       icon: Users,
     },
     links.some((link) => link?.trim()) && { label: "Links", value: <ProjectLinks project={project} />, icon: Link2 },
-    project.start_date && { label: "Start", value: formatDay(parseISO(project.start_date)), icon: CalendarDays },
+    project.start_date && { label: "Start date", value: formatDay(parseISO(project.start_date)), icon: CalendarDays },
     { label: "Added", value: formatDay(new Date(project.created_at)), icon: CalendarPlus },
   ].filter(Boolean);
 

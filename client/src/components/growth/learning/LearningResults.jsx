@@ -25,7 +25,7 @@ export function LearningResults({ view, days, item, rangeDays, onRangeDaysChange
   return (
     <>
       <FadeIn kind="heading" className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ViewSwitch label="Days" items={LEARNING_RANGE_OPTIONS} value={rangeDays} onChange={onRangeDaysChange} />
+        <ViewSwitch label="Period" items={LEARNING_RANGE_OPTIONS} value={rangeDays} onChange={onRangeDaysChange} />
         <p className="text-sm text-muted-foreground">{view.rangeNote}</p>
       </FadeIn>
 

@@ -10,7 +10,7 @@ export function ProductionPlanDetailsCard({ plan }) {
   const details = [
     { label: "Manager", value: manager ? <PersonName name={manager} /> : null },
     { label: "Shoot incharge", value: incharge ? <PersonName name={incharge} /> : null },
-    { label: "Planned", value: formatPlanDeliverables(plan) },
+    { label: "Deliverables", value: formatPlanDeliverables(plan) },
   ].filter(({ value }) => value);
 
   return <DetailsCard details={details} text={plan.plan_description} />;

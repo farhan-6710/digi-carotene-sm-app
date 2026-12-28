@@ -50,7 +50,7 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
           search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search captions" />}
           activeCount={[order !== "newest", chosenFormat !== "all"].filter(Boolean).length}
         >
-          <FilterSelect label="Order" value={order} options={orders} onChange={setOrder} isActive={order !== "newest"} />
+          <FilterSelect label="Sort by" value={order} options={orders} onChange={setOrder} isActive={order !== "newest"} />
           {isFacebook ? null : (
             <FilterSelect
               label="Format"

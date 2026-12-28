@@ -10,7 +10,7 @@ export function PostLinkFields({ socials, postLinks, onPostLinksChange, disabled
         const key = platform.toLowerCase();
         return (
           <label key={platform} className="block text-xs font-semibold text-muted-foreground">
-            Link on {platform}
+            {platform} link
             <input
               type="url"
               value={postLinks[key] ?? ""}

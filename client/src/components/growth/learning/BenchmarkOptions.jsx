@@ -5,11 +5,11 @@ export function BenchmarkOptions({ values, onFieldChange, disabled }) {
   const options = [
     {
       field: "suggest_updates",
-      label: "Suggest an update",
+      label: "Update suggestions",
       text: "Says so when the last 7 days beat this benchmark.",
     },
     ...(values.mode === "auto"
-      ? [{ field: "auto_advance", label: "Update by itself", text: "Uses the new best without asking." }]
+      ? [{ field: "auto_advance", label: "Auto-update", text: "Uses the new best without asking." }]
       : []),
   ];
 

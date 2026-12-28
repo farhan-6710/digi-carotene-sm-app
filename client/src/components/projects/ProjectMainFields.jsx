@@ -58,7 +58,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
       <ProjectFormGroup title="Dates">
         <div className="grid gap-4 sm:grid-cols-2">
           <DatePicker
-            label="Start"
+            label="Start date"
             value={form.startDate}
             onChange={(day) => changeField("startDate", day)}
             clearable
@@ -66,7 +66,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
             disabled={disabled}
           />
           <DatePicker
-            label="Due"
+            label="Due date"
             value={form.etaDate}
             onChange={(day) => changeField("etaDate", day)}
             clearable

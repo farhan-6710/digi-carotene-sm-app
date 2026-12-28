@@ -19,10 +19,10 @@ export function SignInCard({ emailHelp }) {
   return (
     <>
       <AccountCard
-        title="Signing in"
+        title="Sign-in"
         rows={[
           { label: "Email", value: getUserEmail(user), hint: emailHelp },
-          { label: "You sign in with", value: ways },
+          { label: "Sign-in method", value: ways },
         ]}
       >
         <p className="text-muted-foreground">{help}</p>

@@ -59,7 +59,7 @@ export function PasswordFormSheet({ title, onClose }) {
         </p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="account-password-confirm">The same password again</Label>
+        <Label htmlFor="account-password-confirm">Confirm password</Label>
         <PasswordInput
           id="account-password-confirm"
           autoComplete="new-password"

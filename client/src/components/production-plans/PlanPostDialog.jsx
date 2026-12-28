@@ -68,7 +68,7 @@ export function PlanPostDialog({ content, clientId, title, onClose }) {
         </DialogHeader>
 
         <PostDateTimePicker
-          label="Planned for *"
+          label="Planned date *"
           value={plannedFor}
           onChange={setPlannedFor}
           required

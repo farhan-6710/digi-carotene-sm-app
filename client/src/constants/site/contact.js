@@ -8,7 +8,7 @@ export const CONTACT_DETAILS = [
   { icon: Phone, label: "Phone", value: companyContact.phone, href: companyContact.phoneHref, canCopy: true },
   { icon: MessageCircle, label: "WhatsApp", value: companyContact.whatsApp, href: companyContact.whatsAppHref, canCopy: true },
   { icon: MapPin, label: "Office", value: companyContact.address, canCopy: true },
-  { icon: Clock, label: "Open", value: companyContact.hours },
+  { icon: Clock, label: "Opening hours", value: companyContact.hours },
 ];
 
 export const CONTACT_TOPICS = ["Working together", "A question about a service", "Access to the client portal", "Partnership"];

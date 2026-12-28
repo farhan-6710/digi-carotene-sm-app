@@ -31,7 +31,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
         }
         tabs={
           <PageTabs
-            label={`Parts of this ${itemPaths.label}`}
+            label="Sections"
             items={[
               { id: "overview", label: "Overview", to: itemPaths.overviewPath },
               { id: "learning", label: "Learning", to: itemPaths.learningPath },

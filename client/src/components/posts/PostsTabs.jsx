@@ -33,7 +33,7 @@ export function PostsTabs({ activeId, projects, filters }) {
 
   return (
     <PageTabs
-      label="Parts of Posts"
+      label="Post sections"
       activeId={activeId}
       items={[
         { id: "schedule", label: "Schedule", to: pathTo(null) },

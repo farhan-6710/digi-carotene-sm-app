@@ -29,7 +29,7 @@ export function SocialMediaChart({ rows, numbers, range, lastDay }) {
           ? "No new followers are known for these days. Choose another number."
           : "No posts in this period. Choose another period."
       }
-      action={<FilterSelect label="Show" value={name} options={numbers} onChange={setName} />}
+      action={<FilterSelect label="Metric" value={name} options={numbers} onChange={setName} />}
     >
       <ChartContainer
         config={{ value: { label, color: "var(--chart-1)" } }}

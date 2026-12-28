@@ -23,7 +23,7 @@ export function AdItemHero({ level, itemId, view, account, periodLabel, learning
             <AdStatusLabel status={view.status} />
           </RecordFact>
           {dayCount > 0 ? (
-            <RecordFact icon={CalendarDays} label="Days it ran">
+            <RecordFact icon={CalendarDays} label="Active days">
               {dayCount} {dayCount === 1 ? "day" : "days"} with ads
             </RecordFact>
           ) : null}

@@ -16,5 +16,5 @@ export function ProjectsTabs({ activeId }) {
   const { can } = usePermission();
   const tabs = TABS.filter(({ permission }) => !permission || can(permission));
 
-  return <PageTabs label="Kinds of projects" items={tabs} activeId={activeId} />;
+  return <PageTabs label="Project types" items={tabs} activeId={activeId} />;
 }

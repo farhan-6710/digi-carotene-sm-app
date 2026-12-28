@@ -16,7 +16,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
 
   return (
     <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-5">
-      <h2 className="section-title">Compared with</h2>
+      <h2 className="section-title">Benchmark</h2>
 
       {benchmark ? (
         <>

@@ -21,10 +21,10 @@ export function DashboardPage() {
   return (
     <PageLayout
       heading="Dashboard"
-      description="How the work is going, what happens today and what needs you."
+      description="How the work is going, what happens today and what needs attention."
       actions={
         can("team.read") || can("clients.read") || can("leads.read") ? (
-          <PeriodPicker {...periodProps} label="Period of the numbers" size="default" />
+          <PeriodPicker {...periodProps} size="default" />
         ) : null
       }
     >

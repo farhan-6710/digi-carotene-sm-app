@@ -15,7 +15,7 @@ import { dayText } from "@/utils/dashboard/dayText";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 
-// One shoot, as a row of "What needs you": the plan, the day, and how much of its content is approved
+// One shoot, as a row of "Needs attention": the plan, the day, and how much of its content is approved
 function renderShoot(plan) {
   const ready = plan.contents.filter(isReadyToShoot).length;
 
@@ -52,7 +52,7 @@ function renderShoot(plan) {
 export function NextShoots() {
   const canOpenShoots = usePermission().can("shoots.read");
 
-  // Fetch the production plans, the same ones as for "What needs you"
+  // Fetch the production plans, the same ones as for "Needs attention"
   const plans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans });
 
   return (
