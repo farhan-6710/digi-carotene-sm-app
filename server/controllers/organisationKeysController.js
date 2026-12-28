@@ -1,4 +1,5 @@
 import { isFilled } from "../lib/isFilled";
+import { getOrganisationId } from "../lib/organisation";
 import { encryptText } from "../lib/secretText";
 import { isAdmin } from "../lib/signedInUser";
 
@@ -54,10 +55,13 @@ export async function updateOrganisationKeys(req, res) {
   const key = isMeta ? readMetaKey(typed) : readGoogleKeyFile(typed);
   if (typed !== null && !key) return res.status(400).json({ error: isMeta ? NOT_A_META_KEY : NOT_A_GOOGLE_KEY });
 
+  const { supabase } = res.locals;
+  const encrypted = key && encryptText(key, await getOrganisationId(supabase));
+
   // The database fills in the organisation, and changes only the column that is sent
-  const { data } = await res.locals.supabase
+  const { data } = await supabase
     .from(TABLE)
-    .upsert({ [isMeta ? "meta_key" : "google_ads_key"]: key && encryptText(key) }, { onConflict: "organisation_id" })
+    .upsert({ [isMeta ? "meta_key" : "google_ads_key"]: encrypted }, { onConflict: "organisation_id" })
     .select(COLUMNS)
     .single()
     .throwOnError();

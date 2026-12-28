@@ -35,6 +35,7 @@ afterEach(() => {
 describe("two organisations with the same ad account", () => {
   const FILE_B = makeGoogleKeyFile("app@agency-b.iam.gserviceaccount.com");
   const keysOf = { a: [META_KEY, GOOGLE_KEY], b: ["META-SECRET-OF-B", JSON.stringify(FILE_B)] };
+  const IDS = { a: "6f1c1d5e-0000-4000-8000-0000000000f0", b: "6f1c1d5e-0000-4000-8000-0000000000f1" };
   const EMAILS = { a: JSON.parse(GOOGLE_KEY).client_email, b: FILE_B.client_email };
 
   // The database gives each login the key and the row of its own organisation. `logins` is { a, b }
@@ -49,7 +50,7 @@ describe("two organisations with the same ad account", () => {
       const isAccount = options.method === "GET" && String(input).includes("dc_growth_ad_accounts");
       if (isAccount) return Promise.resolve(Response.json({ ...account, id: `account of ${name}` }));
       if (!String(input).includes("dc_organisation_keys")) return callAll(input, options);
-      return Promise.resolve(Response.json(saveKeys(...keysOf[name])[1]));
+      return Promise.resolve(Response.json(saveKeys(...keysOf[name], IDS[name])[1]));
     });
     return calls;
   }
@@ -89,6 +90,19 @@ describe("two organisations with the same ad account", () => {
       expect(calls.google.filter(({ headers }) => headers.Authorization === `Bearer ACCESS ${email}`)).toHaveLength(5);
     }
   });
+});
+
+test("a stored key works only in the row of its own organisation", async () => {
+  const [, own] = saveKeys(META_KEY, GOOGLE_KEY);
+  const other = { ...own, organisation_id: "6f1c1d5e-0000-4000-8000-0000000000f1" };
+  for (const [account, provider] of [[META, "Meta"], [GOOGLE, "Google Ads"]]) {
+    const calls = fakeProviders({ supabase: database(account, { [SAVED_KEYS]: [200, other] }) });
+    expect((await sync()).json()).toEqual({ error: `The ${provider} key can't be read. Replace it in Settings → Organisation.` });
+    expect([...calls.meta, ...calls.googleSignIn, ...writes(calls)]).toEqual([]);
+
+    fakeProviders({ supabase: database(account, { [SAVED_KEYS]: [200, own] }) });
+    expect(lastLine(await sync())).toEqual({ result: { success: true } });
+  }
 });
 
 test("a replaced key is used at once, and the old one never again", async () => {
@@ -137,7 +151,7 @@ describe("without a key that works", () => {
   });
 
   test.each(CASES)("%s with a key that can't be decrypted says to replace it", async (_name, account, provider, ask) => {
-    const broken = [200, { meta_key: "broken", google_ads_key: "broken" }];
+    const broken = [200, { organisation_id: "o1", meta_key: "broken", google_ads_key: "broken" }];
     const calls = fakeProviders({ supabase: { ...TEAM, ...database(account, { [SAVED_KEYS]: broken }) } });
     const answer = await ask();
     const error = `The ${provider} key can't be read. Replace it in Settings → Organisation.`;
