@@ -8,8 +8,12 @@ const TABLE = "dc_organisation_keys";
 const COLUMNS = "meta_key, google_ads_key";
 
 const NOT_ALLOWED = { error: "Only an admin can see or change the keys." };
-const NOT_A_META_KEY = "This is not a Meta key. Paste the whole token of your system user.";
-const NOT_A_GOOGLE_KEY = "This is not a Google Ads key. Paste the whole JSON key file of your service account.";
+const NOT_A_META_KEY = "This is not a Meta access token. Paste the whole token of your system user.";
+const GOOGLE_KEY_AS_META_KEY = "This is a Google key. Paste it as the Google Ads key.";
+const NOT_A_WHOLE_FILE = "This is not a complete JSON key file. Paste the whole file from Google Cloud.";
+const IN_BASE64 = "This key is in base64. Paste the JSON key file from Google Cloud instead.";
+const NOT_A_SERVICE_ACCOUNT =
+  "This JSON file is not a service account key. Create a JSON key for your service account in Google Cloud.";
 
 const META_KEY_PATTERN = /^[\w|-]{20,1000}$/;
 const PRIVATE_KEY_START = "-----BEGIN PRIVATE KEY-----";
@@ -19,21 +23,34 @@ const toAnswer = (keys) => ({
   has_google_ads_key: Boolean(keys?.google_ads_key),
 });
 
-// The Meta key without spaces around it, or null when it can't be one
-function readMetaKey(text) {
-  return isFilled(text) && META_KEY_PATTERN.test(text.trim()) ? text.trim() : null;
+// The content of a JSON file, or null when the text is none. The error is not logged: it can hold a part of the key
+function readJsonFile(text) {
+  try {
+    const file = JSON.parse(text);
+    return typeof file === "object" ? file : null;
+  } catch {
+    return null;
+  }
 }
 
-// The two parts of a Google key file that we use, or null when it is no such file. The rest is not stored: the file also
-// holds addresses, and we ask only Google's own ones
-function readGoogleKeyFile(text) {
-  try {
-    const { type, client_email, private_key } = JSON.parse(text);
-    if (type !== "service_account" || !isFilled(client_email) || !isFilled(private_key)) return null;
-    return private_key.startsWith(PRIVATE_KEY_START) ? JSON.stringify({ client_email, private_key }) : null;
-  } catch {
-    return null; // The error is not logged: it can hold a part of the key
-  }
+// Why this text can't be the Meta or Google Ads key, or null when it can. It never repeats what was typed
+function findProblem(isMeta, text) {
+  if (!isFilled(text)) return isMeta ? NOT_A_META_KEY : NOT_A_WHOLE_FILE;
+  const file = readJsonFile(text);
+  if (isMeta && file?.type === "service_account") return GOOGLE_KEY_AS_META_KEY;
+  if (isMeta) return META_KEY_PATTERN.test(text.trim()) ? null : NOT_A_META_KEY;
+
+  if (!file) return readJsonFile(Buffer.from(text, "base64").toString()) ? IN_BASE64 : NOT_A_WHOLE_FILE;
+  const { type, client_email, private_key } = file;
+  if (type !== "service_account" || !isFilled(client_email) || !isFilled(private_key)) return NOT_A_SERVICE_ACCOUNT;
+  return private_key.startsWith(PRIVATE_KEY_START) ? null : NOT_A_SERVICE_ACCOUNT;
+}
+
+// The two parts of a Google key file that we use. The rest is not stored: the file also holds addresses, and we ask only
+// Google's own ones
+function keepUsedParts(text) {
+  const { client_email, private_key } = JSON.parse(text);
+  return JSON.stringify({ client_email, private_key });
 }
 
 // Get which keys are saved, only as an admin
@@ -52,11 +69,15 @@ export async function updateOrganisationKeys(req, res) {
   if (isMeta === isGoogle) return res.status(400).json({ error: "Send one key at a time." });
 
   const typed = isMeta ? meta_key : google_ads_key;
-  const key = isMeta ? readMetaKey(typed) : readGoogleKeyFile(typed);
-  if (typed !== null && !key) return res.status(400).json({ error: isMeta ? NOT_A_META_KEY : NOT_A_GOOGLE_KEY });
+  const problem = typed === null ? null : findProblem(isMeta, typed);
+  if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
-  const encrypted = key && encryptText(key, await getOrganisationId(supabase));
+  let encrypted = null;
+  if (typed !== null) {
+    const key = isMeta ? typed.trim() : keepUsedParts(typed);
+    encrypted = encryptText(key, await getOrganisationId(supabase));
+  }
 
   // The database fills in the organisation, and changes only the column that is sent
   const { data } = await supabase
