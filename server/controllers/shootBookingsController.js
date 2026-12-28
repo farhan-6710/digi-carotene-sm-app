@@ -2,7 +2,7 @@ import { getAllRows } from "../lib/getAllRows";
 import { can } from "../lib/permissions";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
 import { getTeamMember } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_shoot_bookings";
 const COLUMNS = `id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at,
@@ -70,7 +70,7 @@ export async function updateShootBookingStatus(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(409).json({ error: "This shoot is already completed or cancelled." });
-  io.emit("notifications-changed");
+  tellOrganisation(res.locals, "notifications-changed");
   res.json({ success: true });
 }
 

@@ -5,7 +5,7 @@ import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leadColumns";
 import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
 import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 // What the list, the board and the edit form show
 const COLUMNS = `id, name, company, email, phone, phone_e164, website, industry, city, source, campaign, tags,
@@ -70,7 +70,7 @@ export async function updateLeadOwner(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  io.emit("notifications-changed");
+  tellOrganisation(res.locals, "notifications-changed");
   if (before && before.owner_id !== owner_id) emailNewOwner(res.locals, owner_id, before);
   res.json({ success: true });
 }

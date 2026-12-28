@@ -1,8 +1,7 @@
-import { BRAND_NAME } from "./brand";
 import { escapeHtml } from "./sendEmail";
 
-// The look of every email alert: one sentence about what happened, and a button that opens it
-export const buildAlertEmailHtml = (sentence, link) => `<!DOCTYPE html>
+// The look of every email alert: one sentence about what happened, a button that opens it, and the name of the organisation
+export const buildAlertEmailHtml = (sentence, link, organisationName) => `<!DOCTYPE html>
 <html>
 <body style="margin:0;padding:0;background:#f5f8f9;font-family:Helvetica,Arial,sans-serif;color:#1a2a2e;">
   <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px;">
@@ -10,7 +9,7 @@ export const buildAlertEmailHtml = (sentence, link) => `<!DOCTYPE html>
       <td align="center">
         <table width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:12px;padding:28px;border:1px solid #dce4e6;">
           <tr>
-            <td style="font-size:20px;font-weight:700;color:#028595;padding-bottom:12px;">${BRAND_NAME}</td>
+            <td style="font-size:20px;font-weight:700;color:#028595;padding-bottom:12px;">${escapeHtml(organisationName)}</td>
           </tr>
           <tr>
             <td style="font-size:16px;line-height:1.5;padding-bottom:20px;">${escapeHtml(sentence)}</td>
@@ -22,7 +21,7 @@ export const buildAlertEmailHtml = (sentence, link) => `<!DOCTYPE html>
           </tr>
           <tr>
             <td style="font-size:12px;color:#6b7c80;padding-top:16px;border-top:1px solid #dce4e6;">
-              Sent by the ${BRAND_NAME} team portal. Nobody reads answers to this address.
+              Sent by the ${escapeHtml(organisationName)} team portal. Nobody reads answers to this address.
             </td>
           </tr>
         </table>

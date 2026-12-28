@@ -1,8 +1,9 @@
 import { getAdmins, isLastAdmin, LAST_ADMIN } from "../lib/admins";
 import { handOverTasks } from "../lib/handOverTasks";
 import { emailNewOwners } from "../lib/leadEmails";
+import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 // Seats on projects and plans. A seat is active while ended_at is null
 const SEAT_TABLES = [
@@ -86,13 +87,15 @@ export async function deleteTeamMember(req, res) {
     return res.status(409).json({ error: LAST_ADMIN });
   }
 
+  // Read now: an admin who deletes themselves has no organisation afterwards
+  res.locals.organisationId = await getOrganisationId(supabase);
   if (req.query.force === "true") {
     const newOwnerId = await findNewOwnerId(supabase, id);
     if (!newOwnerId) {
       return res.status(409).json({ error: "Add another team member first so ownership can be reassigned." });
     }
     await endWork(res.locals, id, newOwnerId);
-    io.emit("tasks-changed"); // their tasks were handed over
+    tellOrganisation(res.locals, "tasks-changed"); // their tasks were handed over
   } else {
     // Approval requests would block the delete
     const [table, column] = APPROVAL_REQUESTS;
@@ -108,6 +111,6 @@ export async function deleteTeamMember(req, res) {
   }
   if (error) throw error;
   if (!data.length) return res.status(404).json({ error: "Team member not found." });
-  io.emit("tasks-changed"); // the database takes them off every task
+  tellOrganisation(res.locals, "tasks-changed"); // the database takes them off every task
   res.json({ success: true });
 }

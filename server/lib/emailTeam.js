@@ -1,6 +1,7 @@
 import { buildAlertEmailHtml } from "./alertEmailHtml";
 import { cleanEmail } from "./cleanText";
 import { CLIENT_ORIGINS } from "./clientOrigins";
+import { getOrganisationName } from "./organisation";
 import { can } from "./permissions";
 import { sendEmail } from "./sendEmail";
 
@@ -40,8 +41,8 @@ async function getEmails(supabase, memberIds, permission, actor) {
 }
 
 // Send one alert, to one address: the sentence is the subject and the text, and the button opens the path
-export const sendAlertEmail = (to, sentence, path) =>
-  sendEmail({ to, subject: sentence, html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path) });
+export const sendAlertEmail = (to, sentence, path, organisationName) =>
+  sendEmail({ to, subject: sentence, html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path, organisationName) });
 
 // Email these team members what the signed-in person did: "Asha" and `words`, such as "gave you a new lead".
 // permission: what a role needs to open it, such as "leads.read". Call it inside sendInBackground
@@ -50,11 +51,13 @@ export async function emailTeam({ locals, memberIds, permission, words, path }) 
   if (!ids.length) return;
   const actor = await getActor(locals);
   const emails = await getEmails(locals.supabase, ids, permission, actor);
+  if (!emails.length) return;
+  const organisationName = await getOrganisationName(locals.supabase);
 
   // One email each, so nobody sees the others. One after another, because Resend takes only a few at once
   for (const to of emails) {
     try {
-      await sendAlertEmail(to, `${actor.name} ${words}`, path);
+      await sendAlertEmail(to, `${actor.name} ${words}`, path, organisationName);
     } catch (error) {
       if (error.isNoConnection) return; // sendEmail has logged why
     }

@@ -54,3 +54,13 @@ export const emailLimit = rateLimit({
     error: "You sent a lot of emails in a short time, so nothing was saved or sent. Wait a few minutes and try again.",
   },
 });
+
+// Creating an organisation. A person needs it once, so this only stops a script. Counted per signed-in user
+export const organisationLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (_req, res) => res.locals.userId,
+  message,
+});

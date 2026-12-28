@@ -1,5 +1,4 @@
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
-import { findEmailProblem } from "../lib/findEmailProblem";
 import { linkLogin } from "../lib/linkLogin";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
@@ -14,7 +13,7 @@ const HISTORY_LIMIT = 500;
 // Say what is wrong when saving failed. Only the email must be unique
 function answerSaveError(error, res) {
   if (error.code !== "23505") throw error;
-  res.status(409).json({ error: "A client with this portal email already exists." });
+  res.status(409).json({ error: "This email is already in use. Use another one." });
 }
 
 // Get all clients the user may see
@@ -55,8 +54,6 @@ export async function createClient(req, res) {
 
   const { supabase } = res.locals;
   const columns = toClientColumns(req.body);
-  const emailProblem = await findEmailProblem(supabase, columns.email, "team_members");
-  if (emailProblem) return res.status(409).json({ error: emailProblem });
 
   const { data, error } = await supabase.from("dc_clients").insert(columns).select(COLUMNS).single();
   if (error) return answerSaveError(error, res);
@@ -72,8 +69,6 @@ export async function updateClient(req, res) {
 
   const { supabase } = res.locals;
   const columns = toClientColumns(req.body);
-  const emailProblem = await findEmailProblem(supabase, columns.email, "team_members");
-  if (emailProblem) return res.status(409).json({ error: emailProblem });
 
   const { data, error } = await supabase
     .from("dc_clients")

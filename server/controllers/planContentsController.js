@@ -10,8 +10,8 @@ import {
   findShootCompletedProblem,
   toContentColumns,
 } from "../lib/planContentColumns";
-import { io } from "../lib/socket";
 import { getNextPlace, saveOrder } from "../lib/sortOrder";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 // Add content at the end of a plan. New content is never completed or moved to a post yet
 export async function createPlanContent(req, res) {
@@ -59,7 +59,7 @@ export async function updatePlanContent(req, res) {
     .maybeSingle()
     .throwOnError();
   if (!data) return res.status(404).json(CONTENT_NOT_FOUND);
-  io.emit("notifications-changed");
+  tellOrganisation(res.locals, "notifications-changed");
   sendInBackground(() => emailPlanApprovals(res.locals, saved, data));
   res.json(data);
 }

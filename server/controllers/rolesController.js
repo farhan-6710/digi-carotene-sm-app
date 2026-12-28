@@ -1,7 +1,7 @@
 import { isFilled } from "../lib/isFilled";
 import { PERMISSIONS } from "../lib/permissionList";
 import { isAdmin } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_roles";
 const COLUMNS = "id, name, is_admin, permissions, members:dc_team_members ( id )";
@@ -68,7 +68,7 @@ export async function createRole(req, res) {
     .select(COLUMNS)
     .single();
   if (error) return answerSaveError(error, res);
-  io.emit("roles-changed");
+  tellOrganisation(res.locals, "roles-changed");
   res.status(201).json(toRole(data));
 }
 
@@ -93,7 +93,7 @@ export async function updateRole(req, res) {
     .maybeSingle();
   if (error) return answerSaveError(error, res);
   if (!data) return res.status(404).json(NOT_FOUND);
-  io.emit("roles-changed");
+  tellOrganisation(res.locals, "roles-changed");
   res.json(toRole(data));
 }
 
@@ -113,6 +113,6 @@ export async function deleteRole(req, res) {
 
   const { data } = await supabase.from(TABLE).delete().eq("id", id).select("id").throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  io.emit("roles-changed");
+  tellOrganisation(res.locals, "roles-changed");
   res.json({ success: true });
 }

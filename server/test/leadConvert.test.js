@@ -8,7 +8,6 @@ const CLIENT_ID = "44444444-4444-4444-8444-444444444444";
 const MANAGER_ID = "55555555-5555-4555-8555-555555555555";
 const HOME = "http://localhost:5173/auth";
 const CONVERT = "/rest/v1/rpc/dc_convert_lead_to_client";
-const MEMBERS = "/rest/v1/dc_team_members";
 const DUPLICATES = "/rest/v1/rpc/dc_crm_find_duplicates";
 const OTP = "/auth/v1/otp";
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
@@ -36,8 +35,8 @@ describe("converting a lead", () => {
     const answer = await convert({ project: { type: "social", manager_id: MANAGER_ID } });
     expect(answer.statusCode).toBe(201);
     expect(answer.json()).toEqual({ client_id: CLIENT_ID, invite_failed: false });
-    expect(calls.map((call) => call.path.split("?")[0])).toEqual([MEMBERS, CONVERT]);
-    expect(calls[1].body).toMatchObject({
+    expect(calls.map((call) => call.path.split("?")[0])).toEqual([CONVERT]);
+    expect(calls[0].body).toMatchObject({
       p_lead_id: LEAD_ID,
       p_client: { client_name: "Acme", email: "client@brand.co", retainer_monthly: 25000, services: ["seo"] },
       p_project: { type: "social", manager_id: MANAGER_ID, project_name: "Acme" },
@@ -45,16 +44,8 @@ describe("converting a lead", () => {
     });
   });
 
-  test("refuses the email of a team member for a new client", async () => {
-    const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: MANAGER_ID }]] });
-    const answer = await convert({ invite: true });
-    expect(answer.statusCode).toBe(409);
-    expect(answer.json().error).toContain("belongs to a team member");
-    expect(calls).toHaveLength(1);
-  });
-
   test("links to a client that exists", async () => {
-    const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: MANAGER_ID }]], [CONVERT]: [200, CLIENT_ID] });
+    const calls = fakeSupabase({ [CONVERT]: [200, CLIENT_ID] });
     await convert({ existing_client_id: CLIENT_ID });
     expect(calls[0].body.p_existing_client_id).toBe(CLIENT_ID);
   });
@@ -62,8 +53,8 @@ describe("converting a lead", () => {
   test("the invite goes out after the client is made", async () => {
     const calls = fakeSupabase({ [CONVERT]: [200, CLIENT_ID] });
     expect((await convert({ invite: true })).json()).toEqual({ client_id: CLIENT_ID, invite_failed: false });
-    expect(calls.map((call) => call.path.split("?")[0])).toEqual([MEMBERS, CONVERT, OTP]);
-    expect(calls[2].body).toEqual({ email: "client@brand.co", create_user: true });
+    expect(calls.map((call) => call.path.split("?")[0])).toEqual([CONVERT, OTP]);
+    expect(calls[1].body).toEqual({ email: "client@brand.co", create_user: true });
   });
 
   test("a failed invite still says that the client was made", async () => {
@@ -82,11 +73,19 @@ describe("converting a lead", () => {
     expect(calls.some((call) => call.path.startsWith(OTP))).toBe(false);
   });
 
-  test("says that the email belongs to another client", async () => {
-    fakeSupabase({ [CONVERT]: [409, { code: "23505", message: "duplicate key", details: "x", hint: null }] });
-    const answer = await convert();
-    expect(answer.statusCode).toBe(409);
-    expect(answer.json()).toEqual({ error: "A client with this portal email already exists." });
+  test("says that an email is taken, without saying where, and sends no invite", async () => {
+    const error = "This email is already in use. Use another one.";
+    // The check of the database refuses it, or, when two people save it at once, its unique index
+    const refusals = [
+      [400, { code: "P0001", message: error, details: null }],
+      [409, { code: "23505", message: "duplicate key", details: "x" }],
+    ];
+    for (const [status, refusal] of refusals) {
+      const calls = fakeSupabase({ [CONVERT]: [400, refusal] });
+      const answer = await convert({ invite: true });
+      expect([answer.statusCode, answer.json()]).toEqual([status, { error }]);
+      expect(calls).toHaveLength(1);
+    }
   });
 
   test.each([

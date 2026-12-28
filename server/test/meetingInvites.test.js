@@ -72,6 +72,7 @@ describe("inviting the attendees of a new meeting", () => {
     expect(attachments[0]).toMatchObject({ filename: "meeting.ics", contentType: "text/calendar; charset=utf-8; method=PUBLISH" });
     expect(attachments[0].content).toContain("DTSTART:20261231T053000Z\r\nDTEND:20261231T060000Z");
     expect(attachments[0].content).toContain("LOCATION:Online");
+    expect(attachments[0].content).toContain("PRODID:-//Sunrise & Co Media//CRM//EN");
   });
 
   test("without attendees nobody is looked up and nothing is sent", async () => {

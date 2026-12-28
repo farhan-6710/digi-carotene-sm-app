@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { io } from "../lib/socket";
+import { catchMessages } from "./catchMessages";
 import { memberWith } from "./roles";
-import { fakeSupabase, makeToken, send } from "./testApp";
+import { fakeSupabase, makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const MEMBERS = "/rest/v1/dc_team_members";
 const ADMINS = "/rest/v1/rpc/dc_fetch_admins";
-const CLIENTS = "/rest/v1/dc_clients";
 const ASSIGNEES = "/rest/v1/dc_task_assignees";
 const LAST_ADMIN = "This is the only admin. Make someone else an admin first.";
 const ID = "6f1c1d5e-0000-4000-8000-0000000000a1";
@@ -16,6 +15,12 @@ const TASK = "6f1c1d5e-0000-4000-8000-0000000000b1";
 const SHARED_TASK = "6f1c1d5e-0000-4000-8000-0000000000b2";
 const SINCE = "2026-01-01T00:00:00Z";
 const ROLE = "6f1c1d5e-0000-4000-8000-0000000000d1";
+const IN_USE = "This email is already in use. Use another one.";
+// The check of the database refuses it, or, when two people save it at once, its unique index
+const EMAIL_TAKEN = [
+  [400, { code: "P0001", message: IN_USE, details: null }],
+  [409, { code: "23505", message: "duplicate key value", details: "Key (email)" }],
+];
 const ASHA = { member_name: " Asha ", email: " Asha@Agency.CO ", mobile_number: "", role_id: ROLE };
 const LINKED = [409, { code: "23503", message: "violates foreign key constraint" }];
 
@@ -111,13 +116,26 @@ describe("saving a team member", () => {
   });
 
   test("tells open pages that roles changed, but not when nothing was saved", async () => {
-    const sent = vi.spyOn(io, "emit").mockClear();
+    const readMessages = catchMessages();
     fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, []] });
     await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
-    expect(sent).not.toHaveBeenCalled();
+    expect(await readMessages()).toEqual([]);
     fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [200, [{ id: ID, email: "asha@agency.co" }]] });
     await send("PUT", `/team-members/${ID}`, { token, body: ASHA });
-    expect(sent.mock.calls).toEqual([["roles-changed"]]);
+    expect(await readMessages()).toEqual([[ORGANISATION_ID, "roles-changed"]]);
+  });
+
+  test("the organisation is read before the change, because an admin can take away their own access", async () => {
+    const current = "/rest/v1/rpc/dc_current_organisation_id";
+    for (const [method, body] of [["PUT", ASHA], ["DELETE", undefined]]) {
+      const calls = fakeSupabase({
+        ...signedInAs("Admin"), [current]: [200, ORGANISATION_ID], [MEMBERS]: [200, [{ id: CALLER_ID }]],
+      });
+      expect((await send(method, `/team-members/${CALLER_ID}`, { token, body })).statusCode).toBe(200);
+      const paths = calls.map((call) => call.path);
+      expect(paths.filter((path) => path === current)).toHaveLength(1);
+      expect(paths.indexOf(current)).toBeLessThan(paths.findIndex((path) => path.startsWith(MEMBERS)));
+    }
   });
 
   test("a change that reached no row is a 404", async () => {
@@ -125,13 +143,13 @@ describe("saving a team member", () => {
     expect((await send("PUT", `/team-members/${ID}`, { token, body: ASHA })).statusCode).toBe(404);
   });
 
-  test("refuses the email of a client, before anything is saved", async () => {
+  test("says that an email is taken, without saying where", async () => {
     for (const [method, address] of [["POST", "/team-members"], ["PUT", `/team-members/${ID}`]]) {
-      const calls = fakeSupabase({ ...signedInAs("Admin"), [CLIENTS]: [200, [{ id: "c1" }]] });
-      const answer = await send(method, address, { token, body: ASHA });
-      expect(answer.statusCode).toBe(409);
-      expect(answer.json().error).toContain("belongs to a client");
-      expect(calls.filter(isWrite)).toHaveLength(0);
+      for (const [status, error] of EMAIL_TAKEN) {
+        fakeSupabase({ ...signedInAs("Admin"), [MEMBERS]: [400, error] });
+        const answer = await send(method, address, { token, body: ASHA });
+        expect([answer.statusCode, answer.json()]).toEqual([status, { error: IN_USE }]);
+      }
     }
   });
 

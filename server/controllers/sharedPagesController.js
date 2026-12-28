@@ -14,6 +14,8 @@ const CONTENT_FIELDS = [
   "socials", "moved_to_post_id",
 ];
 
+const ORGANISATION_FIELDS = ["organisation_name", "email", "logo_url"];
+
 const INVALID_LINK = { error: "This share link is invalid." };
 
 const pick = (row, fields) => Object.fromEntries(fields.map((field) => [field, row[field]]));
@@ -28,6 +30,7 @@ export async function getSharedProject(req, res) {
   if (!data?.project) return res.status(404).json(INVALID_LINK);
 
   res.json({
+    organisation: pick(data.organisation, ORGANISATION_FIELDS),
     project: {
       ...pick(data.project, PROJECT_FIELDS),
       clients: toClient(data.client),
@@ -45,6 +48,7 @@ export async function getSharedPlan(req, res) {
   if (!data?.plan) return res.status(404).json(INVALID_LINK);
 
   res.json({
+    organisation: pick(data.organisation, ORGANISATION_FIELDS),
     plan: {
       ...pick(data.plan, PLAN_FIELDS),
       clients: toClient(data.client),

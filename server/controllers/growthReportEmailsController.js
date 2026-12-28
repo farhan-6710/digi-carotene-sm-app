@@ -1,7 +1,7 @@
-import { BRAND_NAME } from "../lib/brand";
 import { cleanEmail } from "../lib/cleanText";
 import { formatDay, isCalendarDate } from "../lib/dates";
 import { isEmail } from "../lib/leadContact";
+import { getOrganisationName } from "../lib/organisation";
 import { can } from "../lib/permissions";
 import { buildReportEmailHtml } from "../lib/reportEmailHtml";
 import { sendEmail } from "../lib/sendEmail";
@@ -9,7 +9,7 @@ import { getTeamMember } from "../lib/signedInUser";
 
 const MAX_RECIPIENTS = 10;
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
-const FILE_NAME = "digi-carotene-growth-report.pdf";
+const FILE_NAME = "growth-report.pdf";
 const TOO_LARGE = "The PDF is too large to email. It can be up to 5 MB.";
 
 // , ; < > and the like would make an address mean more than one person
@@ -52,10 +52,11 @@ export async function emailReport(req, res) {
   }
 
   const period = `${formatDay(from_date)} – ${formatDay(to_date)}`;
+  const organisationName = await getOrganisationName(res.locals.supabase);
   await sendEmail({
     to: emails,
-    subject: `${BRAND_NAME} Growth Report — ${period}`,
-    html: buildReportEmailHtml(period, account_count),
+    subject: `${organisationName} Growth Report — ${period}`,
+    html: buildReportEmailHtml(period, account_count, organisationName),
     attachments: [{ filename: FILE_NAME, content: file, contentType: "application/pdf" }],
   });
   res.status(201).json({ success: true });

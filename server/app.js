@@ -23,6 +23,8 @@ import leadMeetings from "./routes/leadMeetings";
 import leadNotes from "./routes/leadNotes";
 import leads from "./routes/leads";
 import notifications from "./routes/notifications";
+import organisation from "./routes/organisation";
+import organisations from "./routes/organisations";
 import otherProjects from "./routes/otherProjects";
 import postApprovals from "./routes/postApprovals";
 import posts from "./routes/posts";
@@ -68,6 +70,8 @@ app.use(requireUser);
 
 // Each address goes to its route file, which picks the function in controllers/
 app.use("/profile", profile);
+app.use("/organisations", organisations);
+app.use("/organisation", organisation);
 app.use("/clients", clients);
 app.use("/team-members", teamMembers);
 app.use("/roles", roles);

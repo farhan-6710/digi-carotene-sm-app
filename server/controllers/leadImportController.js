@@ -4,7 +4,7 @@ import { findRowProblem } from "../lib/leadImportRow";
 import { can, getScope } from "../lib/permissions";
 import { createRows, updateRows } from "../lib/saveImportRows";
 import { getTeamMember } from "../lib/signedInUser";
-import { io } from "../lib/socket";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const MAX_ROWS = 200;
 const NOT_ALLOWED = { error: "You don't have permission to import leads." };
@@ -28,7 +28,7 @@ export async function importLeads(req, res) {
 
   const canReadAll = getScope(member, "leads.read") === "all";
   const { failed: failedCreates, ownerIds } = await createRows(res.locals.supabase, newRows, canReadAll);
-  io.emit("notifications-changed"); // the assignment rules gave the new leads an owner
+  tellOrganisation(res.locals, "notifications-changed"); // the assignment rules gave the new leads an owner
   emailNewOwners(res.locals, ownerIds, "gave you new leads");
   const failedUpdates = await updateRows(res.locals.supabase, knownRows);
   res.json({
