@@ -10,7 +10,7 @@ export const TASK_DETAIL_TABS = [
 
 export const TASK_ACTIVITY_FIELD_LABELS = {
   status: "status",
-  title: "title",
+  title: "task name",
   due_at: "due date",
   priority: "priority",
   reviewer_id: "reviewer",

@@ -29,7 +29,7 @@ export function ClientNumbers({ posts, bookings }) {
     {
       id: "coming",
       icon: CalendarDays,
-      label: "Coming up",
+      label: "Upcoming",
       value: groups?.coming.length ?? "—",
       description: "posts planned",
       href: CLIENT_POSTS_PATH,

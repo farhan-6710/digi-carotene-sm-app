@@ -5,13 +5,13 @@ export const UNDO_WINDOW_MS = 10_000;
 export const BULK_DUE_END_OF_DAY = "7:00 PM";
 
 export const BULK_ASSIGN_MODES = [
-  { id: "replace", label: "Instead of others" },
-  { id: "add", label: "With the others" },
+  { id: "replace", label: "Replace assignees" },
+  { id: "add", label: "Add assignees" },
 ];
 
 export const BULK_DUE_MODES = [
-  { id: "set", label: "To a date" },
-  { id: "shift", label: "By some days" },
+  { id: "set", label: "Set date" },
+  { id: "shift", label: "Shift by days" },
 ];
 
 // What a popup asks for the whole selection

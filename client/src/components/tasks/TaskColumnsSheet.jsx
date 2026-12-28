@@ -13,7 +13,7 @@ export function TaskColumnsSheet({ columnIds, onChange, onClose }) {
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Choose columns</SheetTitle>
-          <SheetDescription>What the list shows besides the title, on this computer.</SheetDescription>
+          <SheetDescription>What the list shows besides the task name, on this computer.</SheetDescription>
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
           {TASK_COLUMN_CHOOSER_OPTIONS.map(({ value, label }) => (

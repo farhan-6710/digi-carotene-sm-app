@@ -49,7 +49,7 @@ export function TaskHero({ task, isDrawer, canEdit, quickEdit, reviewerName, bui
       }
       facts={
         <>
-          <RecordFact label="Who does it">
+          <RecordFact label="Assignee">
             {task.assignees.length > 0 ? (
               <span className="flex flex-wrap gap-x-4 gap-y-1.5">
                 {task.assignees.map((row) => (
@@ -60,7 +60,7 @@ export function TaskHero({ task, isDrawer, canEdit, quickEdit, reviewerName, bui
               <span className="text-muted-foreground">Nobody yet</span>
             )}
           </RecordFact>
-          <RecordFact icon={CalendarClock} label="Due">
+          <RecordFact icon={CalendarClock} label="Due date">
             <TaskDueText task={task} />
           </RecordFact>
           <RecordFact label="Priority">

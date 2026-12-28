@@ -20,11 +20,11 @@ Planned: a desktop app for macOS and Windows with the same portals ([steps](./DE
 
 | Area | Path under `/team-portal` | What |
 |------|------|------|
-| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs you with a switch by kind of work, own to-dos, projects behind, next shoots. The numbers are the first four that the role may see of: team, clients, new leads, late follow-ups, own tasks, due today, to review, shoots. The period sets what is new; everything else is counted as it is now |
+| Dashboard | `dashboard` | one page: four numbers, posts on time, today by time, what needs attention with a switch by kind of work, own to-dos, projects behind, next shoots. The numbers are the first four that the role may see of: team, clients, new leads, late follow-ups, own tasks, due today, to review, shoots. The period sets what is new; everything else is counted as it is now |
 | Tasks | `tasks`, `tasks/all`, `tasks/to-dos` | below; own to-dos, with quick add for today |
 | Posts | `posts` | a calendar by month, week or day, or a list; tabs for late posts and changes to make; status or delete for several at once |
 | Production plans | `plans` | plans by shoot date, with progress and who they wait for; only those to approve or with rejected contents |
-| Shoots | `shoots` | every client booking: coming up, to complete, completed, cancelled |
+| Shoots | `shoots` | every client booking: upcoming, to complete, completed, cancelled |
 | Clients | `clients` | brands: owner, retainer, renewal, portal access, what comes next, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other; optional start and due date |
 | Promised posts | `projects/commitments` | promised posts per month, what is done, who is behind |
@@ -63,9 +63,9 @@ Home shows what needs the client, what comes next and four numbers. Tasks show w
 
 - A task belongs to one SM, Dev or Other project. Statuses: To do, In progress, In review, Waiting on client, Blocked, Done, Cancelled. Priority low, medium, high. Due date and time required.
 - Assignees (required) are team members. Followers see the task and its comments. A person cannot be both.
-- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
+- **All tasks**: List or Board, filters, grouping, columns, saved views, bulk edit (undo for 10 s, except status). The Board shows a column for every status and has no Status filter. In the List, drag a row onto a group: Status runs the lifecycle action, Priority sets it, Due date (Today, Tomorrow, Next week, Later) reschedules, and an overdue task needs a reason.
 - Both task pages start with all dates, late tasks first. The dates are in Filter and go by due date; tasks with no due date always show. When the dates hide late tasks, the page says how many.
-- Buttons above the list show what waits: My tasks has Open, To review, Late and Late, you follow; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
+- Buttons above the list show what waits: My tasks has Open, To review, Late and Late, following; All tasks has Open, Late, In review and Waiting on client. On the Board, Open is called All, and All tasks has only All and Late.
 - **My tasks**: the same List and Board as All tasks, limited to one person's tasks and subtasks plus tasks waiting on their review. Who may view all tasks can look at the list of a teammate.
 - **Create**: quick add from a phrase, full form, duplicate with subtasks.
 - **Detail** (sheet `?task=DC-142` or its own page): who does it until when, how far it is and the next step for the person looking, subtasks, a private checklist (each item is seen only by whoever added it, who can drag them into order), blockers, comments with mentions and one level of replies, activity.
@@ -86,7 +86,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 | Meetings | upcoming, result missing, done. Attendees get an email with a calendar file. A planned meeting can be changed; when done, it keeps its result |
 | Overview | funnel, lost reasons, sources, reps, activity |
 | Settings | stages and win %, picklists, assignment rules, fallback owner, follow-up defaults, alerts, import |
-| Lead page | contacts, next step with "Log what happened", timeline with notes, deal, details; merge, history and delete under "More" |
+| Lead page | contacts, next step with "Log call", timeline with notes, deal, details; merge, history and delete under "More" |
 
 - 11 fixed stage keys (Meeting is one). They can be renamed, dragged into another order and hidden on the Leads board, each with a win %.
 - Fallback owner: the one in settings, else the oldest admin.
@@ -105,7 +105,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **One post, one ad:** first in words if it did well, then the numbers. A post is compared with the middle of the other stored posts of its account (from 3 days after posting and with at least 3 others), an ad with its benchmark over the last 7 days.
 - **Connected accounts** lists all accounts by client. Need attention: no numbers, no client, or numbers older than 7 days.
 - **Learning** (campaign, ad set, ad): KPI cards and a chart against a benchmark. Benchmarks belong to one campaign or ad set. Modes: Auto (from its history), Manual, Client target. An ad shows only the default.
-- Learning says in words how the main number does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
+- Learning says in words how the key metric does against its benchmark. On track: up to 10% worse. A bit behind: up to 25%. Then Far behind. Frequency uses an ideal range.
 - A new benchmark waits for approval, unless the role may decide on benchmarks.
 - **Pulse** answers questions from the stored data with the user's own access. It cannot change anything. An answer can be stopped and asked again.
 - **Client report:** one PDF with the social media and ad accounts of a client, for at most 93 days, to download or to email to up to 10 addresses. The page shows first what is in it, and why something is missing.

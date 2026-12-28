@@ -4,7 +4,7 @@ export const CLIENT_PROJECTS_TABLE = {
   columns: [
     { label: "Project" },
     { label: "Kind" },
-    { label: "Your contact" },
+    { label: "Manager" },
     { label: "Social profiles" },
     { label: "Status" },
   ],

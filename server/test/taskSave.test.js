@@ -12,7 +12,7 @@ const PROFILES = "/rest/v1/dc_profiles";
 const MEMBERS = "/rest/v1/dc_team_members";
 
 const STALE = "Someone else updated this. Reload the page and try again.";
-const DENIED = "You can delete only tasks you raised that are still To do.";
+const DENIED = "You can delete only tasks you created that are still To do.";
 const DUE = { due_at: "2026-12-20T13:30:00.000Z", due_has_time: false };
 const FORM = {
   title: "  Banner ", description: "  ", priority: "high", type: "design", client_visible: false, ...DUE,
@@ -81,7 +81,7 @@ describe("a new task", () => {
     [{ sm_project_id: null }, "Select a project."],
     [{ dev_project_id: PROJECT }, "A task can belong to only one project."],
     [{ sm_project_id: "x" }, "Pick a project from the list."],
-    [{ title: " " }, "Enter a title."],
+    [{ title: " " }, "Enter a task name."],
     [{ priority: "huge" }, "Pick a priority from the list."],
     [{ type: "x" }, "Pick a type from the list."],
     [{ due_at: "tomorrow" }, "Select a valid due time."],

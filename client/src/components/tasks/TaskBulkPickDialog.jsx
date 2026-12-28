@@ -36,7 +36,7 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       onConfirm={() => (values ? onApply(values) : showToast("error", MISSING_MESSAGES[kind]))}
     >
       {kind === "assignee" ? (
-        <ViewSwitch label="How to assign" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
+        <ViewSwitch label="Assign mode" items={BULK_ASSIGN_MODES} value={state.assignMode} onChange={(assignMode) => patch({ assignMode })} />
       ) : null}
       {picksPerson ? (
         <TeamMemberSelect
@@ -49,7 +49,7 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       {kind === "project" ? <TaskProjectSelect value={state.projectKey} onChange={(projectKey) => patch({ projectKey })} /> : null}
       {kind === "due" ? (
         <>
-          <ViewSwitch label="How to change the date" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
+          <ViewSwitch label="Date change" items={BULK_DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
           {state.dueMode === "set" ? (
             <DatePicker value={state.date} onChange={(date) => patch({ date })} disabled={isSaving} />
           ) : (

@@ -41,7 +41,7 @@ export function SubtaskAssignees({ task, value, onChange, disabled }) {
         />
       ) : null}
       <TaskPeopleSelect
-        label="Who does it? *"
+        label="Assign to *"
         value={value}
         onChange={onChange}
         allowedMemberIds={memberIds}

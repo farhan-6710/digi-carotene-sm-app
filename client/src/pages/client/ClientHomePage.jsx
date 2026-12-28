@@ -19,7 +19,7 @@ import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { fetchClientTasks } from "@/services/tasks/taskPageService";
 
-const DESCRIPTION = "What needs you, what comes next, and how much is done.";
+const DESCRIPTION = "What needs your attention, what comes next, and how much is done.";
 
 // The first page of the client portal. Each card loads and fails on its own
 export function ClientHomePage() {

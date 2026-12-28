@@ -6,7 +6,7 @@ import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectCo
 import { emailNewAssignees, getAssigneeIds } from "../lib/taskEmails";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";
-const DELETE_DENIED = "You can delete only tasks you raised that are still To do.";
+const DELETE_DENIED = "You can delete only tasks you created that are still To do.";
 
 // The ids of a delete go into its address, so they go in groups
 const GROUP_SIZE = 200;

@@ -37,13 +37,13 @@ export function TasksFilterBar({ list, clientOptions, projectOptions, hasAssigne
       <div className="-m-1 flex flex-col gap-3 p-1 *:w-full *:shrink-0 *:max-w-none md:max-h-[calc(var(--radix-popover-content-available-height)-2rem)] md:overflow-y-auto">
         {list.view === "board" ? null : <TaskStatusFilter value={list.statusFilter} onChange={list.setStatusFilter} />}
         <FilterSelect
-          label="Due"
+          label="Due date"
           value={filters.due || ANY_DUE_FILTER}
           options={TASK_DUE_SELECT_OPTIONS}
           onChange={(due) => setAdvancedFilters({ ...filters, due: due === ANY_DUE_FILTER ? "" : due })}
           isActive={Boolean(filters.due)}
         />
-        <PeriodPicker {...list.periodProps} presets={TASK_DATE_PRESETS} label="Due dates" />
+        <PeriodPicker {...list.periodProps} presets={TASK_DATE_PRESETS} label="Due date range" />
         <TaskPeopleFilters filters={filters} onChange={setAdvancedFilters} hasAssignee={hasAssignee} />
         <FilterSelect
           label="Project"

@@ -31,7 +31,7 @@ export function BlockerPicker({ taskId, excludeIds, onAdded }) {
 
   return (
     <div className="space-y-1">
-      <Input autoFocus autoComplete="off" aria-label="Search the task that has to be finished first" placeholder="Which task has to be finished first?" value={query} disabled={isSaving} onChange={(event) => setQuery(event.target.value)} />
+      <Input autoFocus autoComplete="off" aria-label="Search tasks" placeholder="Search by task name or key" value={query} disabled={isSaving} onChange={(event) => setQuery(event.target.value)} />
       {isSaving ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoadingSpinner size="sm" /> Adding…</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {isSearchable && isLoading ? <p className="text-sm text-muted-foreground">Searching…</p> : null}

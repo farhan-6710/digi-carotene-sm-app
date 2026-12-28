@@ -34,13 +34,13 @@ export function NewChecklistItemInput({ taskId }) {
   return (
     <form onSubmit={add} className="flex gap-2">
       <Input
-        aria-label="Add a step"
-        placeholder="Add a step for yourself"
+        aria-label="Add checklist item"
+        placeholder="Add an item"
         value={title}
         readOnly={isAdding}
         onChange={(event) => setTitle(event.target.value)}
       />
-      <Button type="submit" variant="outline" size="icon" disabled={isAdding || !title.trim()} aria-busy={isAdding} aria-label="Add a step">
+      <Button type="submit" variant="outline" size="icon" disabled={isAdding || !title.trim()} aria-busy={isAdding} aria-label="Add checklist item">
         {isAdding ? <LoadingSpinner size="sm" /> : <Plus aria-hidden="true" />}
       </Button>
     </form>

@@ -6,7 +6,7 @@ import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
 
 // The quiet facts of a task or subtask for a client. What is empty is left out. The project of a task stands in its top card
 export function ClientTaskFacts({ task }) {
-  const askedBy = task.created_by?.member_name;
+  const requestedBy = task.created_by?.member_name;
   const project = task.parent ? task.projects?.project_name : null;
   const manager = task.projects?.manager?.member_name;
 
@@ -15,7 +15,7 @@ export function ClientTaskFacts({ task }) {
       details={[
         ...(project ? [{ label: "Project", icon: Folder, value: project }] : []),
         ...(manager ? [{ label: "Manager", icon: UserStar, value: <PersonName name={manager} /> }] : []),
-        ...(askedBy ? [{ label: "Asked by", icon: UserPen, value: <PersonName name={askedBy} /> }] : []),
+        ...(requestedBy ? [{ label: "Requested by", icon: UserPen, value: <PersonName name={requestedBy} /> }] : []),
         { label: "Priority", icon: Flag, value: <TaskPriorityText priority={task.priority} /> },
       ]}
     />

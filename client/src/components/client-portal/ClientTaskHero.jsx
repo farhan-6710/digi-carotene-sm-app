@@ -20,7 +20,7 @@ export function ClientTaskHero({ task, back, eyebrow, answerButton }) {
       facts={
         <>
           {task.assignees.length > 0 ? (
-            <RecordFact label="Done by">
+            <RecordFact label="Assignee">
               <span className="flex flex-wrap gap-x-4 gap-y-1.5">
                 {task.assignees.map((row) => (
                   <PersonName key={row.team_member_id} name={row.team_member.member_name} />
@@ -29,7 +29,7 @@ export function ClientTaskHero({ task, back, eyebrow, answerButton }) {
             </RecordFact>
           ) : null}
           {task.eta_date ? (
-            <RecordFact icon={CalendarClock} label="Due">
+            <RecordFact icon={CalendarClock} label="Due date">
               <ClientTaskDue task={task} />
             </RecordFact>
           ) : null}

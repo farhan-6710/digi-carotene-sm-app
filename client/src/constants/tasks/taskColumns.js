@@ -10,10 +10,10 @@ export const TASK_COLUMN_LABELS = {
   key: "Key",
   title: "Task",
   project: "Project",
-  raised_by: "Raised by",
-  assignees: "Who does it",
+  raised_by: "Created by",
+  assignees: "Assignee",
   priority: "Priority",
-  due: "Due",
+  due: "Due date",
   status: "Status",
   updated: "Updated",
 };
