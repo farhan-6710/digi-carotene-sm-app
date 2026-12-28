@@ -1,6 +1,6 @@
 # Tasks
 
-What is done and what is left for the six features. Update after every change.
+What is done and what is left for the seven features. Update after every change.
 
 Last updated: 2026-12-28 IST.
 
@@ -30,16 +30,26 @@ Last updated: 2026-12-28 IST.
 - [x] Production plans, shoots and tasks due today
 - [x] Live
 
-## 5. Real-time chat
+## 5. Organisations
 
-Not started, for later.
+Built, and in testing on a [test project](./DEPLOY.md#test-project). **Not live yet.**
+
+- [x] Create an organisation, with its own team, clients, roles, settings, keys and data
+- [x] Tests that try every table and function as another organisation
+- [ ] Test two organisations in both directions: team portal, client portal, share link, live updates
+- [ ] Owner: go live in this order: backup, `ORGANISATION_KEYS_SECRET` on [Render](./DEPLOY.md#the-server), the script for the [live database](./DEPLOY.md#database-migrations), then `dev` into `main`
+- [ ] Owner: right after it, enter Digi Carotene's Meta and Google Ads keys in Settings → Organisation, and then remove the old ones from Render
+
+## 6. Real-time chat
+
+Not started. After organisations are live.
 
 - [ ] Owner: decide who chats with whom
 - [ ] Build the chat
 
-## 6. File storage for tasks
+## 7. File storage for tasks
 
-Not started, for later.
+Not started. After organisations are live.
 
 - [ ] Storage with access rules
 - [ ] Upload, preview and delete files on a task

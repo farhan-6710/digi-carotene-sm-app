@@ -2,12 +2,25 @@
 
 What can go wrong, and what the app does then. Only what you would not guess. How the login and the roles work: [SECURITY](./SECURITY.md).
 
+## Organisations
+
+- **Someone who has access already opens "Create organisation":** their own portal opens.
+- **A double click, or two tabs create one at once:** only one is made. The second hears that they already belong to an organisation.
+- **Someone adds their email while they register:** the first of the two counts. The other gets a message.
+- **Two organisations have the same name:** allowed.
+- **An organisation is paused:** its team and clients see "Your organisation is paused" with our contact. Its share links are not valid, and it gets no morning notifications. Nothing is lost, and opening it again brings everything back.
+- **A link holds the id or task key of another organisation:** "not found". When both have a task with this key, each opens its own.
+- **Two agencies connect the same account:** both can, each with its own key and numbers.
+- **Two agencies book a shoot at the same time:** both can. Taken times come only from the own organisation.
+- **An organisation has no logo, or it does not load:** the first letter of its name stands there, on shared pages and in the client report.
+- **The daily limit of emails is reached:** alerts stop until the next day, and Notifications still shows them. Who sends an invite or a report hears it at once. A meeting is saved, and the app says how many invites failed.
+
 ## Login and portals
 
-- **Someone signs up before they are on a list:** they see "Access pending". Adding their email links the login, and "Refresh access" opens the portal.
+- **Someone signs up before they are on a list:** they see "Access pending". They can wait or create an organisation. Adding their email links the login, and "Check again" opens the portal.
 - **Capitals or spaces in an email:** both sides are compared in small letters, without spaces around them.
 - **An email changes, is cleared, or its team member or client is deleted:** the old login goes back to "Access pending" at once.
-- **An email is already in the other list:** it is not saved, and the message names the list. One login can't open both portals.
+- **An email is already used by a team member or client, here or in another organisation:** it is not saved. The message never says where it is used. One login opens one portal.
 - **An invited client has no password,** because the link in the email works once: they set one on the Account page, or use Google with the same email. That page never says that a password is set, because we do not know it.
 - **An email link** signs in on any device. Google must finish in the browser where it started. For a link that has expired, the sign-in page shows our own text, never one from the address.
 - **The profile does not load:** "Could not load your account" with "Try again", never "Access pending".
@@ -17,7 +30,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 ## Roles
 
 - **A role changes while someone is signed in:** the app loads everything again at once and closes a page that the role no longer opens. What they typed in a form is kept until they leave it.
-- **The last admin** can't be deleted or get another role, also when two admins do it to each other at the same moment.
+- **The last admin of an organisation** can't be deleted or get another role, also when two admins do it to each other at the same moment.
 - **A team member with work is deleted:** the app asks a second time and names who still has work. Then the work goes to another admin, or to another member when there is none.
 - **A manager hands a project over:** the team is saved before the project, because afterwards they may no longer change or read it.
 
@@ -52,7 +65,7 @@ What can go wrong, and what the app does then. Only what you would not guess. Ho
 - **The person who completes the shoot may not add posts:** it is only marked as shot. Someone who may uses "Add to calendar", which also comes back when the post is deleted.
 - **Content is copied:** without its approvals, shoot notes and "completed".
 - **Content goes to Posts** only into a project of the same client, and only once.
-- **Two clients book the same time:** the database accepts one. The other gets a message, and the free times load again. Taken times come without names.
+- **Two clients of one agency book the same time:** the database accepts one. The other gets a message, and the free times load again. Taken times come without names.
 - **A shoot is over, but nobody closed it:** it stays under To complete.
 - **A client asks for a change:** the plan has no place for the reason yet. The client reads "You asked for a change" and the team "Rejected by client": the saved value is `rejected` for both.
 

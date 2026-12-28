@@ -47,7 +47,7 @@ Name a thing after **what the user sees or does**, not how the code works inside
 - Server data lives only in TanStack Query, with keys from `constants/shared/queryKeys.js`. Use `useState` for the rest. No copies of the same state.
 - Write a custom hook only for a browser API, an animation, or logic that several screens use.
 - Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders. No barrel files.
-- Brand from the brand manifest, colours only from the theme, routes from constants.
+- Our brand from the brand manifest, the name of an agency from `useOrganisation()`, colours only from the theme, routes from constants.
 - The desktop app ([planned](./DEPLOY.md#desktop-app)) will be the same client, with a difference only where the desktop needs one, such as Google sign-in.
 
 ## Loading, error and empty: the same everywhere

@@ -14,7 +14,7 @@ Browser (React, static files on Vercel)
 
 ```
 client/
-  brand_manifest.js   name, contact, social links, logo files, SEO
+  brand_manifest.js   our own name, contact, social links, logo files, SEO
   src/
     app/          the router, and routes/: one route table for each portal
     pages/        one file per page
@@ -31,16 +31,27 @@ server/
   lib/            what the controllers share
   growth/         Meta and Google calls, and the sync
   assistant/      Pulse: what it is told, its tools, and the call to Gemini
-  test/           Vitest tests
-supabase/         the four migrations, and the scripts for the switches
+  test/           Vitest tests. database/ runs the four migration files in a Postgres in memory
+supabase/         the four migration files
 ```
 
 - An area has the same folder name everywhere: `tasks`, `posts`, `leads`, `growth` and so on. `growth` is Social media and Ads, `assistant` is Pulse, `site` is the public website.
 - Imports across folders use `@/`. A page is loaded with `lazyPage`, each on its own line with a literal path.
 - **Every address is built from `constants/routes/`,** never written by hand. The server knows only those that Pulse links to, in `assistantController`: change both together. An address without a page shows "Page not found"; there are no redirects from earlier addresses.
 - `TeamRoute`, `ClientRoute` and `UserRoute` lead everyone to their own portal. The pages of `growth` serve both portals: `GrowthPortalContext` tells them their addresses and tabs.
-- **The brand** is in `client/brand_manifest.js`, except colours and fonts (`index.css`). App code imports `BRAND`. The server can't import it, because Render gives it only `server/`: it has the three values it needs in `lib/brand.js`, and a test fails when they differ.
+- **Our brand** is in `client/brand_manifest.js`, except colours and fonts (`index.css`). App code imports `BRAND`. The server can't import it, because Render gives it only `server/`: it has the two values it needs in `lib/brand.js` (the name of Pulse, and our domain in the ids of calendar events), and a test fails when they differ.
 - `index.html` gets its title, description and link preview from the brand manifest (`vite.config.js`). Every address gets this file, so it never names a client.
+
+## Organisations
+
+Every agency is an organisation (`dc_organisations`), with its own team, clients, roles, settings, keys and data. How the database keeps them apart: [SECURITY](./SECURITY.md#organisations).
+
+- `POST /organisations` calls `dc_create_organisation`. In one transaction it makes the organisation, what it starts with (`dc_add_starting_data`: roles, CRM settings, picklists) and the person as its admin.
+- **Most queries need no filter.** The database shows only rows of the own organisation, and `organisation_id` of a new row fills itself.
+- The profile brings the id, name and logo: `useOrganisation()`. `GET /organisation` adds the contact details, which clients see on their Account page.
+- **Whose name shows:** ours, "Digi Carotene", on the website, the sign-in page, the pages of people without a portal, and at the top of both portals, where the sidebar has the organisation in [the small line under it](./DESIGN.md#the-organisation). The organisation's in the browser tab, on shared pages, on the contact card, in the client report, in emails and calendar files, and to Pulse. The sender address of the emails stays ours too.
+- **Task keys** count per organisation: `task_prefix` and the next number (`dc_set_task_key`). Digi Carotene has `DC-`, every other one `TASK-`. In comments only these two become links, so "COVID-19" stays text.
+- Every organisation works in India time, and Pulse writes money in rupees.
 
 ## Login
 
@@ -57,7 +68,7 @@ supabase/         the four migrations, and the scripts for the switches
 
 ## Live updates
 
-The server sends a message without content to every connected team member (`server/lib/socket.js`), and the client loads what is on the screen again (`client/src/lib/socket.js`). So row level security still decides what each person sees.
+The server sends a message without content to every connected team member of the same organisation (`server/lib/socket.js`), and the client loads what is on the screen again (`client/src/lib/socket.js`). So row level security still decides what each person sees.
 
 | Message | After | Loads again |
 |---------|-------|-------------|
@@ -65,7 +76,7 @@ The server sends a message without content to every connected team member (`serv
 | `notifications-changed` | leads get an owner, or a plan, its content or a shoot changes | notifications |
 | `roles-changed` | a role, or the role of a person, changes | first the profile, then everything else |
 
-- A new endpoint that does one of these must send the message with `io.emit`.
+- A new endpoint that does one of these must send the message with `tellOrganisation(res.locals, "tasks-changed")`. Each connection is in the room of its organisation. Never use `io` in a controller, it reaches everyone: a test fails then.
 - Messages within half a second cause one reload. After a lost connection everything loads once. Without a connection the app works as usual.
 - Only changes through our server are live. A lead from the website, or the morning job, shows when the person comes back to the window.
 
@@ -136,7 +147,8 @@ Triggers in the database write them (`dc_notify_*` in `002_functions.sql`), so n
 - The server works out the international phone number of a lead (`lib/leadContact.js`). `POST /leads/duplicates` is a `POST`, so contact details stay out of the address.
 - A card on the board moves at once. Its move is kept apart from the loaded leads (`useLeadBoardMove`), so a reload can't put it back while it saves.
 - An import is checked in the browser and sent in groups of 200, one after the other.
-- The public website writes leads only through the database function `submit_website_lead`, which checks the fields and limits.
+- `submit_website_lead` is a database function for the form of Digi Carotene's website: it checks the fields and limits, and adds the lead to the organisation with the task prefix `DC`. The website in this repository does not call it.
+- The first completed call or meeting sets when a lead was first contacted (`first_contacted_at`). A note does not.
 
 ## Social media and Ads
 
@@ -154,7 +166,7 @@ One question goes through `readQuestion` (checks), `buildInstructions` (what Pul
 - A new tool needs its text in `paidToolTexts` or `organicToolTexts`, and its function in `tools`. A tool that fails is an answer to Gemini, not an error on the screen.
 - The chats live only in the browser: in the query cache, so an answer reaches its chat after the user went to another page, and in `sessionStorage`, so they survive a reload.
 - "Start a new chat", a closed tab and a lost connection stop Gemini. Closing the panel does not.
-- The model is free and fixed in `askGemini`. Its daily quota is shared by everyone.
+- The model is free and fixed in `askGemini`. Its daily quota is shared by all organisations.
 
 ## Emails
 
@@ -187,13 +199,16 @@ About all emails:
 - The calendar file is a `PUBLISH` file: "here is an event, add it". A `REQUEST` needs an organizer, and the answers would go to our sender address, which nobody reads.
 - A report is sent as a form with a file, so the 1 MB limit of every other address stays. The PDF can be up to 5 MB.
 - Port 2465, because Render blocks 465 and 587 on free servers.
-- Resend's free plan stops at 100 emails a day and 3,000 a month, together with the login emails when both use one account.
+- **Each organisation may email 100 people a day** (`lib/dailyEmailLimit.js`), counted by the day in India: alerts, meeting emails, reports and portal invites. Each address counts, also when the email fails later. An email that would go over the limit is not sent. The count is kept in memory, so a restart of the server sets it back.
+- Resend's free plan stops at 100 emails a day and 3,000 a month for all organisations, together with the login emails when both use one account.
 
 ## Database
 
-Postgres on Supabase, project `zobqjcjljathvastszep`. Every table and function name starts with `dc_`; only `submit_website_lead` does not, because the website calls it. The diagram leaves the `dc_` out.
+Postgres on Supabase, project `zobqjcjljathvastszep`. Every table and function name starts with `dc_`; only `submit_website_lead` does not, because it is called from outside by this name. The diagram leaves the `dc_` out.
 
 ```
+organisations → organisation_keys, and every main table below through organisation_id
+
 auth.users → profiles → team_members → roles (team portal), or clients (client portal)
 
 clients
@@ -210,7 +225,9 @@ notifications → one team member, and a task (with its comment), a plan, a shoo
 ```
 
 - `dc_task_activity`, `dc_lead_stage_history`, `dc_audit_log` and `dc_notifications` are written by the database; the app reads them.
-- `dc_shoot_bookings`: a constraint stops overlaps and keeps 30 minutes free for travel.
+- Names of roles, picklist values, task keys and connected accounts are unique in one organisation. Emails of team members and clients are unique in the whole app.
+- `dc_shoot_bookings`: a constraint stops overlaps in one organisation and keeps 30 minutes free for travel.
+- `dc_crm_settings` has one row for each organisation.
 - `dc_growth_benchmarks`: `item_id` is the id at Meta or Google. `dc_growth_organic_posts` and `dc_growth_organic_daily_followers`: `account_id` is the Instagram **profile** id.
 - `dc_leads.source_detail` is the website form.
 
@@ -220,6 +237,7 @@ UI components: [DESIGN](./DESIGN.md#components). In `client/src/`:
 
 | Need | Use |
 |------|-----|
+| The organisation of the person: name and logo | `useOrganisation` |
 | What the role may do | `usePermission`, `PermissionButton`, `PermissionLink` ([how](./SECURITY.md#in-the-code)) |
 | Filter, tab or sort in the address | `useUrlParam` |
 | Period filter | `usePeriod` with `PeriodPicker` |
@@ -240,6 +258,8 @@ In `server/lib/`:
 | Need | Use |
 |------|-----|
 | Who is signed in, and what they may do | `getTeamMember`, `getTeamMemberId`, `getClientId` from `signedInUser`; `can`, `getScope` from `permissions` |
+| The id or name of the own organisation | `getOrganisationId`, `getOrganisationName` from `organisation` |
+| Tell the open screens of the organisation that something changed | `tellOrganisation` |
 | An `:id` in the address | `router.param("id", checkId)`: a bad id is a 404. `isId` checks one value, `isIdList` a list |
 | The order of a list | `saveOrder`, `getNextPlace` |
 | A failed query | `.throwOnError()`. `handleErrors` logs it and answers. Catch it only for a text of your own |
@@ -248,9 +268,10 @@ In `server/lib/`:
 | Check a date or an exact time; the day or moment in India | `dates`, `indiaTime` |
 | Answer a long job in parts | `sendSteps` |
 | Call Meta or Google Ads | `callMeta`, `callGoogle` in `server/growth/`. Never `fetch` yourself: these keep the key out of answers and logs |
-| Send an email | `sendEmail`, with typed text through `escapeHtml` |
+| The Meta or Google Ads key of the organisation | `readKey` in `server/growth/` |
+| Send an email | `sendEmail` with the `organisationId`, which counts for its daily limit. Typed text through `escapeHtml` |
 | Email the team what someone did | `emailTeam` inside `sendInBackground` |
-| An error of Meta, Google, Gemini or Resend, and their keys | `providerError`, `getKey` |
+| An error of Meta, Google, Gemini or Resend, and our own keys | `providerError`, `getKey` |
 | Test without the database or a provider | `fakeSupabase`, `fakeProviders`, `fakeEmail` in `server/test/` |
 
 ## Decisions
@@ -261,11 +282,13 @@ In `server/lib/`:
 | The server queries Supabase as the signed-in user, not with plain SQL like DayFlow | The access rules, triggers and task and CRM functions all read the user from the login (`auth.uid()`). A direct database connection would skip them, and every rule would have to be written again |
 | Roles are rows that admins edit, not names in the code | A new role needs no developer and no deploy |
 | The database enforces roles; the UI only hides | Anyone can call the API directly |
-| Keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
-| One agency key each for Meta and Google | One Meta system user and one Google service account reach every client, so no client gives a password or a token |
+| One database for all organisations, with `organisation_id` and one restrictive rule per table | One schema, one deploy and one backup. A database for each agency would mean running every change many times |
+| One email belongs to one organisation | No switcher, and no doubt whose data someone sees. Someone who works for two agencies uses two emails |
+| Our own keys only in the server's environment | The browser never gets one, a key change needs no new build of the client, and the public repo holds no values |
+| Each organisation enters one Meta and one Google key, stored encrypted | One system user and one service account reach all clients of an agency, so no client gives a password. With a key for everyone, an agency could connect the accounts of another one |
 | Login session in `localStorage` (owner, 2026-12-17) | A static site has no server of its own to set `HttpOnly` cookies; the browser sends the token with each request |
 | Plain SQL and flat tables, except tasks and the CRM | Easier to read; those two need database functions and triggers for their workflow |
-| Task keys are `DC-<n>` for every client | A key per client breaks when a task moves |
+| Task keys count per organisation, not per client | A key per client breaks when a task moves |
 | Subtasks one level deep; clients are never assignees; a CRM stage change asks only "Move to X?" | Not recorded |
 | No reminders or digests by email since 2026-12-08 | They run without a signed-in user. Old code: `git log --diff-filter=D -- scripts/php scripts/migrations` |
 
