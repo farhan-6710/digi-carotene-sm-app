@@ -1,33 +1,26 @@
 import { useState } from "react";
-import { ListTodo, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { ListTodo, Pencil, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
 import { DeleteTeamMemberDialog } from "@/components/team/DeleteTeamMemberDialog";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { buildMemberTasksPath } from "@/utils/team/teamMemberWorkload";
 
-// The buttons at the top of the team member page: their tasks, Edit, and the "More" menu with Delete.
-// On a phone the tasks are in the "More" menu, so a long name keeps its room
+// The buttons at the top of the team member page: their tasks, Edit and Delete.
+// On a phone they are only icons, so a long name keeps its room
 export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
   const { isAdmin, getScope } = usePermission();
   const canSeeTasks = getScope("tasks.read") === "all";
-  const tasksPath = buildMemberTasksPath(member.id);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <>
       {canSeeTasks ? (
-        <Button asChild variant="outline" className="max-sm:hidden">
-          <Link to={tasksPath}>
+        <Button asChild variant="outline">
+          <Link to={buildMemberTasksPath(member.id)}>
             <ListTodo aria-hidden="true" />
-            Tasks
+            <span className="sr-only sm:not-sr-only">Tasks</span>
           </Link>
         </Button>
       ) : null}
@@ -37,40 +30,13 @@ export function TeamMemberDetailActions({ member, onEdit, onDeleted }) {
           <span className="sr-only sm:not-sr-only">Edit</span>
         </Button>
       ) : null}
-      {canSeeTasks || isAdmin ? (
-        <>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline" className={isAdmin ? undefined : "sm:hidden"}>
-                <MoreHorizontal aria-hidden="true" />
-                <span className="sr-only sm:not-sr-only">More</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              {canSeeTasks ? (
-                <DropdownMenuItem asChild className="sm:hidden">
-                  <Link to={tasksPath}>
-                    <ListTodo className="size-4" aria-hidden="true" />
-                    Tasks
-                  </Link>
-                </DropdownMenuItem>
-              ) : null}
-              {isAdmin ? (
-                <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
-                  <Trash2 className="size-4" aria-hidden="true" />
-                  Delete team member
-                </DropdownMenuItem>
-              ) : null}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DeleteTeamMemberDialog
-            member={member}
-            open={isDeleteOpen}
-            onOpenChange={setIsDeleteOpen}
-            onDeleted={onDeleted}
-          />
-        </>
+      {isAdmin ? (
+        <Button type="button" variant="outline" className="text-destructive" aria-label="Delete team member" onClick={() => setIsDeleteOpen(true)}>
+          <Trash2 aria-hidden="true" />
+          <span className="sr-only sm:not-sr-only">Delete</span>
+        </Button>
       ) : null}
+      <DeleteTeamMemberDialog member={member} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDeleted={onDeleted} />
     </>
   );
 }

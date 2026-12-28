@@ -75,7 +75,7 @@ They are in `client/src/index.css`, for light and dark. Components never use a f
 | **Popup** | one short decision, with at most three fields | delete, reason for a lost lead, reschedule |
 
 - A sheet never opens another sheet.
-- Delete is in the "More" menu of a record, never inside its edit form.
+- Delete is a button beside Edit, never inside the edit form. One action is never hidden in a menu: "More" is only there for two or more.
 - `FormSheet` asks before unsaved changes are lost. A page with a form uses `AskBeforeLeaving`.
 - Some older forms still open in a popup. Build new ones, and every form you touch, with `FormSheet`.
 
@@ -100,6 +100,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`, and a par
 | An empty cell | `EmptyCell` |
 | An add or edit form | `FormSheet`, below |
 | A question before something that can't be undone | `ConfirmDialog`; `BulkDeleteBar` for several rows |
+| The last actions of a record or a row | `MoreMenu`: one action is a button, two or more are in "More" |
 | Fields | `ui/input`, `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput`, `ActiveStatusSwitchField`; a text area gets `formFieldClassName` |
 
 ### DataTable
@@ -143,7 +144,7 @@ const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
 
 A person opens such a page with three questions: what is this, how is it going, and what do I do now? The first card answers all three without scrolling. The task page (`TaskView`) is the example to copy.
 
-1. **The top card, `RecordHero`,** instead of `PageHeader`: where it belongs, the name, one line of `RecordFact` (who, until when), how far it is, and last the next step with the one orange button. Edit and Share stand beside it, Delete is in "More".
+1. **The top card, `RecordHero`,** instead of `PageHeader`: where it belongs, the name, one line of `RecordFact` (who, until when), how far it is, and last the next step with the one orange button. Edit, Share and Delete stand beside it, or "More" when there are two or more actions besides Edit and Share.
 2. **Two columns, `RecordColumns`:** the work on the left, first what has to be done, then the talk about it. The quiet facts on the right (`DetailsCard`), on a phone below.
 
 - How far it is: `StepsBar` when it goes through steps with names, else `RecordNumbers`, at most four. No `StatsCards`, except as filters of the list below them.

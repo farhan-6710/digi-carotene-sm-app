@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarClock, Ellipsis, Pencil } from "lucide-react";
+import { CalendarClock, CircleArrowRight, CircleX, Ellipsis, Pencil } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // The "…" of a task in the list and on the board: its next steps, another day and "Edit". It works by keyboard and with a
 // finger, where dragging does not. While the task saves the button turns, and stays so the keyboard keeps its place.
-// Nothing when this person may not change the task
+// One action alone is a button. Nothing when this person may not change the task
 export function TaskQuickMenu({ task, changes, onEdit }) {
   const { teamMemberId, managesTask, canEditTask } = useTaskAccess();
   const [isOpen, setIsOpen] = useState(false);
@@ -28,6 +28,30 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
   const canEdit = canEditTask(task);
   const canMove = canEdit && !isClosed;
   if (!actions.length && !canEdit) return null;
+
+  // Only one next step, or only "Edit": a button instead of the menu
+  if (!canMove && actions.length + (canEdit ? 1 : 0) === 1) {
+    const [step] = actions;
+    const isCancel = step?.id === "cancel";
+    const StepIcon = isCancel ? CircleX : CircleArrowRight;
+    const Icon = step ? StepIcon : Pencil;
+    const runAction = () => (step ? changes.status.changeStatus(task, step) : onEdit(task));
+
+    return (
+      <div onClick={stopRowClick} onKeyDown={stopRowClick}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className={isCancel ? "touch-area relative text-destructive" : "touch-area relative"}
+          aria-label={isSaving ? "Saving" : `${step?.label ?? "Edit"}: ${task.title}`}
+          onClick={() => !isSaving && runAction()}
+        >
+          {isSaving ? <LoadingSpinner size="sm" /> : <Icon aria-hidden="true" />}
+        </Button>
+      </div>
+    );
+  }
 
   return (
     // A click or key in the menu must not open the task

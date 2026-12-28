@@ -1,45 +1,23 @@
-import { Combine, Ellipsis, History, Trash2 } from "lucide-react";
+import { Combine, History, Trash2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import { usePermission } from "@/hooks/shared/usePermission";
 
-// "More" on the page of a lead. onOpen gets the name of the part to open. A converted lead can't be merged
+// The last actions on the page of a lead: merge, history and delete. onOpen gets the name of the part to open. A converted lead can't be merged
 export function LeadMoreMenu({ lead, onOpen }) {
   const { can } = usePermission();
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline">
-          <Ellipsis aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">More</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        {!lead.converted_client_id && can("leads.assign") ? (
-          <DropdownMenuItem onSelect={() => onOpen("merge")}>
-            <Combine aria-hidden="true" /> Merge with another lead
-          </DropdownMenuItem>
-        ) : null}
-        <DropdownMenuItem onSelect={() => onOpen("history")}>
-          <History aria-hidden="true" /> History
-        </DropdownMenuItem>
-        {can("leads.delete", lead) ? (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive" onSelect={() => onOpen("delete")}>
-              <Trash2 aria-hidden="true" /> Delete lead
-            </DropdownMenuItem>
-          </>
-        ) : null}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <MoreMenu
+      actions={[
+        !lead.converted_client_id && can("leads.assign")
+          ? { label: "Merge with another lead", Icon: Combine, onSelect: () => onOpen("merge") }
+          : null,
+        { label: "History", Icon: History, onSelect: () => onOpen("history") },
+        can("leads.delete", lead)
+          ? { label: "Delete lead", Icon: Trash2, onSelect: () => onOpen("delete"), isDelete: true }
+          : null,
+      ]}
+    />
   );
 }

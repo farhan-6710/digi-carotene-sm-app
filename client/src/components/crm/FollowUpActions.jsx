@@ -1,12 +1,7 @@
-import { Check, CalendarClock, Ellipsis, MessageCircle, Phone } from "lucide-react";
+import { Check, CalendarClock, MessageCircle, Phone } from "lucide-react";
 
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
 import { isOpenStage } from "@/utils/crm/leadStageUtils";
@@ -51,23 +46,13 @@ export function FollowUpActions({ row, onOpen }) {
         </Button>
       ) : null}
       {canUpdate && isFollowUp ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" size="icon-sm" variant="ghost" aria-label={`More for ${name}`}>
-              <Ellipsis />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuItem onSelect={() => onOpen("reschedule")}>
-              <CalendarClock aria-hidden="true" /> Reschedule
-            </DropdownMenuItem>
-            {canLog ? (
-              <DropdownMenuItem onSelect={() => onOpen("done")}>
-                <Check aria-hidden="true" /> Done without a call
-              </DropdownMenuItem>
-            ) : null}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <MoreMenu
+          rowName={name}
+          actions={[
+            { label: "Reschedule", name: `Reschedule ${name}`, Icon: CalendarClock, onSelect: () => onOpen("reschedule") },
+            canLog ? { label: "Done without a call", Icon: Check, onSelect: () => onOpen("done") } : null,
+          ]}
+        />
       ) : null}
     </div>
   );

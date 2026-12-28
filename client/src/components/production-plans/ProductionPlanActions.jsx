@@ -1,18 +1,12 @@
 import { useState } from "react";
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
 import { DeleteProductionPlanDialog } from "@/components/production-plans/DeleteProductionPlanDialog";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { usePermission } from "@/hooks/shared/usePermission";
 
-// The buttons at the top of a production plan: edit, the link for a guest, and a "More" menu with Delete.
+// The buttons at the top of a production plan: edit, the link for a guest, and Delete.
 // On a phone they are only icons beside the title
 export function ProductionPlanActions({ plan, shareButton, onEdit, onDeleted }) {
   const { can } = usePermission();
@@ -26,20 +20,10 @@ export function ProductionPlanActions({ plan, shareButton, onEdit, onDeleted }) 
       </PermissionButton>
       {shareButton}
       {can("productionPlans.delete", plan) ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="outline">
-              <MoreHorizontal aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">More</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
-              <Trash2 aria-hidden="true" />
-              Delete plan
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Button type="button" variant="outline" className="text-destructive" aria-label="Delete plan" onClick={() => setIsDeleteOpen(true)}>
+          <Trash2 aria-hidden="true" />
+          <span className="sr-only sm:not-sr-only">Delete</span>
+        </Button>
       ) : null}
       <DeleteProductionPlanDialog
         plan={plan}

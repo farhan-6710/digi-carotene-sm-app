@@ -25,7 +25,6 @@ export function Comment({ comment, task, people, tasksByKey }) {
   const isMine = teamMemberId
     ? comment.author_team_member_id === teamMemberId
     : comment.author_client_id === clientId;
-  const canDelete = isMine || managesTask(task);
   const authorName = comment.author?.member_name ?? comment.author_client?.client_name ?? "Someone";
 
   // When the menu closes after Edit, the cursor goes to the text and not back to the menu button
@@ -46,7 +45,7 @@ export function Comment({ comment, task, people, tasksByKey }) {
             <span className="whitespace-nowrap">{format(new Date(comment.created_at), "MMM d, h:mm a")}</span>
             {comment.edited_at ? " · edited" : null}
           </p>
-          {canDelete ? (
+          {isMine ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={`More for the comment of ${authorName}`}>
@@ -54,16 +53,26 @@ export function Comment({ comment, task, people, tasksByKey }) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" onCloseAutoFocus={focusAfterMenu}>
-                {isMine ? (
-                  <DropdownMenuItem onSelect={() => setIsEditing(true)}>
-                    <Pencil aria-hidden="true" /> Edit
-                  </DropdownMenuItem>
-                ) : null}
+                <DropdownMenuItem onSelect={() => setIsEditing(true)}>
+                  <Pencil aria-hidden="true" /> Edit
+                </DropdownMenuItem>
                 <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
                   <Trash2 aria-hidden="true" /> Delete
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+          ) : null}
+          {!isMine && managesTask(task) ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="touch-area relative text-destructive"
+              aria-label={`Delete the comment of ${authorName}`}
+              onClick={() => setIsDeleteOpen(true)}
+            >
+              <Trash2 aria-hidden="true" />
+            </Button>
           ) : null}
         </div>
         {isEditing ? (

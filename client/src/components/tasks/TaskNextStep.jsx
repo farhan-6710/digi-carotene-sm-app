@@ -15,7 +15,7 @@ export function TaskNextStep({ task, reviewerName }) {
   const status = useChangeTaskStatus();
   const { isSaving } = status;
 
-  // The first two steps are buttons. The others, and always "Cancel task", are in the menu
+  // The first two steps are buttons. "Cancel task" is always one of the others: one is a button too, more are in a menu
   const actions = availableTaskActions(task, { teamMemberId, isManager: managesTask(task) });
   const [mainStep, secondStep] = actions.filter((action) => action.id !== "cancel");
   const otherSteps = actions.filter((action) => action !== mainStep && action !== secondStep);
@@ -42,7 +42,18 @@ export function TaskNextStep({ task, reviewerName }) {
               {secondStep.label}
             </Button>
           ) : null}
-          {otherSteps.length > 0 ? (
+          {otherSteps.length === 1 ? (
+            <Button
+              type="button"
+              variant="outline"
+              className={otherSteps[0].id === "cancel" ? "text-destructive" : undefined}
+              disabled={isSaving}
+              onClick={() => status.changeStatus(task, otherSteps[0])}
+            >
+              {otherSteps[0].label}
+            </Button>
+          ) : null}
+          {otherSteps.length > 1 ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="outline" size="icon" disabled={isSaving} aria-label="Other steps">
