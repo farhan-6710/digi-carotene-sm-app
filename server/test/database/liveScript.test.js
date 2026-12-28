@@ -80,25 +80,58 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
     expect(after).toEqual(before);
   });
 
-  test("the check says YES, and names what is wrong when something is", async () => {
-    const check = readFileSync(CHECK, "utf8");
-    expect((await db.query(check)).rows).toEqual([{ question: "Is everything right?", answer: "YES", problem: "" }]);
+  test("the check says YES", async () => {
+    const { rows } = await db.query(readFileSync(CHECK, "utf8"));
+    expect(rows).toEqual([{ question: "Is everything right?", answer: "YES", problem: "" }]);
+  });
 
+  // One thing that is wrong, and what the check says about it
+  test.each([
+    ['drop policy "Team read leads" on public.dc_leads', "found: "],
+    ['create policy "Extra" on public.dc_leads for select to authenticated using (true)', "found: "],
+    ['drop policy "Only own organisation" on public.dc_leads', "dc_leads: Only own organisation"],
+    ['alter policy "Only own organisation" on public.dc_leads using (true)', "dc_leads: Only own organisation"],
+    ['alter policy "Only own organisation" on public.dc_leads with check (true)', "dc_leads: Only own organisation"],
+    ['alter policy "Only own organisation" on public.dc_leads to anon', "dc_leads: Only own organisation"],
+    ['alter policy "Only own organisation" on public.dc_leads using (organisation_id = public.dc_current_organisation_id() or true)',
+      'dc_leads: its condition has an "or"'],
+    ['alter policy "Team update task comments" on public.dc_task_comments with check (true)', "dc_task_comments: Team update task comments"],
+    ["alter table public.dc_leads disable row level security", "dc_leads"],
+    ["grant insert on public.dc_organisations to authenticated", "dc_organisations: authenticated insert"],
+    ["grant select on public.dc_organisation_keys to anon", "dc_organisation_keys: anon select"],
+    ["grant update (is_active) on public.dc_organisations to authenticated", "authenticated is_active"],
+    ["revoke select on public.dc_organisations from authenticated", "dc_organisations: authenticated select"],
+    ["grant execute on function public.dc_add_starting_data to authenticated", "dc_add_starting_data"],
+    ["grant execute on function public.dc_member_permission to authenticated", "dc_member_permission"],
+    ["alter function public.dc_can_see_task security invoker", "dc_can_see_task"],
+    ["alter function public.dc_leads_before_write security definer", "dc_leads_before_write"],
+    ["create or replace function public.dc_is_team_profile() returns boolean language sql security definer as 'select true'", "dc_is_team_profile"],
+    ["drop trigger check_same_organisation on public.dc_tasks", "dc_tasks: check_same_organisation"],
+    ["alter table public.dc_posts alter column organisation_id drop default", "dc_posts"],
+    ["alter table public.dc_posts drop constraint dc_posts_organisation_id_fkey", "dc_posts"],
+    ["alter table public.dc_tasks drop constraint dc_tasks_organisation_id_key_key", "dc_tasks: organisation_id, key"],
+    ["drop index public.dc_roles_organisation_id_idx", "dc_roles: organisation_id"],
+    ["alter table public.dc_crm_settings drop constraint dc_crm_settings_pkey", "dc_crm_settings: organisation_id"],
+    ["create unique index on public.dc_tasks (key)", "dc_tasks: key"],
+    ["alter table public.dc_shoot_bookings drop constraint dc_shoot_bookings_organisation_id_tsrange_excl", "the rule of dc_shoot_bookings"],
+    ["alter table public.dc_organisations drop constraint dc_organisations_organisation_name_check", "the check on dc_organisations"],
+  ])("the check says NO after: %s", async (sql, problem) => {
     await db.transaction(async (tx) => {
-      await tx.exec(`drop policy "Only own organisation" on public.dc_leads;
-        drop trigger check_same_organisation on public.dc_tasks;
-        grant execute on function public.dc_add_starting_data to authenticated;
-        create or replace function public.dc_is_team_profile() returns boolean language sql as 'select true';
-        alter table public.dc_posts alter column organisation_id drop default;
-        create unique index on public.dc_tasks (key);`);
-      const { rows } = await tx.query(check);
+      await tx.exec(sql);
+      const { rows } = await tx.query(readFileSync(CHECK, "utf8"));
       expect(rows[0].answer).toBe("NO");
-      expect(rows.slice(1).map(({ problem }) => problem)).toEqual([
-        "dc_posts", "dc_leads: Only own organisation", "dc_is_team_profile", "dc_add_starting_data",
-        "dc_tasks: check_same_organisation", "dc_tasks: dc_tasks_key_idx",
-      ]);
+      expect(rows.slice(1).some((row) => row.problem.startsWith(problem)), JSON.stringify(rows)).toBe(true);
       await tx.rollback();
     });
+  });
+
+  test("the script for the test project changes nothing in a database that is new already, also twice", async () => {
+    const updated = await makeDatabase();
+    const expected = await describeDatabase(updated);
+    const update = readFileSync(new URL("organisations-testproject.private.sql", ROOT), "utf8");
+    await runAsOwner(updated, update);
+    await runAsOwner(updated, update);
+    expect(await describeDatabase(updated)).toEqual(expected);
   });
 
   test("a second run stops and changes nothing", async () => {
