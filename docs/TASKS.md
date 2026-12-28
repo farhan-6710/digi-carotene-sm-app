@@ -22,7 +22,6 @@ Last updated: 2026-12-28 IST.
 - [x] Meeting invites, changes and deletions, growth reports, client portal invites
 - [x] Alerts for tasks, mentions, leads and approvals ([which ones](./ARCHITECTURE.md#emails))
 - [ ] Confirm that one alert from the live site arrives
-- [ ] Owner: decide about a daily summary email
 
 ## 4. Notifications
 
