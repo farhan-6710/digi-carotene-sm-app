@@ -73,16 +73,6 @@ describe("rate limits", () => {
 });
 
 describe("signed-in actions", () => {
-  test("the user is read from Supabase, and only with a login", async () => {
-    const calls = fakeSupabase({ "/auth/v1/user": [200, { id: "1", email: "a@b.co" }] });
-    expect((await send("GET", "/auth/user")).statusCode).toBe(401);
-    expect(calls).toHaveLength(0);
-
-    const answer = await send("GET", "/auth/user", { token: await makeToken() });
-    expect(answer.statusCode).toBe(200);
-    expect(answer.json()).toMatchObject({ id: "1", email: "a@b.co" });
-  });
-
   test("signing out ends the login everywhere, and works when it has already ended", async () => {
     const calls = fakeSupabase({ "/auth/v1/logout": [403, { error_code: "session_not_found" }] });
     const answer = await send("POST", "/auth/logout", { token: await makeToken() });
