@@ -3,9 +3,8 @@ import { formatMetaApiError } from "./metaErrors";
 
 const META = "https://graph.facebook.com";
 const TIMEOUT_MS = 60_000;
-export const ADS_VERSION = "v18.0";
-export const PAGES_VERSION = "v18.0";
-export const INSTAGRAM_VERSION = "v24.0";
+// For ads, Facebook Pages and Instagram. Meta ends old versions: see docs/CONNECTED_ACCOUNTS.md
+export const META_VERSION = "v27.0";
 
 const NO_ANSWER = "Could not reach Meta. Try again in a moment.";
 
@@ -35,16 +34,16 @@ async function callMeta(url, key, signal) {
 }
 
 // Asks Meta for one thing. `key` is the key of the organisation, or of a Facebook Page. `signal` stops the call
-export function getFromMeta(version, path, params, { key, signal }) {
+export function getFromMeta(path, params, { key, signal }) {
   if (!PATH_PATTERN.test(path)) throw providerError("The account ID is not valid. Correct it in Connected accounts.");
-  const url = new URL(`${META}/${version}/${path}`);
+  const url = new URL(`${META}/${META_VERSION}/${path}`);
   url.search = new URLSearchParams(params);
   return callMeta(url, key, signal);
 }
 
 // Asks Meta for a list and follows its links to the next page until the end
-export async function getAllFromMeta(version, path, params, { key, signal }) {
-  let answer = await getFromMeta(version, path, params, { key, signal });
+export async function getAllFromMeta(path, params, { key, signal }) {
+  let answer = await getFromMeta(path, params, { key, signal });
   const rows = [...(answer.data ?? [])];
   while (answer.paging?.next) {
     const next = new URL(answer.paging.next);
@@ -57,7 +56,7 @@ export async function getAllFromMeta(version, path, params, { key, signal }) {
 
 // Meta gives the numbers of a Facebook Page only to the Page's own key, which the key of the organisation can ask for
 export async function getPageKey(pageId, { key, signal }) {
-  const { access_token } = await getFromMeta(PAGES_VERSION, pageId, { fields: "access_token" }, { key, signal });
+  const { access_token } = await getFromMeta(pageId, { fields: "access_token" }, { key, signal });
   if (access_token) return access_token;
   throw providerError("Could not get a Page token. Assign the Page to the system user (ANALYZE or higher).");
 }

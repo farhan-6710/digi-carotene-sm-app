@@ -1,5 +1,5 @@
 import { providerError } from "../lib/providerError";
-import { getAllFromMeta, getFromMeta, INSTAGRAM_VERSION } from "./callMeta";
+import { getAllFromMeta, getFromMeta } from "./callMeta";
 import { getFollowerDays, getMoments, getSyncDays, isInDays, startOfDay } from "./growthDates";
 import { toFollowerDays, toPost } from "./instagramRows";
 import { replaceRows } from "./saveRows";
@@ -15,7 +15,7 @@ const STOP_CODES = [2, 4, 17, 32, 190, 613, 80002];
 async function getPostNumber(postId, metric, steps) {
   try {
     const params = { metric, period: "lifetime" };
-    const answer = await getFromMeta(INSTAGRAM_VERSION, `${postId}/insights`, params, steps);
+    const answer = await getFromMeta(`${postId}/insights`, params, steps);
     const value = answer.data?.find((one) => one.name === metric)?.values?.[0]?.value;
     return typeof value === "number" ? value : 0;
   } catch (error) {
@@ -62,9 +62,8 @@ export async function syncInstagram(supabase, account, { key, signal, onStep }) 
   const followerDays = getFollowerDays();
 
   onStep(0, 1, "Reading your Instagram profile…");
-  const profile = await getFromMeta(INSTAGRAM_VERSION, instagramId, { fields: "followers_count,username" }, { key, signal });
+  const profile = await getFromMeta(instagramId, { fields: "followers_count,username" }, { key, signal });
   const allPosts = await getAllFromMeta(
-    INSTAGRAM_VERSION,
     `${instagramId}/media`,
     { fields: POST_FIELDS, limit: "100" },
     { key, signal },
@@ -81,7 +80,6 @@ export async function syncInstagram(supabase, account, { key, signal, onStep }) 
 
   onStep(total - 1, total, "Updating follower history…");
   const followers = await getFromMeta(
-    INSTAGRAM_VERSION,
     `${instagramId}/insights`,
     {
       period: "day",

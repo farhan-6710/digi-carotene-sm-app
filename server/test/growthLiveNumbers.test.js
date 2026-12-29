@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { META_VERSION } from "../growth/callMeta";
 import { fakeProviders, META_KEY, PAGE_KEY, writes } from "./fakeProviders";
 import { makeToken, send } from "./testApp";
 
@@ -73,7 +74,7 @@ describe("age, gender and placement", () => {
     expect(res.json().rows).toMatchObject([{ id: "age-18-24", age: "18-24", metrics: { spend: 5 } }]);
     const asked = Object.fromEntries(calls.meta[0].searchParams);
     expect(calls.meta).toHaveLength(1);
-    expect(calls.meta[0].pathname).toBe("/v18.0/act_1/insights");
+    expect(calls.meta[0].pathname).toBe(`/${META_VERSION}/act_1/insights`);
     expect(asked).toMatchObject({ level, breakdowns: "age", use_unified_attribution_setting: "true" });
     expect(JSON.parse(asked.filtering)).toEqual([{ field: `${level}.id`, operator: "IN", value: ["77"] }]);
     expect(JSON.parse(asked.time_range)).toEqual({ since: "2026-12-01", until: "2026-12-05" });
@@ -129,7 +130,7 @@ describe("a Facebook Page", () => {
     const calls = fakeProviders({ supabase: saved(PAGE), meta });
     const res = await facebook();
     expect(res.json()).toMatchObject({ pageImpressions: 20, posts: [{ id: "p" }], dailyRows: [{ date: "2026-12-20", followers: 1200 }] });
-    const parts = calls.meta.filter((url) => url.pathname === "/v18.0/55/insights");
+    const parts = calls.meta.filter((url) => url.pathname === `/${META_VERSION}/55/insights`);
     expect(parts).toHaveLength(4);
     expect(Number(parts.at(-1).searchParams.get("until")) * 1000).toBe(Date.parse("2026-12-22T00:00:00+05:30"));
     expect(calls.meta.filter((url) => url.searchParams.get("access_token") === PAGE_KEY)).toHaveLength(5);

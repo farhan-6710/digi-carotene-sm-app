@@ -71,17 +71,20 @@ function parseDetailedTargetingSummary(targeting) {
   return shown.join(", ") + suffix;
 }
 
-function parsePlacementsSummary(adset) {
+// Without chosen placements, Meta picks them itself and sends none
+function parsePlacementsSummary(targeting) {
+  if (!targeting) return null;
+
   const parts = [];
 
-  if (adset.publisher_platforms?.length) {
-    parts.push(adset.publisher_platforms.map(titleCase).join(", "));
+  if (targeting.publisher_platforms?.length) {
+    parts.push(targeting.publisher_platforms.map(titleCase).join(", "));
   }
-  if (adset.facebook_positions?.length) {
-    parts.push(`Facebook: ${adset.facebook_positions.map(titleCase).join(", ")}`);
+  if (targeting.facebook_positions?.length) {
+    parts.push(`Facebook: ${targeting.facebook_positions.map(titleCase).join(", ")}`);
   }
-  if (adset.instagram_positions?.length) {
-    parts.push(`Instagram: ${adset.instagram_positions.map(titleCase).join(", ")}`);
+  if (targeting.instagram_positions?.length) {
+    parts.push(`Instagram: ${targeting.instagram_positions.map(titleCase).join(", ")}`);
   }
 
   return parts.length > 0 ? parts.join(" · ") : null;
@@ -97,6 +100,6 @@ export function describeAdset(adset) {
     age_summary: parseAgeSummary(targeting),
     custom_targeting_summary: parseCustomTargetingSummary(targeting),
     detailed_targeting_summary: parseDetailedTargetingSummary(targeting),
-    placements_summary: parsePlacementsSummary(adset),
+    placements_summary: parsePlacementsSummary(targeting),
   };
 }

@@ -74,7 +74,12 @@ Removing an account removes its numbers. Deleting a client keeps the account, wi
 
 ## Meta
 
-`callMeta.js` makes every call to `https://graph.facebook.com`. It checks the path, follows the pages of a list only on Meta's own host, stops after 60 seconds, and keeps the key out of answers and logs. The versions stand at its top: **v18.0** for ads and Pages, **v24.0** for Instagram. When Meta ends which version: [Meta's changelog](https://developers.facebook.com/documentation/development/graph-api/changelog).
+`callMeta.js` makes every call to `https://graph.facebook.com`. It checks the path, follows the pages of a list only on Meta's own host, stops after 60 seconds, and keeps the key out of answers and logs.
+
+**Version:** v27.0 for ads, Pages and Instagram, in `META_VERSION` at the top of the file. It came out on 4 November 2026. Meta has not named its end yet ([dates](https://developers.facebook.com/documentation/development/graph-api/changelog)):
+
+- **Pages and Instagram:** two years after the next version comes out ([rule](https://developers.facebook.com/docs/graph-api/guides/versioning)).
+- **Ads:** at least 90 days after the next version comes out ([rule](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/versioning)). So look at the dates after each new version. Meta may refuse calls to an ended version, or answer them with a newer one.
 
 The permissions of the key are in the [guide](./CONNECT_META_AND_GOOGLE.md#create-the-key). A new endpoint may need another one: add it there too.
 
@@ -115,6 +120,9 @@ All calls need `ads_read`.
 | `/act_{id}/campaigns`, `/adsets`, `/ads` | names, status, goal, targeting, picture and text |
 | `/act_{id}/insights` per day, for campaigns, ad sets and ads | spend, impressions, reach, clicks, CPM, frequency, results, actions |
 | `/act_{id}/insights` with `breakdowns` | age and gender, or placement. Live, never stored |
+
+- The placements of an ad set are inside its `targeting`. It has no fields of its own for them ([official](https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-campaign)). When Meta picks the placements itself, there are none.
+- Meta ignores `use_unified_attribution_setting` since June 2025 and always counts like Ads Manager ([official](https://developers.facebook.com/documentation/ads-commerce/marketing-api/out-of-cycle-changes/occ-2025)).
 
 Meta refuses long periods, so 90 days are loaded in parts of 28 days, one after the other.
 
