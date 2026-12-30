@@ -6,7 +6,7 @@ import { TeamMemberWorkCard } from "@/components/team/TeamMemberWorkCard";
 import { endPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import { endProjectAssignment } from "@/services/projects/projectAssignmentsService";
 import { encodeProjectKey, parseProjectKey } from "@/utils/projects/projectKindUtils";
-import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
+import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberWorkRows";
 
 // key: of a row made by toProjectRows
 function endProjectWork(key) {

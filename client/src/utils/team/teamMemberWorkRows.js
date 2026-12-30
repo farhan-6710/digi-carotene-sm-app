@@ -1,12 +1,12 @@
 import { format } from "date-fns";
 
-import { PRODUCTION_PLAN_ROLE_LABELS } from "@/constants/team/productionPlanRoles";
 import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { encodeProjectKey, projectKindLabel } from "@/utils/projects/projectKindUtils";
 
+const PLAN_ROLE_LABELS = { manager: "Plan manager", shoot_incharge: "Shoot incharge" };
 const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 
 // With spaces that never break, so a narrow screen does not show "Dec 3," and "2026" on two lines
@@ -50,7 +50,7 @@ export function toPlanRows({ planAssignments, roleAssignedPlans }) {
       key: `${plan.role}-${plan.id}`,
       to: buildProductionPlanDetailPath(plan.id),
       name: plan.plan_name,
-      detail: joinText(plan.clients?.client_name, PRODUCTION_PLAN_ROLE_LABELS[plan.role]),
+      detail: joinText(plan.clients?.client_name, PLAN_ROLE_LABELS[plan.role]),
       canEnd: false,
     })),
     ...planAssignments.map((assignment) => ({

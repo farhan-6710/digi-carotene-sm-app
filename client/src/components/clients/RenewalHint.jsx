@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { getRenewal } from "@/utils/clients/clientAccountUtils";
+import { getRenewal } from "@/utils/clients/clientStatus";
 
 // How close the renewal of a client is, such as "In 12 days". Red when it is late, dark when it is soon
 export function RenewalHint({ client }) {

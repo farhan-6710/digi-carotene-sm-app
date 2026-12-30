@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 
 // Sets the title of the browser tab, and the description for search engines when there is one.
 // siteName: stands after the title. Leaving the page brings back those of index.html

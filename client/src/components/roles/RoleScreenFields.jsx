@@ -3,6 +3,23 @@ import { SettingSwitch } from "@/components/settings/SettingSwitch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { allowEverything } from "@/utils/roles/rolePermissions";
 
+// One thing the role may do on the screen: a checkbox, and below it how far it goes. scope: "all", "own" or undefined for off
+function RoleActionField({ action, scope, onChange }) {
+  return (
+    <div>
+      <label className="flex min-h-11 cursor-pointer items-center gap-2.5 sm:min-h-9">
+        <Checkbox checked={Boolean(scope)} onCheckedChange={(isOn) => onChange(isOn ? "all" : undefined)} />
+        {action.label}
+      </label>
+      {action.own && scope ? (
+        <div className="pl-7.5">
+          <RoleScopeChoice action={action} value={scope} onChange={onChange} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 // One screen in the role form: the switch that opens it, and below it what the role may do there.
 // screen: from SCREENS. allowed: { read: "own", create: "all" }, or undefined when the screen is off
 export function RoleScreenFields({ screen, allowed, onChange }) {
@@ -24,24 +41,12 @@ export function RoleScreenFields({ screen, allowed, onChange }) {
             <RoleScopeChoice action={readAction} value={allowed.read} onChange={(scope) => changeAction("read", scope)} />
           ) : null}
           {otherActions.map((action) => (
-            <div key={action.id}>
-              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 sm:min-h-9">
-                <Checkbox
-                  checked={Boolean(allowed[action.id])}
-                  onCheckedChange={(isOn) => changeAction(action.id, isOn ? "all" : undefined)}
-                />
-                {action.label}
-              </label>
-              {action.own && allowed[action.id] ? (
-                <div className="pl-7.5">
-                  <RoleScopeChoice
-                    action={action}
-                    value={allowed[action.id]}
-                    onChange={(scope) => changeAction(action.id, scope)}
-                  />
-                </div>
-              ) : null}
-            </div>
+            <RoleActionField
+              key={action.id}
+              action={action}
+              scope={allowed[action.id]}
+              onChange={(scope) => changeAction(action.id, scope)}
+            />
           ))}
         </div>
       ) : null}

@@ -1,6 +1,6 @@
+import { BRAND } from "@brand";
 import { Link } from "react-router";
 
-import { BRAND } from "@/constants/shared/brand";
 import { cn } from "@/lib/utils";
 
 // The logo, which opens the home page. On the website, the sign-in pages and the shared pages

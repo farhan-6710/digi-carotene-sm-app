@@ -1,6 +1,24 @@
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { EXAMPLE_LEGEND, EXAMPLE_POST, EXAMPLE_POSTS } from "@/constants/site/exampleCalendar";
 import { cn } from "@/lib/utils";
+
+// The same colours as in the calendar of the portal
+const POSTED = "bg-(--chart-1)";
+const SCHEDULED = "bg-(--chart-1)/65";
+const EDITING = "bg-(--chart-2)";
+
+// The colour of the post on a day
+const EXAMPLE_POSTS = {
+  2: POSTED, 4: POSTED, 6: POSTED, 9: POSTED, 11: POSTED, 13: POSTED,
+  17: SCHEDULED, 19: SCHEDULED, 21: SCHEDULED, 24: EDITING, 26: EDITING,
+};
+
+const EXAMPLE_LEGEND = [
+  { label: "Posted", dotClass: POSTED },
+  { label: "Scheduled", dotClass: SCHEDULED },
+  { label: "In editing", dotClass: EDITING },
+];
+
+const EXAMPLE_POST = { day: 19, title: "Behind the scenes", details: "Reel · Instagram · 6:00 PM" };
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const DAYS = Array.from({ length: 28 }, (_, index) => index + 1);

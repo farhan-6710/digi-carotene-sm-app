@@ -4,8 +4,9 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@brand": ["./brand_manifest.js"]
     }
   },
-  "include": ["src", "test", "vite.config.js", "brand_manifest.js"]
+  "include": ["src", "test", "vite.config.js", "brandPlugin.js", "brand_manifest.js"]
 }

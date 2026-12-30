@@ -1,5 +1,5 @@
 import { AuditChange } from "@/components/settings/AuditChange";
-import { auditActionLabel, formatAuditTime } from "@/utils/settings/auditLogUtils";
+import { auditActionLabel, formatAuditTime } from "@/utils/settings/auditLogText";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 
 // One change in the history of a lead or client: who made it, what changed and when

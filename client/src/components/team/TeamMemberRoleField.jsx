@@ -19,6 +19,7 @@ export function TeamMemberRoleField({ value, onChange, disabled }) {
         onChange={(roleId) => roleId && onChange(roleId)}
         options={roles.items.map((role) => ({ value: role.id, label: role.name }))}
         isLoading={roles.isLoading}
+        emptyMessage={roles.isLoadingError ? "The roles could not be loaded." : undefined}
         onOpenChange={roles.onOpenChange}
         disabled={disabled}
         placeholder={roles.isLoading ? "Loading the roles..." : "Choose a role"}

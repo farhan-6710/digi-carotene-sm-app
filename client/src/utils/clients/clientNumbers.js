@@ -2,7 +2,7 @@ import { format, parseISO } from "date-fns";
 
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { getRenewal } from "@/utils/clients/clientAccountUtils";
+import { getRenewal } from "@/utils/clients/clientStatus";
 import { isPostLate } from "@/utils/dashboard/isPostLate";
 import { POSTS_CLIENTS_PARAM, POSTS_SHOW_PARAM } from "@/utils/posts/postsManagementUrlParams";
 import { daysAwayText } from "@/utils/production-plans/shootDay";

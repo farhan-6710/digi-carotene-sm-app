@@ -1,3 +1,4 @@
+import { BRAND } from "@brand";
 import { MessageCircle } from "lucide-react";
 import { Link } from "react-router";
 
@@ -15,6 +16,7 @@ export function AboutPage() {
 
   return (
     <>
+      <link rel="canonical" href={`${BRAND.siteUrl}/about`} />
       <section className="relative isolate mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24">
         <div className="max-w-2xl space-y-6">
           <FadeIn as="h1" kind="heading" className="text-4xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-5xl">

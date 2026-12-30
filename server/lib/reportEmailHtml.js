@@ -1,3 +1,4 @@
+import { BRAND_COLOR } from "./brand";
 import { escapeHtml } from "./sendEmail";
 
 // The text of the email that carries a Growth report. Only the name of the organisation is typed by someone
@@ -9,7 +10,7 @@ export const buildReportEmailHtml = (period, accountCount, organisationName) => 
       <td align="center">
         <table width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:12px;padding:28px;border:1px solid #dce4e6;">
           <tr>
-            <td style="font-size:20px;font-weight:700;color:#028595;padding-bottom:8px;">${escapeHtml(organisationName)} Growth Report</td>
+            <td style="font-size:20px;font-weight:700;color:${BRAND_COLOR};padding-bottom:8px;">${escapeHtml(organisationName)} Growth Report</td>
           </tr>
           <tr>
             <td style="font-size:14px;line-height:1.5;color:#6b7c80;padding-bottom:16px;">Your custom Growth report is attached as a PDF.</td>

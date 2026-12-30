@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="%BRAND_FAVICON%" sizes="any" />
     <link rel="apple-touch-icon" href="%BRAND_APPLE_TOUCH_ICON%" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>%BRAND_TITLE%</title>
     <meta
       name="description"
       content="%BRAND_DESCRIPTION%"
     />
-    <meta name="theme-color" content="#028595" />
-    <!-- The preview of a link. Every address gets this file, share links too: only the agency, no og:url -->
+    <meta name="theme-color" content="%BRAND_COLOR%" />
+    <!-- The preview of a link. Every address gets this file, share links too: only the agency, and no og:url or
+         canonical, which would point every page to the same address. X reads the og: tags too -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="%BRAND_NAME%" />
     <meta property="og:title" content="%BRAND_TITLE%" />

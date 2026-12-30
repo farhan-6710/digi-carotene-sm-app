@@ -10,7 +10,7 @@ import { RecordHero } from "@/components/shared/RecordHero";
 import { RecordNumbers } from "@/components/shared/RecordNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { getClientStatus } from "@/utils/clients/clientAccountUtils";
+import { getClientStatus } from "@/utils/clients/clientStatus";
 import { buildClientNumbers } from "@/utils/clients/clientNumbers";
 
 // The top card of a client: who they are, how to reach them, how it goes this month and what to do next.

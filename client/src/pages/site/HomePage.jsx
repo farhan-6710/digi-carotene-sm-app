@@ -1,3 +1,5 @@
+import { BRAND } from "@brand";
+
 import { HomeContact } from "@/components/site/home/HomeContact";
 import { HomeHero } from "@/components/site/home/HomeHero";
 import { HomePortal } from "@/components/site/home/HomePortal";
@@ -12,6 +14,7 @@ export function HomePage() {
 
   return (
     <>
+      <link rel="canonical" href={`${BRAND.siteUrl}/`} />
       <HomeHero />
       <HomeServices />
       <HomeWorkSteps />

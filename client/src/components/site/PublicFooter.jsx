@@ -1,9 +1,9 @@
+import { BRAND } from "@brand";
 import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LogoLink } from "@/components/site/LogoLink";
 import { Button } from "@/components/ui/button";
-import { BRAND } from "@/constants/shared/brand";
 import { companyContact } from "@/constants/shared/companyContact";
 import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
 import { PUBLIC_NAV_LINKS } from "@/constants/site/nav";

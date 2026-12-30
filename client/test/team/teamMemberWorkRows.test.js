@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
+import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberWorkRows";
 
 const seat = { id: "s1", project_id: "p1", project_kind: "dev", started_at: "2026-12-03T06:00:00Z", ended_at: null };
 

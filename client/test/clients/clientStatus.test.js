@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getClientStatus, getMissingFacts, getPortalAccess, getRenewal } from "@/utils/clients/clientAccountUtils";
+import { getClientStatus, getMissingFacts, getPortalAccess, getRenewal } from "@/utils/clients/clientStatus";
 
 const today = new Date(2026, 11, 23, 18);
 const client = { is_active: true, lifecycle: "active", renewal_date: "2027-01-22", email: "hello@bloom.co" };
