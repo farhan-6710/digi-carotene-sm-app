@@ -4,7 +4,7 @@ import {
   SALES_FUNNEL_STAGES,
   UNSPECIFIED_LOST_REASON,
 } from "@/constants/analytics-reports/sales-report/salesReport";
-import { sumDealValues } from "@/utils/leads/leadsBoard";
+import { sumDealValues } from "@/utils/leads/leadTotals";
 import {
   isInPeriod,
   median,

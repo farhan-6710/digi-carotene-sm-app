@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { leadImportTemplateHeaders, autoMapHeaders } from "@/utils/crm/leadImportUtils";
+import { leadImportTemplateHeaders, autoMapHeaders } from "@/utils/leads/leadImportFile";
 
 describe("leadImportTemplateHeaders", () => {
   test("every template column auto-maps to a field", () => {

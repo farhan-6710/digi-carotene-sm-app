@@ -1,4 +1,3 @@
-import { DEFAULT_FOLLOW_UP_TIME } from "@/constants/crm/leadFollowUpPicks";
 import {
   addDaysToDate,
   isoToIstDateTime,
@@ -6,6 +5,8 @@ import {
   weekdayOfDate,
 } from "@/utils/leads/istDate";
 import { isPastDue } from "@/utils/leads/leadFormats";
+
+export const DEFAULT_FOLLOW_UP_TIME = "11:00 AM";
 
 // Quick pick → IST date at the given time (11 AM unless the user already chose one)
 export function quickPickValue(pick, time = DEFAULT_FOLLOW_UP_TIME) {

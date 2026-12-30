@@ -5,7 +5,7 @@ import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { VirtualizedList } from "@/components/shared/VirtualizedList";
 import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/constants/shared/virtualizedList";
 import { cn } from "@/lib/utils";
-import { sumDealValues } from "@/utils/leads/leadsBoard";
+import { sumDealValues } from "@/utils/leads/leadTotals";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
 
 // Stays the same function, so VirtualizedList does not measure every card again

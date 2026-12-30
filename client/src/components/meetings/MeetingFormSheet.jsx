@@ -13,8 +13,7 @@ import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { createLeadMeeting, updateLeadMeeting } from "@/services/meetings/leadMeetingsService";
 import { fetchLeads } from "@/services/crm/leadsService";
-import { toMeetingFormValues, toMeetingData } from "@/utils/meetings/meetingForm";
-import { showMeetingSaved } from "@/utils/crm/showMeetingSaved";
+import { toMeetingFormValues, toMeetingData, showMeetingSaved } from "@/utils/meetings/meetingForm";
 import { showToast } from "@/utils/shared/showToast";
 
 // Plans a meeting with a lead and members of the team, or changes one. Without a lead the user picks it here

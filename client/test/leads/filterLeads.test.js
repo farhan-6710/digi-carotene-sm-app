@@ -1,12 +1,9 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_LEAD_FILTERS } from "@/constants/leads/leadList";
-import {
-  datePresetStart,
-  filterLeads,
-  istDayStart,
-} from "@/utils/leads/matchingLeads";
+import { filterLeads } from "@/utils/leads/matchingLeads";
 import { makeTestLead } from "./leadTestFixtures";
+import { datePresetStart, istDayStart } from "@/utils/leads/leadDateFilter";
 
 // 3 Dec 2026, 19:23 IST (Thursday).
 const NOW = new Date("2026-12-03T13:53:00.000Z");

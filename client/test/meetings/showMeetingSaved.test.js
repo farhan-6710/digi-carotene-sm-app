@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest";
 
-import { showMeetingSaved } from "@/utils/crm/showMeetingSaved";
+import { showMeetingSaved } from "@/utils/meetings/meetingForm";
 import { showToast } from "@/utils/shared/showToast";
 
 vi.mock("@/utils/shared/showToast", () => ({ showToast: vi.fn() }));

@@ -2,8 +2,14 @@ import { CalendarRange, Percent, Timer, Trophy, UserPlus, Wallet } from "lucide-
 
 import { StatsCards } from "@/components/shared/StatsCards";
 import { SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/analytics-reports/sales-report/salesReport";
-import { formatDays, formatDelta, formatHours, formatInr, formatPercent } from "@/utils/analytics-reports/sales-report/salesFormats";
+import {
+  formatDays,
+  formatDelta,
+  formatHours,
+  formatPercent,
+} from "@/utils/analytics-reports/sales-report/salesFormats";
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
+import { formatInr } from "@/utils/leads/leadFormats";
 
 // The results of the period: leads, wins, value and speed. A click opens the list of these leads
 export function SalesKpiCards({ metrics, scope }) {

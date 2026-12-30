@@ -13,7 +13,8 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { saveImportLog } from "@/services/leads/leadFilesService";
 import { importInGroups } from "@/utils/leads/importInGroups";
-import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/utils/crm/leadImportUtils";
+import { autoMapHeaders } from "@/utils/leads/leadImportFile";
+import { buildImportRows, buildPicklistLookup } from "@/utils/leads/leadImportRows";
 import { showToast } from "@/utils/shared/showToast";
 
 const NO_ROWS = [];

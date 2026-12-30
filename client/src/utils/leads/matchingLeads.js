@@ -1,32 +1,8 @@
 import { LEAD_NO_SOURCE, OWNER_ME } from "@/constants/leads/leadList";
-import { readLeadDateRange } from "@/utils/leads/leadDateFilter";
+import { datePresetStart, istDayStart, readLeadDateRange } from "@/utils/leads/leadDateFilter";
 import { isClosedStage } from "@/utils/leads/leadStageRules";
 import { isInPeriod } from "@/utils/analytics-reports/sales-report/salesPeriod";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-
-const DAY_MS = 86_400_000;
-// IST is UTC+05:30 all year (no daylight saving)
-const IST_OFFSET_MS = 330 * 60_000;
-
-// Start of an IST calendar day, `addDays` from today
-export function istDayStart(now, addDays = 0) {
-  const ist = new Date(now.getTime() + IST_OFFSET_MS);
-  const utcMidnight = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + addDays);
-  return new Date(utcMidnight - IST_OFFSET_MS);
-}
-
-// Earliest instant included by a date preset (IST calendar); null = no limit
-export function datePresetStart(preset, now) {
-  if (preset === "all") return null;
-  if (preset === "last_30_days") return new Date(now.getTime() - 30 * DAY_MS);
-  if (preset === "today") return istDayStart(now);
-  const ist = new Date(now.getTime() + IST_OFFSET_MS);
-  if (preset === "this_week") {
-    const daysSinceMonday = (ist.getUTCDay() + 6) % 7;
-    return istDayStart(now, -daysSinceMonday);
-  }
-  return istDayStart(now, 1 - ist.getUTCDate());
-}
 
 function matchesDate(iso, filter, now) {
   const range = readLeadDateRange(filter);
@@ -77,4 +53,32 @@ export function filterLeads(leads, filters, meId, now = new Date()) {
         lead.tags.join(" "),
       ]),
   );
+}
+
+function time(iso) {
+  return iso ? new Date(iso).getTime() : null;
+}
+
+function sortValue(lead, key, stageOrder) {
+  if (key === "next_follow_up") return time(lead.next_follow_up_at);
+  if (key === "last_activity") return time(lead.last_activity_at);
+  if (key === "stage") return stageOrder.indexOf(lead.stage);
+  if (key === "expected_value") return lead.expected_value_monthly;
+  return time(lead.created_at);
+}
+
+// Returns a sorted copy. Empty values (no follow-up, no activity, no value) always go last. Ties fall back to newest
+// created first so the order is stable
+export function sortLeads(leads, key, dir, stageOrder) {
+  const sign = dir === "asc" ? 1 : -1;
+  return [...leads].sort((a, b) => {
+    const av = sortValue(a, key, stageOrder);
+    const bv = sortValue(b, key, stageOrder);
+    if (av !== bv) {
+      if (av === null) return 1;
+      if (bv === null) return -1;
+      return (av - bv) * sign;
+    }
+    return b.created_at.localeCompare(a.created_at);
+  });
 }

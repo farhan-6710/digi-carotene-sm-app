@@ -7,7 +7,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
-import { toFollowUpDefaults } from "@/utils/crm-settings/assignmentRules";
+import { toFollowUpDefaults } from "@/utils/crm-settings/followUpDefaults";
 import { showToast } from "@/utils/shared/showToast";
 
 // The two numbers behind follow-ups: the next step and when a lead goes cold.

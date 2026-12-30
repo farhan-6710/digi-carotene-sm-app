@@ -10,7 +10,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { hasChangedDefaults } from "@/utils/crm-settings/assignmentRules";
+import { hasChangedDefaults } from "@/utils/crm-settings/followUpDefaults";
 
 // The section that is open. Every section without its own card is a picklist.
 // What is typed but not saved lives here, so it is still there after a look at another section

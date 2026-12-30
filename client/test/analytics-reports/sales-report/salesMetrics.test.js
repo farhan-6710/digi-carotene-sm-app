@@ -1,7 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { buildFollowUpHealth, buildRepActivity } from "@/utils/crm/salesActivityMetrics";
-import { buildSalesMetrics } from "@/utils/analytics-reports/sales-report/salesMetrics";
+import {
+  buildSalesMetrics,
+  buildFollowUpHealth,
+  buildRepActivity,
+} from "@/utils/analytics-reports/sales-report/salesMetrics";
 import {
   buildLostReasons,
   buildSalesFunnel,

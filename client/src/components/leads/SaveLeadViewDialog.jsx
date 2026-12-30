@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { createSavedView } from "@/services/leads/savedViewsService";
+import { createLeadSavedView } from "@/services/leads/leadSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Saves the filters of the list under a name. query: the filters, as they are in the address
@@ -23,7 +23,7 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
 
   // Save the view using the saved views API
   const saveMutation = useMutation({
-    mutationFn: () => createSavedView({ name, query }),
+    mutationFn: () => createLeadSavedView({ name, query }),
     onSuccess: () => {
       showToast("success", `View "${name.trim()}" saved.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS });

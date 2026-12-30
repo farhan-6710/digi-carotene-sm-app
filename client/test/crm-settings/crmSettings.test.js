@@ -5,8 +5,8 @@ import {
   emptyRuleFormValues,
   formValuesToRule,
   ruleToFormValues,
-  toFollowUpDefaults,
 } from "@/utils/crm-settings/assignmentRules";
+import { toFollowUpDefaults } from "@/utils/crm-settings/followUpDefaults";
 
 describe("toFollowUpDefaults", () => {
   it("sends only the changed numbers, so nobody else's change is overwritten", () => {

@@ -1,7 +1,16 @@
 import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
-import { sumDealValues } from "@/utils/leads/leadsBoard";
-import { datePresetStart } from "@/utils/leads/matchingLeads";
+import { datePresetStart } from "@/utils/leads/leadDateFilter";
 import { formatDealTotals, formatInr } from "@/utils/leads/leadFormats";
+
+// Retainer amounts (per month) and one-time project totals, summed apart because they are not comparable
+export function sumDealValues(leads) {
+  return leads.reduce((totals, lead) => {
+    const amount = Number(lead.expected_value_monthly ?? 0);
+    return lead.deal_type === "one_time"
+      ? { ...totals, oneTime: totals.oneTime + amount }
+      : { ...totals, monthly: totals.monthly + amount };
+  }, { monthly: 0, oneTime: 0 });
+}
 
 export function leadsInStages(leads, stages) {
   return leads.filter((lead) => stages.includes(lead.stage));

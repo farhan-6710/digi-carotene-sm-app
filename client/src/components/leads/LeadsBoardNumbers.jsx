@@ -3,9 +3,8 @@ import { Trophy, Wallet } from "lucide-react";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { BOARD_SUMMARY_GROUPS, LIKELY_TEXT } from "@/constants/leads/leadStages";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { sumDealValues } from "@/utils/leads/leadsBoard";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
-import { dealTotalsCard, leadsInStages, pipelineTotals, wonThisMonth } from "@/utils/leads/leadTotals";
+import { dealTotalsCard, leadsInStages, pipelineTotals, wonThisMonth, sumDealValues } from "@/utils/leads/leadTotals";
 
 // The value of the leads on the board: all open leads, its three parts, and what was won this month
 export function LeadsBoardNumbers({ leads, isLoading }) {

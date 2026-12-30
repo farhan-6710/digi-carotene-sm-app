@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { DEFAULT_STAGE_CONFIG } from "@/constants/leads/leadStages";
-import { getLeadBlocks } from "@/utils/crm/leadBlocks";
+import { getLeadBlocks } from "@/utils/leads/leadStageRules";
 
 const filled = (stage, stages = DEFAULT_STAGE_CONFIG) => getLeadBlocks(stages, stage).done;
 

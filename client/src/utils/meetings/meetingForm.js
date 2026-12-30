@@ -1,4 +1,5 @@
 import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/leads/leadFollowUpDates";
+import { showToast } from "@/utils/shared/showToast";
 
 // What the meeting form starts with: the saved meeting, or tomorrow from 11:00 to 11:30 AM in India
 export function toMeetingFormValues({ lead, meeting, teamMemberId }) {
@@ -42,4 +43,22 @@ export function toMeetingData({ title, from, to, venue, link, attendeeIds, owner
     owner_id: ownerId || null,
     attendee_ids: attendeeIds,
   };
+}
+
+// Says that a meeting is saved, and what happened to the invites of its attendees
+export function showMeetingSaved(hasAttendees, { invites_sent, invites_failed, invite_error }) {
+  if (!hasAttendees) {
+    showToast("success", "Meeting saved.");
+    return;
+  }
+  if (invites_failed > 0 && invites_sent === 0) {
+    showToast("error", `Meeting saved, but the invite email failed: ${invite_error}`);
+    return;
+  }
+  if (invites_failed > 0) {
+    const total = invites_sent + invites_failed;
+    showToast("error", `Meeting saved, but ${invites_failed} of ${total} invites failed: ${invite_error}`);
+    return;
+  }
+  showToast("success", `Meeting saved. Invite sent to ${invites_sent} attendee${invites_sent === 1 ? "" : "s"}.`);
 }

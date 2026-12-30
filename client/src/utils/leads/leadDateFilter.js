@@ -1,7 +1,10 @@
 import { endOfDay, format, isThisYear, isValid, parseISO } from "date-fns";
 
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
+import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/leads/istDate";
 import { formatDays } from "@/utils/shared/periodUtils";
+
+const DAY_MS = 86_400_000;
 
 const toText = (date) => format(date, "yyyy-MM-dd");
 
@@ -22,4 +25,23 @@ export function formatLeadDateFilter(value) {
   if (!range) return LEAD_DATE_PRESET_LABELS[value];
   if (!isThisYear(range.from) || !isThisYear(range.to)) return formatDays(range);
   return `${format(range.from, "MMM d")} – ${format(range.to, "MMM d")}`;
+}
+
+// Start of an IST calendar day, `addDays` from today
+export function istDayStart(now, addDays = 0) {
+  return new Date(`${addDaysToDate(istDateString(now), addDays)}T00:00:00+05:30`);
+}
+
+// Earliest instant included by a date preset (IST calendar); null = no limit
+export function datePresetStart(preset, now) {
+  if (preset === "all") return null;
+  if (preset === "last_30_days") return new Date(now.getTime() - 30 * DAY_MS);
+  if (preset === "today") return istDayStart(now);
+  const today = istDateString(now);
+  if (preset === "this_week") {
+    const daysSinceMonday = (weekdayOfDate(today) + 6) % 7;
+    return istDayStart(now, -daysSinceMonday);
+  }
+  const dayOfMonth = Number(today.slice(8));
+  return istDayStart(now, 1 - dayOfMonth);
 }

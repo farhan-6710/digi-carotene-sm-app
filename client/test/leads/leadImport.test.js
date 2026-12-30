@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/utils/crm/leadImportUtils";
-import { titleCase } from "@/utils/leads/leadImportRows";
+import { autoMapHeaders } from "@/utils/leads/leadImportFile";
+import { titleCase, buildImportRows, buildPicklistLookup } from "@/utils/leads/leadImportRows";
 import { parseCsv } from "@/utils/leads/csv";
 
 const picklists = [

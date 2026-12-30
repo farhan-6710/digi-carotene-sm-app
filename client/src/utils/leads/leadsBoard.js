@@ -17,16 +17,6 @@ export function groupLeadsByStage(leads) {
   return groups;
 }
 
-// Retainer amounts (per month) and one-time project totals, summed apart because they are not comparable
-export function sumDealValues(leads) {
-  return leads.reduce((totals, lead) => {
-    const amount = Number(lead.expected_value_monthly ?? 0);
-    return lead.deal_type === "one_time"
-      ? { ...totals, oneTime: totals.oneTime + amount }
-      : { ...totals, monthly: totals.monthly + amount };
-  }, { monthly: 0, oneTime: 0 });
-}
-
 // The leads as the board shows them: a moved card is in its new column before the server has saved it.
 // moves: [{ leadId, stage, movedAt }], the last one counts
 export function withMovedCards(leads, moves) {

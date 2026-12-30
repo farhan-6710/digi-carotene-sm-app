@@ -1,5 +1,21 @@
-import { AUDIT_FIELD_LABELS } from "@/constants/crm/auditLog";
 import { LEAD_DEAL_TYPE_LABELS } from "@/constants/crm/leadFormOptions";
+
+const AUDIT_FIELD_LABELS = {
+  created: "Created",
+  deleted: "Deleted",
+  restored: "Restored",
+  purged: "Purged",
+  stage: "Stage",
+  owner: "Owner",
+  source: "Source",
+  expected_value_monthly: "Deal value",
+  deal_type: "Deal type",
+  website: "Website",
+  phone: "Phone",
+  email: "Email",
+  converted: "Converted",
+  merged: "Merged",
+};
 
 function displayValue(entry, value, helpers) {
   if (value === null || value === "") return "—";

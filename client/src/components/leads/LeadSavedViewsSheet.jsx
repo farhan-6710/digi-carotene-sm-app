@@ -8,31 +8,50 @@ import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { READY_MADE_LEAD_VIEWS } from "@/constants/crm/leadViews";
+import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchSavedViews } from "@/services/leads/savedViewsService";
+import { fetchLeadSavedViews } from "@/services/leads/leadSavedViewsService";
+
+const OPEN_STAGE_PARAM = LEAD_STATUS_STAGES.active.join(",");
+
+// The views that everybody has
+const READY_MADE_VIEWS = [
+  { id: "my_open", name: "My open leads", query: `owner=me&stage=${OPEN_STAGE_PARAM}` },
+  { id: "new", name: "New, not contacted yet", query: "stage=new" },
+  { id: "overdue", name: "Late follow-ups", query: "followUp=overdue&sort=next_follow_up&dir=asc" },
+  { id: "won_month", name: "Won this month", query: "stage=won&moved=this_month" },
+  { id: "lost", name: "Lost and junk", query: "stage=lost,junk" },
+];
 
 const VIEW_CLASS = "min-w-0 flex-1 cursor-pointer rounded-md px-3 py-2.5 text-left max-sm:[overflow-wrap:anywhere] sm:truncate hover:bg-muted";
+
+// One view: a click opens it. Without onDelete it has no delete button
+function SavedViewRow({ view, onOpen, onDelete }) {
+  return (
+    <li className="flex items-center">
+      <button type="button" className={VIEW_CLASS} onClick={onOpen}>
+        {view.name}
+      </button>
+      {onDelete ? (
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete the view ${view.name}`} onClick={onDelete}>
+          <Trash2 aria-hidden="true" />
+        </Button>
+      ) : null}
+    </li>
+  );
+}
 
 // The ready-made views of the list and the member's own ones. A click shows the leads of that view
 export function LeadSavedViewsSheet({ onApply, onClose }) {
   const [viewToDelete, setViewToDelete] = useState(null);
 
   // Fetch the member's own views using the saved views API
-  const viewsQuery = useQuery({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS, queryFn: fetchSavedViews });
+  const viewsQuery = useQuery({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS, queryFn: fetchLeadSavedViews });
 
-  const viewButton = (view) => (
-    <button
-      type="button"
-      className={VIEW_CLASS}
-      onClick={() => {
-        onApply(view.query);
-        onClose();
-      }}
-    >
-      {view.name}
-    </button>
-  );
+  function openView(view) {
+    onApply(view.query);
+    onClose();
+  }
 
   return (
     <>
@@ -46,8 +65,8 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
             <section className="space-y-2">
               <h3 className="text-xs font-semibold text-muted-foreground">Ready-made</h3>
               <ul className="-mx-3">
-                {READY_MADE_LEAD_VIEWS.map((view) => (
-                  <li key={view.id} className="flex">{viewButton(view)}</li>
+                {READY_MADE_VIEWS.map((view) => (
+                  <SavedViewRow key={view.id} view={view} onOpen={() => openView(view)} />
                 ))}
               </ul>
             </section>
@@ -64,18 +83,12 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
                 className="-mx-3"
                 rows={viewsQuery.data ?? []}
                 renderRow={(view) => (
-                  <li key={view.id} className="flex items-center">
-                    {viewButton(view)}
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Delete the view ${view.name}`}
-                      onClick={() => setViewToDelete(view)}
-                    >
-                      <Trash2 aria-hidden="true" />
-                    </Button>
-                  </li>
+                  <SavedViewRow
+                    key={view.id}
+                    view={view}
+                    onOpen={() => openView(view)}
+                    onDelete={() => setViewToDelete(view)}
+                  />
                 )}
               />
             </section>
