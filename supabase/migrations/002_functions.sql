@@ -118,6 +118,22 @@ as $$
   select public.dc_current_team_member_id() is not null;
 $$;
 
+-- The projects that the member manages or works on. Not those they only created: these open no tasks
+create or replace function public.dc_my_work_project_ids()
+returns setof uuid
+language sql
+stable security definer
+set search_path = public
+as $$
+  with me as materialized (select public.dc_current_team_member_id() as id)
+  select p.id from public.dc_sm_projects p join me on p.manager_id = me.id
+  union select p.id from public.dc_dev_projects p join me on p.manager_id = me.id
+  union select p.id from public.dc_other_projects p join me on p.manager_id = me.id
+  union select t.project_id from public.dc_sm_project_team_members t join me on t.member_id = me.id where t.ended_at is null
+  union select t.project_id from public.dc_dev_project_team_members t join me on t.member_id = me.id where t.ended_at is null
+  union select t.project_id from public.dc_other_project_team_members t join me on t.member_id = me.id where t.ended_at is null;
+$$;
+
 -- All projects this person manages, works on or created
 create or replace function public.dc_my_project_ids()
 returns setof uuid
@@ -125,18 +141,11 @@ language sql
 stable security definer
 set search_path = public
 as $$
-  select id from public.dc_sm_projects where manager_id = public.dc_current_team_member_id()
-  union select id from public.dc_dev_projects where manager_id = public.dc_current_team_member_id()
-  union select id from public.dc_other_projects where manager_id = public.dc_current_team_member_id()
-  union select project_id from public.dc_sm_project_team_members
-    where member_id = public.dc_current_team_member_id() and ended_at is null
-  union select project_id from public.dc_dev_project_team_members
-    where member_id = public.dc_current_team_member_id() and ended_at is null
-  union select project_id from public.dc_other_project_team_members
-    where member_id = public.dc_current_team_member_id() and ended_at is null
-  union select id from public.dc_sm_projects where created_by = public.dc_current_team_member_id()
-  union select id from public.dc_dev_projects where created_by = public.dc_current_team_member_id()
-  union select id from public.dc_other_projects where created_by = public.dc_current_team_member_id();
+  with me as materialized (select public.dc_current_team_member_id() as id)
+  select public.dc_my_work_project_ids()
+  union select p.id from public.dc_sm_projects p join me on p.created_by = me.id
+  union select p.id from public.dc_dev_projects p join me on p.created_by = me.id
+  union select p.id from public.dc_other_projects p join me on p.created_by = me.id;
 $$;
 
 -- All production plans this person manages, works on or created
@@ -146,10 +155,10 @@ language sql
 stable security definer
 set search_path = public
 as $$
-  select id from public.dc_production_plans
-    where public.dc_current_team_member_id() in (manager_id, shoot_incharge_id, created_by)
-  union select production_plan_id from public.dc_production_plan_team_members
-    where member_id = public.dc_current_team_member_id() and ended_at is null;
+  with me as materialized (select public.dc_current_team_member_id() as id)
+  select p.id from public.dc_production_plans p join me on me.id in (p.manager_id, p.shoot_incharge_id, p.created_by)
+  union select t.production_plan_id from public.dc_production_plan_team_members t join me on t.member_id = me.id
+    where t.ended_at is null;
 $$;
 
 -- The clients of the projects and plans this person may see. Without security definer, so the policies decide which
@@ -224,6 +233,50 @@ as $$
       where project_id = p_dev and member_id = public.dc_current_team_member_id() and ended_at is null)
     or exists (select 1 from public.dc_other_project_team_members
       where project_id = p_other and member_id = public.dc_current_team_member_id() and ended_at is null);
+$$;
+
+-- The next three are the lists behind the rules to read tasks. A rule asks "is it in the list?", so each list is made once
+-- for a query. A function that gets the task would run again for every row.
+-- The tasks that the member does or follows, and the parents of these
+create or replace function public.dc_my_linked_task_ids()
+returns setof uuid
+language sql
+stable security definer
+set search_path = public
+as $$
+  with me as materialized (select public.dc_current_team_member_id() as id),
+  mine as materialized (
+    select a.task_id as id from public.dc_task_assignees a join me on a.team_member_id = me.id
+    union select f.task_id from public.dc_task_followers f join me on f.team_member_id = me.id
+  )
+  select id from mine
+  union select t.parent_id from public.dc_tasks t join mine on mine.id = t.id where t.parent_id is not null;
+$$;
+
+-- The tasks whose subtasks the member may read: those they do, follow, raised or review
+create or replace function public.dc_my_parent_task_ids()
+returns setof uuid
+language sql
+stable security definer
+set search_path = public
+as $$
+  with me as materialized (select public.dc_current_team_member_id() as id)
+  select a.task_id from public.dc_task_assignees a join me on a.team_member_id = me.id
+  union select f.task_id from public.dc_task_followers f join me on f.team_member_id = me.id
+  union select t.id from public.dc_tasks t join me on me.id in (t.created_by_team_member_id, t.reviewer_id);
+$$;
+
+-- The projects of the signed-in client, of every kind
+create or replace function public.dc_client_project_ids()
+returns setof uuid
+language sql
+stable security definer
+set search_path = public
+as $$
+  with me as materialized (select public.dc_current_profile_client_id() as id)
+  select p.id from public.dc_sm_projects p join me on p.client_id = me.id
+  union select p.id from public.dc_dev_projects p join me on p.client_id = me.id
+  union select p.id from public.dc_other_projects p join me on p.client_id = me.id;
 $$;
 
 -- May this person see the task?
@@ -310,8 +363,8 @@ stable security definer
 set search_path = public
 as $$
   select id from public.dc_leads
-  where organisation_id = public.dc_current_organisation_id()
-    and (owner_id = public.dc_current_team_member_id() or owner_id is null);
+  where organisation_id = (select public.dc_current_organisation_id())
+    and (owner_id = (select public.dc_current_team_member_id()) or owner_id is null);
 $$;
 
 -- Does a permission for leads reach a lead of this owner? 'all' reaches every lead, 'own' the ones they own

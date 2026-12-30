@@ -68,7 +68,7 @@ create policy "Team read sm projects" on public.dc_sm_projects for select to aut
   using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.sm_project_id = dc_sm_projects.id))));
+    or id in (select t.sm_project_id from public.dc_tasks t)));
 create policy "Team create sm projects" on public.dc_sm_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update sm projects" on public.dc_sm_projects for update to authenticated
@@ -107,7 +107,7 @@ create policy "Team read dev projects" on public.dc_dev_projects for select to a
   using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.dev_project_id = dc_dev_projects.id))));
+    or id in (select t.dev_project_id from public.dc_tasks t)));
 create policy "Team create dev projects" on public.dc_dev_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update dev projects" on public.dc_dev_projects for update to authenticated
@@ -146,7 +146,7 @@ create policy "Team read other projects" on public.dc_other_projects for select 
   using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.other_project_id = dc_other_projects.id))));
+    or id in (select t.other_project_id from public.dc_tasks t)));
 create policy "Team create other projects" on public.dc_other_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update other projects" on public.dc_other_projects for update to authenticated
@@ -297,15 +297,21 @@ create policy "Team delete shoot bookings" on public.dc_shoot_bookings for delet
 -- dc_tasks
 create policy "Only own organisation" on public.dc_tasks as restrictive for all to authenticated
   using (organisation_id = (select public.dc_current_organisation_id()));
--- Asks for a client first, so the team skips a slow check for every task
+-- The lists behind these two rules are functions, because the rules of the projects read this table
 create policy "Portal users read accessible tasks" on public.dc_tasks for select to authenticated
-  using ((select public.dc_current_profile_client_id()) is not null and public.dc_client_can_access_task(id));
+  using (client_visible and (select public.dc_current_profile_client_id()) is not null and (
+    sm_project_id in (select public.dc_client_project_ids())
+    or dev_project_id in (select public.dc_client_project_ids())
+    or other_project_id in (select public.dc_client_project_ids())));
 create policy "Team read tasks" on public.dc_tasks for select to authenticated
   using ((select public.dc_permission('tasks', 'read')) = 'all'
     or ((select public.dc_permission('tasks', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (created_by_team_member_id, reviewer_id)
-      or public.dc_works_on_task_project(sm_project_id, dev_project_id, other_project_id)
-      or public.dc_is_linked_to_task(id, parent_id))));
+      or sm_project_id in (select public.dc_my_work_project_ids())
+      or dev_project_id in (select public.dc_my_work_project_ids())
+      or other_project_id in (select public.dc_my_work_project_ids())
+      or id in (select public.dc_my_linked_task_ids())
+      or parent_id in (select public.dc_my_parent_task_ids()))));
 create policy "Team create tasks" on public.dc_tasks for insert to authenticated
   with check (created_by_team_member_id = (select public.dc_current_team_member_id())
     and (select public.dc_permission('tasks', 'create')) is not null
@@ -321,27 +327,39 @@ create policy "Team delete tasks" on public.dc_tasks for delete to authenticated
       public.dc_manages_task_project(sm_project_id, dev_project_id, other_project_id)
       or (created_by_team_member_id = (select public.dc_current_team_member_id()) and status = 'todo'))));
 
+-- The rules to read what belongs to a task ask for the tasks that the person may read. They name the team or the client,
+-- because both read tasks but not the same parts of one.
+-- A rule "for all" also counts for reading. Where its check is slow, adding, changing and deleting have their own rules
+
 -- dc_task_assignees
 create policy "Portal users read accessible task assignees" on public.dc_task_assignees for select to authenticated
-  using (public.dc_client_can_access_task(task_id));
+  using ((select public.dc_current_profile_client_id()) is not null and task_id in (select id from public.dc_tasks));
 create policy "Team read task assignees" on public.dc_task_assignees for select to authenticated
-  using (public.dc_can_see_task(task_id));
-create policy "Team write task assignees" on public.dc_task_assignees for all to authenticated
+  using ((select public.dc_is_team_profile()) and task_id in (select id from public.dc_tasks));
+create policy "Team add task assignees" on public.dc_task_assignees for insert to authenticated
+  with check (public.dc_can_manage_task_people(task_id));
+create policy "Team change task assignees" on public.dc_task_assignees for update to authenticated
+  using (public.dc_can_manage_task_people(task_id));
+create policy "Team remove task assignees" on public.dc_task_assignees for delete to authenticated
   using (public.dc_can_manage_task_people(task_id));
 
 -- dc_task_followers
 create policy "Portal users read accessible task followers" on public.dc_task_followers for select to authenticated
-  using (public.dc_client_can_access_task(task_id));
+  using ((select public.dc_current_profile_client_id()) is not null and task_id in (select id from public.dc_tasks));
 create policy "Team read task followers" on public.dc_task_followers for select to authenticated
-  using (public.dc_can_see_task(task_id));
-create policy "Team write task followers" on public.dc_task_followers for all to authenticated
+  using ((select public.dc_is_team_profile()) and task_id in (select id from public.dc_tasks));
+create policy "Team add task followers" on public.dc_task_followers for insert to authenticated
+  with check (public.dc_can_manage_task_people(task_id));
+create policy "Team change task followers" on public.dc_task_followers for update to authenticated
+  using (public.dc_can_manage_task_people(task_id));
+create policy "Team remove task followers" on public.dc_task_followers for delete to authenticated
   using (public.dc_can_manage_task_people(task_id));
 
 -- dc_task_dependencies
 create policy "Portal users read accessible task dependencies" on public.dc_task_dependencies for select to authenticated
-  using (public.dc_client_can_access_task(task_id));
+  using ((select public.dc_current_profile_client_id()) is not null and task_id in (select id from public.dc_tasks));
 create policy "Team read task dependencies" on public.dc_task_dependencies for select to authenticated
-  using (public.dc_can_see_task(task_id));
+  using ((select public.dc_is_team_profile()) and task_id in (select id from public.dc_tasks));
 create policy "Team delete task dependencies" on public.dc_task_dependencies for delete to authenticated
   using (public.dc_can_edit_task_checklist(task_id));
 
@@ -358,9 +376,9 @@ create policy "Delete own task checklist items" on public.dc_task_checklist_item
 
 -- dc_task_comments
 create policy "Portal users read accessible task messages" on public.dc_task_comments for select to authenticated
-  using (public.dc_client_can_access_task(task_id));
+  using ((select public.dc_current_profile_client_id()) is not null and task_id in (select id from public.dc_tasks));
 create policy "Team read task comments" on public.dc_task_comments for select to authenticated
-  using (public.dc_can_see_task(task_id));
+  using ((select public.dc_is_team_profile()) and task_id in (select id from public.dc_tasks));
 create policy "Portal users insert own task messages" on public.dc_task_comments for insert to authenticated
   with check (author_client_id = (select public.dc_current_profile_client_id())
     and public.dc_client_can_access_task(task_id));
@@ -387,7 +405,7 @@ create policy "Team manage own comment reads" on public.dc_task_comment_reads fo
 
 -- dc_task_activity
 create policy "Team read task activity" on public.dc_task_activity for select to authenticated
-  using (public.dc_can_see_task(task_id));
+  using ((select public.dc_is_team_profile()) and task_id in (select id from public.dc_tasks));
 
 -- dc_task_saved_views
 create policy "Only own organisation" on public.dc_task_saved_views as restrictive for all to authenticated
@@ -432,7 +450,7 @@ create policy "Admins hard delete leads" on public.dc_leads for delete to authen
 
 -- dc_lead_notes
 create policy "Team read lead notes" on public.dc_lead_notes for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
+  using (lead_id in (select id from public.dc_leads));
 create policy "Team add lead notes" on public.dc_lead_notes for insert to authenticated
   with check (public.dc_crm_can_edit_lead(lead_id));
 create policy "Team edit own lead notes" on public.dc_lead_notes for update to authenticated
@@ -445,31 +463,47 @@ create policy "Team delete own lead notes" on public.dc_lead_notes for delete to
 
 -- dc_lead_follow_ups
 create policy "Team read lead follow ups" on public.dc_lead_follow_ups for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
-create policy "Team write lead follow ups" on public.dc_lead_follow_ups for all to authenticated
+  using (lead_id in (select id from public.dc_leads));
+create policy "Team add lead follow ups" on public.dc_lead_follow_ups for insert to authenticated
+  with check (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team change lead follow ups" on public.dc_lead_follow_ups for update to authenticated
+  using (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team remove lead follow ups" on public.dc_lead_follow_ups for delete to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_tasks
 create policy "Team read lead tasks" on public.dc_lead_tasks for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
-create policy "Team write lead tasks" on public.dc_lead_tasks for all to authenticated
+  using (lead_id in (select id from public.dc_leads));
+create policy "Team add lead tasks" on public.dc_lead_tasks for insert to authenticated
+  with check (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team change lead tasks" on public.dc_lead_tasks for update to authenticated
+  using (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team remove lead tasks" on public.dc_lead_tasks for delete to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_meetings
 create policy "Team read lead meetings" on public.dc_lead_meetings for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
-create policy "Team write lead meetings" on public.dc_lead_meetings for all to authenticated
+  using (lead_id in (select id from public.dc_leads));
+create policy "Team add lead meetings" on public.dc_lead_meetings for insert to authenticated
+  with check (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team change lead meetings" on public.dc_lead_meetings for update to authenticated
+  using (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team remove lead meetings" on public.dc_lead_meetings for delete to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_calls
 create policy "Team read lead calls" on public.dc_lead_calls for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
-create policy "Team write lead calls" on public.dc_lead_calls for all to authenticated
+  using (lead_id in (select id from public.dc_leads));
+create policy "Team add lead calls" on public.dc_lead_calls for insert to authenticated
+  with check (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team change lead calls" on public.dc_lead_calls for update to authenticated
+  using (public.dc_crm_can_edit_lead(lead_id));
+create policy "Team remove lead calls" on public.dc_lead_calls for delete to authenticated
   using (public.dc_crm_can_edit_lead(lead_id));
 
 -- dc_lead_stage_history
 create policy "Team read stage history" on public.dc_lead_stage_history for select to authenticated
-  using (public.dc_crm_can_view_lead(lead_id));
+  using (lead_id in (select id from public.dc_leads));
 
 -- dc_assignment_rules
 create policy "Only own organisation" on public.dc_assignment_rules as restrictive for all to authenticated
@@ -569,8 +603,8 @@ create policy "Growth organic daily followers by profile" on public.dc_growth_or
 create policy "Team read own notifications" on public.dc_notifications for select to authenticated
   using (recipient_id = (select public.dc_current_team_member_id())
     and case
-      when task_id is not null then public.dc_can_see_task(task_id)
-      when lead_id is not null then public.dc_crm_can_view_lead(lead_id)
+      when task_id is not null then task_id in (select id from public.dc_tasks)
+      when lead_id is not null then lead_id in (select id from public.dc_leads)
       when production_plan_id is not null then production_plan_id in (select id from public.dc_production_plans)
       when shoot_booking_id is not null then (select public.dc_permission('shoots', 'read')) is not null
       else (select public.dc_permission('leads', 'read')) is not null
@@ -663,6 +697,7 @@ revoke execute on function
   public.dc_check_post_project,
   public.dc_check_same_organisation,
   public.dc_client_can_access_task,
+  public.dc_client_project_ids,
   public.dc_clients_audit,
   public.dc_convert_lead_to_client,
   public.dc_create_organisation,
@@ -713,8 +748,11 @@ revoke execute on function
   public.dc_move_child_tasks,
   public.dc_my_client_ids,
   public.dc_my_lead_ids,
+  public.dc_my_linked_task_ids,
+  public.dc_my_parent_task_ids,
   public.dc_my_plan_ids,
   public.dc_my_project_ids,
+  public.dc_my_work_project_ids,
   public.dc_notify_assignee,
   public.dc_notify_changes_requested,
   public.dc_notify_comment,
@@ -744,6 +782,7 @@ grant execute on function
   public.dc_can_manage_task_people,
   public.dc_can_see_task,
   public.dc_client_can_access_task,
+  public.dc_client_project_ids,
   public.dc_convert_lead_to_client,
   public.dc_create_organisation,
   public.dc_crm_bulk_update_leads,
@@ -772,8 +811,11 @@ grant execute on function
   public.dc_manages_task_project,
   public.dc_my_client_ids,
   public.dc_my_lead_ids,
+  public.dc_my_linked_task_ids,
+  public.dc_my_parent_task_ids,
   public.dc_my_plan_ids,
   public.dc_my_project_ids,
+  public.dc_my_work_project_ids,
   public.dc_permission,
   public.submit_website_lead,
   public.dc_task_add_dependency,

@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { getTables } from "./catalog";
+import { describeDatabase } from "./describeDatabase";
 import { fillOrganisation, makeOrganisation } from "./fillOrganisation";
 import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "./testDatabase";
 
@@ -9,40 +10,13 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
-// Run after it: faster access rules for clients
-const SPEED_SCRIPT = new URL("client-portal-speed.private.sql", ROOT);
+// Run after it, in this order: faster access rules for clients, then for everyone
+const SPEED_SCRIPTS = ["client-portal-speed.private.sql", "performance.private.sql"].map((name) => new URL(name, ROOT));
 
 // The files that made the live database
 const BEFORE = "5806da2b";
 const readOldFile = (name) =>
   execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
-
-// Everything a database consists of, as sorted lines of text
-const PARTS = {
-  columns: `select c.relname || '.' || row_number() over (partition by c.oid order by a.attnum) || ' ' || a.attname || ' ' || format_type(a.atttypid, a.atttypmod)
-      || ' ' || a.attnotnull || ' ' || a.attidentity::text || ' ' || coalesce(pg_get_expr(d.adbin, d.adrelid), '') || ' ' || coalesce(a.attacl::text, '') as line
-    from pg_attribute a join pg_class c on c.oid = a.attrelid and c.relkind = 'r'
-    left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum
-    where c.relnamespace = 'public'::regnamespace and a.attnum > 0 and not a.attisdropped`,
-  tables: `select relname || ' ' || relkind::text || ' ' || relrowsecurity || ' ' || relforcerowsecurity || ' ' || coalesce(relacl::text, '') as line
-    from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r', 'S', 'v')`,
-  constraints: `select conrelid::regclass || ' ' || conname || ' ' || pg_get_constraintdef(oid) || ' ' || convalidated as line
-    from pg_constraint where connamespace = 'public'::regnamespace`,
-  indexes: "select indexdef as line from pg_indexes where schemaname = 'public'",
-  policies: `select tablename || ' ' || policyname || ' ' || permissive || ' ' || roles::text || ' ' || cmd || ' ' || coalesce(qual, '') || ' ' || coalesce(with_check, '') as line
-    from pg_policies where schemaname = 'public'`,
-  triggers: `select pg_get_triggerdef(oid) || ' ' || tgenabled::text as line from pg_trigger where not tgisinternal`,
-  functions: `select pg_get_functiondef(oid) || ' ' || (select string_agg(allowed, ' ' order by allowed) from unnest(proacl::text[]) allowed) as line
-    from pg_proc where pronamespace = 'public'::regnamespace`,
-  extensions: "select extname || ' ' || extnamespace::regnamespace as line from pg_extension",
-};
-async function describeDatabase(db) {
-  const parts = {};
-  for (const [name, sql] of Object.entries(PARTS)) {
-    parts[name] = (await db.query(sql)).rows.map(({ line }) => line).sort();
-  }
-  return parts;
-}
 
 // All rows without what the script adds or takes away
 async function getAllRows(db, tables) {
@@ -68,13 +42,15 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const tables = await getTables(db);
   const before = await getAllRows(db, tables);
   await runAsOwner(db, script);
-  await runAsOwner(db, readFileSync(SPEED_SCRIPT, "utf8"));
+  // The check belongs to this script. It does not know the functions that the next ones add
+  const { rows: checked } = await db.query(readFileSync(CHECK, "utf8"));
+  for (const speedScript of SPEED_SCRIPTS) await runAsOwner(db, readFileSync(speedScript, "utf8"));
   const after = await getAllRows(db, tables);
 
   test("makes the same database as the four files", async () => {
     const parts = await describeDatabase(db);
     const expected = await describeDatabase(await makeDatabase());
-    for (const name of Object.keys(PARTS)) expect(parts[name], name).toEqual(expected[name]);
+    for (const name of Object.keys(expected)) expect(parts[name], name).toEqual(expected[name]);
     expect(expected.policies.length).toBeGreaterThan(141);
   });
 
@@ -83,9 +59,8 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
     expect(after).toEqual(before);
   });
 
-  test("the check says YES", async () => {
-    const { rows } = await db.query(readFileSync(CHECK, "utf8"));
-    expect(rows).toEqual([{ question: "Is everything right?", answer: "YES", problem: "" }]);
+  test("the check says YES", () => {
+    expect(checked).toEqual([{ question: "Is everything right?", answer: "YES", problem: "" }]);
   });
 
   // One thing that is wrong, and what the check says about it
