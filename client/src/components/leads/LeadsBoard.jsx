@@ -1,30 +1,25 @@
 import { useMemo, useState } from "react";
 
-import { BoardColumn } from "@/components/leads/BoardColumn";
+import { LeadsBoardColumn } from "@/components/leads/LeadsBoardColumn";
 import { BoardSkeleton } from "@/components/shared/BoardSkeleton";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { boardStages, groupLeadsByStage } from "@/utils/crm/leadBoardUtils";
+import { boardStages, groupLeadsByStage } from "@/utils/leads/leadsBoard";
 
 const NO_LEADS = [];
 
 // The leads by stage: all columns next to each other, on a phone one at a time. list: what useLeadListFilters gives
 export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
   const { stages } = useCrmConfig();
-  const [draggingId, setDraggingId] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const columns = boardStages(stages, list.showClosed);
   const leadsByStage = useMemo(() => groupLeadsByStage(leads), [leads]);
   const leadsIn = (stage) => leadsByStage.get(stage.key) ?? NO_LEADS;
   // The one column of a phone is in the address, so Back returns to it
   const phoneColumn = columns.find((stage) => stage.key === list.boardStage) ?? columns[0];
 
-  const columnProps = {
-    draggingId,
-    canMove,
-    onDropLead: onMove,
-    cardProps: { onMove, onDragStart: setDraggingId, onDragEnd: () => setDraggingId(null) },
-  };
+  const moving = { isDragging, onDraggingChange: setIsDragging, canMove, onMove };
 
   if (isLoading) return <BoardSkeleton />;
 
@@ -32,7 +27,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
     <>
       <FadeIn className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {columns.map((stage) => (
-          <BoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...columnProps} />
+          <LeadsBoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...moving} />
         ))}
       </FadeIn>
       {phoneColumn ? (
@@ -49,7 +44,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
               ))}
             </SelectContent>
           </Select>
-          <BoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...columnProps} />
+          <LeadsBoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...moving} />
         </FadeIn>
       ) : null}
     </>

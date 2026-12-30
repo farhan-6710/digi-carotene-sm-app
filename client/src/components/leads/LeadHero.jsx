@@ -1,26 +1,34 @@
-import { Pencil } from "lucide-react";
+import { Combine, History, Pencil, Trash2 } from "lucide-react";
 
-import { ConvertedLeadNotice } from "@/components/leads/ConvertedLeadNotice";
-import { LeadMoreMenu } from "@/components/leads/LeadMoreMenu";
-import { LeadNextStep } from "@/components/leads/LeadNextStep";
 import { LeadStageField } from "@/components/leads/LeadStageField";
 import { ContactButtons } from "@/components/shared/ContactButtons";
+import { MoreMenu } from "@/components/shared/MoreMenu";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { RecordHero } from "@/components/shared/RecordHero";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { isLeadWaitingForMe } from "@/utils/crm/leadNextStepUtils";
-import { daysInStage } from "@/utils/crm/leadStageUtils";
+import { usePermission } from "@/hooks/shared/usePermission";
+import { isLeadWaitingForMe } from "@/utils/leads/leadNextStep";
+import { daysInStage } from "@/utils/leads/leadStageRules";
 
 // The top card of a lead: who it is, how to reach them, the stage, and what to do next.
-// canEdit: may change this lead. openItems: what is planned, soonest first. onOpen gets the name of the form to open, onCloseItem the item that is done
-export function LeadHero({ lead, canEdit, openItems, back, onOpen, onCloseItem }) {
+// canEdit: may change this lead. nextStep: the last row. onOpen gets the name of the form to open
+export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
   const { teamMemberId } = useAuth();
   const { picklistLabel } = useCrmConfig();
-  // A converted lead only takes notes
-  const isConverted = Boolean(lead.converted_client_id);
+  const { can } = usePermission();
   const days = daysInStage(lead.stage_changed_at);
+
+  // A converted lead can't be merged
+  const canMerge = !lead.converted_client_id && can("leads.assign");
+  const moreActions = [
+    canMerge ? { label: "Merge with another lead", Icon: Combine, onSelect: () => onOpen("merge") } : null,
+    { label: "History", Icon: History, onSelect: () => onOpen("history") },
+    can("leads.delete", lead)
+      ? { label: "Delete lead", Icon: Trash2, onSelect: () => onOpen("delete"), isDelete: true }
+      : null,
+  ];
 
   return (
     <RecordHero
@@ -36,17 +44,11 @@ export function LeadHero({ lead, canEdit, openItems, back, onOpen, onCloseItem }
               <span className="sr-only sm:not-sr-only">Edit</span>
             </Button>
           ) : null}
-          <LeadMoreMenu lead={lead} onOpen={onOpen} />
+          <MoreMenu actions={moreActions} />
         </>
       }
       needsYou={isLeadWaitingForMe(lead, teamMemberId)}
-      nextStep={
-        isConverted ? (
-          <ConvertedLeadNotice lead={lead} />
-        ) : (
-          <LeadNextStep lead={lead} canEdit={canEdit} openItems={openItems} onOpen={onOpen} onCloseItem={onCloseItem} />
-        )
-      }
+      nextStep={nextStep}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0 max-sm:w-full">

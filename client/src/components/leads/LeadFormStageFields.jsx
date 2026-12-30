@@ -4,7 +4,7 @@ import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
 import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { lostReasonOptions, needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
+import { lostReasonOptions, needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 
 // The stage, right below it what that stage asks for (why the lead is lost), and the deal value
 export function LeadFormStageFields({ values, onFieldChange, disabled }) {

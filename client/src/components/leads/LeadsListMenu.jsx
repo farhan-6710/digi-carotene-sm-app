@@ -14,9 +14,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useExportLeads } from "@/hooks/crm/useExportLeads";
+import { useExportLeads } from "@/hooks/leads/useExportLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { countLeads } from "@/utils/crm/leadListFormatUtils";
+import { countLeads } from "@/utils/leads/leadFormats";
 
 // "More" above the list: the saved views, the columns, import, export and the deleted leads.
 // list: what useLeadListFilters gives. leads: all of them. matchingLeads: those that match the filters
@@ -72,17 +72,11 @@ export function LeadsListMenu({ list, columns, leads, matchingLeads, isLoading }
       </DropdownMenu>
 
       <AnimatePresence>
-        {openPart === "views" ? <LeadSavedViewsSheet onApply={list.applyView} onClose={close} /> : null}
-      </AnimatePresence>
-      <SaveLeadViewDialog
-        query={list.currentViewQuery}
-        open={openPart === "saveView"}
-        onOpenChange={close}
-      />
-      <AnimatePresence>
+        {openPart === "views" ? <LeadSavedViewsSheet key="views" onApply={list.applyView} onClose={close} /> : null}
         {openPart === "columns" ? <LeadColumnsSheet key="columns" columns={columns} onClose={close} /> : null}
         {openPart === "import" ? <LeadImportSheet key="import" existingLeads={leads} onClose={close} /> : null}
       </AnimatePresence>
+      <SaveLeadViewDialog query={list.currentViewQuery} open={openPart === "saveView"} onOpenChange={close} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
+import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 
 const OPEN_LEADS_VIEW = `stage=${LEAD_STATUS_STAGES.active.join(",")}`;
 

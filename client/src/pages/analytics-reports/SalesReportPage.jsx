@@ -14,10 +14,10 @@ import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { useOverviewFilters } from "@/hooks/crm/useOverviewFilters";
+import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
+import { fetchSalesReport } from "@/services/analytics-reports/sales-report/salesReportService";
 
 // Analytics & Reports → Sales: what needs action now, the results of a period, and the reasons behind them
 export function SalesReportPage() {
@@ -25,29 +25,27 @@ export function SalesReportPage() {
   const canAddLead = usePermission().can("leads.create");
   // The range is null for "All"
   const { range, periodLabel, periodProps } = usePeriod();
-  const { filters, canViewTeam, setOwnerIds, setSources } = useOverviewFilters();
+  const { filters, canViewTeam } = useSalesReportFilters();
   const config = useCrmConfig();
   const members = useCrmMembers();
   const from = range?.from.toISOString();
   const to = range?.to.toISOString();
 
-  // Fetch the leads, stage changes and activities of the period using the sales overview API
-  const overview = useQuery({
+  // Fetch the leads, stage changes and activities of the period using the sales report API
+  const reportQuery = useQuery({
     queryKey: QUERY_KEYS.SALES_OVERVIEW(from, to),
-    queryFn: () => fetchSalesOverview({ from, to }),
+    queryFn: () => fetchSalesReport({ from, to }),
     // The leads change on other pages, so never show older numbers first
     gcTime: 0,
   });
 
-  const isLoading = overview.isPending || config.isLoading || members.isLoading;
-  const error = overview.error?.message ?? config.error ?? members.error;
+  const isLoading = reportQuery.isPending || config.isLoading || members.isLoading;
+  const error = reportQuery.error?.message ?? config.error ?? members.error;
   const reload = () => {
-    void overview.refetch();
+    void reportQuery.refetch();
     void config.reload();
     void members.reload();
   };
-
-  const sourceOptions = config.picklistOptions("source").map((item) => ({ value: item.key, label: item.label }));
 
   return (
     <PageLayout
@@ -57,32 +55,24 @@ export function SalesReportPage() {
       wideAction={
         <div className="flex items-center gap-2 max-sm:[&>button]:flex-1 max-sm:[&>div]:flex-none">
           <PeriodPicker {...periodProps} size="default" />
-          <SalesFilterBar
-            ownerIds={filters.ownerIds}
-            sources={filters.sources}
-            canViewTeam={canViewTeam}
-            ownerOptions={members.ownerOptions}
-            sourceOptions={sourceOptions}
-            onOwnerIdsChange={setOwnerIds}
-            onSourcesChange={setSources}
-          />
+          <SalesFilterBar />
         </div>
       }
       error={error}
       onRetry={reload}
     >
-      {overview.isLoadingError ? null : (
+      {reportQuery.isLoadingError ? null : (
         <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
           {canViewTeam ? "Team numbers" : "Your numbers"} · {periodLabel}
         </FadeIn>
       )}
 
-      {overview.isLoadingError ? null : isLoading ? (
+      {reportQuery.isLoadingError ? null : isLoading ? (
         <>
           <StatsCards cards={[]} isLoading />
           <ChartSkeleton count={2} />
         </>
-      ) : overview.data.leads.length === 0 ? (
+      ) : reportQuery.data.leads.length === 0 ? (
         <FadeIn as="section" className="raised-card">
           <DataTableEmpty
             picture="no-leads"
@@ -91,7 +81,7 @@ export function SalesReportPage() {
           />
         </FadeIn>
       ) : (
-        <SalesNumbers overview={overview.data} scope={{ filters, period: range }} members={members} />
+        <SalesNumbers report={reportQuery.data} scope={{ filters, period: range }} members={members} />
       )}
     </PageLayout>
   );

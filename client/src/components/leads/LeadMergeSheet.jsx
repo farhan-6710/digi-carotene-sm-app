@@ -10,7 +10,7 @@ import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeads, mergeLeads } from "@/services/crm/leadsService";
-import { buildMergeFields, findMergeableLeads } from "@/utils/crm/leadMergeUtils";
+import { buildMergeFields, findMergeableLeads } from "@/utils/leads/leadMerge";
 import { showToast } from "@/utils/shared/showToast";
 
 // Merges another lead into this one: find it, then pick which values stay. Show it only while it is open

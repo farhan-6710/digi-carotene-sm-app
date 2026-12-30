@@ -4,8 +4,8 @@ import { LeadOpenItem } from "@/components/leads/LeadOpenItem";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { getClosedLeadText } from "@/utils/crm/leadNextStepUtils";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { getClosedLeadText } from "@/utils/leads/leadNextStep";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // What to do next with a lead, with one main button. It is the last row of the top card.
 // Without canEdit there are no buttons
@@ -16,9 +16,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
   const nextItem = isOpen ? openItems[0] : null;
   const hasFollowUp = openItems.some((item) => item.kind === "follow_up");
   const openText = canEdit ? "Nothing planned yet. Call them, then log the call and the next follow-up." : "Nothing planned yet.";
-  const text = isOpen
-    ? openText
-    : getClosedLeadText(lead, picklistLabel);
+  const text = isOpen ? openText : getClosedLeadText(lead, picklistLabel);
 
   return (
     <section aria-label="Next step" className="space-y-1.5">

@@ -7,17 +7,17 @@ import { SalesKpiCards } from "@/components/analytics-reports/sales-report/Sales
 import { SalesLostReasonsChart } from "@/components/analytics-reports/sales-report/SalesLostReasonsChart";
 import { SalesRepTable } from "@/components/analytics-reports/sales-report/SalesRepTable";
 import { SalesSourceTable } from "@/components/analytics-reports/sales-report/SalesSourceTable";
-import { buildSalesMetrics } from "@/utils/crm/salesMetrics";
+import { buildSalesMetrics } from "@/utils/analytics-reports/sales-report/salesMetrics";
 
-// The cards of the CRM overview. scope: the filters and the period, which the numbers also link to
-export function SalesNumbers({ overview, scope, members }) {
+// The cards of the sales report. scope: the filters and the period, which the numbers also link to
+export function SalesNumbers({ report, scope, members }) {
   const { filters, period } = scope;
 
   // Count the numbers again only when the leads or the filters change: there can be thousands of leads
   const metrics = useMemo(() => {
     const ownerIds = filters.ownerIds.length ? filters.ownerIds : members.owners.map((owner) => owner.id);
-    return buildSalesMetrics(overview, filters, period, ownerIds);
-  }, [overview, filters, period, members.owners]);
+    return buildSalesMetrics(report, filters, period, ownerIds);
+  }, [report, filters, period, members.owners]);
 
   return (
     <>

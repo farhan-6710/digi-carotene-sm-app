@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { deleteSavedView } from "@/services/crm/crmSavedViewsService";
+import { deleteLeadSavedView } from "@/services/leads/leadSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before deleting a saved view. It is open while there is a view
@@ -11,7 +11,7 @@ export function DeleteLeadViewDialog({ view, onClose }) {
 
   // Delete the view using the saved views API
   const deleteMutation = useMutation({
-    mutationFn: () => deleteSavedView(view.id),
+    mutationFn: () => deleteLeadSavedView(view.id),
     onSuccess: () => {
       showToast("success", `View "${view.name}" deleted.`);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS });

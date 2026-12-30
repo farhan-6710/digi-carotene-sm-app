@@ -1,8 +1,11 @@
 import { useState } from "react";
 
+import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
+import { ConvertedLeadNotice } from "@/components/leads/ConvertedLeadNotice";
 import { LeadDealCard } from "@/components/leads/LeadDealCard";
 import { LeadDetailsCard } from "@/components/leads/LeadDetailsCard";
 import { LeadHero } from "@/components/leads/LeadHero";
+import { LeadNextStep } from "@/components/leads/LeadNextStep";
 import { LeadOpenItems } from "@/components/leads/LeadOpenItems";
 import { LeadPageForms } from "@/components/leads/LeadPageForms";
 import { LeadTimeline } from "@/components/leads/LeadTimeline";
@@ -11,9 +14,9 @@ import { RecordColumns } from "@/components/shared/RecordColumns";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
-import { openTimelineItems } from "@/utils/crm/leadTimelineDayUtils";
-import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
+import { openTimelineItems } from "@/utils/leads/leadTimelineDays";
+import { buildLeadTimeline } from "@/utils/leads/leadTimeline";
 
 // The page of a lead once it has loaded: who it is and the next step, then what happened, with the facts on the right.
 // data is the lead with everything on its timeline. errorBanner: shown when it did not load again
@@ -23,6 +26,7 @@ export function LeadPageContent({ data, back, errorBanner }) {
   const { memberName } = useCrmMembers();
   // What is open: log, followUp, meeting, task, edit, merge, convert, history, delete or null
   const [openPart, setOpenPart] = useState(null);
+  // The open item that is about to be marked as done
   const [closingItem, setClosingItem] = useState(null);
 
   // A converted lead only takes notes
@@ -43,7 +47,19 @@ export function LeadPageContent({ data, back, errorBanner }) {
 
   return (
     <>
-      <LeadHero lead={lead} canEdit={canEdit} openItems={openItems} back={back} onOpen={setOpenPart} onCloseItem={closeItem} />
+      <LeadHero
+        lead={lead}
+        canEdit={canEdit}
+        back={back}
+        onOpen={setOpenPart}
+        nextStep={
+          isConverted ? (
+            <ConvertedLeadNotice lead={lead} />
+          ) : (
+            <LeadNextStep lead={lead} canEdit={canEdit} openItems={openItems} onOpen={setOpenPart} onCloseItem={closeItem} />
+          )
+        }
+      />
       {errorBanner}
       <RecordColumns
         side={
@@ -61,13 +77,8 @@ export function LeadPageContent({ data, back, errorBanner }) {
         <LeadTimeline leadId={lead.id} entries={entries} canAddNote={canUpdate} canEdit={canEdit} onCloseEntry={closeItem} />
       </RecordColumns>
 
-      <LeadPageForms
-        data={data}
-        openPart={openPart}
-        onClose={() => setOpenPart(null)}
-        closingItem={closingItem}
-        onCloseItemEnd={() => setClosingItem(null)}
-      />
+      <LeadPageForms data={data} openPart={openPart} onClose={() => setOpenPart(null)} />
+      <CloseActivityDialog activity={closingItem} onClose={() => setClosingItem(null)} />
     </>
   );
 }

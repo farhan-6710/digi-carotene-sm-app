@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { countLeads } from "@/utils/crm/leadListFormatUtils";
+import { countLeads } from "@/utils/leads/leadFormats";
 
 // Asks for a tag to add to the selected leads. Show it only while it is open, so it starts empty
 export function LeadTagDialog({ count, isSaving, onCancel, onConfirm }) {

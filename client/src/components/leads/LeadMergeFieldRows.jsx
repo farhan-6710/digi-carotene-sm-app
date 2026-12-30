@@ -1,4 +1,4 @@
-import { LEAD_MERGE_FIELD_LABELS, LEAD_MERGE_FIELDS } from "@/constants/crm/leadMergeFields";
+import { LEAD_MERGE_FIELD_LABELS, LEAD_MERGE_FIELDS } from "@/constants/leads/leadMergeFields";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // On a phone a long value takes more lines, so it can be compared

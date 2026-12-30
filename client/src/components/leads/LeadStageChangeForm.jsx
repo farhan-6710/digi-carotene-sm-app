@@ -9,7 +9,7 @@ import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { cn } from "@/lib/utils";
-import { lostReasonOptions } from "@/utils/crm/leadStageUtils";
+import { lostReasonOptions } from "@/utils/leads/leadStageRules";
 
 // The fields and buttons inside LeadStageChangeDialog. They start empty each time it opens
 export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, isSaving, onCancel, onConfirm }) {

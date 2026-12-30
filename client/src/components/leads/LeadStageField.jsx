@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { updateLeadStage } from "@/services/crm/leadsService";
-import { missingStageFields } from "@/utils/crm/leadStageUtils";
+import { missingStageFields } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";
 
 // The stage of a lead. Picking another one saves it, after asking for the reason or value that the stage needs.

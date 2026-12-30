@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
-import { BoardSummary } from "@/components/leads/BoardSummary";
+import { LeadsBoardNumbers } from "@/components/leads/LeadsBoardNumbers";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { LeadsBoard } from "@/components/leads/LeadsBoard";
 import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
@@ -14,19 +14,21 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useLeadBoardMove } from "@/hooks/crm/useLeadBoardMove";
-import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
-import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
-import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useLeadBoardMove } from "@/hooks/leads/useLeadBoardMove";
+import { useLeadHistoryFilter } from "@/hooks/leads/useLeadHistoryFilter";
+import { useLeadListFilters } from "@/hooks/leads/useLeadListFilters";
+import { useMatchingLeads } from "@/hooks/leads/useMatchingLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchLeads } from "@/services/crm/leadsService";
-import { canLeaveStage } from "@/utils/crm/leadStageUtils";
+import { canLeaveStage } from "@/utils/leads/leadStageRules";
 
 const NO_LEADS = [];
 
 // The leads as cards, one column for each stage
 export function LeadsBoardPage() {
   const { can } = usePermission();
+  const config = useCrmConfig();
   const list = useLeadListFilters();
   const [isAddOpen, setIsAddOpen] = useState(false);
 
@@ -35,17 +37,18 @@ export function LeadsBoardPage() {
   const { movedLeads, moveLead, stageDialog } = useLeadBoardMove(leadsQuery.data ?? NO_LEADS);
   const byHistory = useLeadHistoryFilter(movedLeads, list.filters);
   const matchingLeads = useMatchingLeads(byHistory.leads, list.filters);
-  const isLoading = leadsQuery.isPending || byHistory.isLoading;
+  const isLoading = leadsQuery.isPending || byHistory.isLoading || config.isLoading;
 
   return (
     <PageLayout
       heading="Leads"
       description="Every open lead in its stage. Drag a lead to another stage, or use its Move button."
       tabs={<LeadsTabs activeId="board" />}
-      error={(leadsQuery.error ?? byHistory.error)?.message}
+      error={(leadsQuery.error ?? byHistory.error)?.message ?? config.error}
       onRetry={() => {
         void leadsQuery.refetch();
         byHistory.reload();
+        void config.reload();
       }}
       actions={
         <PermissionButton permission="leads.create" variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
@@ -66,7 +69,7 @@ export function LeadsBoardPage() {
         // On a phone the leads come first, then the numbers
         <div className="flex flex-col gap-6">
           <div className="max-md:order-last">
-            <BoardSummary leads={matchingLeads} isLoading={isLoading} />
+            <LeadsBoardNumbers leads={matchingLeads} isLoading={isLoading} />
           </div>
           <FadeIn className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex w-full sm:w-auto">

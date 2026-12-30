@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchCrmSettings } from "@/services/crm/crmSettingsService";
-import { toCrmConfig } from "@/utils/crm/crmConfig";
+import { fetchCrmSettings } from "@/services/crm-settings/crmSettingsService";
+import { toCrmConfig } from "@/utils/crm-settings/crmConfig";
 
 // Shown while the settings load: the default stages and empty picklists
 const EMPTY_CRM_CONFIG = toCrmConfig({ settings: null, picklists: [] });

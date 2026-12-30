@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
-import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 
 // Follow-up health right now (not period-bound), as one actionable line instead of three cards
 export function SalesAttentionBanner({ metrics, scope }) {

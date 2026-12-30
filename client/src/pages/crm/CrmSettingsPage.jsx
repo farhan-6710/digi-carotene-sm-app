@@ -1,16 +1,31 @@
+import { Briefcase, Building2, CalendarClock, Columns3, MapPin, Megaphone, Route, Upload, XCircle } from "lucide-react";
 import { Navigate, useSearchParams } from "react-router";
 
-import { CrmSettingsContent } from "@/components/crm/settings/CrmSettingsContent";
-import { CrmSettingsMenu } from "@/components/crm/settings/CrmSettingsMenu";
+import { CrmSettingsContent } from "@/components/crm-settings/CrmSettingsContent";
+import { CrmSettingsMenu } from "@/components/crm-settings/CrmSettingsMenu";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { CRM_SETTINGS_SECTION_PARAM, CRM_SETTINGS_SECTIONS } from "@/constants/crm/settingsSections";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
+
+const SECTION_PARAM = "section";
+
+// The sections of the CRM settings, and the permission to see each
+const SETTINGS_SECTIONS = [
+  { id: "pipeline", label: "Pipeline stages", Icon: Columns3, permission: "crmSettings.read" },
+  { id: "source", label: "Lead sources", Icon: Megaphone, permission: "crmSettings.read" },
+  { id: "lost_reason", label: "Lost reasons", Icon: XCircle, permission: "crmSettings.read" },
+  { id: "service", label: "Services", Icon: Briefcase, permission: "crmSettings.read" },
+  { id: "industry", label: "Industries", Icon: Building2, permission: "crmSettings.read" },
+  { id: "city", label: "Cities", Icon: MapPin, permission: "crmSettings.read" },
+  { id: "assignment", label: "Assignment rules", Icon: Route, permission: "crmSettings.read" },
+  { id: "alerts", label: "Follow-up defaults", Icon: CalendarClock, permission: "crmSettings.read" },
+  { id: "import", label: "Import", Icon: Upload, permission: "leads.import" },
+];
 
 // Settings → CRM. Who may only read them sees the same without buttons to save
 export function CrmSettingsPage() {
@@ -20,9 +35,9 @@ export function CrmSettingsPage() {
 
   // The address holds the open section. Without one, open the first that this role may see
   const [searchParams, setSearchParams] = useSearchParams();
-  const sections = CRM_SETTINGS_SECTIONS.filter((section) => can(section.permission));
+  const sections = SETTINGS_SECTIONS.filter((section) => can(section.permission));
   const openSection =
-    sections.find((section) => section.id === searchParams.get(CRM_SETTINGS_SECTION_PARAM)) ?? sections[0];
+    sections.find((section) => section.id === searchParams.get(SECTION_PARAM)) ?? sections[0];
 
   // A role that may see none of them, from an old link
   if (!openSection) return <Navigate to={GENERAL_SETTINGS_PATH} replace />;
@@ -48,7 +63,7 @@ export function CrmSettingsPage() {
             <CrmSettingsMenu
               sections={sections}
               activeId={openSection.id}
-              onSelect={(id) => setSearchParams({ [CRM_SETTINGS_SECTION_PARAM]: id }, { replace: true })}
+              onSelect={(id) => setSearchParams({ [SECTION_PARAM]: id }, { replace: true })}
             />
           ) : null}
           {isLoading ? (

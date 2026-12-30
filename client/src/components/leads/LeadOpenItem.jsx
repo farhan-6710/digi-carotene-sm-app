@@ -1,9 +1,9 @@
 import { Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
+import { TIMELINE_ICONS } from "@/constants/leads/leadTimeline";
 import { cn } from "@/lib/utils";
-import { formatIstDateTime, isPastDue } from "@/utils/crm/leadListFormatUtils";
+import { formatIstDateTime, isPastDue } from "@/utils/leads/leadFormats";
 
 // One open follow-up, meeting, task or call: what it is and when it is due. isNext: the one that comes first, larger.
 // On a phone the text goes on below the Done button, which is there only with onDone

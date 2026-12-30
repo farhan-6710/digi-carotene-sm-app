@@ -1,7 +1,7 @@
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
-import { UNSPECIFIED_LOST_REASON } from "@/constants/crm/salesOverview";
-import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+import { UNSPECIFIED_LOST_REASON } from "@/constants/analytics-reports/sales-report/salesReport";
+import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 
 // Why leads were lost in the period, as bars

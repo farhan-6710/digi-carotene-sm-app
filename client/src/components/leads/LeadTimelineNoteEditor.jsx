@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { updateLeadNote } from "@/services/crm/leadActivitiesService";
+import { updateLeadNote } from "@/services/leads/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Changes the text of a note inside the timeline

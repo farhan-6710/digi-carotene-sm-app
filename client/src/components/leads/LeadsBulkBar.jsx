@@ -6,15 +6,15 @@ import { LeadsBulkDialogs } from "@/components/leads/LeadsBulkDialogs";
 import { LeadsBulkMenu } from "@/components/leads/LeadsBulkMenu";
 import { LeadsSelectedCount } from "@/components/leads/LeadsSelectedCount";
 import { Button } from "@/components/ui/button";
-import { BULK_ACTION_VERBS } from "@/constants/crm/leadList";
+import { BULK_ACTION_VERBS } from "@/constants/leads/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { useExportLeads } from "@/hooks/crm/useExportLeads";
+import { useExportLeads } from "@/hooks/leads/useExportLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { updateLeadsInBulk } from "@/services/crm/leadsService";
-import { countLeads } from "@/utils/crm/leadListFormatUtils";
-import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
+import { countLeads } from "@/utils/leads/leadFormats";
+import { needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";
 
 // Stands in the place of the search while leads are selected: how many, and what can be done with all of them

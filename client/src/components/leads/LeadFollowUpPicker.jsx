@@ -1,12 +1,17 @@
-import { FOLLOW_UP_QUICK_PICKS } from "@/constants/crm/leadFollowUpPicks";
 import {
   fromPickerValue,
   quickPickValue,
   toPickerValue,
-} from "@/utils/crm/leadFollowUpPickUtils";
+} from "@/utils/leads/leadFollowUpDates";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
+
+const QUICK_PICKS = [
+  { id: "tomorrow", label: "Tomorrow" },
+  { id: "in_3_days", label: "In 3 days" },
+  { id: "next_monday", label: "Next Monday" },
+];
 
 // Next follow-up: quick date picks, then any date and time (IST), and an optional note
 export function LeadFollowUpPicker({
@@ -20,7 +25,7 @@ export function LeadFollowUpPicker({
     <div className="space-y-2">
       <span className="block text-xs font-semibold text-muted-foreground">Next follow-up *</span>
       <div className="flex flex-wrap gap-2 max-sm:*:grow">
-        {FOLLOW_UP_QUICK_PICKS.map((pick) => (
+        {QUICK_PICKS.map((pick) => (
           <Button
             key={pick.id}
             type="button"
