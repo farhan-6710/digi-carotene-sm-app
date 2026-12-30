@@ -1,13 +1,15 @@
 # Connect Meta and Google
 
-For the admin of an agency. Follow the steps from top to bottom, on a computer. When you are done, the results of your clients on Instagram, Facebook, Meta Ads and Google Ads show in the app.
+How the results of Instagram, Facebook, Meta Ads and Google Ads get into the app.
 
-The menus belong to Meta and Google, and they rename them now and then. If a name is different, open the official page linked at that step.
+- **For the admin of an agency:** steps 1 to 5, [the keys](#look-after-the-keys) and [when it fails](#when-it-fails). Follow them from top to bottom, on a computer.
+- **For developers:** [how it is built](#how-it-is-built).
+
+Meta and Google rename their menus now and then. If a name is different, open the official page linked at that step.
 
 ## How it fits together
 
-- Your agency has **one Meta key** and **one Google Ads key**. Each key reaches all your clients.
-- The Meta key covers Instagram, Facebook Pages and Meta Ads. The Google Ads key covers Google Ads. You can set up only one of them.
+- Your agency has **one Meta key** (Instagram, Facebook Pages, Meta Ads) and **one Google Ads key**. Each reaches all your clients. You can set up only one of them.
 - Your clients never give you a password. They give your agency access to their accounts, and can take it back.
 
 | Do this | How often |
@@ -26,7 +28,7 @@ The menus belong to Meta and Google, and they rename them now and then. If a nam
 
 ### Create the app
 
-The app is only the frame that Meta needs for a key. Nobody installs it, and one is enough for all clients.
+Meta needs an app for a key. Nobody installs it, and one is enough for all clients.
 
 1. Open [Create an app](https://developers.facebook.com/apps/creation/). The first time, Meta asks you to register as a developer.
 2. Enter a name, such as "Example Agency Results", and your email address.
@@ -40,18 +42,18 @@ The app is only the frame that Meta needs for a key. Nobody installs it, and one
 
 Official pages: [create an app](https://developers.facebook.com/documentation/development/create-an-app), [ads](https://developers.facebook.com/documentation/development/create-an-app/marketing-api-use-cases), [Pages](https://developers.facebook.com/documentation/development/create-an-app/pages-use-case) and [Instagram](https://developers.facebook.com/documentation/development/create-an-app/instagram-use-case) use cases, [add an app to your portfolio](https://www.facebook.com/business/help/2199735813629697).
 
-**Accounts of your clients:** for ad accounts that your business does not own, Meta asks for [advanced access](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization) to the permission `ads_read`. You request it in the app dashboard. It needs an App Review, and your business must be verified. This can take a while, so start early.
+**Start this early:** for ad accounts that your business does not own, Meta asks for [advanced access](https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization) to `ads_read`. Request it in the app dashboard. It needs an App Review and a verified business.
 
 ### Create the system user
 
-A system user is a login for software, not for a person. The key belongs to it, so the key keeps working when someone leaves your agency.
+A system user is a login for software. The key belongs to it, so it keeps working when someone leaves your agency.
 
 1. Open **Settings** in [Meta Business Suite](https://business.facebook.com).
 2. Click **Users → System users → Add new system user**.
 3. Give it a name, such as "Results". If Meta asks for a role, choose **Employee**.
 4. Assign your new app to it, with permission to manage the app.
 
-Meta does not offer system users to every business. If you don't see them, contact Meta's support: without one, there is no lasting key.
+Meta does not offer system users to every business. If you don't see them, contact Meta's support.
 
 Official pages: [add a system user](https://www.facebook.com/business/help/503306463479099), [its token](https://developers.facebook.com/documentation/facebook-login/guides/access-tokens#systemusertokens).
 
@@ -75,7 +77,7 @@ Official pages: [add a system user](https://www.facebook.com/business/help/50330
 
 5. Click **Generate token** and copy it. Meta shows it only once, so go to step 3 right away.
 
-The app only reads: it never posts, and never changes a campaign. Official page: [all permissions](https://developers.facebook.com/docs/permissions).
+The app only reads. It never posts and never changes a campaign. Official page: [all permissions](https://developers.facebook.com/docs/permissions).
 
 ## 2. Make the Google Ads key
 
@@ -98,9 +100,9 @@ A service account is Google's login for software.
 3. Note its email address. It looks like `results@example-agency-results.iam.gserviceaccount.com`.
 4. Click the email address, then **Keys → Add key → Create new key**. Choose **JSON** and click **Create**.
 
-A file is downloaded. This is the Google Ads key. Google gives it only once.
+The downloaded file is the Google Ads key. Google gives it only once.
 
-If Google says that keys are not allowed, your organisation blocks them. That is the standard for organisations created since May 2024. Ask the person who manages your Google Cloud organisation to [allow it for this project](https://docs.cloud.google.com/iam/docs/keys-create-delete#allow-creation).
+If Google says that keys are not allowed, your organisation blocks them, as those created since May 2024 do. Ask the person who manages your Google Cloud organisation to [allow it for this project](https://docs.cloud.google.com/iam/docs/keys-create-delete#allow-creation).
 
 ### Let it read your manager account
 
@@ -278,3 +280,101 @@ The keys stay as they are, because your other clients need them.
 | "No client" in the list | Click **Choose client**. Until then, the client can't see the numbers |
 
 Any other text comes from Meta or Google itself. Search for it in their help, or send it to our support with the name of the account. Never send a key.
+
+## How it is built
+
+For developers. The code is in `server/results/`, the addresses are under `/results`.
+
+| Platform | Key | Stored | Always live |
+|----------|-----|--------|-------------|
+| Instagram | Meta | posts of 90 days, new followers of 30 days (Meta keeps no more) | |
+| Facebook Page | Meta | name and followers, once, when it is connected | everything else |
+| Meta Ads | Meta | campaigns, ad sets and ads per day, 90 days | age, gender and placement |
+| Google Ads | Google Ads | the same as Meta Ads | |
+
+### What happens on "Connect" and "Update numbers"
+
+1. The client renews the login when it ends within 15 minutes, so that it lasts until the numbers are saved.
+2. The server checks the values, and reads the key with the person's own login (`readKey.js`). A replaced key works at once.
+3. Connect only: the server reads the account at Meta or Google, which proves that the key may use it, and saves the row.
+4. `syncAccount.js` picks the sync of the platform. It loads **everything first**.
+5. `saveRows.js` writes the new rows over the old ones, then deletes what is gone within the loaded days.
+
+- A load that fails or is cancelled changes nothing. Once saving has started it is finished.
+- Older days stay until the account is removed. There is no scheduled job.
+- When a client updates their numbers, the time of the last update stays: only the team may change an account.
+- The ids for Meta and Google come from our own row, never from an update request, because a key can read every client's account.
+- Saving a key checks only its form. Of the Google file only `client_email` and `private_key` are kept. An address in the file could lead anywhere, so none is used.
+- Removing an account removes its numbers. Deleting a client keeps the account, without a client.
+
+### The answer in parts
+
+A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one line of JSON per step:
+
+```
+{"completed":1,"total":5,"label":"Loading campaigns and ads…"}
+{"result":{…}}
+```
+
+- The last line is `result` or `error`. An answer without one is an error.
+- An empty line every 15 seconds keeps the connection open. Closing the request stops the load, until saving starts.
+- Which account is loading is kept in memory, and a second update of it is refused. So the server runs as **one instance**.
+
+### Tables
+
+| Table | Holds |
+|-------|-------|
+| `dc_organisation_keys` | the [encrypted keys](./SECURITY.md#keys-of-an-organisation) |
+| `dc_growth_organic_accounts`, `dc_growth_ad_accounts` | connected accounts, their client, the last update |
+| `dc_growth_organic_profiles`, `dc_growth_organic_posts`, `dc_growth_organic_daily_followers` | Instagram |
+| `dc_growth_adsets`, `dc_growth_ads` | the current ad sets and ads |
+| `dc_growth_campaign_daily_metrics`, `dc_growth_adset_daily_metrics`, `dc_growth_ad_daily_metrics` | numbers per day |
+
+### Calls to Meta
+
+`callMeta.js` makes every call. Never use `fetch` yourself: it keeps the key out of answers and logs, and follows pages only on Meta's own host. The versions stand at its top: **v18.0** for ads and Pages, **v24.0** for Instagram ([when they end](https://developers.facebook.com/documentation/development/graph-api/changelog)).
+
+| Call | For | Permission |
+|------|-----|------------|
+| `/{id}?fields=username,name,followers_count`, `/{id}/media` | Instagram profile and posts | `instagram_basic` |
+| `/{post}/insights`: `reach`, `views`, `saved`, `shares`, `reposts` | numbers of a post | `instagram_manage_insights` |
+| `/{id}/insights`: `follower_count` per day | new followers | `instagram_manage_insights` |
+| `/{id}?fields=access_token` | the Page's own token, never stored. Meta gives Page numbers only to it | the Page is assigned to the system user |
+| `/{page}?fields=name,fan_count,followers_count` | name and followers of a Page | `pages_read_engagement` |
+| `/{page}/insights`: `page_media_view`, `page_post_engagements`, `page_daily_follows_unique` | numbers of a Page per day | `read_insights`, `pages_read_engagement` |
+| `/{page}/posts` | posts with shares, comments, reactions | `pages_read_engagement`, `pages_read_user_content` |
+| `/act_{id}`, and its `/campaigns`, `/adsets`, `/ads`, `/insights` | ads. With `breakdowns`: age, gender, placement | `ads_read` |
+
+- The Instagram calls also need `pages_read_engagement`, and `ads_read` or `business_management` when the access comes through a business portfolio.
+- A call that needs another permission: add it to the [list for agencies](#create-the-key) too.
+- Instagram views are stored as impressions, because newer posts have no impressions.
+- Each number of a post is its own call, because one refused number would refuse them all. A refused one counts as 0. Errors about the whole load stop it.
+- Meta gives no `follower_count` below 100 followers ([official](https://developers.facebook.com/documentation/instagram-platform/api-reference/instagram-user/insights)), and Page numbers only from 100 likes ([official](https://developers.facebook.com/docs/graph-api/reference/insights)).
+- Meta refuses long periods, so 90 days of ads load in parts of 28 days.
+
+### Calls to Google Ads
+
+`callGoogle.js` makes every call.
+
+1. **Sign in:** a note signed with the service account's key goes to `https://oauth2.googleapis.com/token`, scope `adwords`. The answer is used for one load only.
+2. **Read:** `POST https://googleads.googleapis.com/v25/customers/{customer}/googleAds:search`, with the manager account in the header `login-customer-id`. No developer token.
+
+- Ad groups are stored as ad sets, so both platforms share the screens.
+- Google has no reach or frequency here: reach holds the impressions, and frequency is 0. There are no pictures or texts of ads.
+- An unknown share stays null, which is not 0.
+- Explorer allows [2,880 calls a day](https://developers.google.com/google-ads/api/docs/api-policy/access-levels), and an update runs five queries.
+- v25 works until August 2027 ([dates](https://developers.google.com/google-ads/api/docs/sunset-dates)).
+
+### Days, limits and errors
+
+- Posts and ads: 90 days with today. Followers, Pages and breakdowns: without today. A day starts at midnight in India (`growthDates.js`).
+- One request may take 60 seconds. Nothing tries again after too many calls: the update stops, and the old numbers stay. Limits: [Meta Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting), [Instagram and Pages](https://developers.facebook.com/docs/graph-api/overview/rate-limiting), [Google Ads](https://developers.google.com/google-ads/api/docs/best-practices/quotas).
+- `providerError(text)` is an error whose text people may read. Any other becomes "Something went wrong. Please try again." and is only logged.
+- `metaErrors.js` turns clear cases into a text that says what to do; the first match wins. Codes: 190 bad key, 10 not assigned to the system user, 200 permission missing, 803 unknown id. Anything else keeps Meta's own message.
+- Google: 400 or 401 at sign-in means a bad key. Errors of a query keep Google's own message.
+- "Something went wrong", and the log names `ORGANISATION_KEYS_SECRET`: set it on [Render](./DEPLOY.md#the-secret-for-organisation-keys). "The Meta key can't be read" for every organisation: it was changed.
+
+### Test it
+
+- `bun run test` in `server/`. `fakeProviders.js` stands in for Meta and Google, so no test reaches the real ones.
+- By hand: connect an account, compare a few days with Meta Ads Manager, Google Ads or Instagram, click "Update numbers", and cancel one halfway. The old numbers must stay.
