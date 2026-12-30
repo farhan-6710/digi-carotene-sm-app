@@ -19,6 +19,12 @@ import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const SHOW_VALUES = LAST_CONTACT_SHOW_OPTIONS.map((option) => option.value);
 
+// What the empty table shows, for each choice of "Show"
+const EMPTY_TEXTS = {
+  latest: { picture: "no-follow-ups", message: "Nothing logged yet. Log a call on a lead first." },
+  cold: { picture: "all-caught-up", message: "No open lead has gone quiet." },
+};
+
 // The leads by when something was last logged: the latest first, or only those that go cold.
 // leads: those of the chosen person, undefined until they are loaded
 export function LastContactTable({ leads }) {
@@ -50,10 +56,8 @@ export function LastContactTable({ leads }) {
       columns={columns}
       isLoading={!leads}
       isEmpty={shownLeads.length === 0}
-      emptyPicture={search ? "nothing-found" : isCold ? "all-caught-up" : "no-follow-ups"}
-      emptyMessage={
-        search ? "No leads match this search." : isCold ? "No open lead has gone quiet." : "Nothing logged yet. Log a call on a lead first."
-      }
+      emptyPicture={search ? "nothing-found" : EMPTY_TEXTS[show].picture}
+      emptyMessage={search ? "No leads match this search." : EMPTY_TEXTS[show].message}
     >
       {shownLeads.map((lead) => (
         <DataTableRow

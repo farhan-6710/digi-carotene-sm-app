@@ -21,7 +21,7 @@ function cell(raw, mapping, field) {
 }
 
 // One row of the file as the fields of a lead
-export function toImportColumns(raw, mapping, lookup) {
+function toImportColumns(raw, mapping, lookup) {
   const get = (field) => cell(raw, mapping, field);
   const phone = cleanPhone(get("phone"));
   const campaign = get("campaign");
@@ -45,7 +45,7 @@ export function toImportColumns(raw, mapping, lookup) {
 }
 
 // What is wrong with one row of the file. An empty list means it can be imported
-export function importRowErrors(columns) {
+function importRowErrors(columns) {
   const errors = [];
   if (!columns.name) errors.push("Name is required");
   if (!columns.phone && !columns.email) errors.push("Phone or email is required");

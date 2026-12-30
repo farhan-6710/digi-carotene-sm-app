@@ -61,7 +61,7 @@ export function buildFollowUpHealth(leads, now) {
 }
 
 // Activities on leads matching the Source filter, done by owners matching the Owner filter
-export function scopeActivities(data, filters) {
+function scopeActivities(data, filters) {
   const sourceOk = new Set(scopeLeads(data.leads, { ownerIds: [], sources: filters.sources }).map((l) => l.id));
   return data.activities.filter(
     (row) =>

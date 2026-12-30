@@ -27,7 +27,7 @@ function anyOf(selected, value) {
   return selected.length === 0 || (value !== null && selected.includes(value));
 }
 
-// Pure filter for the leads list and board. `meId` resolves the "me" owner token
+// Pure filter for the leads list and board. `meId` is the member that the owner "me" stands for
 export function filterLeads(leads, filters, meId, now = new Date()) {
   const owners = filters.owners.map((id) => (id === OWNER_ME ? meId ?? "" : id));
   return leads.filter(
