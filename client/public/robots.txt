@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /share/
-Disallow: /auth
-Disallow: /team-portal
-Disallow: /client-portal
-Disallow: /user-portal
