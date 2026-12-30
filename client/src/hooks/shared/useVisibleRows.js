@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { VIRTUALIZED_LIST_OVERSCAN } from "@/constants/shared/virtualizedList";
-import { buildRowOffsets, getVisibleRange } from "@/utils/shared/virtualWindow";
+import { buildRowOffsets, getVisibleRange } from "@/utils/shared/visibleRows";
+
+// Extra rows above and below the screen, so scrolling feels continuous
+const EXTRA_ROWS = 6;
 
 // Ignore sub-pixel jitter so rows do not re-render on rounding noise.
 const MIN_HEIGHT_CHANGE_PX = 0.5;
 
 // Which rows of a long list to draw. Rows are measured once they are on the screen, so their place comes from their real
 // height. When a row above the screen turns out taller or shorter, the scroll position moves along, so nothing jumps
-export function useMeasuredWindow({ keys, estimateSize }) {
+export function useVisibleRows({ keys, estimateSize }) {
   const [heights, setHeights] = useState({});
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
@@ -80,8 +82,8 @@ export function useMeasuredWindow({ keys, estimateSize }) {
   }, []);
 
   // Before the scroller is measured, assume a few rows so the first paint is not empty.
-  const viewHeight = viewportHeight > 0 ? viewportHeight : estimateSize * (VIRTUALIZED_LIST_OVERSCAN + 4);
-  const { start, end } = getVisibleRange(offsets, scrollTop, viewHeight, VIRTUALIZED_LIST_OVERSCAN);
+  const viewHeight = viewportHeight > 0 ? viewportHeight : estimateSize * (EXTRA_ROWS + 4);
+  const { start, end } = getVisibleRange(offsets, scrollTop, viewHeight, EXTRA_ROWS);
 
   return {
     scrollRef,

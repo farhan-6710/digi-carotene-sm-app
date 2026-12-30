@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { filterComboBoxOptions } from "@/utils/shared/comboBoxUtils";
+import { filterComboBoxOptions } from "@/utils/shared/comboBoxOptions";
 import { groupOptionRows } from "@/utils/shared/optionRows";
 
 // Open state, search text and selection for `ComboBox`.

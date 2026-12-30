@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useMemo, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 import {
   Pagination,
@@ -11,20 +11,11 @@ import {
 } from "@/components/ui/pagination";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { keepInPlace } from "@/utils/shared/keepInPlace";
-import { buildPaginationItems } from "@/utils/shared/tablePaginationUtils";
+import { getPageNumbers } from "@/utils/shared/pageNumbers";
 
 // The page numbers below a table or a list. They stay under the pointer when the next page is longer or shorter.
 // On a phone they are one text, "2 of 9", since many numbers do not fit
-export function TablePagination({
-  page,
-  pageCount,
-  onPageChange,
-}) {
-  const items = useMemo(
-    () => buildPaginationItems(page, pageCount),
-    [page, pageCount],
-  );
-
+export function TablePagination({ page, pageCount, onPageChange }) {
   const indicatorId = useId();
   const pagerRef = useRef(null);
   const oldTopRef = useRef(null);
@@ -60,7 +51,7 @@ export function TablePagination({
         <PaginationItem className="px-2 tabular-nums sm:hidden">
           {page} of {pageCount}
         </PaginationItem>
-        {items.map((item, index) =>
+        {getPageNumbers(page, pageCount).map((item, index) =>
           item === "ellipsis" ? (
             <PaginationItem key={`ellipsis-${index}`} className="hidden sm:block">
               <PaginationEllipsis />
@@ -87,9 +78,7 @@ export function TablePagination({
           <PaginationNext
             href="#"
             aria-disabled={page >= pageCount}
-            className={
-              page >= pageCount ? "pointer-events-none opacity-50" : undefined
-            }
+            className={page >= pageCount ? "pointer-events-none opacity-50" : undefined}
             onClick={(event) => {
               event.preventDefault();
               if (page < pageCount) openPage(page + 1);

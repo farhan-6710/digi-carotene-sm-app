@@ -1,30 +1,19 @@
-import { useMemo } from "react";
-
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 
-// Prepends the "select all" checkbox column to a table when bulk delete is on.
+// Puts the column with the "select all" check box in front of the others, when rows can be ticked (enabled)
 export function useBulkSelectColumns(
   baseColumns,
   { enabled, allVisibleSelected, onToggleAllVisible, ariaLabel, disabled },
 ) {
-  return useMemo(() => {
-    if (!enabled || !onToggleAllVisible) {
-      return baseColumns;
-    }
-    return [
-      {
-        id: "bulk",
-        label: "Select",
-        header: (
-          <RowCheckbox
-            checked={allVisibleSelected}
-            onCheckedChange={onToggleAllVisible}
-            ariaLabel={ariaLabel}
-            disabled={disabled}
-          />
-        ),
-      },
-      ...baseColumns,
-    ];
-  }, [allVisibleSelected, ariaLabel, baseColumns, disabled, enabled, onToggleAllVisible]);
+  if (!enabled) return baseColumns;
+
+  const checkbox = (
+    <RowCheckbox
+      checked={allVisibleSelected}
+      onCheckedChange={onToggleAllVisible}
+      ariaLabel={ariaLabel}
+      disabled={disabled}
+    />
+  );
+  return [{ id: "bulk", label: "Select", header: checkbox }, ...baseColumns];
 }

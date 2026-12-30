@@ -3,9 +3,8 @@ import { useState } from "react";
 
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
-import { isDuplicateTag, normalizeTagInput } from "@/utils/shared/tagInputUtils";
 
-const containerClassName = cn(
+const FIELD_CLASS = cn(
   "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1.5 text-sm transition-colors",
   "focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30",
 );
@@ -23,14 +22,11 @@ export function TagInput({
 }) {
   const [draft, setDraft] = useState("");
 
-  function addTag(raw) {
-    const nextTag = normalizeTagInput(raw);
-    if (!nextTag || isDuplicateTag(value, nextTag)) {
-      setDraft("");
-      return;
-    }
-
-    onChange([...value, nextTag]);
+  // Spaces are cleaned up. A tag that is there already, in capitals or not, is not added again
+  function addTag() {
+    const tag = draft.trim().replace(/\s+/g, " ");
+    const isThere = value.some((entry) => entry.toLowerCase() === tag.toLowerCase());
+    if (tag && !isThere) onChange([...value, tag]);
     setDraft("");
   }
 
@@ -41,7 +37,7 @@ export function TagInput({
   function handleKeyDown(event) {
     if (event.key === "Enter" || event.key === ",") {
       event.preventDefault();
-      addTag(draft);
+      addTag();
       return;
     }
 
@@ -51,7 +47,7 @@ export function TagInput({
   }
 
   const field = (
-    <div className={cn(containerClassName, disabled && "opacity-50")}>
+    <div className={cn(FIELD_CLASS, disabled && "opacity-50")}>
       {value.map((tag) => (
         <span
           key={tag}
@@ -81,18 +77,15 @@ export function TagInput({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
-          onBlur={() => addTag(draft)}
+          onBlur={addTag}
           placeholder={value.length === 0 ? placeholder : ""}
-          disabled={disabled}
           className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
         />
       ) : null}
     </div>
   );
 
-  if (!label) {
-    return field;
-  }
+  if (!label) return field;
 
   return (
     <div className="text-xs font-semibold text-muted-foreground">

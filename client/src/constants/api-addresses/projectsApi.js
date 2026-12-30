@@ -1,6 +1,6 @@
 import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
 
-// Addresses for projects, who works on them, and share links
+// Addresses for projects and who works on them
 export const PROJECTS_API = {
   // Social media projects
   GET_PROJECTS: { url: `${BASE}/projects/sm`, type: REQUEST_TYPE.GET },
@@ -28,10 +28,4 @@ export const PROJECTS_API = {
   GET_TEAM_MEMBER_PROJECTS: { url: `${BASE}/team-members`, type: REQUEST_TYPE.GET },
   CREATE_PROJECT_ASSIGNMENT: { url: `${BASE}/projects`, type: REQUEST_TYPE.POST },
   END_PROJECT_ASSIGNMENT: { url: `${BASE}/projects`, type: REQUEST_TYPE.DELETE },
-
-  // Share links. Opening one needs no login
-  GET_SHARED_PROJECT: { url: `${BASE}/share/projects`, type: REQUEST_TYPE.GET },
-  GET_SHARED_PLAN: { url: `${BASE}/share/plans`, type: REQUEST_TYPE.GET },
-  CREATE_PROJECT_SHARE_LINK: { url: `${BASE}/projects/sm`, type: REQUEST_TYPE.POST },
-  CREATE_PLAN_SHARE_LINK: { url: `${BASE}/production-plans`, type: REQUEST_TYPE.POST },
 };

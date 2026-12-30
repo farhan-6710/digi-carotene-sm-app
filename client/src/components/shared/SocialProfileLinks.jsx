@@ -1,51 +1,38 @@
-import {
-  SOCIAL_PLATFORM_BUTTON_BASE_CLASS,
-  SOCIAL_PLATFORM_INACTIVE_CLASS,
-  SOCIAL_PLATFORMS,
-} from "@/constants/shared/socialPlatforms";
+import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
-// A round button for each social network that has a link
+const BUTTON_CLASS = "inline-flex size-8 items-center justify-center rounded-md border transition-colors";
+
+// A button for each social network, faded when it has no link
 export function SocialProfileLinks({ socials }) {
   return (
-    <div className={"flex flex-nowrap items-center gap-1.5"}>
+    <div className="flex flex-nowrap items-center gap-1.5">
       {SOCIAL_PLATFORMS.map(({ key, label, Icon, activeClassName }) => {
-        const url = socials?.[key]?.trim();
-        const isLinked = Boolean(url);
-
-        const buttonClassName = cn(
-          SOCIAL_PLATFORM_BUTTON_BASE_CLASS,
-          isLinked ? activeClassName : SOCIAL_PLATFORM_INACTIVE_CLASS,
-        );
-
-        const icon = <Icon className="size-4" aria-hidden="true" />;
-
-        if (isLinked && url) {
-          return (
-            <ButtonTooltip key={key} label={label}>
-              <a
-                href={toExternalUrl(url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClassName}
-                aria-label={`Open ${label} profile`}
-              >
-                {icon}
-              </a>
-            </ButtonTooltip>
-          );
-        }
+        const url = toExternalUrl(socials?.[key]);
+        const notLinkedText = `${label} — not linked`;
 
         return (
-          <ButtonTooltip key={key} label={`${label} — not linked`}>
-            <span
-              className={buttonClassName}
-              aria-label={`${label} — not linked`}
-            >
-              {icon}
-            </span>
+          <ButtonTooltip key={key} label={url ? label : notLinkedText}>
+            {url ? (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(BUTTON_CLASS, activeClassName)}
+                aria-label={`Open ${label} profile`}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <span
+                className={cn(BUTTON_CLASS, "border-border/60 bg-muted/40 text-muted-foreground/40")}
+                aria-label={notLinkedText}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+            )}
           </ButtonTooltip>
         );
       })}

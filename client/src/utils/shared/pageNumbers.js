@@ -1,5 +1,5 @@
-// Build a compact page list with ellipsis markers (`"ellipsis"`).
-export function buildPaginationItems(page, pageCount) {
+// The page numbers to show: the first, the last and those around the open page, with "ellipsis" for the ones between
+export function getPageNumbers(page, pageCount) {
   if (pageCount <= 7) {
     return Array.from({ length: pageCount }, (_, index) => index + 1);
   }
