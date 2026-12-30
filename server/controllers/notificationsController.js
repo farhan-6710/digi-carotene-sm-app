@@ -42,34 +42,28 @@ const toNotification = (row) => ({
   created_at: row.created_at,
 });
 
-// Get the member's notifications, newest first. Row level security leaves out what they may not open
+// Get the member's notifications, newest first. Row level security gives only their own, without what they may not open
 export async function getNotifications(_req, res) {
-  const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.json([]);
-
   const select = () =>
     res.locals.supabase
       .from(TABLE)
       .select(COLUMNS)
-      .eq("recipient_id", teamMemberId)
       .order("created_at", { ascending: false })
       .order("id");
-  const unread = await getAllRows(select().is("read_at", null));
-  const { data: read } = await select().not("read_at", "is", null).limit(MAX_READ).throwOnError();
+  const [unread, { data: read }] = await Promise.all([
+    getAllRows(select().is("read_at", null)),
+    select().not("read_at", "is", null).limit(MAX_READ).throwOnError(),
+  ]);
 
   const rows = [...unread, ...read].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   res.json(rows.map(toNotification));
 }
 
-// Count the member's unread notifications, for the bell
+// Count the member's unread notifications, for the bell. Row level security counts only their own
 export async function getUnreadNotificationsCount(_req, res) {
-  const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.json({ count: 0 });
-
   const { count } = await res.locals.supabase
     .from(TABLE)
     .select("id", { count: "exact", head: true })
-    .eq("recipient_id", teamMemberId)
     .is("read_at", null)
     .throwOnError();
   res.json({ count: count ?? 0 });

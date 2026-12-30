@@ -1,9 +1,8 @@
 import { getAllRows } from "../lib/getAllRows";
 import { dateInIndia } from "../lib/indiaTime";
 import { toPost } from "../lib/postColumns";
-import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { toClock } from "../lib/shootSlots";
-import { getTeamMember } from "../lib/signedInUser";
 
 const POST_COLUMNS = `id, project_id, post_title, status, to_be_posted_date, to_be_posted_time, created_by,
   projects:dc_sm_projects ( project_name, clients:dc_clients ( client_name ) )`;
@@ -61,17 +60,19 @@ async function getClientIds(supabase, projectIds) {
 // else those of their plans and of the clients of their projects
 export async function getTodaysShoots(_req, res) {
   const { supabase } = res.locals;
-  const { data } = await supabase
-    .from("dc_shoot_bookings")
-    .select(SHOOT_COLUMNS)
-    .eq("shoot_date", dateInIndia())
-    .neq("status", "cancelled")
-    .order("start_time")
-    .throwOnError();
+  const [{ data }, { projectIds }] = await Promise.all([
+    supabase
+      .from("dc_shoot_bookings")
+      .select(SHOOT_COLUMNS)
+      .eq("shoot_date", dateInIndia())
+      .neq("status", "cancelled")
+      .order("start_time")
+      .throwOnError(),
+    getMemberWithProjectIds(res.locals, "projects.read"),
+  ]);
 
   // Who may read shoots may read every shoot, but row level security gives only the user's own plans:
   // a shoot that comes with its plan is theirs
-  const projectIds = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
   const clientIds = projectIds?.length ? await getClientIds(supabase, projectIds) : [];
   const shoots = projectIds
     ? data.filter((shoot) => shoot.production_plans || clientIds.includes(shoot.client_id))

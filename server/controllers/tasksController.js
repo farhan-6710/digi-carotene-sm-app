@@ -13,11 +13,11 @@ const FOLLOWED = `${TASK_COLUMNS}, mine:dc_task_followers!inner ( team_member_id
 // Get the tasks of the All tasks page, without subtasks. Row level security picks them: every task, or the user's own.
 // Those are what they raised, review, are assigned to or follow, and the tasks of projects they work on
 export async function getTasks(_req, res) {
-  const member = await getTeamMember(res.locals);
-  if (!member) return res.json([]);
-
-  const tasks = await getAllRows(selectTasks(res.locals.supabase).is("parent_id", null));
-  res.json(tasks.map(toTask));
+  const [member, tasks] = await Promise.all([
+    getTeamMember(res.locals),
+    getAllRows(selectTasks(res.locals.supabase).is("parent_id", null)),
+  ]);
+  res.json(member ? tasks.map(toTask) : []);
 }
 
 // Get the tasks and subtasks of the signed-in member: what they are assigned, plus what waits on their review.
@@ -63,9 +63,9 @@ export async function getNeedsAttention(_req, res) {
 // Get the tasks of the signed-in client, without subtasks and the newest change first. The database shows a client
 // only the tasks on their own projects that are marked as visible to them
 export async function getClientTasks(_req, res) {
-  const clientId = await getClientId(res.locals);
-  if (!clientId) return res.json([]);
-
-  const rows = await getAllRows(selectTasks(res.locals.supabase).is("parent_id", null));
-  res.json(rows.map((row) => toClientTask(toTask(row))));
+  const [clientId, rows] = await Promise.all([
+    getClientId(res.locals),
+    getAllRows(selectTasks(res.locals.supabase).is("parent_id", null)),
+  ]);
+  res.json(clientId ? rows.map((row) => toClientTask(toTask(row))) : []);
 }

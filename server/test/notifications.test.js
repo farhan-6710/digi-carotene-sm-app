@@ -31,7 +31,7 @@ function fakeRows(unread, read) {
   return calls;
 }
 
-test("the list has every unread one and the latest that were read, only one's own, newest first", async () => {
+test("the list has every unread one and the latest that were read, newest first", async () => {
   const old = { ...EMPTY, id: id("e2"), type: "task_unblocked", task: reel, created_at: "2026-12-01T10:00:00Z" };
   const read = { ...EMPTY, id: id("e3"), type: "task_unblocked", task: reel, read_at: "2026-12-20T11:00:00Z", created_at: "2026-12-20T10:00:00Z" };
   const calls = fakeRows([{ ...EMPTY, type: "task_assigned", actor_team_member: asha, task: reel }, old], [read]);
@@ -39,7 +39,6 @@ test("the list has every unread one and the latest that were read, only one's ow
   const answer = await send("GET", "/notifications", { token });
   expect(answer.json().map((row) => row.id)).toEqual([ROW, read.id, old.id]);
   const lists = calls.filter((call) => call.path.startsWith(NOTIFICATIONS));
-  expect(lists.map((call) => params(call).get("recipient_id"))).toEqual([`eq.${ME}`, `eq.${ME}`]);
   expect(lists.map((call) => params(call).get("read_at"))).toEqual(["is.null", "not.is.null"]);
   expect(params(lists[1]).get("limit")).toBe("50");
 });
@@ -89,11 +88,10 @@ test("a plan and a shoot come with what the row shows, also when the client is h
   ]);
 });
 
-test("the count is only one's own unread ones", async () => {
+test("the count is only the unread ones", async () => {
   const calls = fakeSupabase({ ...me, [NOTIFICATIONS]: [200, null, { "content-range": "*/7" }] });
   expect((await send("GET", "/notifications/unread/count", { token })).json()).toEqual({ count: 7 });
   expect(calls.at(-1).method).toBe("HEAD");
-  expect(params(calls.at(-1)).get("recipient_id")).toBe(`eq.${ME}`);
   expect(params(calls.at(-1)).get("read_at")).toBe("is.null");
 });
 
@@ -117,10 +115,8 @@ test("marking all as read changes only one's own unread ones", async () => {
   expect(params(calls.at(-1)).get("read_at")).toBe("is.null");
 });
 
-test("a client has no notifications, and nobody without a login", async () => {
+test("a client can mark none as read, and nobody can do anything without a login", async () => {
   fakeSupabase({ [PROFILES]: [200, { team_member_id: null }] });
-  expect((await send("GET", "/notifications", { token })).json()).toEqual([]);
-  expect((await send("GET", "/notifications/unread/count", { token })).json()).toEqual({ count: 0 });
   expect((await send("PUT", "/notifications", { token })).statusCode).toBe(403);
   expect((await send("GET", "/notifications")).statusCode).toBe(401);
 });

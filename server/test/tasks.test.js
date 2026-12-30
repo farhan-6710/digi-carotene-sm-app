@@ -57,10 +57,9 @@ describe("all tasks", () => {
     expect((await send("GET", "/tasks", { token })).json()).toHaveLength(1001);
   });
 
-  test("someone outside the team gets an empty list, and no task is read", async () => {
-    const calls = fakeSupabase({ [PROFILES]: [200, { team_members: null }] });
+  test("someone outside the team gets an empty list, also when the database gives them tasks", async () => {
+    fakeSupabase({ [PROFILES]: [200, { team_members: null }], [TASKS]: [200, [{ id: "t1" }]] });
     expect((await send("GET", "/tasks", { token })).json()).toEqual([]);
-    expect(callsTo(calls, TASKS)).toHaveLength(0);
   });
 
   test("a database error is an error, not an empty list", async () => {

@@ -15,34 +15,29 @@ function areValidFilters({ from, to, project_id, client_id, status }) {
   );
 }
 
-// The ids of the projects of a client
-async function getProjectIds(supabase, clientId) {
-  const { data } = await supabase.from("dc_sm_projects").select("id").eq("client_id", clientId).throwOnError();
-  return data.map((project) => project.id);
-}
-
 // Get the user's own posts, earliest first. Row level security picks them: every post, or those of their projects and
 // those they created. ?project_id= and ?client_id= get those of one project or client.
 // ?from= and ?to= (days to be posted) and ?status= narrow the list
 export async function getPosts(req, res) {
   if (!areValidFilters(req.query)) return res.status(400).json({ error: "The request is not valid." });
   const { from, to, status, project_id, client_id } = req.query;
-  const { supabase } = res.locals;
 
-  const query = supabase
+  // "!inner" keeps only the posts on projects of this client
+  const ofClient = client_id && !project_id ? ", client_project:dc_sm_projects!inner ( id )" : "";
+  const query = res.locals.supabase
     .from("dc_posts")
-    .select(POST_COLUMNS)
+    .select(POST_COLUMNS + ofClient)
     .order("to_be_posted_date")
     .order("to_be_posted_time")
     .order("id");
   if (project_id) query.eq("project_id", project_id);
-  else if (client_id) query.in("project_id", await getProjectIds(supabase, client_id));
+  else if (client_id) query.eq("client_project.client_id", client_id);
   if (from) query.gte("to_be_posted_date", from);
   if (to) query.lte("to_be_posted_date", to);
   if (status) query.eq("status", status);
 
   const rows = await getAllRows(query);
-  res.json(rows.map(toPost));
+  res.json(rows.map(({ client_project: _project, ...row }) => toPost(row)));
 }
 
 // Get one post, with the production plan content it was made from as plan_content

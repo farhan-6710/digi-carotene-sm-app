@@ -180,8 +180,7 @@ describe("a client", () => {
   });
 
   test("the list is empty for someone who is not a client", async () => {
-    const calls = fakeSupabase({ [PROFILES]: [200, { client_id: null }] });
+    fakeSupabase({ [PROFILES]: [200, { client_id: null }], [TASKS]: [200, []] });
     expect((await send("GET", "/tasks/client", { token })).json()).toEqual([]);
-    expect(callsTo(calls, TASKS)).toHaveLength(0);
   });
 });

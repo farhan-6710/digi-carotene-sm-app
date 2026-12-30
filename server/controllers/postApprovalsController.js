@@ -2,7 +2,7 @@ import { emailPostRequester } from "../lib/emails/approvalEmails";
 import { cleanText } from "../lib/cleanText";
 import { sendInBackground } from "../lib/emails/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
-import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { getMemberWithProjectIds, getReachableProjectIds } from "../lib/projects/ownProjects";
 import { can } from "../lib/permissions";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
@@ -39,10 +39,9 @@ function toApproval({ id, post_payload, created_at, projects, requester }) {
 // Get the requests that wait for this member's review, oldest first
 export async function getPostApprovals(_req, res) {
   const { supabase } = res.locals;
-  const member = await getTeamMember(res.locals);
+  const { member, projectIds } = await getMemberWithProjectIds(res.locals, "posts.read");
   if (!can(member, "posts.approve")) return res.json([]);
 
-  const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
   const query = supabase.from(TABLE).select(COLUMNS).order("created_at").order("id");
   const requests = await getAllRows(onlyReviewable(query, projectIds));
   res.json(requests.map(toApproval));
@@ -51,11 +50,10 @@ export async function getPostApprovals(_req, res) {
 // Count the requests that wait for this member's review, for the bell
 export async function getPostApprovalsCount(_req, res) {
   const { supabase } = res.locals;
-  const member = await getTeamMember(res.locals);
+  const { member, projectIds } = await getMemberWithProjectIds(res.locals, "posts.read");
   if (!can(member, "posts.approve")) return res.json({ count: 0 });
 
   // head: only the number, no rows, so it is also right above 1,000
-  const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
   const query = supabase
     .from(TABLE)
     .select("id, projects:dc_sm_projects!inner ( id )", { count: "exact", head: true });

@@ -1,9 +1,8 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
-import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_other_project_team_members";
@@ -44,7 +43,7 @@ export async function getOtherProjects(req, res) {
     return res.json(data.map(withTeamMemberIds));
   }
 
-  const ids = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
+  const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
   if (ids) query.in("id", ids).order("project_name");
   else query.order("updated_at", { ascending: false });
   const { data } = await query.throwOnError();

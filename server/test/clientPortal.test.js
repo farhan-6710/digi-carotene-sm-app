@@ -31,8 +31,12 @@ function fakeClientLogin() {
 
     const allowed = table === "dc_clients" ? [{ id: CLIENT }] : ROWS.filter((item) => item.client_id === CLIENT);
     const columns = ["id", "client_id", "project_id"];
+    const ofClient = searchParams.get("client_project.client_id"); // for posts, whose project has the client
     return Response.json(
-      allowed.filter((item) => columns.every((column) => isMatch(searchParams.get(column), item[column]))),
+      allowed.filter(
+        (item) =>
+          columns.every((column) => isMatch(searchParams.get(column), item[column])) && isMatch(ofClient, item.client_id),
+      ),
     );
   });
   return logins;

@@ -47,8 +47,8 @@ export async function getSubtasks(req, res) {
     .eq("parent_id", req.params.id)
     .order("created_at")
     .order("id");
-  const subtasks = (await getAllRows(query)).map(toTask);
-  const member = await getTeamMember(res.locals);
+  const [member, rows] = await Promise.all([getTeamMember(res.locals), getAllRows(query)]);
+  const subtasks = rows.map(toTask);
   res.json(member ? subtasks : subtasks.map(toClientTask));
 }
 

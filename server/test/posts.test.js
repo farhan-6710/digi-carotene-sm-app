@@ -56,21 +56,22 @@ describe("the list of posts", () => {
     expect(query.get("order")).toBe("to_be_posted_date.asc,to_be_posted_time.asc,id.asc");
   });
 
-  test("can be that of one project or one client", async () => {
-    for (const [address, wanted] of [
-      [`/posts?project_id=${PROJECT}`, `eq.${PROJECT}`],
-      [`/posts?client_id=${CLIENT}`, `in.(${PROJECT},${OTHER_PROJECT})`],
+  test("can be that of one project or one client, asked in one go", async () => {
+    for (const [address, column, wanted] of [
+      [`/posts?project_id=${PROJECT}`, "project_id", `eq.${PROJECT}`],
+      [`/posts?client_id=${CLIENT}`, "client_project.client_id", `eq.${CLIENT}`],
     ]) {
-      const calls = fakeSupabase({ [PROJECTS]: [200, [{ id: PROJECT }, { id: OTHER_PROJECT }]], [POSTS]: [200, []] });
-      expect((await send("GET", address, { token })).statusCode).toBe(200);
-      expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe(wanted);
+      const calls = fakeSupabase({ [POSTS]: [200, [{ ...ROW, client_project: { id: PROJECT } }]] });
+      expect((await send("GET", address, { token })).json()[0]).not.toHaveProperty("client_project");
+      expect(calls).toHaveLength(1);
+      expect(params(calls[0]).get(column)).toBe(wanted);
     }
   });
 
-  test("of a client without projects asks for no project, not for all posts", async () => {
-    const calls = fakeSupabase({ [PROJECTS]: [200, []], [POSTS]: [200, []] });
-    expect((await send("GET", `/posts?client_id=${CLIENT}`, { token })).json()).toEqual([]);
-    expect(params(callsTo(calls, POSTS)[0]).get("project_id")).toBe("in.()");
+  test("of a client leaves out the posts of all other projects", async () => {
+    const calls = fakeSupabase({ [POSTS]: [200, []] });
+    await send("GET", `/posts?client_id=${CLIENT}`, { token });
+    expect(params(calls[0]).get("select")).toContain("client_project:dc_sm_projects!inner");
   });
 
   test("goes on past 1,000 rows", async () => {

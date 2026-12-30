@@ -1,7 +1,6 @@
 import { isId } from "../lib/checkId";
-import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
-import { getTeamMember } from "../lib/signedInUser";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/projects/smProjectColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
@@ -26,7 +25,7 @@ export async function getProjects(req, res) {
   const query = selectProjects(supabase).order("project_name");
   if (client_id) query.eq("client_id", client_id);
   if (!client_id && all !== "true") {
-    const ids = await getReachableProjectIds(supabase, await getTeamMember(res.locals), "projects.read");
+    const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
     if (ids) query.in("id", ids);
   }
   const { data } = await query.throwOnError();
