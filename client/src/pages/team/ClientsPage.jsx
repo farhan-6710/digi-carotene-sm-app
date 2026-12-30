@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
-import { getRenewal } from "@/utils/clients/clientAccountUtils";
+import { getRenewal } from "@/utils/clients/clientStatus";
 import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 

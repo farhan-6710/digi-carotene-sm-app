@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { AuditChange } from "@/components/settings/AuditChange";
 import { AUDIT_ENTITY_OPTIONS, AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
 import { cn } from "@/lib/utils";
-import { auditActionLabel, auditEntityPath, formatAuditTime } from "@/utils/settings/auditLogUtils";
+import { auditActionLabel, auditEntityPath, formatAuditTime } from "@/utils/settings/auditLogText";
 
 // One change in the audit log: who, on which lead or client, what and when
 export function AuditLogTableRow({ entry, lookups }) {

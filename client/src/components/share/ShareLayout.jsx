@@ -3,19 +3,29 @@ import { Eye } from "lucide-react";
 import { PageContent } from "@/components/layout/PageContent";
 import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
 import { OrganisationName } from "@/components/organisation/OrganisationName";
-import { ShareLinkNotValid } from "@/components/share/ShareLinkNotValid";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
+import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
 
 // What stands in the middle of a shared page: its content, or why there is none
 function SharedContent({ shared, heading, children }) {
   if (shared.isPending) return <DetailPageSkeleton hasPicture />;
   if (shared.data) return children;
-  if (!shared.isError) return <ShareLinkNotValid />;
+  if (!shared.isError) {
+    return (
+      <FadeIn className="mx-auto max-w-md">
+        <MessageCard
+          picture="link-not-valid"
+          title="This link does not work"
+          text="It may be cut off or no longer in use. Ask the person who sent it for a new one."
+        />
+      </FadeIn>
+    );
+  }
 
   return (
     <PageContent>

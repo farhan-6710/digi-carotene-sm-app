@@ -7,7 +7,7 @@ import { ActiveStatusSwitchField } from "@/components/shared/ActiveStatusSwitchF
 import { FormSheet } from "@/components/shared/FormSheet";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createClient, updateClient } from "@/services/clients/clientsService";
-import { toClientData, toClientForm } from "@/utils/clients/clientFormUtils";
+import { toClientData, toClientForm } from "@/utils/clients/clientForm";
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds or edits a client. client: null adds a new one

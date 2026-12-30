@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTeamMemberPlans } from "@/services/production-plans/planAssignmentsService";
 import { fetchTeamMemberProjects } from "@/services/projects/projectAssignmentsService";
-import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
+import { toPlanRows, toProjectRows } from "@/utils/team/teamMemberWorkRows";
 
 // True for work that has not ended
 const isNow = (assignment) => assignment.ended_at === null;

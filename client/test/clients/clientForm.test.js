@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toClientData, toClientForm } from "@/utils/clients/clientFormUtils";
+import { toClientData, toClientForm } from "@/utils/clients/clientForm";
 
 describe("the client form", () => {
   test("starts empty and active for a new client", () => {

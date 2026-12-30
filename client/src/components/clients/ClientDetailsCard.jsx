@@ -4,8 +4,8 @@ import { CalendarPlus, CircleDashed, FileSignature, Funnel, KeyRound, Mail, Penc
 import { InviteClientDialog } from "@/components/clients/InviteClientDialog";
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { Button } from "@/components/ui/button";
-import { formatClientDate, getMissingFacts, getPortalAccess } from "@/utils/clients/clientAccountUtils";
-import { formatRupees } from "@/utils/settings/auditLogUtils";
+import { formatClientDate, getMissingFacts, getPortalAccess } from "@/utils/clients/clientStatus";
+import { formatRupees } from "@/utils/settings/auditLogText";
 
 // The quiet facts of a client: portal access with the button to invite them, contract and contacts.
 // What is not filled in stands together in one row, with a button for who may fill it in

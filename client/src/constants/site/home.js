@@ -1,6 +1,6 @@
 import { CalendarDays, Camera, ChartLine } from "lucide-react";
 
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 
 export const HOME_HERO = {
   eyebrow: BRAND.tagline,

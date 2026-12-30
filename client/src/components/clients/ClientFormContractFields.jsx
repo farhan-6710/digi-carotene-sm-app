@@ -31,6 +31,7 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
             onChange={(ownerId) => onFieldChange("accountOwnerId", ownerId)}
             options={members.items.map((member) => ({ value: member.id, label: member.member_name }))}
             isLoading={members.isLoading}
+            emptyMessage={members.isLoadingError ? "The team could not be loaded." : undefined}
             onOpenChange={members.onOpenChange}
             disabled={disabled}
             placeholder="Select team member"

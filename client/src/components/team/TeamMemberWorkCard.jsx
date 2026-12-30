@@ -13,6 +13,25 @@ import { showToast } from "@/utils/shared/showToast";
 
 const PAGE_SIZE = 10;
 
+// One project or plan as a link. onEnd: the End button, null for who may not end it
+function WorkRow({ row, onEnd }) {
+  return (
+    <li className="flex items-center justify-between gap-4 py-3">
+      <div className="min-w-0">
+        <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+          {row.name}
+        </Link>
+        <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
+      </div>
+      {onEnd ? (
+        <Button type="button" variant="ghost" size="sm" aria-label={`End work on ${row.name}`} onClick={onEnd}>
+          End
+        </Button>
+      ) : null}
+    </li>
+  );
+}
+
 // The projects or the plans a team member works on now, as links. rows: made by toProjectRows or toPlanRows.
 // Without rows it is one low row with emptyMessage.
 // canManage: with buttons to assign more and to end one. endAssignment: ends the row with this key
@@ -52,25 +71,7 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, 
             rows={rows}
             pageSize={PAGE_SIZE}
             renderRow={(row) => (
-              <li key={row.key} className="flex items-center justify-between gap-4 py-3">
-                <div className="min-w-0">
-                  <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
-                    {row.name}
-                  </Link>
-                  <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
-                </div>
-                {canManage && row.canEnd ? (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`End work on ${row.name}`}
-                    onClick={() => setEnding(row)}
-                  >
-                    End
-                  </Button>
-                ) : null}
-              </li>
+              <WorkRow key={row.key} row={row} onEnd={canManage && row.canEnd ? () => setEnding(row) : null} />
             )}
           />
         ) : null}

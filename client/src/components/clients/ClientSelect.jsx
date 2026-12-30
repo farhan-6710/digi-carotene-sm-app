@@ -7,6 +7,12 @@ import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { mergeOptionsByValue } from "@/utils/shared/mergeOptionsByValue";
 import { ComboBox } from "@/components/shared/ComboBox";
 
+const toOption = (client) => ({
+  value: client.id,
+  label: client.client_name,
+  icon: <User className="size-3.5 opacity-70" />,
+});
+
 // Picks an active client. seedClient: the saved client, shown before the list has loaded and when they are inactive
 export function ClientSelect({
   value,
@@ -15,29 +21,12 @@ export function ClientSelect({
   placeholder = "Search clients...",
   seedClient = null,
 }) {
-  const { items: clients, isLoading, onOpenChange } = usePickerOptions(QUERY_KEYS.CLIENTS, fetchClients);
+  const { items: clients, isLoading, isLoadingError, onOpenChange } = usePickerOptions(QUERY_KEYS.CLIENTS, fetchClients);
 
   const options = useMemo(() => {
-    const seedOptions =
-      seedClient && seedClient.id === value
-        ? [
-            {
-              value: seedClient.id,
-              label: seedClient.client_name,
-              icon: <User className="size-3.5 opacity-70" />,
-            },
-          ]
-        : [];
-
-    const fetchedOptions = clients
-      .filter((client) => client.is_active)
-      .map((client) => ({
-        value: client.id,
-        label: client.client_name,
-        icon: <User className="size-3.5 opacity-70" />,
-      }));
-
-    return mergeOptionsByValue(seedOptions, fetchedOptions);
+    const savedOption = seedClient && seedClient.id === value ? [toOption(seedClient)] : [];
+    const activeOptions = clients.filter((client) => client.is_active).map(toOption);
+    return mergeOptionsByValue(savedOption, activeOptions);
   }, [clients, seedClient, value]);
 
   return (
@@ -49,7 +38,7 @@ export function ClientSelect({
       disabled={disabled}
       placeholder={placeholder}
       listTitle="Select client"
-      emptyMessage="No clients left to assign."
+      emptyMessage={isLoadingError ? "The clients could not be loaded." : "No clients left to assign."}
       noMatchMessage="No matching clients found."
       mode="value"
       onOpenChange={onOpenChange}

@@ -5,8 +5,8 @@ import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { cn } from "@/lib/utils";
-import { formatClientDate, getClientStatus } from "@/utils/clients/clientAccountUtils";
-import { formatRupees } from "@/utils/settings/auditLogUtils";
+import { formatClientDate, getClientStatus } from "@/utils/clients/clientStatus";
+import { formatRupees } from "@/utils/settings/auditLogText";
 
 // One client in the list. A click opens the client. Without onToggleSelect there is no check box, and without
 // canSelect it can't be ticked

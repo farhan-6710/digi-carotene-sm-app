@@ -1,7 +1,7 @@
 import { buildAddPostsPath, buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { formatClientDate, getRenewal } from "@/utils/clients/clientAccountUtils";
+import { formatClientDate, getRenewal } from "@/utils/clients/clientStatus";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { buildLatePostsPath, countLatePosts } from "@/utils/clients/clientNumbers";
 import { daysAwayText } from "@/utils/production-plans/shootDay";

@@ -7,7 +7,7 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { getPeriodRange } from "@/utils/shared/periodUtils";
-import { toProjectRows } from "@/utils/team/teamMemberAssignmentUtils";
+import { toProjectRows } from "@/utils/team/teamMemberWorkRows";
 
 const PAGE_SIZE = 5;
 

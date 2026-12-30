@@ -1,4 +1,4 @@
-import { formatAuditValue, isChangeRow } from "@/utils/settings/auditLogUtils";
+import { formatAuditValue, isChangeRow } from "@/utils/settings/auditLogText";
 
 // The old and the new value of a change, or the name of what was created or deleted
 export function AuditChange({ entry, lookups }) {
