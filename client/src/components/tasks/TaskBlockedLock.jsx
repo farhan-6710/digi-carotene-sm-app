@@ -1,6 +1,6 @@
 import { Lock } from "lucide-react";
 
-import { blockedTooltip } from "@/utils/tasks/taskDependencies";
+import { blockedTooltip } from "@/utils/tasks/taskBlockers";
 
 // A lock with "Blocked by DC-n" for a task held back by an open blocker; nothing otherwise
 export function TaskBlockedLock({ blockers }) {

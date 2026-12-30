@@ -8,4 +8,5 @@ export const TASK_SHORTCUTS = [
   { keys: ["Esc"], description: "Close the drawer, a dialog or search", scope: "Dialogs" },
 ];
 
-export const SHORTCUTS_HELP_KEY = "?";
+// Keys typed here belong to the control, not to the shortcuts
+export const TYPING_SELECTOR = "input, textarea, select, [contenteditable=true], [role=menu], [role=listbox]";

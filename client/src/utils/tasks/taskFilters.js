@@ -1,30 +1,15 @@
 import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/constants/tasks/taskFilters";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { fromTaskDueAt, toTaskDueColumns } from "@/utils/tasks/taskDueUtils";
-
-const DAY_MS = 86_400_000;
+import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/rescheduleUtils";
 
 export const splitList = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
-
-export const istDate = (ms) => fromTaskDueAt(new Date(ms).toISOString()).eta_date;
-export const addDays = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
-
-// Monday of the week that holds the India date
-export function weekStart(date) {
-  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
-  return addDays(date, -((weekday + 6) % 7));
-}
 
 function matchesDue(task, due, now) {
   if (!task.eta_date || !task.eta_time) return due === "no_date";
   if (due === "no_date") return false;
+  if (due === "overdue") return isTaskOverdue(task, now);
 
-  const closed = task.status === "done" || task.status === "cancelled";
-  if (due === "overdue") {
-    return !closed && Date.parse(toTaskDueColumns(task.eta_date, task.eta_time).due_at) < now.getTime();
-  }
-
-  const today = istDate(now.getTime());
+  const today = getToday(now);
   const thisWeek = weekStart(today);
   const ranges = {
     today: [today, today],
@@ -44,13 +29,14 @@ export function filterTasksByPeriod(tasks, range) {
   return tasks.filter((task) => !task.eta_date || (task.eta_date >= from && task.eta_date <= to));
 }
 
-const resolve = (ids, meId) => ids.map((id) => (id === ME_FILTER_VALUE ? meId : id));
+// The chosen people, with the own id in the place of "me"
+const toMemberIds = (ids, meId) => ids.map((id) => (id === ME_FILTER_VALUE ? meId : id));
 
 // The people, priority and due filters. Several choices in one filter mean "or"
 export function filterTasksByFilters(tasks, filters, meId, now) {
-  const assignees = resolve(filters.assignees, meId);
-  const reviewers = resolve(filters.reviewers, meId);
-  const raisedBy = resolve(filters.raisedBy, meId);
+  const assignees = toMemberIds(filters.assignees, meId);
+  const reviewers = toMemberIds(filters.reviewers, meId);
+  const raisedBy = toMemberIds(filters.raisedBy, meId);
 
   return tasks.filter(
     (task) =>

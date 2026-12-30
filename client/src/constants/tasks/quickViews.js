@@ -7,6 +7,9 @@ export const ALL_TASKS_QUICK_VIEWS = [
   { id: "waiting", label: "Waiting on client", status: "waiting_on_client", due: "", emptyMessage: "No task waits for a client." },
 ];
 
+// When the filters leave nothing
+export const NO_MATCH_MESSAGE = "No tasks match these filters.";
+
 // When a button of My tasks has nothing to show
 export const MY_TASKS_EMPTY_MESSAGES = {
   "": "No open tasks. You are all caught up.",

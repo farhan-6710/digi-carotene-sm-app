@@ -1,5 +1,21 @@
 import { PERIOD_PRESETS } from "@/constants/shared/periods";
-import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
+import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
+
+// The status filter. Its default shows unfinished work: every status except done and cancelled
+export const TASK_STATUS_FILTER_PARAM = "status";
+export const DEFAULT_TASK_STATUS_FILTER = "incomplete";
+export const TASK_STATUS_FILTER_LABELS = { incomplete: "Open", ...TASK_STATUS_LABELS, all: "All" };
+export const TASK_STATUS_FILTERS = Object.keys(TASK_STATUS_FILTER_LABELS);
+
+// Whose tasks: all, or only those the person created, does or follows. Saved views and old links set it
+export const TASK_TAB_PARAM = "tab";
+export const DEFAULT_TASK_TAB = "all";
+export const TASK_TAB_LABELS = {
+  all: "All",
+  raised_by_me: "Created by me",
+  raised_for_me: "Assigned or followed",
+};
+export const TASK_TABS = Object.keys(TASK_TAB_LABELS);
 
 // URL params for the extra filters; people and priority are comma lists
 export const TASK_FILTER_PARAMS = {
@@ -26,11 +42,6 @@ const TASK_DUE_FILTER_LABELS = {
 };
 
 export const TASK_DUE_FILTERS = Object.keys(TASK_DUE_FILTER_LABELS);
-
-export const TASK_PRIORITY_FILTER_OPTIONS = Object.entries(TASK_PRIORITY_LABELS).map(([value, label]) => ({
-  value,
-  label,
-}));
 
 // The Due date select's "no filter" choice (a Select item cannot have an empty value)
 export const ANY_DUE_FILTER = "any";

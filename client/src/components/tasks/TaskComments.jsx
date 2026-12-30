@@ -1,21 +1,21 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { CommentForm } from "@/components/tasks/CommentForm";
-import { CommentThread } from "@/components/tasks/CommentThread";
+import { CommentForm } from "@/components/tasks/comments/CommentForm";
+import { CommentThread } from "@/components/tasks/comments/CommentThread";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useTasksByKey } from "@/hooks/tasks/useTasksByKey";
 import { createTaskComment, fetchTaskComments } from "@/services/tasks/taskCommentsService";
+import { findTasksByKey } from "@/services/tasks/taskPageService";
 import { fetchAdminTeamMembers } from "@/services/team/teamMembersService";
-import { getCommentDraft, keepCommentDraft } from "@/utils/tasks/commentDrafts";
-import { getCommentPeople } from "@/utils/tasks/commentPeople";
-import { groupCommentThreads } from "@/utils/tasks/taskCommentThreads";
-import { keysInThreads } from "@/utils/tasks/taskKeyUtils";
+import { getCommentDraft, getCommentPeople, groupCommentThreads, keepCommentDraft } from "@/utils/tasks/taskComments";
+import { keysInThreads } from "@/utils/tasks/taskKeys";
 
 const NONE = [];
+const NO_TASKS = {};
+const byKey = (tasks) => Object.fromEntries(tasks.map((task) => [task.key, task]));
 
 // The comments of a task, for the team and the client portal: the box to write one, then the newest first.
 // note: who can read them
@@ -34,8 +34,17 @@ export function TaskComments({ task, note }) {
 
   const people = getCommentPeople(task, admins);
   const threads = groupCommentThreads(comments.data ?? NONE).toReversed();
-  // Task keys are links to the team portal, so a client sees plain text
-  const tasksByKey = useTasksByKey(teamMemberId ? keysInThreads(threads) : NONE);
+
+  // Fetch the title and status of the tasks named in the comments: { "DC-12": task }. A key that is not in it stays a plain
+  // link. Keys lead to the team portal, so a client sees plain text
+  const keys = teamMemberId ? keysInThreads(threads) : NONE;
+  const { data: tasksByKey = NO_TASKS } = useQuery({
+    queryKey: QUERY_KEYS.TASK_KEYS(keys),
+    queryFn: () => findTasksByKey(keys),
+    select: byKey,
+    enabled: keys.length > 0,
+    placeholderData: keepPreviousData,
+  });
 
   return (
     <section className="raised-card p-4 sm:p-5">

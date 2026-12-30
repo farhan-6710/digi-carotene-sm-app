@@ -1,6 +1,11 @@
+import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
+import { parseProjectKey } from "@/utils/projects/projectKindUtils";
+import { toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 const MAX_DUE_SHIFT_DAYS = 365;
+const MAX_LISTED_FAILURES = 3;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 // Lifecycle actions valid for every selected task, in lifecycle order.
 // viewer: { teamMemberId, managesTask }, from useTaskAccess
@@ -22,6 +27,28 @@ export function parseShiftDays(text) {
   return days === 0 || Math.abs(days) > MAX_DUE_SHIFT_DAYS ? null : days;
 }
 
+// What the popup for a person, a project or a date starts with
+export const EMPTY_PICK_STATE = {
+  personId: "", assignMode: "replace", projectKey: "", dueMode: "set", date: "", shift: "",
+};
+
+// The values of a bulk change for what the person picked, or null while something is missing
+export function toBulkValues(kind, state) {
+  if (kind === "reviewer") return state.personId ? { reviewer_id: state.personId } : null;
+  if (kind === "assignee") {
+    return state.personId ? { team_member_id: state.personId, mode: state.assignMode } : null;
+  }
+  if (kind === "project") {
+    const project = parseProjectKey(state.projectKey);
+    return project ? { kind: project.kind, project_id: project.id } : null;
+  }
+  if (state.dueMode === "shift") {
+    const days = parseShiftDays(state.shift);
+    return days === null ? null : { shift_days: days };
+  }
+  return DATE_PATTERN.test(state.date) ? toTaskDueColumns(state.date, END_OF_DAY_TIME) : null;
+}
+
 // Old values of the tasks that changed, keyed for the `restore` action
 export function buildUndoSnapshot(results) {
   const snapshot = {};
@@ -38,8 +65,6 @@ export function summarizeBulkResults(results) {
     failed: results.filter((result) => !result.ok).map((result) => ({ id: result.task_id, error: result.error ?? "Failed" })),
   };
 }
-
-const MAX_LISTED_FAILURES = 3;
 
 // "7 done, 2 failed: DC-4 (not allowed), DC-9 (…)"
 export function bulkSummaryMessage(summary, keyById) {

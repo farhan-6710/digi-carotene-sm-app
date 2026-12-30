@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 
-import { SubtaskFormSheet } from "@/components/tasks/SubtaskFormSheet";
+import { SubtaskFormSheet } from "@/components/tasks/form/SubtaskFormSheet";
 import { AuthContext } from "@/providers/authContext";
 import { makeSubtask, makeTask } from "./taskFixtures";
 

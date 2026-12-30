@@ -1,0 +1,25 @@
+import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+
+// Group headings in the task project picker, in display order
+const TASK_PROJECT_GROUPS = {
+  sm: "Social media projects",
+  dev: "Development projects",
+  other: "Other projects",
+};
+
+// Active SM, dev and other projects as picker options, grouped by kind
+export function buildTaskProjectOptions(projects) {
+  return Object.keys(TASK_PROJECT_GROUPS).flatMap((kind) =>
+    projects[kind]
+      .filter((project) => project.is_active)
+      .map((project) => ({
+        value: encodeProjectKey(kind, project.id),
+        label: getProjectDisplayLabel(project),
+        group: TASK_PROJECT_GROUPS[kind],
+      })),
+  );
+}
+
+// The people of a project, each once: its manager and its team
+export const getProjectMemberIds = (project) => [...new Set([project.manager_id, ...(project.team_member_ids ?? [])])];

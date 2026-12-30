@@ -4,14 +4,18 @@ import { Plus } from "lucide-react";
 
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PermissionButton } from "@/components/shared/PermissionButton";
-import { TaskChangeDialogs } from "@/components/tasks/TaskChangeDialogs";
-import { TaskDrawer } from "@/components/tasks/TaskDrawer";
+import { TableFilters } from "@/components/shared/TableFilters";
+import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { TaskChangeDialogs } from "@/components/tasks/change-task/TaskChangeDialogs";
+import { TaskDrawer } from "@/components/tasks/open-task/TaskDrawer";
 import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
-import { TaskListFilters } from "@/components/tasks/TaskListFilters";
-import { TasksTable } from "@/components/tasks/TasksTable";
+import { TaskStatusFilter } from "@/components/tasks/filters/TaskStatusFilter";
+import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
+import { TasksTable } from "@/components/tasks/list/TasksTable";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
-import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
-import { NO_MATCH_MESSAGE, PROJECT_TASK_COLUMNS } from "@/constants/tasks/tasksTable";
+import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskFilters";
+import { NO_MATCH_MESSAGE } from "@/constants/tasks/quickViews";
+import { DEFAULT_TASK_COLUMNS } from "@/constants/tasks/taskColumns";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
 import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
@@ -34,19 +38,22 @@ export function ProjectTasksSection({ projectId, projectKind }) {
     [tasks, projectKind, projectId, statusFilter, searchQuery, sort],
   );
 
-  const hasFilters = Boolean(searchQuery.trim()) || statusFilter !== DEFAULT_TASK_STATUS_FILTER;
+  const hasStatusFilter = statusFilter !== DEFAULT_TASK_STATUS_FILTER;
+  const hasFilters = Boolean(searchQuery.trim()) || hasStatusFilter;
+  const isLoading = tasksQuery.isPending;
 
   const tools = (
     <>
-      <TaskListFilters
-        isLoading={tasksQuery.isPending}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-        sort={sort}
-        onSortChange={setSort}
-      />
+      <TableFilters
+        activeCount={hasStatusFilter ? 1 : 0}
+        className="w-full"
+        search={
+          <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
+        }
+      >
+        <TaskStatusFilter value={statusFilter} onChange={setStatusFilter} disabled={isLoading} />
+        <TaskSortSelect value={sort} onChange={setSort} disabled={isLoading} />
+      </TableFilters>
       <PermissionButton permission="tasks.create" type="button" size="sm" onClick={() => setForm({ task: null })}>
         <Plus aria-hidden="true" />
         <span>
@@ -65,11 +72,11 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         <TasksTable
           title="Tasks"
           tasks={projectTasks}
-          isLoading={tasksQuery.isPending}
+          isLoading={isLoading}
           emptyPicture={hasFilters ? "nothing-found" : "no-tasks"}
           emptyMessage={hasFilters ? NO_MATCH_MESSAGE : "No open tasks in this project."}
           tools={tools}
-          columnIds={PROJECT_TASK_COLUMNS}
+          columnIds={DEFAULT_TASK_COLUMNS}
           showProject={false}
           changes={changes}
           onEditTask={(task) => setForm({ task })}

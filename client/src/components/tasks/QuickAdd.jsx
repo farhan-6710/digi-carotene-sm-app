@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { QuickAddDialog } from "@/components/tasks/QuickAddDialog";
-import { QUICK_ADD_HOTKEYS, QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
-import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
+import { QuickAddDialog } from "@/components/tasks/quick-add/QuickAddDialog";
+import { QUICK_ADD_OPEN_EVENT } from "@/constants/tasks/quickAdd";
+import { TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { createTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
+
+const QUICK_ADD_KEYS = ["q", "c"];
 
 // Adds a task from one line. Q or C opens it anywhere that is not a text field, and so does the line on the Tasks page
 export function QuickAdd() {
@@ -51,7 +53,7 @@ export function QuickAdd() {
   useEffect(() => {
     const onKeyDown = (event) => {
       if (!canCreate || open || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (!QUICK_ADD_HOTKEYS.includes(event.key.toLowerCase())) return;
+      if (!QUICK_ADD_KEYS.includes(event.key.toLowerCase())) return;
       if (event.target instanceof Element && event.target.closest(TYPING_SELECTOR)) return;
       if (document.querySelector('[role="dialog"]')) return;
       event.preventDefault();

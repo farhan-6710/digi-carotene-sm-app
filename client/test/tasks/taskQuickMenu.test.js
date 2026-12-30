@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 
-import { TaskQuickMenu } from "@/components/tasks/TaskQuickMenu";
+import { TaskQuickMenu } from "@/components/tasks/change-task/TaskQuickMenu";
 
 const access = vi.hoisted(() => ({ canEdit: false }));
 vi.mock("@/hooks/tasks/useTaskAccess", () => ({

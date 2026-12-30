@@ -4,8 +4,8 @@ import { useNavigate, useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { BackLink } from "@/components/shared/BackLink";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { OpenTask } from "@/components/tasks/OpenTask";
-import { OpenTaskForm } from "@/components/tasks/OpenTaskForm";
+import { OpenTask } from "@/components/tasks/open-task/OpenTask";
+import { OpenTaskForm } from "@/components/tasks/open-task/OpenTaskForm";
 import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 import { buildTaskDetailPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 

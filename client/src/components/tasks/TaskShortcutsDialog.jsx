@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { TASK_SHORTCUTS, SHORTCUTS_HELP_KEY } from "@/constants/tasks/taskShortcuts";
+import { TASK_SHORTCUTS, TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { TYPING_SELECTOR } from "@/constants/tasks/taskDrawer";
 
 // The list of keyboard shortcuts. It opens with `?` on every page
 export function TaskShortcutsDialog() {
@@ -10,7 +9,7 @@ export function TaskShortcutsDialog() {
 
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key !== SHORTCUTS_HELP_KEY || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key !== "?" || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.target instanceof Element && event.target.closest(TYPING_SELECTOR)) return;
       if (document.querySelector('[role="dialog"]')) return;
       event.preventDefault();
