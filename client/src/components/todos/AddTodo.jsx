@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
-import { toNewTodo } from "@/utils/todos/todoFormUtils";
+import { toNewTodo } from "@/utils/todos/todoForm";
 
 // One line to add a to-do for today: type, Enter, done. isInHeader: it looks like the line of the task pages, without a button.
 // onAdded: called when the to-do is saved

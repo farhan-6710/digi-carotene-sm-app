@@ -1,8 +1,6 @@
+import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { toDateAndTime, toPostDateTimeValue } from "@/utils/posts/postScheduleUtils";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-
-// A due time of 7:00 PM means "that day", not a chosen time. Tasks do the same
-export const END_OF_DAY_TIME = "7:00 PM";
 
 // A new to-do that is due today, as the server gets it
 export const toNewTodo = (title, today = new Date()) => ({

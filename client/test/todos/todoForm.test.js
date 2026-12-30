@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toNewTodo, toTodoData, toTodoForm } from "@/utils/todos/todoFormUtils";
+import { toNewTodo, toTodoData, toTodoForm } from "@/utils/todos/todoForm";
 
 const TODO = { title: "Call Bloom", description: "About May", eta_date: "2026-05-04", eta_time: "10:30 AM" };
 

@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { TODO_MOTION } from "@/constants/todos/todoMotion";
 import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
-import { END_OF_DAY_TIME } from "@/utils/todos/todoFormUtils";
 
 // One to-do: tick it, click its text to edit it. "More" has Edit and Delete. On a phone the due date stands below the text
 export function TodoRow({ todo, onEdit, onDelete }) {
