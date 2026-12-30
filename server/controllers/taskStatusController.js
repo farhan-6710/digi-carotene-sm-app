@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { findDueProblem } from "../lib/taskColumns";
-import { emailChangesRequested, emailReviewers } from "../lib/taskEmails";
+import { findDueProblem } from "../lib/tasks/taskColumns";
+import { emailChangesRequested, emailReviewers } from "../lib/emails/taskEmails";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const ACTIONS = [

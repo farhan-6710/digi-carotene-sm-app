@@ -4,7 +4,7 @@ import { CLIENT_ORIGINS } from "./clientOrigins";
 import { getOrganisationId } from "./organisation";
 import { getTeamMemberId } from "./signedInUser";
 import { createUserClient } from "./supabase";
-import { verifyLogin } from "./verifyLogin";
+import { verifyLogin } from "./login/verifyLogin";
 
 // Live updates. After a change of a task or comment, a controller sends "tasks-changed" to everyone who is connected from
 // the same organisation (lib/tellOrganisation.js), and "notifications-changed" after a lead got an owner and after a

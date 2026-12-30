@@ -1,7 +1,7 @@
 import { isOwnAddress } from "../lib/clientOrigins";
 import { getOrganisationId } from "../lib/organisation";
 import { can } from "../lib/permissions";
-import { sendInvite } from "../lib/sendInvite";
+import { sendInvite } from "../lib/emails/sendClientInvite";
 import { getTeamMember } from "../lib/signedInUser";
 
 // Email a client a sign-in link for the portal: { redirect_to }. The email comes from the client, never from the browser

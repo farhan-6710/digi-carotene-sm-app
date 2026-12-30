@@ -2,7 +2,7 @@ import { isId } from "./checkId";
 import { cleanText } from "./cleanText";
 import { isDate } from "./dates";
 import { isPostTime } from "./indiaTime";
-import { isCodeLink } from "./projectColumns";
+import { isCodeLink } from "./projects/projectColumns";
 
 // What the app shows of a post
 export const POST_COLUMNS = `id, project_id, post_title, post_type, socials, post_links, to_be_posted_date,

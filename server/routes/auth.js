@@ -10,7 +10,7 @@ import {
   startGoogleLogin,
 } from "../controllers/authController";
 import { loginLimit, refreshLimit } from "../lib/rateLimits";
-import { requireUser } from "../lib/requireUser";
+import { requireUser } from "../lib/login/requireUser";
 
 const router = Router();
 

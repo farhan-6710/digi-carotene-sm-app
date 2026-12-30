@@ -1,8 +1,8 @@
-import { emailPostApprovers } from "../lib/approvalEmails";
+import { emailPostApprovers } from "../lib/emails/approvalEmails";
 import { isIdList } from "../lib/checkId";
-import { sendInBackground } from "../lib/emailTeam";
+import { sendInBackground } from "../lib/emails/emailTeam";
 import { dateInIndia, isPastInIndia, timeInIndia } from "../lib/indiaTime";
-import { findPostProject } from "../lib/ownProjects";
+import { findPostProject } from "../lib/projects/ownProjects";
 import { createPostApproval } from "../lib/postApprovalRequest";
 import {
   findPostProblem,

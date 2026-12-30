@@ -1,8 +1,8 @@
 import { cleanText } from "../lib/cleanText";
-import { emailNewOwners } from "../lib/leadEmails";
-import { findRowProblem } from "../lib/leadImportRow";
+import { emailNewOwners } from "../lib/emails/leadEmails";
+import { findRowProblem } from "../lib/leads/leadImportRow";
 import { can, getScope } from "../lib/permissions";
-import { createRows, updateRows } from "../lib/saveImportRows";
+import { createRows, updateRows } from "../lib/leads/saveImportRows";
 import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 

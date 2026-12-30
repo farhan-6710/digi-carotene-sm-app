@@ -4,7 +4,7 @@ import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/leadContact";
 import { getOrganisationId } from "../lib/organisation";
-import { sendInvite } from "../lib/sendInvite";
+import { sendInvite } from "../lib/emails/sendClientInvite";
 
 const PROJECT_TYPES = ["social", "ads", "website"];
 const MATCH_LIMIT = 5;

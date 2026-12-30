@@ -5,10 +5,10 @@ import {
   toCallColumns,
   toMeetingColumns,
   toTaskColumns,
-} from "../lib/leadActivityColumns";
-import { findFollowUpProblem } from "../lib/leadColumns";
-import { saveNextFollowUp } from "../lib/saveNextFollowUp";
-import { sendMeetingInvites } from "../lib/sendMeetingInvites";
+} from "../lib/leads/leadActivityColumns";
+import { findFollowUpProblem } from "../lib/leads/leadColumns";
+import { saveNextFollowUp } from "../lib/leads/saveNextFollowUp";
+import { sendMeetingInvites } from "../lib/emails/meetingEmails";
 
 const MEETING_COLUMNS = "id, title, from_date, from_time, to_date, to_time, venue, meeting_link, attendee_ids";
 

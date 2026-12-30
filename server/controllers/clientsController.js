@@ -1,5 +1,5 @@
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
-import { linkLogin } from "../lib/linkLogin";
+import { linkLogin } from "../lib/login/linkLogin";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
   secondary_mobile_number, website_name, is_active, account_owner_id, source_lead_id, services, retainer_monthly,

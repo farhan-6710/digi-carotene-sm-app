@@ -1,7 +1,7 @@
-import { insertTask } from "../lib/saveTask";
+import { insertTask } from "../lib/tasks/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
-import { toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
-import { emailNewAssignees } from "../lib/taskEmails";
+import { toTaskColumns, toTaskProjectColumns } from "../lib/tasks/taskColumns";
+import { emailNewAssignees } from "../lib/emails/taskEmails";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const COLUMNS = `id, title, description, priority, type, client_visible, due_at, due_has_time,

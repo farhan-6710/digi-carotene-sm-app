@@ -1,5 +1,5 @@
 import { isIdList } from "../lib/checkId";
-import { emailChangesRequested, emailNewAssignees, emailReviewers } from "../lib/taskEmails";
+import { emailChangesRequested, emailNewAssignees, emailReviewers } from "../lib/emails/taskEmails";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 // What each action needs. "restore" puts back the values that an earlier change answered as `previous`

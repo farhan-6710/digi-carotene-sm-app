@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
-import { LEAD_STAGES } from "../lib/leadStages";
+import { LEAD_STAGES } from "../lib/leads/leadStages";
 import { getOrganisationId } from "../lib/organisation";
 
 const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days";

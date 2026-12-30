@@ -1,7 +1,7 @@
 import { generateKeyPair } from "jose";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { requireUser } from "../lib/requireUser";
+import { requireUser } from "../lib/login/requireUser";
 import { fakeSupabase, makeToken, USER_ID } from "./testApp";
 
 // Runs requireUser for one request and returns what it did
@@ -45,7 +45,7 @@ describe("requireUser", () => {
 
   test("does not call a good login ended when Supabase's keys cannot be loaded", async () => {
     vi.resetModules(); // forget the keys that were loaded before
-    const { requireUser: freshRequireUser } = await import("../lib/requireUser");
+    const { requireUser: freshRequireUser } = await import("../lib/login/requireUser");
     vi.stubGlobal("fetch", async () => new Response("down", { status: 503 }));
     const request = { headers: { authorization: `Bearer ${await makeToken()}` } };
     await expect(freshRequireUser(request, { locals: {} }, vi.fn())).rejects.toThrow();

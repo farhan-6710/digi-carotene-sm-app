@@ -1,8 +1,8 @@
 import { isId, isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
-import { findDealProblem } from "../lib/leadColumns";
-import { emailNewOwners } from "../lib/leadEmails";
-import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
+import { findDealProblem } from "../lib/leads/leadColumns";
+import { emailNewOwners } from "../lib/emails/leadEmails";
+import { isLostStage, LEAD_STAGES } from "../lib/leads/leadStages";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const ACTIONS = ["stage", "owner", "tag", "delete", "restore"];

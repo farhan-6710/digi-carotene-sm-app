@@ -1,6 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
 import { getTeamMember } from "../lib/signedInUser";
-import { selectTasks, toTask } from "../lib/taskRow";
+import { selectTasks, toTask } from "../lib/tasks/taskRow";
 
 // Get the tasks of the All tasks page, without subtasks. Row level security picks them: every task, or the user's own.
 // Those are what they raised, review, are assigned to or follow, and the tasks of projects they work on

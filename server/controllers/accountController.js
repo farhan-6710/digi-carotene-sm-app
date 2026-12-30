@@ -1,6 +1,6 @@
 import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
-import { callAuth, toUser } from "../lib/supabaseAuth";
+import { callAuth, toUser } from "../lib/login/supabaseAuth";
 
 // Email a link to choose a new password. It must also work on another device, so it gets no code challenge
 export async function requestPasswordReset(req, res) {

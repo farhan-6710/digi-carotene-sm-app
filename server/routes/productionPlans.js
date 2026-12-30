@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { movePlanContentToPost } from "../controllers/movePlanContentController";
+import { movePlanContentToPost } from "../controllers/planContentMoveController";
 import { createPlanAssignment, endPlanAssignment } from "../controllers/planAssignmentsController";
 import {
   createPlanContent,

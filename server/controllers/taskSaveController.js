@@ -1,8 +1,8 @@
 import { isIdList } from "../lib/checkId";
-import { insertTask, saveTaskPeople } from "../lib/saveTask";
+import { insertTask, saveTaskPeople } from "../lib/tasks/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
-import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
-import { emailNewAssignees, getAssigneeIds } from "../lib/taskEmails";
+import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/tasks/taskColumns";
+import { emailNewAssignees, getAssigneeIds } from "../lib/emails/taskEmails";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";

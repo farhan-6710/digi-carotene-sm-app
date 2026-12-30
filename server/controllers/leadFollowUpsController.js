@@ -1,5 +1,5 @@
-import { findFollowUpProblem } from "../lib/leadColumns";
-import { saveNextFollowUp, toFollowUpColumns } from "../lib/saveNextFollowUp";
+import { findFollowUpProblem } from "../lib/leads/leadColumns";
+import { saveNextFollowUp, toFollowUpColumns } from "../lib/leads/saveNextFollowUp";
 
 const NOT_FOUND = { error: "This follow-up was not found, or you can't change it." };
 

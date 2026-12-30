@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { getClientId, getTeamMember } from "../lib/signedInUser";
-import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/taskRow";
+import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/tasks/taskRow";
 
 // The same answer for a task that is missing and one that is hidden
 const NOT_FOUND = { error: "Task not found." };

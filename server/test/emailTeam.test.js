@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { emailTeam, sendInBackground } from "../lib/emailTeam";
+import { emailTeam, sendInBackground } from "../lib/emails/emailTeam";
 import { createUserClient } from "../lib/supabase";
 import { emailError, fakeEmail } from "./fakeEmail";
 import { fakeSupabase, USER_ID } from "./fakeSupabase";

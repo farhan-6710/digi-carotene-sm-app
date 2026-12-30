@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { buildCalendarFile } from "../lib/calendarFile";
+import { buildCalendarFile } from "../lib/emails/calendarFile";
 
 const MEETING = {
   id: "33333333-3333-4333-8333-333333333333",

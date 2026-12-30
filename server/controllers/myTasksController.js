@@ -2,7 +2,7 @@ import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { getScope } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
-import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/taskRow";
+import { mergeTasks, selectTasks, TASK_COLUMNS, toTask } from "../lib/tasks/taskRow";
 
 const OPEN_STATUSES = ["todo", "in_progress", "in_review", "waiting_on_client", "blocked"];
 

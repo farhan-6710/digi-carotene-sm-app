@@ -1,8 +1,8 @@
-import { emailPostRequester } from "../lib/approvalEmails";
+import { emailPostRequester } from "../lib/emails/approvalEmails";
 import { cleanText } from "../lib/cleanText";
-import { sendInBackground } from "../lib/emailTeam";
+import { sendInBackground } from "../lib/emails/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
-import { getReachableProjectIds } from "../lib/ownProjects";
+import { getReachableProjectIds } from "../lib/projects/ownProjects";
 import { can } from "../lib/permissions";
 import { insertPost, POST_REQUEST_TABLE, saveReview } from "../lib/postApprovalRequest";
 import { findPostProblem } from "../lib/postColumns";
