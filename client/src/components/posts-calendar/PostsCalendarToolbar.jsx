@@ -4,7 +4,7 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import { CALENDAR_VIEWS } from "@/constants/posts/postsViews";
 import { cn } from "@/lib/utils";
-import { getCalendarTitle, moveCalendar, showsToday } from "@/utils/posts/calendarUtils";
+import { getCalendarTitle, moveCalendar, showsToday } from "@/utils/posts/postsCalendar";
 
 // The arrows, the title and the month, week or day switch. On a phone the title has a row of its own, with
 // Today at its end, so the switch below always has room

@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { createProjectShareLink } from "@/services/share/shareService";
-import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectGrowthPaths";
+import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectResultsPaths";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 
 // The quiet buttons at the top of the page of a social media project: edit, share, and the results of its client.

@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { isPlannedInPast } from "@/utils/posts/postFormUtils";
+import { isPlannedInPast } from "@/utils/posts/postForm";
 
 // The open post of the Add posts page, with the buttons to add another one and to save all of them. count: how many
 export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, isSaving, onAdd, onSave }) {

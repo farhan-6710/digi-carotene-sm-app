@@ -14,7 +14,7 @@ import {
   getEndOptions,
   getStartOptions,
   isDateBookable,
-} from "@/utils/shoot-bookings/shootSlotUtils";
+} from "@/utils/shoot-bookings/shootSlots";
 
 // Picks the date of a shoot, then its start and end time. Days and times that are taken can't be picked.
 // ownSlot: the time of the shoot that is being changed, which is free for that shoot

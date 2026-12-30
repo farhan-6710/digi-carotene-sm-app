@@ -5,7 +5,7 @@ import { PostTypeSelect } from "@/components/posts/PostTypeSelect";
 import { ProjectSelect } from "@/components/posts/ProjectSelect";
 import { SocialsSelect } from "@/components/posts/SocialsSelect";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { toStatusValues } from "@/utils/posts/postFormUtils";
+import { toStatusValues } from "@/utils/posts/postForm";
 
 const LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 

@@ -5,7 +5,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 
 import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { PageContent } from "@/components/layout/PageContent";
-import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
+import { PlanContentFormSheet } from "@/components/production-plans/PlanContentFormSheet";
 import { PlanView } from "@/components/production-plans/PlanView";
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
@@ -91,7 +91,7 @@ export function ProductionPlanDetailPage() {
 
       <AnimatePresence>
         {openForm === "plan" ? <ProductionPlanFormSheet key="plan" plan={plan} onClose={closeForm} /> : null}
-        {openForm === "content" ? <ContentFormSheet key="content" plan={plan} content={null} onClose={closeForm} /> : null}
+        {openForm === "content" ? <PlanContentFormSheet key="content" plan={plan} content={null} onClose={closeForm} /> : null}
       </AnimatePresence>
     </PageContent>
   );

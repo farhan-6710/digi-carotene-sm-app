@@ -21,7 +21,7 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
-import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/planList";
+import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const SHOW_VALUES = PLANS_SHOW_OPTIONS.map((option) => option.value);

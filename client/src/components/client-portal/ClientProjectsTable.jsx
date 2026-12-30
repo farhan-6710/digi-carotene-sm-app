@@ -3,7 +3,7 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/projectsTable";
+import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/clientTables";
 import { cn } from "@/lib/utils";
 import { projectKindLabel } from "@/utils/projects/projectKindUtils";
 import { stopRowClick } from "@/utils/shared/stopRowClick";

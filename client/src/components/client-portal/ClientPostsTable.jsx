@@ -6,7 +6,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { CLIENT_POST_STATUS_LABELS } from "@/constants/client-portal/clientStatusWords";
-import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
+import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/clientTables";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const ALL = "all";

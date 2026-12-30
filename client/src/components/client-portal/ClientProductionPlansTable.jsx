@@ -2,13 +2,13 @@ import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { CLIENT_PRODUCTION_PLANS_TABLE } from "@/constants/client-portal/productionPlansTable";
+import { CLIENT_PRODUCTION_PLANS_TABLE } from "@/constants/client-portal/clientTables";
 import { buildClientProductionPlanDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { cn } from "@/lib/utils";
 import { countToApprove } from "@/utils/client-portal/clientPlans";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
-import { getPlanProgress } from "@/utils/production-plans/planProgress";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // One plan: when the shoot is, how far it is and what the client still has to approve. A click opens it

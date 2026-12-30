@@ -6,16 +6,12 @@ import { PostsMonthView } from "@/components/posts-calendar/PostsMonthView";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
-import { usePermission } from "@/hooks/shared/usePermission";
-import { buildWeekDays, getCalendarTitle } from "@/utils/posts/calendarUtils";
-import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
-import { getMonthSummary } from "@/utils/posts/monthSummary";
+import { buildWeekDays, getCalendarTitle, getMonthSummary, groupPostsByDate } from "@/utils/posts/postsCalendar";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The posts by month, week or day, with the chosen day beside it, or below it on a small screen.
 // view: "month", "week" or "day"
 export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, posts, isLoading }) {
-  const canCreate = usePermission().can("posts.create");
   const postsByDate = groupPostsByDate(posts);
 
   const postsView =
@@ -28,7 +24,6 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
         selectedDate={selectedDate}
         onSelectDate={onSelectDate}
         postsByDate={postsByDate}
-        canCreate={canCreate}
       />
     );
 
@@ -49,12 +44,7 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
           </p>
         ) : null}
       </FadeIn>
-      <PostsDayPanel
-        day={selectedDate}
-        posts={postsByDate[serializeUrlDate(selectedDate)] ?? []}
-        canCreate={canCreate}
-        isLoading={isLoading}
-      />
+      <PostsDayPanel day={selectedDate} posts={postsByDate[serializeUrlDate(selectedDate)] ?? []} isLoading={isLoading} />
     </div>
   );
 }

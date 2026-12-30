@@ -8,7 +8,7 @@ import { ProductionPlanTeamFields } from "@/components/production-plans/Producti
 import { FormSheet } from "@/components/shared/FormSheet";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { createProductionPlan, updateProductionPlan } from "@/services/production-plans/productionPlansService";
-import { hasRequiredPlanFields, toPlanData, toPlanForm } from "@/utils/production-plans/productionPlanFormUtils";
+import { hasRequiredPlanFields, toPlanData, toPlanForm } from "@/utils/production-plans/productionPlanForm";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 

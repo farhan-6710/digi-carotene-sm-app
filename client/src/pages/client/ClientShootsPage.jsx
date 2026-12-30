@@ -6,12 +6,12 @@ import { CalendarPlus } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { BookShootFormSheet } from "@/components/shoot-bookings/BookShootFormSheet";
 import { ChangeShootStatusDialog } from "@/components/shoot-bookings/ChangeShootStatusDialog";
-import { ShootBookingsFilters } from "@/components/shoot-bookings/ShootBookingsFilters";
-import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
+import { ShootsFilters } from "@/components/shoot-bookings/ShootsFilters";
+import { ShootsTable } from "@/components/shoot-bookings/ShootsTable";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useShootBookingFilters } from "@/hooks/shoot-bookings/useShootBookingFilters";
+import { useShootFilters } from "@/hooks/shoot-bookings/useShootFilters";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
@@ -29,7 +29,7 @@ export function ClientShootsPage() {
     queryFn: () => fetchProductionPlansByClientId(clientId),
     enabled: Boolean(clientId),
   });
-  const filters = useShootBookingFilters(bookings.data ?? []);
+  const filters = useShootFilters(bookings.data ?? []);
 
   return (
     <PageLayout
@@ -53,7 +53,7 @@ export function ClientShootsPage() {
       }
     >
       {bookings.isLoadingError ? null : (
-        <ShootBookingsTable
+        <ShootsTable
           title="Your shoots"
           bookings={filters.filtered}
           isLoading={bookings.isPending}
@@ -72,7 +72,7 @@ export function ClientShootsPage() {
               ) : null}
             </div>
           )}
-          filters={<ShootBookingsFilters filters={filters} isLoading={bookings.isPending} />}
+          filters={<ShootsFilters filters={filters} isLoading={bookings.isPending} />}
         />
       )}
     </PageLayout>

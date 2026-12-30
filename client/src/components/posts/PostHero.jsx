@@ -12,8 +12,7 @@ import { postTypeLabels, statusLabels } from "@/constants/posts/postsManagement"
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
-import { getPostTitle } from "@/utils/posts/postNames";
+import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 
 const STEP_NAMES = ["Editing", "Approval", "Scheduled", "Posted"];
 

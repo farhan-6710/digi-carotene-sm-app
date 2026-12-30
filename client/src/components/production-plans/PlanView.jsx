@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import { OpenContent } from "@/components/production-plans/OpenContent";
-import { PlanHero } from "@/components/production-plans/PlanHero";
-import { ProductionPlanContentsList } from "@/components/production-plans/ProductionPlanContentsList";
+import { OpenedPlanContent } from "@/components/production-plans/OpenedPlanContent";
+import { ProductionPlanHero } from "@/components/production-plans/ProductionPlanHero";
+import { PlanContentsList } from "@/components/production-plans/PlanContentsList";
 import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RecordColumns } from "@/components/shared/RecordColumns";
@@ -17,7 +17,7 @@ export function PlanView({ plan, contents, access, back, eyebrow, actions, onAdd
 
   return (
     <>
-      <PlanHero
+      <ProductionPlanHero
         plan={plan}
         contents={contents}
         access={access}
@@ -29,7 +29,7 @@ export function PlanView({ plan, contents, access, back, eyebrow, actions, onAdd
       />
       {error ? <ErrorBanner message={error} onRetry={onRetry} /> : null}
       <RecordColumns side={<ProductionPlanDetailsCard plan={plan} />}>
-        <ProductionPlanContentsList
+        <PlanContentsList
           plan={plan}
           contents={contents}
           access={access}
@@ -37,7 +37,7 @@ export function PlanView({ plan, contents, access, back, eyebrow, actions, onAdd
           onOpen={open}
         />
       </RecordColumns>
-      <OpenContent plan={plan} contents={contents} access={access} opened={opened} onOpenedChange={setOpened} />
+      <OpenedPlanContent plan={plan} contents={contents} access={access} opened={opened} onOpenedChange={setOpened} />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
 import { Button } from "@/components/ui/button";
 import { reviewPostApproval } from "@/services/posts/postApprovalsService";
-import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalDisplayUtils";
+import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalText";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";

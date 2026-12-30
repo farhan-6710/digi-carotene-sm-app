@@ -6,7 +6,7 @@ import { statusLabels } from "@/constants/posts/postsManagement";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { getLateNote } from "@/utils/posts/lateNote";
 import { getPostColor } from "@/utils/posts/postColor";
-import { getPostTitle } from "@/utils/posts/postNames";
+import { getPostTitle } from "@/utils/posts/postText";
 
 // A post in the hours of the calendar, in the colour of its status. isSmall: in a week
 export function PostBlock({ post, isSmall }) {

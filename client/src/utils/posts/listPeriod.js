@@ -8,10 +8,3 @@ export function toListRange(period, now = new Date()) {
   const dayOfWeek = period.period === "next_week" ? addWeeks(now, 1) : now;
   return { from: startOfWeek(dayOfWeek, MONDAY_FIRST), to: endOfWeek(dayOfWeek, MONDAY_FIRST) };
 }
-
-// The day that stands for a month in the address: today in this month, else the first
-export function toMonthDay(year, month, now = new Date()) {
-  const firstDay = new Date(year, month - 1, 1);
-  const isThisMonth = firstDay.getFullYear() === now.getFullYear() && firstDay.getMonth() === now.getMonth();
-  return isThisMonth ? now : firstDay;
-}

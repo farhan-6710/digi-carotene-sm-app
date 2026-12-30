@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { groupPostsByDate } from "@/utils/posts/groupPostsByDate";
+import { groupPostsByDate } from "@/utils/posts/postsCalendar";
 
 test("posts are grouped by day, and in order of time instead of text", () => {
   const post = (to_be_posted_date, to_be_posted_time) => ({ to_be_posted_date, to_be_posted_time });

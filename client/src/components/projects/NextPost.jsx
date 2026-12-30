@@ -1,7 +1,6 @@
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { groupClientPosts } from "@/utils/client-portal/clientPosts";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
-import { getPostTitle } from "@/utils/posts/postNames";
+import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 
 // The post of a project that goes out next, for a client or a guest: the last row of the top card
 export function NextPost({ posts }) {

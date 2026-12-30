@@ -6,9 +6,9 @@ import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { filterPostsByScope } from "@/utils/posts/filterPosts";
 import { POSTS_SHOW_PARAM, setPostsStatusParam } from "@/utils/posts/postsManagementUrlParams";
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The parts of Posts: the schedule, the late posts and the changes to make, the last two with their number.
@@ -25,7 +25,7 @@ export function PostsTabs({ activeId, projects, filters }) {
 
   const pathTo = (show) => {
     const params = new URLSearchParams(searchParams);
-    setPostsStatusParam(params, POST_STATUS_SELECT_ALL);
+    setPostsStatusParam(params, ALL_POST_STATUSES);
     if (show) params.set(POSTS_SHOW_PARAM, show);
     else params.delete(POSTS_SHOW_PARAM);
     return `${POSTS_PATH}?${params}`;

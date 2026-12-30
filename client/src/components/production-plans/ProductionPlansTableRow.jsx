@@ -1,4 +1,4 @@
-import { PlanWaitsFor } from "@/components/production-plans/PlanWaitsFor";
+import { ProductionPlanWaitsFor } from "@/components/production-plans/ProductionPlanWaitsFor";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
@@ -7,8 +7,8 @@ import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionP
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { cn } from "@/lib/utils";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
-import { getPlanProgress } from "@/utils/production-plans/planProgress";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // One production plan in the list. A click opens its page. person: from usePlanPerson.
@@ -50,7 +50,7 @@ export function ProductionPlansTableRow({ plan, person, isSelected, canSelect, o
         <StatusLabel {...getPlanProgress(plan.contents, access)} />
       </div>
       <div>
-        <PlanWaitsFor contents={plan.contents} access={access} />
+        <ProductionPlanWaitsFor contents={plan.contents} access={access} />
       </div>
       <div className="text-muted-foreground">{formatPlanDeliverables(plan) || <EmptyCell />}</div>
     </DataTableRow>

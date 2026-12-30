@@ -1,4 +1,4 @@
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import { statusOptions } from "@/constants/posts/postsManagement";
 import {
   parseUrlDateParam,
@@ -46,16 +46,16 @@ export function setFilterIdsParam(params, key, ids) {
 
 export function parsePostsStatusParam(searchParams) {
   const raw = searchParams.get(POSTS_STATUS_PARAM);
-  if (!raw || raw === POST_STATUS_SELECT_ALL) {
-    return POST_STATUS_SELECT_ALL;
+  if (!raw || raw === ALL_POST_STATUSES) {
+    return ALL_POST_STATUSES;
   }
   return statusOptions.includes(raw)
     ? raw
-    : POST_STATUS_SELECT_ALL;
+    : ALL_POST_STATUSES;
 }
 
 export function setPostsStatusParam(params, status) {
-  if (status === POST_STATUS_SELECT_ALL) {
+  if (status === ALL_POST_STATUSES) {
     params.delete(POSTS_STATUS_PARAM);
   } else {
     params.set(POSTS_STATUS_PARAM, status);

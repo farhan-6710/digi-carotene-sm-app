@@ -1,9 +1,16 @@
 import { describe, expect, test } from "vitest";
 
-import { buildMonthDays, getCalendarTitle, getPostsOfHour, moveCalendar, showsToday } from "@/utils/posts/calendarUtils";
+import {
+  buildMonthDays,
+  getCalendarTitle,
+  getMonthSummary,
+  getPostsOfHour,
+  moveCalendar,
+  showsToday,
+  toMonthDay,
+} from "@/utils/posts/postsCalendar";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
-import { toListRange, toMonthDay } from "@/utils/posts/listPeriod";
-import { getMonthSummary } from "@/utils/posts/monthSummary";
+import { toListRange } from "@/utils/posts/listPeriod";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // A Wednesday

@@ -8,7 +8,7 @@ import { ShootSlotPicker } from "@/components/shoot-bookings/ShootSlotPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { showToast } from "@/utils/shared/showToast";
-import { withShootField } from "@/utils/shoot-bookings/shootSlotUtils";
+import { withShootField } from "@/utils/shoot-bookings/shootSlots";
 
 const EMPTY_FORM = { date: "", start: "", end: "", planId: "", notes: "" };
 
@@ -67,12 +67,7 @@ export function BookShootFormSheet({ plans, onClose }) {
           />
         </div>
       ) : null}
-      <ShootNotesField
-        label="Notes"
-        value={form.notes}
-        onChange={(notes) => changeField("notes", notes)}
-        disabled={isSaving}
-      />
+      <ShootNotesField value={form.notes} onChange={(notes) => changeField("notes", notes)} disabled={isSaving} />
     </FormSheet>
   );
 }

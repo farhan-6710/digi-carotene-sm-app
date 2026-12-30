@@ -5,7 +5,7 @@ import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { buildClientProductionPlanDetailPath, CLIENT_SHOOTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
-import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
 
 // One booked shoot: the day, the time and its plan

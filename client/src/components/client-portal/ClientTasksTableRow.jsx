@@ -2,7 +2,7 @@ import { ClientTaskDue } from "@/components/client-portal/ClientTaskDue";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/clientTables";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";

@@ -1,7 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { getDaysLeft, getMonthProgress, getProgressLabel, sortByBehind } from "@/utils/projects/monthProgress";
-import { getMonthNextStep } from "@/utils/projects/monthNextStep";
+import {
+  getDaysLeft,
+  getMonthNextStep,
+  getMonthProgress,
+  getProgressLabel,
+  sortByBehind,
+} from "@/utils/projects/monthProgress";
 import {
   buildClientTaskNumbers,
   buildPostNumbers,

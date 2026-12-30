@@ -12,7 +12,7 @@ import { readAddPostsAddress } from "@/constants/routes/postsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 import { createPost } from "@/services/posts/postsService";
-import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postFormUtils";
+import { findPostDateProblem, hasRequiredPostFields, moveToNextDay, newDraft, newPostForm, toPostData } from "@/utils/posts/postForm";
 import { showPostsSavedToast } from "@/utils/posts/postsSavedToast";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";

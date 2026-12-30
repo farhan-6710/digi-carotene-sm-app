@@ -1,7 +1,7 @@
 import { Clapperboard } from "lucide-react";
 import { useMemo } from "react";
 
-import { getProductionPlanDisplayLabel } from "@/utils/production-plans/productionPlanFormUtils";
+import { getProductionPlanDisplayLabel } from "@/utils/production-plans/productionPlanForm";
 import { fetchProductionPlans } from "@/services/production-plans/productionPlansService";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";

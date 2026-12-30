@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PostFormFields } from "@/components/posts/PostFormFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { updatePost } from "@/services/posts/postsService";
-import { findPostDateProblem, hasRequiredPostFields, toPostData, toPostForm } from "@/utils/posts/postFormUtils";
+import { findPostDateProblem, hasRequiredPostFields, toPostData, toPostForm } from "@/utils/posts/postForm";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";
 

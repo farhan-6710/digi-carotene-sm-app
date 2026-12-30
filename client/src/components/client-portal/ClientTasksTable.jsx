@@ -1,6 +1,6 @@
 import { ClientTasksTableRow } from "@/components/client-portal/ClientTasksTableRow";
 import { DataTable } from "@/components/shared/DataTable";
-import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/tasksTable";
+import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/clientTables";
 
 // Tasks of a client, on the page Tasks and on the page of a project
 export function ClientTasksTable({ title, tasks, isLoading, emptyPicture = "no-tasks", emptyMessage, filters }) {
