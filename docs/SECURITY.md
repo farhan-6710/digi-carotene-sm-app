@@ -65,7 +65,7 @@ Supabase Auth through the server's `/auth` routes, with email and password or Go
 
 Admins make the roles in Settings → Roles.
 
-- `dc_roles.permissions` looks like `{ "projects": { "read": "own", "create": "all" } }`: a screen, an action, and `all` or `own`. The full list: `client/src/constants/shared/permissions.js`.
+- `dc_roles.permissions` looks like `{ "projects": { "read": "own", "create": "all" } }`: a screen, an action, and `all` or `own`. The full list: `client/src/constants/roles/roleScreens.js`.
 - **What is missing is not allowed.** Without `read` nothing else on that screen is allowed.
 - Always open for the team: Account, General settings, Notifications, own to-dos.
 - **The Admin role** (`is_admin`) may do everything and can't be edited or deleted. The last admin can't be deleted or lose the role.
@@ -96,10 +96,10 @@ What the table does not say:
 
 ### Add a screen or an action
 
-1. Name it in `client/src/constants/shared/permissions.js` and in `server/lib/permissionList.js`.
+1. Name it in `client/src/constants/roles/roleScreens.js` and in `server/lib/permissionList.js`.
 2. Write the policies with `(select dc_permission('projects', 'update'))`, which answers `'all'`, `'own'` or null. The `(select …)` makes it run once per query. Never name a role.
 3. Check it in the controller: `can(member, "projects.update", project)`.
-4. In the client ask only with `usePermission()`. A page gets the permission in the route table and the same one in the sidebar or search list. A test compares them.
+4. In the client ask only with `usePermission()`. A page names its permission in `teamRoutes.jsx`, as `handle: { permission: "projects.read" }`, and the same one in the sidebar or search list. A test compares them.
 5. Existing roles do not have it yet. An admin switches it on.
 
 ## What the database allows

@@ -61,7 +61,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. The props
 | Parts of a page with their own address | `PageTabs` |
 | Another view of the same data | `ViewSwitch` |
 | Search and filters | `TableFilters` with `TableSearchInput`, `FilterSelect`, `FilterMenu`; `PeriodPicker` |
-| A list of records | `DataTable`. In a card `PagedList`, for very long ones `VirtualizedList` |
+| A list of records | `DataTable`. In a card `PagedList`, for very long ones `LongList` |
 | A list that people put in order | `SortableList` with `useSaveOrder` |
 | Headline numbers | `StatsCards` |
 | A status | `StatusLabel` |
@@ -91,7 +91,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. The props
 
 The first card answers three questions without scrolling: what is this, how is it going, what do I do now? Copy the task page.
 
-1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one orange button.
+1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one orange button (`DetailNextStep`).
 2. `DetailColumns`: the work on the left, quiet facts on the right (`DetailsCard`).
 
 - Progress is a `StepsBar`, or at most four `DetailNumbers`.
@@ -120,7 +120,7 @@ The first card answers three questions without scrolling: what is this, how is i
 ## Motion
 
 - `FadeIn` goes around a whole card or section, once. Shared cards and tables have it already.
-- `TabFadeIn` goes around what a tab shows. `FadeInOnce` around parts that replace a skeleton.
+- `FadeInOnChange` goes around what a tab shows. `FadeInOnce` around parts that replace a skeleton.
 - `SlidingTabIndicator` moves the mark of the chosen item.
 - Rows, fields, sheets, skeletons and errors stand still. Typing, filtering and reloading move nothing.
 - With reduced motion nothing moves. An animation in JavaScript asks `REDUCED_MOTION_QUERY`.

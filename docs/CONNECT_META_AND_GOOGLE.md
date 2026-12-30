@@ -367,7 +367,7 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 
 ### Days, limits and errors
 
-- Posts and ads: 90 days with today. Followers, Pages and breakdowns: without today. A day starts at midnight in India (`growthDates.js`).
+- Posts and ads: 90 days with today. Followers, Pages and breakdowns: without today. A day starts at midnight in India (`resultsDates.js`).
 - One request may take 60 seconds. Nothing tries again after too many calls: the update stops, and the old numbers stay. Limits: [Meta Ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/rate-limiting), [Instagram and Pages](https://developers.facebook.com/docs/graph-api/overview/rate-limiting), [Google Ads](https://developers.google.com/google-ads/api/docs/best-practices/quotas).
 - `providerError(text)` is an error whose text people may read. Any other becomes "Something went wrong. Please try again." and is only logged.
 - `metaErrors.js` turns clear cases into a text that says what to do; the first match wins. Codes: 190 bad key, 10 not assigned to the system user, 200 permission missing, 803 unknown id. Anything else keeps Meta's own message.

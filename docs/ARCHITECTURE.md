@@ -41,7 +41,8 @@ supabase/migrations/   the four files that build the database
 - **The server can't read the client folder on Render.** So its brand values are a copy in `server/lib/brand.js`, and a test fails when they differ.
 - `index.html`, the web manifest, the sitemap and `robots.txt` are made from the brand manifest at build time (`client/brandPlugin.js`). Every address gets the same `index.html`, so it never names a client.
 - Page addresses come from `constants/routes/`. The server knows only those that emails and Pulse link to: change both together.
-- The results pages serve both portals.
+- `PortalRoute` leads everyone to their own portal, and `PermissionRoute` opens a page only for a role that may see it.
+- The results pages serve both portals: `useResultsPortal` gives their addresses, titles and tabs.
 
 ## Organisations
 
@@ -102,7 +103,7 @@ After a change the server sends a short message without content to the team of t
 
 ## CRM
 
-- `useCrmConfig()` gives the stages and picklists. Their keys never change, and unused ones are switched off, never deleted: leads and reports hold them.
+- `useCrmSettings()` gives the stages and picklists. Their keys never change, and unused ones are switched off, never deleted: leads and reports hold them.
 - Saving a lead can answer `not_saved` (its follow-up or note failed), and converting `invite_failed`. The lead or client is there, so nobody should add it again.
 - An import goes in groups of 200. When the connection is lost it stops and never sends a group twice.
 - The first assignment rule that fits decides, so their order matters.

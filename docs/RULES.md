@@ -28,7 +28,7 @@ Name a thing after **what a person sees on the screen**. Put the area first: `Ap
 | `SidebarLogo` | `AppSidebarHeader` | the place on the screen |
 | `PhoneBar` | `AppBottomNav` | the bar at the bottom |
 | `RecordHero` | `DetailHero` | the top of a detail page |
-| `leadPhoneUtils.js` | `leadPhone.js` | "Utils" says nothing |
+| `phoneUtils.js` | `phone.js` | "Utils" says nothing |
 | `isDirty`, `resolveStage` | `hasUnsavedChanges`, `getStage` | reads like a sentence |
 
 - Components are things (`ClientsTable`), functions are actions (`updateClient`), booleans are claims (`isSaving`).
