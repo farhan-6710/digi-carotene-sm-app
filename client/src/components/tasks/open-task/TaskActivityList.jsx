@@ -21,22 +21,29 @@ export function TaskActivityList({ taskId, version }) {
   const entries = activityQuery.data;
 
   if (activityQuery.isPending) return <RowsSkeleton rows={3} />;
-  if (activityQuery.isError) {
-    return <ErrorBanner message={activityQuery.error.message} onRetry={() => void activityQuery.refetch()} />;
+
+  const errorBanner = activityQuery.isError ? (
+    <ErrorBanner message={activityQuery.error.message} onRetry={() => void activityQuery.refetch()} />
+  ) : null;
+  if (!entries) return errorBanner;
+  if (entries.length === 0) {
+    return errorBanner ?? <DataTableEmpty picture="no-history" message="Nothing has changed yet." />;
   }
-  if (entries.length === 0) return <DataTableEmpty picture="no-history" message="Nothing has changed yet." />;
 
   return (
-    <div className="raised-card">
-      <PagedList
-        rows={entries}
-        renderRow={(entry) => (
-          <li key={entry.id} className="px-4 py-2.5 sm:px-5">
-            <p className="wrap-anywhere">{describeTaskActivity(entry)}</p>
-            <p className="text-xs text-muted-foreground">{keepTimeTogether(format(new Date(entry.created_at), "MMM d, yyyy · h:mm a"))}</p>
-          </li>
-        )}
-      />
+    <div className="space-y-3">
+      {errorBanner}
+      <div className="raised-card">
+        <PagedList
+          rows={entries}
+          renderRow={(entry) => (
+            <li key={entry.id} className="px-4 py-2.5 sm:px-5">
+              <p className="wrap-anywhere">{describeTaskActivity(entry)}</p>
+              <p className="text-xs text-muted-foreground">{keepTimeTogether(format(new Date(entry.created_at), "MMM d, yyyy · h:mm a"))}</p>
+            </li>
+          )}
+        />
+      </div>
     </div>
   );
 }

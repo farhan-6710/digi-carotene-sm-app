@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,6 +13,16 @@ import {
 
 // Open blockers or subtasks stopped the completion. Offers only the ways on that this person may use
 export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onClose }) {
+  const [chosen, setChosen] = useState("");
+
+  function choose(override) {
+    setChosen(override);
+    onOverride(override);
+  }
+
+  const spinnerFor = (override) =>
+    isSaving && chosen === override ? <LoadingSpinner size="sm" className="text-current" /> : null;
+
   return (
     <Dialog open onOpenChange={() => !isSaving && onClose()}>
       <DialogContent>
@@ -22,12 +35,14 @@ export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onCl
             Cancel
           </Button>
           {overrides.includes("leave_open") ? (
-            <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOverride("leave_open")}>
+            <Button type="button" variant="outline" disabled={isSaving} onClick={() => choose("leave_open")}>
+              {spinnerFor("leave_open")}
               Leave them open
             </Button>
           ) : null}
           {overrides.includes("complete_anyway") ? (
-            <Button type="button" disabled={isSaving} onClick={() => onOverride("complete_anyway")}>
+            <Button type="button" disabled={isSaving} onClick={() => choose("complete_anyway")}>
+              {spinnerFor("complete_anyway")}
               Complete anyway
             </Button>
           ) : null}

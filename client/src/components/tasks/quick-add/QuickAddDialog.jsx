@@ -32,11 +32,16 @@ export function QuickAddDialog({ open, onOpenChange, text, onTextChange, project
   const canSubmit = Boolean(task?.ok) && mentions.problems.length === 0;
   const submit = () => canSubmit && onSubmit(task.value);
 
+  // Without the team nobody can be found, so say that and not that a name is wrong
+  let problems = mentions.problems;
+  if (membersQuery.isLoadingError) problems = ["The team could not be loaded, so nobody can be named with @."];
+  else if (membersQuery.isPending && problems.length > 0) problems = ["Loading the team…"];
+
   const preview = parsed.ok ? (
     <QuickAddChips
       parsed={parsed.value}
       assigneeNames={members.filter((member) => mentions.ids.includes(member.id)).map((member) => member.member_name)}
-      problems={membersQuery.isLoadingError ? ["The team could not be loaded, so nobody can be named with @."] : mentions.problems}
+      problems={problems}
       isPast={isQuickAddDuePast(parsed.value, new Date())}
     />
   ) : (

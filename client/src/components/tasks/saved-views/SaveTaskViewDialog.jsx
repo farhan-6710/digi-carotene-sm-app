@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -64,6 +65,7 @@ export function SaveTaskViewDialog({ query, open, onOpenChange }) {
             Cancel
           </Button>
           <Button type="button" disabled={isSaving || !name.trim()} onClick={() => saveMutation.mutate()}>
+            {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Save view
           </Button>
         </DialogFooter>

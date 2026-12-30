@@ -34,6 +34,11 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
 
   if (readOnly && subtasks?.length === 0) return null;
 
+  // Who may add one gets the field to do so instead
+  if (!canCreate && !subtasksQuery.isError && subtasks?.length === 0) {
+    return <SectionCard title="Subtasks" description="No subtasks yet." />;
+  }
+
   return (
     <SectionCard
       title="Subtasks"
