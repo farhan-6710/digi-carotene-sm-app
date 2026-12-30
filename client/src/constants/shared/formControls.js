@@ -1,1 +1,0 @@
-export const MULTI_SELECT_PREVIEW_LIMIT = 4;
