@@ -17,12 +17,9 @@ export function AssignmentRuleMemberFields({
         <span className="block text-xs font-semibold text-muted-foreground">Assignment method</span>
         <ComboBox
           value={values.strategy}
-          onChange={(next) =>
-            next && onFieldChange("strategy", next)
-          }
+          onChange={(next) => next && onFieldChange("strategy", next)}
           options={ASSIGNMENT_STRATEGY_OPTIONS}
           disabled={disabled}
-          mode="value"
           listTitle="Assignment method"
         />
       </div>
@@ -35,7 +32,6 @@ export function AssignmentRuleMemberFields({
             onChange={(next) => next && onFieldChange("memberIds", [next])}
             options={memberOptions}
             disabled={disabled}
-            mode="value"
             placeholder="Select member"
             listTitle="Select member"
           />

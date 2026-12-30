@@ -38,7 +38,6 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
           options={options}
           isLoading={isLoading}
           disabled={saveMutation.isPending}
-          mode="value"
           placeholder="Select fallback owner"
           listTitle="Select fallback owner"
         />

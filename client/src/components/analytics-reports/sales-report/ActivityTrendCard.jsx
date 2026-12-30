@@ -21,14 +21,42 @@ import { formatIstDate } from "@/utils/leads/leadFormats";
 
 const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
 
+// One row for each day, week or month, the newest first
+function TrendTable({ rows, grain }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className={SALES_TABLE_CLASS}>
+        <thead>
+          <tr>
+            <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
+            {ACTIVITY_COLUMNS.map((column) => (
+              <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border">
+          {rows.map((row) => (
+            <tr key={row.label}>
+              <td className={SALES_TD_CLASS}>{formatIstDate(`${row.label}T12:00:00+05:30`)}</td>
+              {ACTIVITY_COLUMNS.map((column) => (
+                <td key={column.key} className={SALES_TD_CLASS}>{row[column.key]}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 // The work of the last six days, weeks or months. It has its own range, whatever the period of the page is
 export function ActivityTrendCard({ filters }) {
   const [grain, setGrain] = useState("month");
   const firstDay = bucketStart(grain, ACTIVITY_BUCKET_COUNT - 1, new Date());
   const from = new Date(`${firstDay}T00:00:00+05:30`).toISOString();
 
-  // Fetch the work since that day using the sales overview API
-  const overview = useQuery({
+  // Fetch the work since that day using the sales report API
+  const reportQuery = useQuery({
     queryKey: QUERY_KEYS.SALES_OVERVIEW(from),
     queryFn: () => fetchSalesReport({ from }),
     gcTime: 0,
@@ -44,36 +72,15 @@ export function ActivityTrendCard({ filters }) {
         <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />
       </div>
 
-      {overview.error ? (
-        <ErrorBanner message={overview.error.message} onRetry={() => void overview.refetch()} />
+      {reportQuery.error ? (
+        <ErrorBanner message={reportQuery.error.message} onRetry={() => void reportQuery.refetch()} />
       ) : null}
 
       <TabFadeIn tab={grain}>
-        {overview.isLoadingError ? null : overview.isPending ? (
+        {reportQuery.isLoadingError ? null : reportQuery.isPending ? (
           <RowsSkeleton rows={4} />
         ) : (
-          <div className="overflow-x-auto">
-            <table className={SALES_TABLE_CLASS}>
-              <thead>
-                <tr>
-                  <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
-                  {ACTIVITY_COLUMNS.map((column) => (
-                    <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {scopedActivityTrend(overview.data, filters, grain, ACTIVITY_BUCKET_COUNT).map((bucket) => (
-                  <tr key={bucket.label}>
-                    <td className={SALES_TD_CLASS}>{formatIstDate(`${bucket.label}T12:00:00+05:30`)}</td>
-                    {ACTIVITY_COLUMNS.map((column) => (
-                      <td key={column.key} className={SALES_TD_CLASS}>{bucket[column.key]}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <TrendTable rows={scopedActivityTrend(reportQuery.data, filters, grain, ACTIVITY_BUCKET_COUNT)} grain={grain} />
         )}
       </TabFadeIn>
     </FadeIn>

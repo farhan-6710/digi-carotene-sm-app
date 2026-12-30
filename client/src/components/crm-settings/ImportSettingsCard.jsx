@@ -16,7 +16,7 @@ const NO_LEADS = [];
 
 // Imports leads from a file, with a template to fill in
 export function ImportSettingsCard() {
-  const [open, setOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
 
   // Fetch the leads using the leads API, to find the duplicates in the file
   const leadsQuery = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads });
@@ -31,7 +31,7 @@ export function ImportSettingsCard() {
       ) : null}
       <div className="grid gap-2 sm:flex sm:flex-wrap">
         {/* Duplicate detection needs the current leads, so wait for them. */}
-        <Button type="button" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setOpen(true)}>
+        <Button type="button" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setIsImportOpen(true)}>
           <Upload aria-hidden="true" />
           Choose file
         </Button>
@@ -41,7 +41,7 @@ export function ImportSettingsCard() {
         </Button>
       </div>
       <AnimatePresence>
-        {open ? <LeadImportSheet existingLeads={leadsQuery.data ?? NO_LEADS} onClose={() => setOpen(false)} /> : null}
+        {isImportOpen ? <LeadImportSheet existingLeads={leadsQuery.data ?? NO_LEADS} onClose={() => setIsImportOpen(false)} /> : null}
       </AnimatePresence>
     </CrmSettingsCard>
   );

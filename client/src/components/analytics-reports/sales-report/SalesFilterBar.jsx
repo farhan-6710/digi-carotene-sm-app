@@ -1,16 +1,16 @@
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
+import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 
 // The Filter button of the sales numbers, next to the period: the owner, for managers and admins, and the source
-export function SalesFilterBar({
-  ownerIds,
-  sources,
-  canViewTeam,
-  ownerOptions,
-  sourceOptions,
-  onOwnerIdsChange,
-  onSourcesChange,
-}) {
+export function SalesFilterBar() {
+  const { filters, canViewTeam, setOwnerIds, setSources } = useSalesReportFilters();
+  const { picklistOptions } = useCrmConfig();
+  const { ownerOptions } = useCrmMembers();
+  const { ownerIds, sources } = filters;
+
   return (
     <TableFilters activeCount={ownerIds.length + sources.length} size="default">
       {canViewTeam ? (
@@ -18,7 +18,7 @@ export function SalesFilterBar({
           id="sales-owner-filter"
           label="Owner"
           value={ownerIds}
-          onChange={onOwnerIdsChange}
+          onChange={setOwnerIds}
           options={ownerOptions}
           placeholder="All owners"
         />
@@ -27,8 +27,8 @@ export function SalesFilterBar({
         id="sales-source-filter"
         label="Source"
         value={sources}
-        onChange={onSourcesChange}
-        options={sourceOptions}
+        onChange={setSources}
+        options={picklistOptions("source").map((item) => ({ value: item.key, label: item.label }))}
         placeholder="All sources"
       />
     </TableFilters>

@@ -12,7 +12,7 @@ import {
 import { istDateString } from "@/utils/leads/istDate";
 import { isClosedStage } from "@/utils/leads/leadStageRules";
 
-// All numbers of the CRM overview, for the chosen owners, sources and period
+// All numbers of the sales report, for the chosen owners, sources and period
 export function buildSalesMetrics(data, filters, period, ownerIds, now = new Date()) {
   const leads = scopeLeads(data.leads, filters);
   const cohort = leads.filter((lead) => isInPeriod(lead.created_at, period));

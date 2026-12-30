@@ -19,7 +19,7 @@ export const DAY_MS = 86_400_000;
 // Lost reason bucket for leads lost without a reason (older data)
 export const UNSPECIFIED_LOST_REASON = "unspecified";
 
-// CRM → Overview filter params (kept next to the page's `tab` param)
+// The filters of the sales report in the address
 export const SALES_FILTER_PARAM = { OWNER: "owner", SOURCE: "source" };
 
 // On a phone the first column stands still while the numbers scroll sideways

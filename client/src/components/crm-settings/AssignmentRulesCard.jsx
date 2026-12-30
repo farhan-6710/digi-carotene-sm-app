@@ -19,8 +19,7 @@ import { fetchAssignmentRules, updateAssignmentRuleOrder } from "@/services/crm-
 
 // Who gets a new lead: the rules in the order they are checked, and the owner when none matches
 export function AssignmentRulesCard({ readOnly }) {
-  const [editingRule, setEditingRule] = useState(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [form, setForm] = useState(null); // { rule } while the form is open, rule: null adds one
   const [deletingRule, setDeletingRule] = useState(null);
   const members = useCrmMembers();
 
@@ -40,11 +39,6 @@ export function AssignmentRulesCard({ readOnly }) {
     label: member.on_leave ? `${member.member_name} (on leave)` : member.member_name,
   }));
 
-  // rule: null adds a new one
-  const openForm = (rule) => {
-    setEditingRule(rule);
-    setIsFormOpen(true);
-  };
   const reload = () => {
     void rulesQuery.refetch();
     void members.reload();
@@ -56,7 +50,7 @@ export function AssignmentRulesCard({ readOnly }) {
       description="Choose who gets a new lead without an owner, for example from an import. The first rule that fits counts, so put the most important one on top."
       actions={
         readOnly ? null : (
-          <Button type="button" size="sm" onClick={() => openForm(null)} disabled={!rulesQuery.data}>
+          <Button type="button" size="sm" onClick={() => setForm({ rule: null })} disabled={!rulesQuery.data}>
             <Plus />
             Add rule
           </Button>
@@ -87,7 +81,7 @@ export function AssignmentRulesCard({ readOnly }) {
               number={index + 1}
               readOnly={readOnly}
               members={members.members}
-              onEdit={() => openForm(rule)}
+              onEdit={() => setForm({ rule })}
               onDelete={() => setDeletingRule(rule)}
             />
           )}
@@ -95,12 +89,8 @@ export function AssignmentRulesCard({ readOnly }) {
       )}
 
       <AnimatePresence>
-        {isFormOpen ? (
-          <AssignmentRuleFormSheet
-            rule={editingRule}
-            memberOptions={ownerOptions}
-            onClose={() => setIsFormOpen(false)}
-          />
+        {form ? (
+          <AssignmentRuleFormSheet rule={form.rule} memberOptions={ownerOptions} onClose={() => setForm(null)} />
         ) : null}
       </AnimatePresence>
       <DeleteAssignmentRuleDialog rule={deletingRule} onClose={() => setDeletingRule(null)} />

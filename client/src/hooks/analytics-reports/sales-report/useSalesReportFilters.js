@@ -9,7 +9,7 @@ function readList(params, key) {
   return (params.get(key) ?? "").split(",").filter(Boolean);
 }
 
-// The owner and source filters of the CRM overview, kept in the address.
+// The owner and source filters of the sales report, kept in the address.
 // Who may only read their own leads always gets their own numbers, whatever the address says
 export function useSalesReportFilters() {
   const [searchParams, setSearchParams] = useSearchParams();

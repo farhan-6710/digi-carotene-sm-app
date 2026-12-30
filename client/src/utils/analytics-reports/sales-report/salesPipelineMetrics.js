@@ -18,7 +18,7 @@ function changesInPeriod(history, leads, stage, period) {
   return history.filter((c) => c.to_stage === stage && ids.has(c.lead_id) && isInPeriod(c.changed_at, period));
 }
 
-// The six numbers at the top of the CRM overview. Null means there is nothing to count from
+// The six numbers at the top of the sales report. Null means there is nothing to count from
 export function buildSalesKpis(leads, history, period) {
   const created = leads.filter((lead) => isInPeriod(lead.created_at, period));
   const wonRows = changesInPeriod(history, leads, "won", period);
