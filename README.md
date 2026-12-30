@@ -1,29 +1,18 @@
 # Digi Carotene
 
-Team and client portal for digital marketing agencies. Each agency registers its own organisation and sees only its own data.
+Team and client portal for digital marketing agencies: content calendar and approvals, projects, tasks, production plans, shoots, a sales CRM, and results of Instagram, Facebook, Meta Ads and Google Ads. Each agency has its own organisation and sees only its own data.
 
-## Features
-
-- Content calendar with client approvals
-- Projects, tasks, production plans and shoot bookings
-- Sales CRM
-- Instagram, Facebook, Meta Ads and Google Ads analytics, with an assistant (Pulse)
-- Separate portals for the team and for each client
-- Organisations: own team, clients, roles, settings and keys for each agency
-
-## Stack
-
-React 19, Vite, JavaScript, Tailwind 4, shadcn/ui, Express, Supabase, Bun. The client runs on Vercel and the server on Render ([hosting](docs/DEPLOY.md)).
+**Stack:** React 19, Vite, Tailwind 4, shadcn/ui, Express, Supabase, Bun. Plain JavaScript. Live at [digicarotene.in](https://digicarotene.in).
 
 ## Setup
 
-Needs only Bun. The server reads `server/.env`; the client reads no `.env`.
+You need only [Bun](https://bun.sh) and a Supabase project. Use a [test project](docs/DEPLOY.md#test-project), not the live data.
 
 ```bash
 cp server/.env.example server/.env
 ```
 
-Fill in the Supabase URL and publishable key (see [Keys](#keys)). The app starts without the other values ([what then does not work](docs/DEPLOY.md#the-server)). To work without live data, use a [test project](docs/DEPLOY.md#test-project). Then start the server:
+Fill in the two Supabase values. The server starts without the others. Then:
 
 ```bash
 bun install --cwd server
@@ -33,7 +22,7 @@ bun install --cwd server
 bun run --cwd server dev
 ```
 
-And in a second terminal the client:
+In a second terminal:
 
 ```bash
 bun install --cwd client
@@ -43,25 +32,24 @@ bun install --cwd client
 bun run --cwd client dev
 ```
 
-Open http://localhost:5173. Google sign-in works only on that port.
+Open http://localhost:5173. The server accepts only this address.
 
 ## Keys
 
-| Name | Where | Purpose | Get it from |
-|------|-------|---------|-------------|
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | `server/.env` | the server's Supabase connection | Supabase → Project Settings → API |
-| `CLIENT_ORIGIN` | `server/.env` | web addresses that may call the server, split by commas | — |
-| `BUN_VERSION` | Render | the Bun version Render installs | `bun --version` on your computer |
-| `VITE_API_URL` | Vercel | address of the server; `http://localhost:4000` without it | — |
-| `RESEND_API_KEY` | `server/.env` | meeting invites, email alerts and Growth reports | Resend → API Keys, with sending access |
-| `EMAIL_FROM` | `server/.env` | the sender of those emails, such as `Digi Carotene <hello@example.com>` | a domain that is verified in Resend |
-| Resend SMTP password | Supabase → Authentication → Emails | sign-up and reset emails | Resend → API Keys |
-| `GEMINI_API_KEY` | `server/.env` | Pulse | [Google AI Studio](https://aistudio.google.com/apikey) |
-| `ORGANISATION_KEYS_SECRET` | `server/.env` | encrypts the keys of the organisations | `openssl rand -hex 32`, or [the one of Render](docs/DEPLOY.md#the-server) with the live database |
+| Name | Where | For | Get it from | Without it |
+|------|-------|-----|-------------|------------|
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | server | database and login | Supabase → Project Settings → API | the server does not start |
+| `CLIENT_ORIGIN` | server | web addresses that may call the server, split by commas. Buttons in emails open the first | — | only `http://localhost:5173` works |
+| `ORGANISATION_KEYS_SECRET` | server | encrypts the Meta and Google keys of the organisations | `openssl rand -hex 32` ([read this first](docs/DEPLOY.md#the-secret-for-organisation-keys)) | no keys can be saved, no results load |
+| `GEMINI_API_KEY` | server | Pulse, the assistant | [Google AI Studio](https://aistudio.google.com/apikey) | Pulse does not answer |
+| `RESEND_API_KEY` | server | invites, alerts and reports by email | Resend → API Keys, sending access | no emails |
+| `EMAIL_FROM` | server | their sender, such as `Digi Carotene <hello@example.com>` | a domain verified in Resend | no emails |
+| `BUN_VERSION` | Render only | the Bun version to install | `bun --version` | Render picks one |
+| `VITE_API_URL` | Vercel only | address of the server. Public | — | `http://localhost:4000` |
 
-Live, the `server/.env` values are on Render ([which are needed](docs/DEPLOY.md#the-server)).
-
-The Meta and Google Ads keys are not here: each organisation enters its own in the app ([how](docs/CONNECT_META_AND_GOOGLE.md)).
+- "Server" means `server/.env` on your computer and the environment on Render.
+- Sign-up and reset emails come from Supabase, with a Resend SMTP password in Authentication → Emails.
+- Each organisation enters its own Meta and Google Ads keys in the app ([guide](docs/CONNECT_META_AND_GOOGLE.md)).
 
 ## Commands
 
@@ -69,26 +57,22 @@ The Meta and Google Ads keys are not here: each organisation enters its own in t
 |--------|---------|------|
 | `client/` | `bun run dev` | the app at http://localhost:5173 |
 | `client/` | `bun run build` | build to `client/dist/` |
-| `server/` | `bun run dev` | the server at http://localhost:4000, with `server/.env`; restarts after a change |
-| `server/` | `bun run test-email you@example.com` | sends one test alert, with `server/.env` |
-| `server/` | `bun run start` | the server as on the host, which sets the values itself |
+| `server/` | `bun run dev` | the server at http://localhost:4000, restarts after a change |
+| `server/` | `bun run start` | the server as on Render, without `server/.env` |
+| `server/` | `bun run test-email you@example.com` | sends one test alert |
 | both | `bun run lint`, `bun run test` | checks. They need no `.env` |
 
 ## Docs
-
-`client/` is the app, `server/` the Express server and `supabase/` the database scripts, each explained in [ARCHITECTURE](docs/ARCHITECTURE.md#code-layout).
 
 | File | Read it for |
 |------|-------------|
 | [RULES](docs/RULES.md) | how code is written here |
 | [PRD](docs/PRD.md) | what the product does |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | how it works, code layout, data, decisions |
-| [DESIGN](docs/DESIGN.md) | UI components and patterns |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | code layout, data, decisions, surprises |
+| [DESIGN](docs/DESIGN.md) | UI parts and patterns |
 | [SECURITY](docs/SECURITY.md) | organisations, login, roles, access rules |
-| [EDGE_CASES](docs/EDGE_CASES.md) | what can go wrong, and how the app deals with it |
 | [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations |
-| [CONNECT_META_AND_GOOGLE](docs/CONNECT_META_AND_GOOGLE.md) | the setup guide for an agency: keys, client accounts, what to do when it fails |
-| [CONNECTED_ACCOUNTS](docs/CONNECTED_ACCOUNTS.md) | how Instagram, Facebook, Meta Ads and Google Ads are built: loading, storing, errors |
-| [TASKS](docs/TASKS.md) | status and to-dos |
+| [CONNECT_META_AND_GOOGLE](docs/CONNECT_META_AND_GOOGLE.md) | setup guide for an agency, and how it is built |
+| [TASKS](docs/TASKS.md) | what is open |
 
 This repository is public: never commit secrets.

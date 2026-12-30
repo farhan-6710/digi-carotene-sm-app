@@ -1,93 +1,119 @@
 # Rules
 
-For every change, in the client and the server. When two options work, take the simpler one. If a rule blocks you, stop and ask the owner.
+For every change, in `client/` and `server/`. If a rule blocks you, ask the owner.
 
 ## Simple first
 
-- **KISS:** the easiest solution that works, that a beginner can read from top to bottom.
-- **YAGNI:** build only what is needed now. No "maybe later" options, props or helpers.
-- **KISS and YAGNI beat DRY.** Repeating a few clear lines is better than a shared abstraction.
-- No extra layers: no repositories, base classes, factories, wrappers or generic CRUD hooks.
-- Same problem, same solution, everywhere. Copy the pattern that is already there.
-- One function does one job. Return early instead of nesting.
-- Few derived values. Compute one where it is used; do not build one derived value from another.
-- Plain JavaScript (`.js`, `.jsx`) in the client and the server, shadcn components too (`"tsx": false` in `components.json`). A package written in TypeScript is fine: we only import it.
-- Files stay under 120 lines (not `components/ui/`, generated files and tests). Split by responsibility; never compress code to fit.
+- **KISS and Occam:** the simplest code that handles every case. A beginner can read it from top to bottom.
+- **YAGNI:** build only what is needed now. No options, props or helpers for later.
+- **Both beat DRY.** A few repeated clear lines are better than a shared abstraction.
+- Flat, not nested: return early, and move JSX deeper than about 5 levels into its own component.
+- No needless layers: no repositories, base classes, factories, wrappers or generic CRUD hooks.
+- No provider for what TanStack Query or a hook already gives.
+- Short import chains: import from the file that holds the value. No re-exports, no barrel files.
+- A tiny file with one importer belongs in that importer, unless a test covers it.
+- **Every value is written once:** brand, colours, page addresses, API addresses, query keys, limits.
+- Same problem, same solution. Copy the pattern that is already there.
+- Files stay under 120 lines (not `components/ui/` and tests). Split by job; never squeeze code to fit.
+- Plain JavaScript (`.js`, `.jsx`), also for shadcn components. Never change an object in place, make a new one.
 - Delete unused code, files and packages at once. Git keeps the history.
 
 ## Names
 
-Name a thing after **what the user sees or does**, not how the code works inside. A new developer should guess what a file does from its name alone.
+Name a thing after **what a person sees on the screen**. Put the area first: `AppSidebarHeader`, `LeadStageField`.
 
 | Avoid | Use | Why |
 |-------|-----|-----|
-| `ShellSidebar`, `ShellNavSearch` | `Sidebar`, `HeaderSearch` | nobody sees a "shell" |
-| `Phantom`, `DirectoryTable` | `LoadingSkeleton`, `DataTable` | says what is on the screen |
-| `isDirty`, `confirmIfDirty` | `hasUnsavedChanges`, `askBeforeLeaving` | reads like a sentence |
-| `useLeaveGuards` | `useWarnBeforeClosing` | says what happens |
-| `runAdBackfill` | `syncMetaAds` | the word on the button, not the technique |
+| `AppShell`, `SidebarLayout` | `AppLayout` | the frame of the whole app |
+| `SidebarLogo` | `AppSidebarHeader` | the place on the screen |
+| `PhoneBar` | `AppBottomNav` | the bar at the bottom |
+| `RecordHero` | `DetailHero` | the top of a detail page |
+| `leadPhoneUtils.js` | `leadPhone.js` | "Utils" says nothing |
+| `isDirty`, `resolveStage` | `hasUnsavedChanges`, `getStage` | reads like a sentence |
 
-- Avoid `shell`, `chrome`, `registry`, `guard`, `gate`, `rail`, `strip`, `mark`, `store`, `payload`, `phantom`, `dirty`, `Two`.
-- Components are things (`ClientsTable`), functions are actions (`updateClient`), booleans are claims (`isSaving`, `hasUnsavedChanges`).
-- The same thing has the same name everywhere: page, service, controller and address (`fetchClients`, `getClients`, `GET /clients`).
-- Never rename database tables, columns or functions, page addresses, or `localStorage` keys: they hold live data and links.
+- Components are things (`ClientsTable`), functions are actions (`updateClient`), booleans are claims (`isSaving`).
+- No `Utils`, `Helper`, `Manager`, `Wrapper` or `Outlet`. Avoid `shell`, `registry`, `gate`, `guard`, `payload`, `resolve`.
+- One word for one thing in page, component, service, controller and address: `fetchClients`, `getClients`, `GET /clients`.
+- `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders.
+- **Never rename** database tables, columns or functions, page addresses, URL parameters or browser storage keys. They hold live data and links.
 
 ## Comments
 
-- One short line above each step that needs it, in plain words: `// Fetch the clients using the clients API`.
-- One line above a component: what it shows on the screen.
-- Say what happens or why. Never repeat the code.
+- One short line above a step that needs it, in plain words: `// Fetch the clients using the clients API`.
+- One line above a component: what it shows. Say what happens or why, never repeat the code.
 
-## Client
+## Data: one pattern
 
-- The flow is always: page → `useQuery` / `useMutation` → function in `services/` → our API. The client never talks to Supabase, Meta, Google or Gemini.
-- Every service function is one `axios` call with an entry from `constants/API.js`, then `return res.data`.
-- A page reads in order: state, queries, small functions, loading and error, then one `return`.
-- The component that changes data owns its `useMutation`: `XFormDialog` saves, `DeleteXDialog` deletes.
-- Server data lives only in TanStack Query, with keys from `constants/shared/queryKeys.js`. Use `useState` for the rest. No copies of the same state.
-- Write a custom hook only for a browser API, an animation, or logic that several screens use.
-- Names: `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders. No barrel files.
-- Our brand from the brand manifest, the name of an agency from `useOrganisation()`, colours only from the theme, routes from constants.
-- The desktop app ([planned](./DEPLOY.md#desktop-app)) will be the same client, with a difference only where the desktop needs one, such as Google sign-in.
+`useQuery` / `useMutation` → a function in `services/` → `axios` → an entry of `API_URL`. The client talks only to our server.
 
-## Loading, error and empty: the same everywhere
+```jsx
+// constants/api-addresses/peopleApi.js
+GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
 
-- **Loading:** `isPending` shows a skeleton in the shape of the page. A reload keeps the content on screen.
-- **Error:** `isError` shows `ErrorBanner` with "Try again". After `isLoadingError`, hide the content: never show "0" or "nothing here" for data that did not load.
-- **Empty:** loaded, but no rows: say what to do next.
-- **Saving:** `isPending` disables the button and shows a spinner. A dialog stays open until the save is done ([how](./DESIGN.md#patterns)).
-- **Saved:** a toast, then `invalidateQueries`, then close the dialog.
-- **Failed:** `onError: (error) => showToast("error", error.message)`. The message comes from the server.
-- Ask with `ConfirmDialog` before every delete.
+// services/clients/clientsService.js
+export async function fetchClients() {
+  const res = await axios({ url: API_URL.GET_CLIENTS.url, method: API_URL.GET_CLIENTS.type });
+  return res.data;
+}
+
+// pages/team/ClientsPage.jsx
+const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
+
+// components/clients/DeleteClientDialog.jsx
+const deleteMutation = useMutation({
+  mutationFn: () => deleteClient(client.id),
+  onSuccess: () => {
+    showToast("success", "Client deleted.");
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
+    onDeleted();
+  },
+  onError: (error) => showToast("error", error.message), // the message comes from the server
+});
+```
+
+- The component that changes data owns its mutation: `ClientFormSheet` saves, `DeleteClientDialog` deletes.
+- Server data lives only in TanStack Query, with keys from `QUERY_KEYS`. `useState` is for the rest. Never copy state.
+- A custom hook only for a browser API, an animation, or logic that several screens share.
+- A page reads in order: state, queries, small functions, one `return`.
+
+## States: the same everywhere
+
+| State | Do |
+|-------|----|
+| Loading (`isPending`) | a skeleton in the shape of the page. A reload keeps the content |
+| Error (`isError`) | `ErrorBanner` with "Try again". After `isLoadingError` hide the content: never show "0" or "nothing here" for data that did not load |
+| Empty | one sentence that says what to do next |
+| Saving | the button is disabled and shows a spinner. The form stays open |
+| Saved | a toast, refresh the query, close the form |
+| Failed | a toast. The form stays open with what was typed |
+| Delete | ask with `ConfirmDialog` first |
 
 ## Server
 
-- `routes/x.js` lists the addresses. `controllers/xController.js` holds the functions.
-- A controller reads top to bottom: check the values, run the query, answer.
-- **Read and write through `res.locals.supabase`,** the Supabase client that carries the caller's login, so row level security still decides who may see and change what ([why](./ARCHITECTURE.md#decisions)). Never add the service role key.
-- The server checks every value and answers `{ error: "clear message" }`. A form only checks that required fields are filled.
-- One or two checks stand in the controller. More go into `findProblem(values)` above it: the text of the first problem, or `null`. It moves to `lib/` only when several controllers use it or the controller gets too long.
-- A row that is missing or not allowed is a 404. An update or delete that changed no row is not a success.
-- Send only the columns the screen needs. Raw database, Meta or Google errors are logged, never sent.
+- `routes/` lists the addresses, `controllers/` does the work: check the values, run the query, answer.
+- Query only through `res.locals.supabase`, which carries the caller's login, so the database decides who may do it. **Never add the service role key.**
+- The server checks every value and answers `{ error: "clear message" }`. The form only checks required fields.
+- One or two checks stand in the controller. More go into `findProblem(values)`: the first problem as text, or `null`.
+- Missing or not allowed is a 404. An update or delete that changed no row is not a success.
+- Send only the columns the screen needs. Log raw errors, never send them.
+- Addresses are nouns: `GET /clients`, `PUT /clients/:id`. At most one level below that: `/tasks/:id/comments`.
 - New endpoint: controller, route, `constants/api-addresses/`, service.
-- Addresses are plain nouns, the method says the action: `GET /clients`, `POST /clients`, `PUT /clients/:id`, `DELETE /clients/:id`. At most one level below that: `/tasks/:id/comments`.
-
-## Tests
-
-- Vitest, in `client/test/<area>/` and `server/test/`. Run them with `bun run test`; plain `bun test` starts Bun's own runner instead.
-- Logic with edge cases (dates, counts, links, order, access) gets a small test, named after what it covers. The test name says the rule in plain words.
 
 ## UI
 
-- Mobile-first (375 px), light and dark, shadcn/ui, accessible, respects reduced motion. Components and patterns: [DESIGN.md](./DESIGN.md).
+Mobile first (375 px), light and dark, accessible, reduced motion. Parts and patterns: [DESIGN](./DESIGN.md).
 
-## Safety and scope
+## Tests
 
-- Access rules: [SECURITY.md](./SECURITY.md). Ask before schema, RLS, auth or integration changes, and check the impact before anything destructive.
-- A refactor keeps behaviour unchanged. Build only what [PRD.md](./PRD.md) covers.
-- Never commit `.env`, `config.php` or keys. Never put a secret in a `VITE_*` value.
-- Commit and push only when asked. A push to `main` deploys the live site ([DEPLOY.md](./DEPLOY.md)), and the repo is public.
+Vitest, in `client/test/<area>/` and `server/test/`. Logic with edge cases (dates, counts, order, access) gets a small test whose name says the rule. Use `bun run test`: plain `bun test` starts another runner.
+
+## Safety
+
+- Ask before a change of schema, access rules, login or integrations. [SECURITY](./SECURITY.md)
+- A refactor keeps behaviour, texts and design.
+- The repository is public. Never commit `.env`, keys, or details of an open weakness. No secret in a `VITE_*` value.
+- Commit and push only when asked. A push to `main` changes the live site. [DEPLOY](./DEPLOY.md)
 
 ## Done means checked
 
-Lint, tests and build pass, you have seen the actual result on phone and desktop, and the docs match the code. Each fact lives in one doc; link to it instead of repeating it.
+Lint, tests and build pass, you saw the result on phone and desktop, and the docs match the code. Each fact stands in one doc; link to it.
