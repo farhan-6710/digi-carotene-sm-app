@@ -1,8 +1,7 @@
 import { isExactTime } from "../lib/dates";
+import { CLOSED_STAGES } from "../lib/leads/leadStages";
 import { getScope } from "../lib/permissions";
 import { getTeamMember, getTeamMemberId } from "../lib/signedInUser";
-
-const CLOSED_STAGES = "(won,lost,junk)";
 
 // Get the numbers of the two CRM cards on the dashboard: the leads added in a period and in the days before it, and the
 // open leads whose next step is past due now, with how many of them became late in the period.
@@ -34,7 +33,7 @@ export async function getLeadCounts(req, res) {
     return query.throwOnError();
   };
   const now = new Date().toISOString();
-  const countOverdue = () => countLeads().not("stage", "in", CLOSED_STAGES).lt("next_follow_up_at", now);
+  const countOverdue = () => countLeads().not("stage", "in", `(${CLOSED_STAGES.join()})`).lt("next_follow_up_at", now);
   const countNewlyOverdue = () => {
     const query = countOverdue();
     if (from) query.gte("next_follow_up_at", from);

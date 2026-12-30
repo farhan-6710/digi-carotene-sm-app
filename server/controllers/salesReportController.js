@@ -33,9 +33,9 @@ async function getNotes(supabase, { from, to }) {
   return rows.map(({ lead_id, author_id, created_at }) => ({ kind: "note", lead_id, owner_id: author_id, at: created_at }));
 }
 
-// Get the leads, stage changes and activities that the CRM overview counts.
+// Get the leads, stage changes and activities that the Sales report counts.
 // ?from= and ?to= are exact times, because the period starts and ends in the time zone of the browser
-export async function getSalesOverview(req, res) {
+export async function getSalesReport(req, res) {
   const { from, to } = req.query;
   if ((from && !isExactTime(from)) || (to && !isExactTime(to))) {
     return res.status(400).json({ error: "Pick a valid period." });

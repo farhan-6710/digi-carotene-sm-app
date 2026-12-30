@@ -1,9 +1,9 @@
 import { isId } from "../checkId";
 import { cleanText } from "../cleanText";
 import { isDate } from "../dates";
+import { isCodeLink } from "../isCodeLink";
 import { isFilled } from "../isFilled";
 import { isPlatformList, isPostType } from "../postColumns";
-import { isCodeLink } from "../projects/projectColumns";
 
 export const CONTENT_TABLE = "dc_production_plan_items";
 export const CONTENT_COLUMNS = `id, production_plan_id, item_name, shoot_date, context_description, content_pillar,

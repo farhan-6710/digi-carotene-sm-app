@@ -4,7 +4,7 @@ import { getTeamMemberId } from "../lib/signedInUser";
 const TABLE = "dc_crm_saved_views";
 
 // Get the signed-in member's own saved views of the lead list, oldest first. The database hides those of others
-export async function getSavedViews(_req, res) {
+export async function getLeadSavedViews(_req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)
     .select("id, name, query")
@@ -14,7 +14,7 @@ export async function getSavedViews(_req, res) {
 }
 
 // Save the filters of the list under a name. The query is the part of the page's address after the "?"
-export async function createSavedView(req, res) {
+export async function createLeadSavedView(req, res) {
   const { name, query } = req.body;
   if (!isFilled(name)) return res.status(400).json({ error: "View name is required." });
   if (typeof query !== "string") return res.status(400).json({ error: "The filters of this view are not valid." });
@@ -27,7 +27,7 @@ export async function createSavedView(req, res) {
 }
 
 // Delete a saved view
-export async function deleteSavedView(req, res) {
+export async function deleteLeadSavedView(req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)
     .delete()

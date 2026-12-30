@@ -1,5 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
 import { dateInIndia } from "../lib/indiaTime";
+import { toPost } from "../lib/postColumns";
 import { getReachableProjectIds } from "../lib/projects/ownProjects";
 import { toClock } from "../lib/shootSlots";
 import { getTeamMember } from "../lib/signedInUser";
@@ -28,13 +29,7 @@ export async function getTodaysPosts(_req, res) {
     .order("to_be_posted_date")
     .order("id");
   const rows = await getAllRows(query);
-  res.json(
-    rows.map(({ projects, ...post }) => ({
-      ...post,
-      project_name: projects?.project_name,
-      client_name: projects?.clients?.client_name,
-    })),
-  );
+  res.json(rows.map(toPost));
 }
 
 // Get the production plans for the Dashboard: those with open contents, and those whose shoot is still to come.

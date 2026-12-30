@@ -1,6 +1,6 @@
 import { isId } from "../checkId";
 import { cleanEmail, cleanText } from "../cleanText";
-import { isFilled } from "../isFilled";
+import { isFilled, isTextList } from "../isFilled";
 import { isEmail, toPhoneE164 } from "../leadContact";
 
 // Why this row of a file can't be saved, or null when it can. The browser shows the same texts before the import
@@ -11,7 +11,7 @@ export function findRowProblem(row) {
   if (!isFilled(phone) && !isFilled(email)) problems.push("Phone or email is required");
   if (isFilled(phone) && !toPhoneE164(phone)) problems.push("Invalid phone number");
   if (isFilled(email) && !isEmail(email)) problems.push("Invalid email");
-  if (!Array.isArray(service_interest) || !service_interest.every(isFilled)) problems.push("Invalid service interest");
+  if (!isTextList(service_interest)) problems.push("Invalid service interest");
   if (lead_id != null && !isId(lead_id)) problems.push("Invalid lead");
   return problems.length ? problems.join("; ") : null;
 }

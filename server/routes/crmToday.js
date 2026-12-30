@@ -1,10 +1,10 @@
 import { Router } from "express";
 
-import { getToday } from "../controllers/crmTodayController";
+import { getFollowUps } from "../controllers/leadFollowUpsController";
 
-// The address for the CRM Today page, under /crm-today
+// The address for the Follow-ups page, under /crm-today
 const router = Router();
 
-router.get("/", getToday);
+router.get("/", getFollowUps);
 
 export default router;

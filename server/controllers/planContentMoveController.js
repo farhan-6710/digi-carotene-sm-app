@@ -51,7 +51,7 @@ export async function movePlanContentToPost(req, res) {
   if (completedProblem) return res.status(400).json({ error: completedProblem });
 
   // The content of one client must not end up in the project of another
-  const project = await findPostProject(project_id, member, supabase);
+  const project = await findPostProject(supabase, member, project_id);
   if (project?.client_id !== content.plan.client_id) return res.status(400).json(WRONG_PROJECT);
 
   const post = toPostFromContent(content, req.body);

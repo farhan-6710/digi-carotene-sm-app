@@ -1,10 +1,10 @@
 import { Router } from "express";
 
-import { getSalesOverview } from "../controllers/salesReportController";
+import { getSalesReport } from "../controllers/salesReportController";
 
-// The address for the CRM overview, under /sales-overview
+// The address for the Sales report, under /sales-overview
 const router = Router();
 
-router.get("/", getSalesOverview);
+router.get("/", getSalesReport);
 
 export default router;

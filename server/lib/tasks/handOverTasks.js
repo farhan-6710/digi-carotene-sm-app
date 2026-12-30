@@ -1,7 +1,5 @@
 import { getAllRows } from "../getAllRows";
-
-// The ids of an update go into its address, so they go in groups
-const GROUP_SIZE = 200;
+import { toGroups } from "../toGroups";
 
 // The tasks that this member is the first assignee of. The first is the oldest, then the one with the lowest id
 async function findOwnTasks(supabase, memberId) {
@@ -19,8 +17,7 @@ async function findOwnTasks(supabase, memberId) {
 // Close the tasks of a member who leaves, and give them to the new owner
 export async function handOverTasks(supabase, memberId, newOwnerId) {
   const tasks = await findOwnTasks(supabase, memberId);
-  for (let from = 0; from < tasks.length; from += GROUP_SIZE) {
-    const group = tasks.slice(from, from + GROUP_SIZE);
+  for (const group of toGroups(tasks)) {
     const ids = group.map((row) => row.task_id);
     await supabase.from("dc_tasks").update({ status: "done" }).in("id", ids).throwOnError();
 

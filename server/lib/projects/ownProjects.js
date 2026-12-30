@@ -11,7 +11,7 @@ export async function getReachableProjectIds(supabase, member, permission) {
 }
 
 // The project to save a post on: { id, client_id }. Null when the member may not use it
-export async function findPostProject(projectId, member, supabase) {
+export async function findPostProject(supabase, member, projectId) {
   const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
   if (projectIds && !projectIds.includes(projectId)) return null;
   const { data } = await supabase

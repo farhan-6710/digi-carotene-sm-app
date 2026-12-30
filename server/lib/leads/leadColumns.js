@@ -1,15 +1,14 @@
 import { isId } from "../checkId";
 import { cleanEmail, cleanText } from "../cleanText";
 import { isDate } from "../dates";
-import { isPostTime } from "../indiaTime";
-import { isFilled } from "../isFilled";
+import { isTime } from "../indiaTime";
+import { isFilled, isTextList } from "../isFilled";
 import { isEmail, toPhoneE164, toPhoneText } from "../leadContact";
 import { isLostStage, isOpenStage, LEAD_STAGES, needsDealValue } from "./leadStages";
 
 const DEAL_TYPES = ["retainer", "one_time"];
 
 const isAmount = (value) => Number.isFinite(value) && value >= 0;
-const isTextList = (value) => Array.isArray(value) && value.every(isFilled);
 
 // Why this deal can't be saved, or null when it can. `!= null` skips a value that is empty or was not sent
 export function findDealProblem({ expected_value_monthly, deal_type }) {
@@ -22,7 +21,7 @@ export function findDealProblem({ expected_value_monthly, deal_type }) {
 export function findFollowUpProblem(followUp) {
   if (!isFilled(followUp?.date)) return "Pick the next follow-up date.";
   if (!isDate(followUp.date)) return "Enter a valid follow-up date.";
-  if (isFilled(followUp.time) && !isPostTime(followUp.time)) return "Enter a valid follow-up time.";
+  if (isFilled(followUp.time) && !isTime(followUp.time)) return "Enter a valid follow-up time.";
   return null;
 }
 

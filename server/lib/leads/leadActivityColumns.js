@@ -1,7 +1,7 @@
 import { isId, isIdList } from "../checkId";
 import { cleanText } from "../cleanText";
 import { isDate } from "../dates";
-import { dateInIndia, isPostTime, timeInIndia, toExactTime } from "../indiaTime";
+import { dateInIndia, isTime, timeInIndia, toExactTime } from "../indiaTime";
 import { isFilled } from "../isFilled";
 
 const OUTCOMES = ["connected", "no_answer", "busy_call_back", "wrong_number", "not_interested"];
@@ -10,7 +10,7 @@ const PRIORITIES = ["low", "medium", "high"];
 
 const PICK_ASSIGNEE = "Pick an assignee from the list.";
 
-const isDayAndTime = (date, time) => isDate(date) && isPostTime(time);
+const isDayAndTime = (date, time) => isDate(date) && isTime(time);
 
 // True for a full web address. Anything else, such as "javascript:", must never become a link
 function isWebAddress(value) {
@@ -67,7 +67,7 @@ export const toMeetingColumns = (body) => ({
 });
 
 // Why this task can't be saved, or null when it can
-export function findTaskProblem({ title, eta_date, eta_time, priority, owner_id }) {
+export function findLeadTaskProblem({ title, eta_date, eta_time, priority, owner_id }) {
   if (!isFilled(title)) return "Task name is required.";
   if (!isDayAndTime(eta_date, eta_time)) return "Pick when the task is due.";
   if (!PRIORITIES.includes(priority)) return "Pick a priority from the list.";
@@ -75,7 +75,7 @@ export function findTaskProblem({ title, eta_date, eta_time, priority, owner_id 
   return null;
 }
 
-export const toTaskColumns = ({ title, eta_date, eta_time, priority, owner_id }) => ({
+export const toLeadTaskColumns = ({ title, eta_date, eta_time, priority, owner_id }) => ({
   title: title.trim(),
   status: "pending",
   eta_date,

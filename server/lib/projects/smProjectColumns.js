@@ -1,5 +1,6 @@
 import { cleanText } from "../cleanText";
-import { findProjectProblem, isCodeLink, toProjectColumns } from "./projectColumns";
+import { isCodeLink } from "../isCodeLink";
+import { findProjectProblem, toProjectColumns } from "./projectColumns";
 
 const PLATFORMS = ["facebook", "instagram", "linkedin", "youtube", "google"];
 

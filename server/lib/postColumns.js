@@ -1,8 +1,8 @@
 import { isId } from "./checkId";
 import { cleanText } from "./cleanText";
 import { isDate } from "./dates";
-import { isPostTime } from "./indiaTime";
-import { isCodeLink } from "./projects/projectColumns";
+import { isTime } from "./indiaTime";
+import { isCodeLink } from "./isCodeLink";
 
 // What the app shows of a post
 export const POST_COLUMNS = `id, project_id, post_title, post_type, socials, post_links, to_be_posted_date,
@@ -20,7 +20,7 @@ export const isPostStatus = (value) => STATUSES.includes(value);
 export const isPostType = (value) => TYPES.includes(value);
 
 const isTextOrEmpty = (value) => value == null || typeof value === "string";
-const isDateTime = (value) => isDate(value?.date) && isPostTime(value?.time);
+const isDateTime = (value) => isDate(value?.date) && isTime(value?.time);
 export const isPlatformList = (value) => Array.isArray(value) && value.every((platform) => PLATFORMS.includes(platform));
 const isLinkList = (value) =>
   typeof value === "object" && !Array.isArray(value) && Object.values(value).every(isTextOrEmpty);

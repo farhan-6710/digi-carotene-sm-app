@@ -13,7 +13,7 @@ export const LEAD_STAGES = [
   "junk",
 ];
 
-const CLOSED_STAGES = ["won", "lost", "junk"];
+export const CLOSED_STAGES = ["won", "lost", "junk"];
 const LOST_STAGES = ["lost", "junk"];
 const VALUE_STAGES = ["proposal_sent", "negotiation", "won"];
 

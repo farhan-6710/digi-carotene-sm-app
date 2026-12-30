@@ -2,8 +2,8 @@
 const INDIA = { timeZone: "Asia/Kolkata" };
 const TIME_PATTERN = /^(0?[1-9]|1[0-2]):([0-5]\d) (AM|PM)$/i;
 
-// True for a time as posts have it, such as "9:30 AM"
-export const isPostTime = (value) => TIME_PATTERN.test(value);
+// True for a time such as "9:30 AM"
+export const isTime = (value) => TIME_PATTERN.test(value);
 
 // Today's date in India, such as "2026-12-31". Swedish writes dates this way
 export const dateInIndia = () => new Date().toLocaleDateString("sv-SE", INDIA);

@@ -6,7 +6,9 @@ import { isFilled } from "../isFilled";
 // Urgent is not in the form, but tasks may have it
 const PRIORITIES = ["low", "medium", "high", "urgent"];
 const TYPES = ["design", "video_edit", "copy", "ads", "posting", "report", "meeting", "admin", "other"];
-const PROJECTS = ["sm_project_id", "dev_project_id", "other_project_id"];
+
+// The columns for the three kinds of project
+export const PROJECT_COLUMNS = ["sm_project_id", "dev_project_id", "other_project_id"];
 
 // Why the due time can't be saved, or null
 export function findDueProblem({ due_at, due_has_time }) {
@@ -15,7 +17,7 @@ export function findDueProblem({ due_at, due_has_time }) {
 
 // Why the project can't be saved, or null. A task belongs to exactly one project of the three kinds
 export function findTaskProjectProblem(body) {
-  const ids = PROJECTS.map((name) => body[name]).filter(Boolean);
+  const ids = PROJECT_COLUMNS.map((name) => body[name]).filter(Boolean);
   if (!ids.length) return "Select a project.";
   if (ids.length > 1) return "A task can belong to only one project.";
   return isId(ids[0]) ? null : "Pick a project from the list.";
@@ -57,4 +59,4 @@ export function toTaskColumns(body) {
 }
 
 // The three project columns: the chosen project, and null in the other two
-export const toTaskProjectColumns = (body) => Object.fromEntries(PROJECTS.map((name) => [name, body[name] || null]));
+export const toTaskProjectColumns = (body) => Object.fromEntries(PROJECT_COLUMNS.map((name) => [name, body[name] || null]));

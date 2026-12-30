@@ -1,10 +1,10 @@
 import {
   findCallProblem,
   findMeetingProblem,
-  findTaskProblem,
+  findLeadTaskProblem,
   toCallColumns,
   toMeetingColumns,
-  toTaskColumns,
+  toLeadTaskColumns,
 } from "../lib/leads/leadActivityColumns";
 import { findFollowUpProblem } from "../lib/leads/leadColumns";
 import { saveNextFollowUp } from "../lib/leads/saveNextFollowUp";
@@ -74,12 +74,12 @@ export async function updateLeadMeeting(req, res) {
 
 // Add a task to a lead: { title, eta_date, eta_time, priority, owner_id }
 export async function createLeadTask(req, res) {
-  const problem = findTaskProblem(req.body);
+  const problem = findLeadTaskProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
   await res.locals.supabase
     .from("dc_lead_tasks")
-    .insert({ ...toTaskColumns(req.body), lead_id: req.params.id })
+    .insert({ ...toLeadTaskColumns(req.body), lead_id: req.params.id })
     .throwOnError();
   res.status(201).json({ success: true });
 }
