@@ -51,7 +51,7 @@ const REJECTED_GROUP = {
   action: "Open these plans", sinceWords: "First shoot",
 };
 
-// The waiting plans as rows for "What needs you". A shoot that is close comes sooner in the list
+// The waiting plans as rows for "Needs attention". A shoot that is close comes sooner in the list
 export function getWaitingPlanRows(plans, person, now) {
   const { approve, rejected } = getWaitingPlans(plans, person);
   const isSoon = ({ day }) => {

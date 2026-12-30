@@ -57,7 +57,7 @@ const toTaskRow = (task) => ({
   to: getTaskPath(task),
 });
 
-// The rows of "Today" by time, those without a time last. What stands in "What needs you" is not here again
+// The rows of "Today" by time, those without a time last. What stands in "Needs attention" is not here again
 export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks = [] }, person, now = new Date()) {
   const today = serializeUrlDate(now);
   const isInNeedsYou = (post) =>

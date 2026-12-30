@@ -76,10 +76,10 @@ function getPostRows(posts, person, now) {
   };
 }
 
-// The rows of "What needs you", the most urgent first: what others wait for, then what is late, then the rest.
+// The rows of "Needs attention", the most urgent first: what others wait for, then what is late, then the rest.
 // More than three of one kind are one row. person: { canApprovePosts, canUpdatePost } and what
 // getWaitingPlans needs. A list that did not load is empty
-export function buildNeedsYou({ approvals = [], tasks = [], posts = [], plans = [], followUps = [] }, person, now = new Date()) {
+export function getNeedsAttentionRows({ approvals = [], tasks = [], posts = [], plans = [], followUps = [] }, person, now = new Date()) {
   const taskRows = getWaitingTaskRows(tasks, person.memberId, now);
   const planRows = getWaitingPlanRows(plans, person, now);
   const postRows = getPostRows(posts, person, now);

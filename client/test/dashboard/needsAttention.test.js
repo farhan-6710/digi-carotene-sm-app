@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { buildNeedsYou, countByArea } from "@/utils/dashboard/needsYou";
+import { getNeedsAttentionRows, countByArea } from "@/utils/dashboard/needsAttention";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canApprovePosts: true, canUpdatePost: () => true };
 const EDITOR = { memberId: "me", isApprover: false, canEditContents: true, canApprovePosts: false, canUpdatePost: () => false };
-const ids = (lists, person) => buildNeedsYou(lists, person, NOW).map((row) => row.id);
+const ids = (lists, person) => getNeedsAttentionRows(lists, person, NOW).map((row) => row.id);
 
 const task = (id, values) => ({
   id,
@@ -62,15 +62,15 @@ describe("Needs attention", () => {
     const names = ["Lotus", "Skin Origins", "Lotus", "Cafe Mia", "Zen"];
     const posts = names.map((client_name, i) => post(`p${i}`, { client_name, to_be_posted_date: `2026-12-1${5 - i}` }));
     expect(ids({ posts: posts.slice(0, 3) }, MANAGER)).toEqual(["p0", "p1", "p2"]);
-    expect(buildNeedsYou({ posts: posts.slice(0, 4) }, MANAGER, NOW)).toMatchObject([
+    expect(getNeedsAttentionRows({ posts: posts.slice(0, 4) }, MANAGER, NOW)).toMatchObject([
       { title: "4 late posts", detail: "Lotus, Skin Origins and 1 more", since: "Oldest from Dec 12", to: "/team-portal/posts?show=late" },
     ]);
-    expect(buildNeedsYou({ posts }, MANAGER, NOW)[0].detail).toBe("Lotus, Skin Origins and 2 more");
+    expect(getNeedsAttentionRows({ posts }, MANAGER, NOW)[0].detail).toBe("Lotus, Skin Origins and 2 more");
   });
 
   test("a kind that did not load is left out, and the others stay grouped", () => {
     const followUps = ["Ravi", "Mia", "Tom", "Eva"].map((name, i) => ({ id: name, due_at: `2026-12-2${i}T06:00:00Z`, lead: { name } }));
-    expect(buildNeedsYou({ posts: undefined, followUps }, MANAGER, NOW)).toMatchObject([
+    expect(getNeedsAttentionRows({ posts: undefined, followUps }, MANAGER, NOW)).toMatchObject([
       { title: "4 late follow-ups", detail: "Ravi, Mia and 2 more", since: "Oldest from Dec 20", to: "/team-portal/follow-ups?owner=all" },
     ]);
   });
@@ -78,7 +78,7 @@ describe("Needs attention", () => {
   test("a row for many has the number of the list that it opens", () => {
     const EXECUTIVE = { memberId: "me", isApprover: false, canApprovePosts: false, canUpdatePost: () => true };
     const posts = [0, 1, 2, 3].map((i) => post(`p${i}`, { status: i ? "scheduled" : "changes_suggested" }));
-    const rows = buildNeedsYou({ posts }, EXECUTIVE, NOW);
+    const rows = getNeedsAttentionRows({ posts }, EXECUTIVE, NOW);
     expect(rows.map((row) => row.id)).toEqual(["p0", "late-posts"]);
     expect(rows[1].title).toBe(`${getAllDatesPosts(posts, "late", NOW).length} late posts`);
     // One by one, a post stands here only once
@@ -87,13 +87,13 @@ describe("Needs attention", () => {
 
   test("the switch counts every thing of an area, also those in one row, and leaves out empty areas", () => {
     const posts = ["a", "b", "c", "d"].map((id) => post(id));
-    const rows = buildNeedsYou({ posts, tasks: [task("late")] }, MANAGER, NOW);
+    const rows = getNeedsAttentionRows({ posts, tasks: [task("late")] }, MANAGER, NOW);
     expect(countByArea(rows).map(({ id, count }) => [id, count])).toEqual([["tasks", 1], ["posts", 4]]);
   });
 
   test("tasks of one kind become one row too", () => {
     const tasks = ["a", "b", "c", "d"].map((id) => task(id));
-    expect(buildNeedsYou({ tasks }, EDITOR, NOW)).toMatchObject([{ title: "4 late tasks", to: "/team-portal/tasks?show=late" }]);
+    expect(getNeedsAttentionRows({ tasks }, EDITOR, NOW)).toMatchObject([{ title: "4 late tasks", to: "/team-portal/tasks?show=late" }]);
   });
 
   test("late posts only for roles that can change them, suggested changes only for those who make them", () => {
@@ -111,14 +111,14 @@ describe("Needs attention", () => {
 describe("production plans in Needs attention", () => {
   test("the shoot incharge sees the contents that wait for their approval, nobody else", () => {
     const contents = [content({ shoot_incharge_approval: "pending" }), content({ shoot_incharge_approval: "pending" })];
-    const [row] = buildNeedsYou({ plans: [plan("p", "2026-12-28", contents, "me")] }, EDITOR, NOW);
+    const [row] = getNeedsAttentionRows({ plans: [plan("p", "2026-12-28", contents, "me")] }, EDITOR, NOW);
     expect(row).toMatchObject({ title: "Approve 2 contents", since: "Shoot Dec 28" });
     expect(ids({ plans: [plan("p", "2026-12-28", contents)] }, EDITOR)).toEqual([]);
   });
 
   test("rejected contents wait for those who write them, not for those who approve or only look", () => {
     const plans = [plan("p", "2026-12-28", [content({ client_approval: "rejected" })])];
-    expect(buildNeedsYou({ plans }, EDITOR, NOW)[0].title).toBe("Change 1 rejected content");
+    expect(getNeedsAttentionRows({ plans }, EDITOR, NOW)[0].title).toBe("Change 1 rejected content");
     expect(ids({ plans }, MANAGER)).toEqual([]);
     expect(ids({ plans }, { ...EDITOR, canEditContents: false })).toEqual([]);
   });
@@ -128,7 +128,7 @@ describe("production plans in Needs attention", () => {
     const plans = ["2027-01-10", "2027-01-04", "2027-01-05", "2026-12-24"].map((day, i) => plan(`p${i}`, day, pending));
     const tasks = [task("late")];
     expect(ids({ plans, tasks }, MANAGER)).toEqual(["plans-to-approve", "late"]);
-    expect(buildNeedsYou({ plans }, MANAGER, NOW)[0]).toMatchObject({ title: "4 production plans to approve", since: "First shoot tomorrow" });
+    expect(getNeedsAttentionRows({ plans }, MANAGER, NOW)[0]).toMatchObject({ title: "4 production plans to approve", since: "First shoot tomorrow" });
     expect(ids({ plans: [...plans.slice(0, 3), plan("p4", "2027-02-01", pending)], tasks }, MANAGER)).toEqual(["late", "plans-to-approve"]);
   });
 });

@@ -6,7 +6,7 @@ import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
 import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { PostApprovalRow } from "@/components/posts/PostApprovalRow";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { countByArea } from "@/utils/dashboard/needsYou";
+import { countByArea } from "@/utils/dashboard/needsAttention";
 
 // One row with the button that solves it: approve, change the status, or open the page where it is done.
 // A row for many things of one kind opens the list of exactly those
@@ -21,7 +21,7 @@ function renderRow(row) {
 
 // Everything that waits for the person looking, the most urgent first. Who does different kinds of work can look at one
 // kind at a time
-export function NeedsYou({ rows, parts }) {
+export function NeedsAttention({ rows, parts }) {
   const [chosenArea, setChosenArea] = useState("all");
   const areas = countByArea(rows);
   // The last thing of an area is done: show all again
