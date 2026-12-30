@@ -1,9 +1,9 @@
 import { LeadDealValueField } from "@/components/leads/LeadDealValueField";
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
-import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import { LeadSelectField } from "@/components/shared/SelectField";
+import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { lostReasonOptions, needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 
 // The stage, right below it what that stage asks for (why the lead is lost), and the deal value

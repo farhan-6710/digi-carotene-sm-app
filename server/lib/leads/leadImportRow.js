@@ -1,7 +1,7 @@
 import { isId } from "../checkId";
 import { cleanEmail, cleanText } from "../cleanText";
 import { isFilled, isTextList } from "../isFilled";
-import { isEmail, toPhoneE164 } from "../leadContact";
+import { isEmail, toPhoneE164 } from "../emailAndPhone";
 
 // Why this row of a file can't be saved, or null when it can. The browser shows the same texts before the import
 export function findRowProblem(row) {

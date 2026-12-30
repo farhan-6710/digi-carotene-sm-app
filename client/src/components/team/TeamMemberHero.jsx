@@ -2,13 +2,13 @@ import { Link } from "react-router";
 
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
-import { RecordFact } from "@/components/shared/RecordFact";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordNumbers } from "@/components/shared/RecordNumbers";
+import { RecordFact } from "@/components/shared/DetailFact";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordNumbers } from "@/components/shared/DetailNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TeamMemberDetailActions } from "@/components/team/TeamMemberDetailActions";
 import { TeamMemberNextStep } from "@/components/team/TeamMemberNextStep";
-import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
+import { getRoleName } from "@/utils/team/teamMemberNames";
 import { buildWorkloadNumbers, getMemberNextStep } from "@/utils/team/teamMemberWorkload";
 
 // The top card of a team member: who they are, how to reach them, how much they work on and what to do next.

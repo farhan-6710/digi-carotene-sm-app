@@ -4,7 +4,7 @@ import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes"
 import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { encodeProjectKey, projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { encodeProjectKey, projectKindLabel } from "@/utils/projects/projectKind";
 
 const PLAN_ROLE_LABELS = { manager: "Plan manager", shoot_incharge: "Shoot incharge" };
 const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };

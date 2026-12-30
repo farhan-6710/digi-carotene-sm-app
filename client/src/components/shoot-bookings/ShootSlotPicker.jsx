@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { ShootTimeGrid } from "@/components/shoot-bookings/ShootTimeGrid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Calendar } from "@/components/ui/calendar";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchShootBusySlots } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
 import {
   busyWithout,
   getBookableRange,

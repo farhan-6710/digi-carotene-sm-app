@@ -1,6 +1,6 @@
 import { buildProductionPlanDetailPath, PLANS_TO_APPROVE_PATH, REJECTED_PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { URGENT_SHOOT_DAYS } from "@/constants/dashboard/dashboard";
-import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
+import { daysFromToday, dayText } from "@/utils/shared/dayText";
 import { groupRows } from "@/utils/dashboard/groupRows";
 
 const APPROVALS = ["manager_approval", "shoot_incharge_approval", "client_approval"];

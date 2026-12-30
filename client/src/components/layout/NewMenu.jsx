@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 import { ClientFormSheet } from "@/components/clients/ClientFormSheet";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
-import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
+import { TaskFormSheet } from "@/components/tasks/form/TaskFormSheet";
 import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";

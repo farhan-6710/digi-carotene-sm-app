@@ -4,7 +4,7 @@ import { LeadsBoardColumn } from "@/components/leads/LeadsBoardColumn";
 import { BoardSkeleton } from "@/components/shared/BoardSkeleton";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { boardStages, groupLeadsByStage } from "@/utils/leads/leadsBoard";
 
 const NO_LEADS = [];

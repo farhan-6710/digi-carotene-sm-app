@@ -8,7 +8,7 @@ import { ProjectStatusField } from "@/components/projects/ProjectStatusField";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { createDevProject, updateDevProject } from "@/services/projects/devProjectsService";
 import { toDevProjectData, toDevProjectForm } from "@/utils/projects/devProjectForm";
-import { hasRequiredProjectFields } from "@/utils/projects/projectFormUtils";
+import { hasRequiredProjectFields } from "@/utils/projects/projectForm";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
 

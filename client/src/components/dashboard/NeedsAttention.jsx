@@ -2,8 +2,8 @@ import { useState } from "react";
 import { BellRing } from "lucide-react";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
-import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
+import { NeedsYouRow } from "@/components/dashboard/NeedsAttentionRow";
+import { PostStatusMenu } from "@/components/posts/PostStatusMenu";
 import { PostApprovalRow } from "@/components/posts/PostApprovalRow";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { countByArea } from "@/utils/dashboard/needsAttention";

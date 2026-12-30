@@ -9,7 +9,7 @@ import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssignees";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 // One subtask: a tick box that completes it, then what, who, until when and its status. A click opens it.

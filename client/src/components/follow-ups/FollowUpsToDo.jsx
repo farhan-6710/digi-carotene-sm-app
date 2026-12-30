@@ -21,13 +21,13 @@ import {
   SCOPE_ALL,
 } from "@/constants/follow-ups/followUps";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { fetchFollowUps } from "@/services/crm/followUpsService";
+import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
 import { buildFollowUpRows, orderFollowUpRows } from "@/utils/follow-ups/followUps";
 import { formatIstDate } from "@/utils/leads/leadFormats";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
+import { parseUrlDateParam } from "@/utils/shared/isoDay";
 
 const ORDERS = FOLLOW_UPS_ORDER_OPTIONS.map((option) => option.value);
 

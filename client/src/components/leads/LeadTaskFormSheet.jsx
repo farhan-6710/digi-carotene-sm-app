@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { LeadSelectField } from "@/components/shared/SelectField";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { LEAD_FIELD_LABEL_CLASS, PRIORITY_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
+import { LEAD_FIELD_LABEL_CLASS, PRIORITY_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { createLeadTask } from "@/services/leads/leadActivitiesService";
 import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/leads/leadFollowUpDates";
 import { showToast } from "@/utils/shared/showToast";

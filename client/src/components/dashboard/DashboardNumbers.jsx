@@ -6,7 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchLeadCounts } from "@/services/crm/leadCountsService";
+import { fetchLeadCounts } from "@/services/leads/leadCountsService";
 import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";

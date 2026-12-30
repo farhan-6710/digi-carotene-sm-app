@@ -3,7 +3,7 @@ import { TrendingDown } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { PromisedPostsBar } from "@/components/projects/PromisedPostsBar";
 import { PROJECTS_BEHIND_LIMIT } from "@/constants/dashboard/dashboard";
 import { buildProjectDetailPath, PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";

@@ -9,7 +9,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchLeads, mergeLeads } from "@/services/crm/leadsService";
+import { fetchLeads, mergeLeads } from "@/services/leads/leadsService";
 import { buildMergeFields, findMergeableLeads } from "@/utils/leads/leadMerge";
 import { showToast } from "@/utils/shared/showToast";
 

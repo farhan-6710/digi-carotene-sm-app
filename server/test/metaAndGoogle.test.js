@@ -1,9 +1,9 @@
 import { decodeJwt } from "jose";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { ADS_VERSION, getAllFromMeta, getFromMeta, getPageKey, PAGES_VERSION } from "../growth/callMeta";
-import { searchGoogle, signInToGoogle } from "../growth/callGoogle";
-import { formatMetaApiError } from "../growth/metaErrors";
+import { ADS_VERSION, getAllFromMeta, getFromMeta, getPageKey, PAGES_VERSION } from "../results/callMeta";
+import { searchGoogle, signInToGoogle } from "../results/callGoogle";
+import { formatMetaApiError } from "../results/metaErrors";
 import { fakeProviders, GOOGLE_KEY, GOOGLE_SECRETS, META_KEY, PAGE_KEY } from "./fakeProviders";
 
 const GRAPH = "https://graph.facebook.com";

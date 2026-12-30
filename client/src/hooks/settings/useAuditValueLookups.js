@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 
 // Readable names for the values in the audit log
 export function useAuditValueLookups() {

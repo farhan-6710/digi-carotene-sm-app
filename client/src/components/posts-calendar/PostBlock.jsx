@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { POST_STEPS } from "@/constants/posts/postSteps";
-import { statusLabels } from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postChoices";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { getLateNote } from "@/utils/posts/lateNote";
 import { getPostColor } from "@/utils/posts/postColor";

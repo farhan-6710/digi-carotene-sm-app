@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
-import { formatDays } from "@/utils/shared/periodUtils";
+import { formatDays } from "@/utils/shared/periods";
 
 const formatDay = (date) => format(date, "MMM d, yyyy");
 

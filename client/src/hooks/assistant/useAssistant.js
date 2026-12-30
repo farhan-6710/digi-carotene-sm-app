@@ -4,7 +4,7 @@ import { useLocation, useParams, useSearchParams } from "react-router";
 
 import { AssistantLogo } from "@/components/assistant/AssistantLogo";
 import { READY_TOAST, WAITING_TOAST } from "@/constants/assistant/assistantChat";
-import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
+import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { useAssistantChat } from "@/hooks/assistant/useAssistantChat";
 import { askAssistant } from "@/services/assistant/assistantService";
 import {

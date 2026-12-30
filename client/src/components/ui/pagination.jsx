@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/utils/shared/shadcn";
+import { buttonVariants } from "@/utils/shared/buttonVariants";
 
 function Pagination({ className, ...props }) {
   return (

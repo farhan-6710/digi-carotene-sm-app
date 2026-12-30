@@ -1,5 +1,5 @@
 import { lazyPage } from "@/app/lazyPage";
-import { adsRoutes, socialMediaRoutes } from "@/app/routes/growthRoutes";
+import { adsRoutes, socialMediaRoutes } from "@/app/routes/resultsRoutes";
 import { NoScreenNotice } from "@/components/auth/NoScreenNotice";
 import { PermissionRoute } from "@/components/auth/PermissionRoute";
 import { PortalRoute } from "@/components/auth/PortalRoute";
@@ -37,34 +37,34 @@ const pages = [
   { path: "clients/:clientId", handle: { permission: "clients.read" }, element: lazyPage(() => import("@/pages/team/ClientDetailPage"), "ClientDetailPage") },
   { path: "projects", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/SocialMediaProjectsPage"), "SocialMediaProjectsPage") },
   { path: "projects/commitments", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/PromisedPostsPage"), "PromisedPostsPage") },
-  { path: "projects/development", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/DevelopmentProjectsPage"), "DevelopmentProjectsPage") },
+  { path: "projects/development", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/DevProjectsPage"), "DevelopmentProjectsPage") },
   { path: "projects/development/:projectId", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/DevProjectDetailPage"), "DevProjectDetailPage") },
   { path: "projects/other", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/OtherProjectsPage"), "OtherProjectsPage") },
   { path: "projects/other/:projectId", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/OtherProjectDetailPage"), "OtherProjectDetailPage") },
-  { path: "projects/:projectId", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/ProjectDetailPage"), "ProjectDetailPage") },
-  { path: "follow-ups", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/crm/FollowUpsPage"), "FollowUpsPage") },
-  { path: "leads", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/crm/LeadsPage"), "LeadsPage") },
-  { path: "leads/board", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/crm/LeadsBoardPage"), "LeadsBoardPage") },
-  { path: "leads/:leadId", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/crm/LeadDetailPage"), "LeadDetailPage") },
-  { path: "meetings", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/crm/MeetingsPage"), "MeetingsPage") },
+  { path: "projects/:projectId", handle: { permission: "projects.read" }, element: lazyPage(() => import("@/pages/team/SocialMediaProjectDetailPage"), "ProjectDetailPage") },
+  { path: "follow-ups", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/follow-ups/FollowUpsPage"), "FollowUpsPage") },
+  { path: "leads", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/leads/LeadsPage"), "LeadsPage") },
+  { path: "leads/board", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/leads/LeadsBoardPage"), "LeadsBoardPage") },
+  { path: "leads/:leadId", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/leads/LeadDetailPage"), "LeadDetailPage") },
+  { path: "meetings", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/meetings/MeetingsPage"), "MeetingsPage") },
   { path: "analytics-reports/sales", handle: { permission: "leads.read" }, element: lazyPage(() => import("@/pages/analytics-reports/SalesReportPage"), "SalesReportPage") },
   { path: "analytics-reports/posts", handle: { permission: "reports.read" }, element: lazyPage(() => import("@/pages/analytics-reports/PostsReportPage"), "PostsReportPage") },
   { path: "analytics-reports/clients", handle: { permission: "reports.read" }, element: lazyPage(() => import("@/pages/analytics-reports/ClientsReportPage"), "ClientsReportPage") },
   { path: "analytics-reports/team", handle: { permission: "reports.read" }, element: lazyPage(() => import("@/pages/analytics-reports/TeamReportPage"), "TeamReportPage") },
   { path: "team", handle: { permission: "team.read" }, element: lazyPage(() => import("@/pages/team/TeamPage"), "TeamPage") },
   { path: "team/:memberId", handle: { permission: "team.read" }, element: lazyPage(() => import("@/pages/team/TeamMemberDetailPage"), "TeamMemberDetailPage") },
-  { path: "settings/crm", handle: { permission: "crmSettings.read" }, element: lazyPage(() => import("@/pages/crm/CrmSettingsPage"), "CrmSettingsPage") },
+  { path: "settings/crm", handle: { permission: "crmSettings.read" }, element: lazyPage(() => import("@/pages/crm-settings/CrmSettingsPage"), "CrmSettingsPage") },
   { path: "settings/audit-log", handle: { permission: "auditLog.read" }, element: lazyPage(() => import("@/pages/team/AuditLogPage"), "AuditLogPage") },
   { path: "settings/organisation", handle: { onlyAdmin: true }, element: lazyPage(() => import("@/pages/team/OrganisationSettingsPage"), "OrganisationSettingsPage") },
   { path: "settings/roles", handle: { onlyAdmin: true }, element: lazyPage(() => import("@/pages/team/RolesPage"), "RolesPage") },
 
   // The pages with the button of Pulse, the assistant
   {
-    element: lazyPage(() => import("@/pages/growth/PagesWithPulse"), "PagesWithPulse"),
+    element: lazyPage(() => import("@/pages/results/PagesWithPulse"), "PagesWithPulse"),
     children: [
       { path: "social-media", handle: { permission: "results.read" }, children: socialMediaRoutes },
       { path: "ads", handle: { permission: "results.read" }, children: adsRoutes },
-      { path: "settings/connected-accounts", handle: { permission: "results.read" }, element: lazyPage(() => import("@/pages/growth/ConnectedAccountsPage"), "ConnectedAccountsPage") },
+      { path: "settings/connected-accounts", handle: { permission: "results.read" }, element: lazyPage(() => import("@/pages/results/ConnectedAccountsPage"), "ConnectedAccountsPage") },
       { path: "analytics-reports/client-report", handle: { permission: "reports.read" }, element: lazyPage(() => import("@/pages/analytics-reports/ClientReportPdfPage"), "ClientReportPdfPage") },
     ],
   },

@@ -3,9 +3,9 @@ import { Link } from "react-router";
 
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordNumbers } from "@/components/shared/RecordNumbers";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { RecordPicture } from "@/components/shared/DetailPicture";
 import { Button } from "@/components/ui/button";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { isWaitingForClient } from "@/utils/client-portal/clientTasks";

@@ -1,7 +1,7 @@
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { isWaitingForClient } from "@/utils/client-portal/clientTasks";
-import { formatTaskEtaShort } from "@/utils/tasks/taskDisplayUtils";
+import { formatTaskEtaShort } from "@/utils/tasks/taskDueText";
 
 // When a task is due. Only a task that waits for the client says in red that it is late: the others are up to the team
 export function ClientTaskDue({ task }) {

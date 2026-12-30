@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { AddPicklistValueForm } from "@/components/crm-settings/AddPicklistValueForm";
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { PicklistItemRow } from "@/components/crm-settings/PicklistItemRow";
 import { SortableList } from "@/components/shared/SortableList";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
@@ -10,9 +10,9 @@ import {
   CRM_PICKLIST_TYPE_LABELS,
   PICKLIST_SEARCH_FROM,
   PICKLIST_SWITCH_OFF_TEXT,
-} from "@/constants/crm/crmSettings";
+} from "@/constants/crm-settings/crmSettings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
 import { updatePicklistOrder } from "@/services/crm-settings/crmSettingsService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";

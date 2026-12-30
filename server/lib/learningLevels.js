@@ -1,5 +1,5 @@
 import { readBestWindow } from "./bestWindows";
-import { ADSET_DAYS, CAMPAIGN_DAYS } from "./growthDays";
+import { ADSET_DAYS, CAMPAIGN_DAYS } from "./resultsDays";
 
 // Where the days of a campaign and of an ad set are stored
 const LEVELS = {

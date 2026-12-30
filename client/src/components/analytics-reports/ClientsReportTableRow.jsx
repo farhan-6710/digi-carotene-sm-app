@@ -1,4 +1,4 @@
-import { statusLabels } from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postChoices";
 import { CLIENTS_REPORT_TABLE } from "@/constants/analytics-reports/clientsReportTable";
 import { formatPostedOn, formatReportTableDate } from "@/utils/analytics-reports/clientsReportFormat";
 import { POST_COLORS } from "@/utils/posts/postColor";

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
-import { daysFromToday, dayText } from "@/utils/dashboard/dayText";
+import { daysFromToday, dayText } from "@/utils/shared/dayText";
 
 // One to-do: tick it, click its text to edit it. "More" has Edit and Delete. On a phone the due date stands below the text
 export function TodoRow({ todo, onEdit, onDelete }) {

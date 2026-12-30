@@ -1,4 +1,4 @@
-import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
+import { PostStatusMenu } from "@/components/posts/PostStatusMenu";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useChangePostStatus } from "@/hooks/posts/useChangePostStatus";

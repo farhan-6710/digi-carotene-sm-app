@@ -1,9 +1,9 @@
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/RecordColumns";
-import { SubtasksSection } from "@/components/tasks/SubtasksSection";
+import { RecordColumns } from "@/components/shared/DetailColumns";
+import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskBlockers } from "@/components/tasks/blockers/TaskBlockers";
 import { TaskChecklist } from "@/components/tasks/checklist/TaskChecklist";
-import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/open-task/TaskDetailsCard";
 import { TaskDetailTabs } from "@/components/tasks/open-task/TaskDetailTabs";
 import { TaskHero } from "@/components/tasks/open-task/TaskHero";

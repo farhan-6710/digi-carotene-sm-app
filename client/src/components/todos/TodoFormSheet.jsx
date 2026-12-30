@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

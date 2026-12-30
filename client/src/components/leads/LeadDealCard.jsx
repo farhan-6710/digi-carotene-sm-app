@@ -2,7 +2,7 @@ import { LeadOwnerField } from "@/components/leads/LeadOwnerField";
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { formatDealValue } from "@/utils/leads/leadFormats";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 

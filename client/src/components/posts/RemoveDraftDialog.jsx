@@ -1,5 +1,5 @@
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
+import { formatPostScheduleLabel } from "@/utils/posts/postDateTime";
 
 // Asks before taking a post off the Add posts page. draft: null when it is closed
 export function RemoveDraftDialog({ draft, onClose, onRemove }) {

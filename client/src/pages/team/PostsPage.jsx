@@ -14,7 +14,7 @@ import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { POSTS_SHOW_PARAM } from "@/utils/posts/postsManagementUrlParams";
+import { POSTS_SHOW_PARAM } from "@/utils/posts/postsUrlParams";
 
 // Posts: the schedule of a month, or the late posts and those with changes to make, of all dates
 export function PostsPage() {

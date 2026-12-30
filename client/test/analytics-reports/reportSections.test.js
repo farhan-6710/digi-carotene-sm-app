@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { fetchCampaigns } from "@/services/growth/adNumbersService";
-import { fetchInstagramFollowers, fetchInstagramPosts, fetchInstagramProfiles } from "@/services/growth/instagramService";
+import { fetchCampaigns } from "@/services/results/adNumbersService";
+import { fetchInstagramFollowers, fetchInstagramPosts, fetchInstagramProfiles } from "@/services/results/instagramService";
 import { loadReportSection } from "@/utils/analytics-reports/client-report/loadReportSection";
 
-vi.mock("@/services/growth/adNumbersService");
-vi.mock("@/services/growth/instagramService");
+vi.mock("@/services/results/adNumbersService");
+vi.mock("@/services/results/instagramService");
 
 const PERIOD = { from: "2026-11-01", to: "2026-11-30" };
 const POST = {

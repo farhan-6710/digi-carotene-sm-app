@@ -3,7 +3,7 @@ import { format, isSameDay, isToday } from "date-fns";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The days above the hours of a week. They stay on the screen while the hours scroll
 export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {

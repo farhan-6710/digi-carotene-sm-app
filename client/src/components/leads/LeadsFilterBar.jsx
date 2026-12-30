@@ -14,8 +14,8 @@ import {
   OWNER_ME,
 } from "@/constants/leads/leadList";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
 import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 

@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
+import { LeadSelectField } from "@/components/shared/SelectField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { fetchLeads } from "@/services/crm/leadsService";
+import { fetchLeads } from "@/services/leads/leadsService";
 
 // The field to pick which lead the meeting is with. onPick gets the whole lead
 export function MeetingLeadField({ leadId, onPick, disabled }) {

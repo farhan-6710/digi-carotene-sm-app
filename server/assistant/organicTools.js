@@ -1,4 +1,4 @@
-import { ORGANIC_ACCOUNT_COLUMNS } from "../growth/accountColumns";
+import { ORGANIC_ACCOUNT_COLUMNS } from "../results/accountColumns";
 import { isId } from "../lib/checkId";
 import { getFollowers, getPost, getPosts, getProfile } from "../lib/instagramPosts";
 import { findPeriodProblem, MAX_POSTS, text, withOrganicAccount } from "./toolValues";

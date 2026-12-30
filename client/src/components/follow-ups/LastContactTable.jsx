@@ -10,7 +10,7 @@ import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { FOLLOW_UPS_SHOW_PARAM, LAST_CONTACT_SHOW_OPTIONS, LAST_CONTACT_TABLE } from "@/constants/follow-ups/followUps";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { cn } from "@/lib/utils";
 import { byLastContact, goingCold } from "@/utils/follow-ups/followUps";

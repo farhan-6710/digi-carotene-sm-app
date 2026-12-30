@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildFacebookNumbers } from "../growth/facebookRows";
+import { buildFacebookNumbers } from "../results/facebookRows";
 
 const INSIGHTS = [
   {

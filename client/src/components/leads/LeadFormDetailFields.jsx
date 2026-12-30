@@ -1,10 +1,10 @@
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
+import { LeadSelectField } from "@/components/shared/SelectField";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { TagInput } from "@/components/shared/TagInput";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 
 const TEXT_FIELDS = [
   { field: "company", label: "Company", placeholder: "Sharma Interiors" },

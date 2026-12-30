@@ -15,7 +15,7 @@ import crmSettings from "./routes/crmSettings";
 import crmToday from "./routes/crmToday";
 import dashboard from "./routes/dashboard";
 import devProjects from "./routes/devProjects";
-import growth from "./routes/growth";
+import growth from "./routes/results";
 import leadActivities from "./routes/leadActivities";
 import leadFollowUps from "./routes/leadFollowUps";
 import leadMeetings from "./routes/leadMeetings";

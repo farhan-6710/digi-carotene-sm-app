@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
+import { LeadSelectField } from "@/components/shared/SelectField";
 import { MeetingLeadField } from "@/components/meetings/MeetingLeadField";
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { MultiSelect } from "@/components/shared/MultiSelect";
-import { LEAD_FIELD_LABEL_CLASS, VENUE_SELECT_OPTIONS } from "@/constants/crm/leadFormOptions";
+import { LEAD_FIELD_LABEL_CLASS, VENUE_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { createLeadMeeting, updateLeadMeeting } from "@/services/meetings/leadMeetingsService";
 import { toMeetingFormValues, toMeetingData, showMeetingSaved } from "@/utils/meetings/meetingForm";
 import { showToast } from "@/utils/shared/showToast";

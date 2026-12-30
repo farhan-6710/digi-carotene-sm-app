@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
-import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
+import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
 
 // In place of the preview: no client is chosen yet, or the client has no connected account
 export function ReportEmpty({ client }) {

@@ -1,4 +1,4 @@
-import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
+import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 
 // The name of the chat about what is open: a post, ad, ad set, campaign or account. The browser session keeps chats by it
 export function getAssistantChatScope({ searchParams, postId, campaignId, adsetId, adId }) {

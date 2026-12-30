@@ -8,8 +8,8 @@ import {
   SHOOT_STEP_MINUTES,
   SHOOT_TRAVEL_BUFFER_MINUTES,
 } from "@/constants/shoot-bookings/shootBookings";
-import { toClock, toMinutes } from "@/utils/shoot-bookings/shootClockUtils";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { toClock, toMinutes } from "@/utils/shoot-bookings/shootTimes";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 const DAY_START = toMinutes(SHOOT_DAY_START);
 const DAY_END = toMinutes(SHOOT_DAY_END);

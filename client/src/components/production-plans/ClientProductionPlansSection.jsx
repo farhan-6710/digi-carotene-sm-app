@@ -1,13 +1,13 @@
 import { Link } from "react-router";
 
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
-import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { daysUntil, isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
-import { formatTaskEtaShort } from "@/utils/tasks/taskDisplayUtils";
+import { daysUntil, isTaskOverdue } from "@/utils/tasks/taskDue";
+import { formatTaskEtaShort } from "@/utils/tasks/taskDueText";
 
 const DAY_NAMES = { 0: "Today", 1: "Tomorrow" };
 

@@ -4,7 +4,7 @@ import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntr
 import { LeadNoteForm } from "@/components/leads/LeadNoteForm";
 import { LeadTimelineDay } from "@/components/leads/LeadTimelineDay";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/leads/leadTimeline";

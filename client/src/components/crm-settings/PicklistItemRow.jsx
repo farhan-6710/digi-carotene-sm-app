@@ -5,7 +5,7 @@ import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { CRM_PICKLIST_CATEGORIES } from "@/constants/crm/crmSettings";
+import { CRM_PICKLIST_CATEGORIES } from "@/constants/crm-settings/crmSettings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updatePicklistItem } from "@/services/crm-settings/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";

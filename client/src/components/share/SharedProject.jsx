@@ -6,10 +6,10 @@ import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectPostsTable } from "@/components/projects/ProjectPostsTable";
 import { SharedProjectDetailsCard } from "@/components/share/SharedProjectDetailsCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { RecordColumns } from "@/components/shared/RecordColumns";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordNumbers } from "@/components/shared/RecordNumbers";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordColumns } from "@/components/shared/DetailColumns";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { RecordPicture } from "@/components/shared/DetailPicture";
 import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
 import { buildPostNumbers } from "@/utils/projects/projectNumbers";
 

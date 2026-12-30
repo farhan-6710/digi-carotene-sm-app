@@ -1,6 +1,6 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
-import { toDateAndTime, toPostDateTimeValue } from "@/utils/posts/postScheduleUtils";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { toDateAndTime, toPostDateTimeValue } from "@/utils/posts/postDateTime";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // A new to-do that is due today, as the server gets it
 export const toNewTodo = (title, today = new Date()) => ({

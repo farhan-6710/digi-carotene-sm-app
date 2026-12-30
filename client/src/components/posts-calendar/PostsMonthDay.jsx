@@ -2,7 +2,7 @@ import { format, isSameDay, isSameMonth, isToday } from "date-fns";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { isPostLate } from "@/utils/posts/isPostLate";
 import { getPostColor } from "@/utils/posts/postColor";
 
 const MAX_DOTS = 4;

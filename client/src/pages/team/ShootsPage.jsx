@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";

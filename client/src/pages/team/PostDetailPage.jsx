@@ -12,7 +12,7 @@ import { PostLinksList } from "@/components/posts/PostLinksList";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordColumns } from "@/components/shared/DetailColumns";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";

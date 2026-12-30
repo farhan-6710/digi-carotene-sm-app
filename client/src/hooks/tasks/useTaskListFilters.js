@@ -19,7 +19,7 @@ import {
 import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { withUrlParams } from "@/utils/shared/urlParamUtils";
+import { withUrlParams } from "@/utils/shared/urlParams";
 import { splitList } from "@/utils/tasks/taskFilters";
 
 const ALL_DATES = { mode: "all" };

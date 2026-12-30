@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { MultiSelect } from "@/components/shared/MultiSelect";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
 
 // Filters posts by client and project. Choosing clients leaves only their projects to choose.
 // filters: from usePostsFilterParams

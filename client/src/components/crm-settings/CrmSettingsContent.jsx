@@ -7,8 +7,8 @@ import { PicklistEditorCard } from "@/components/crm-settings/PicklistEditorCard
 import { PipelineSettingsCard } from "@/components/crm-settings/PipelineSettingsCard";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { hasChangedDefaults } from "@/utils/crm-settings/followUpDefaults";
 

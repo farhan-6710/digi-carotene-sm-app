@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { PipelineStageRow } from "@/components/crm-settings/PipelineStageRow";
-import { SaveSettingsButtons } from "@/components/crm/settings/SaveSettingsButtons";
+import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { SortableList } from "@/components/shared/SortableList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";

@@ -7,7 +7,7 @@ import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordColumns } from "@/components/shared/DetailColumns";
 import { TeamMemberDetailsCard } from "@/components/team/TeamMemberDetailsCard";
 import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
 import { TeamMemberHero } from "@/components/team/TeamMemberHero";

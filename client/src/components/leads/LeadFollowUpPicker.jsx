@@ -3,7 +3,7 @@ import {
   quickPickValue,
   toPickerValue,
 } from "@/utils/leads/leadFollowUpDates";
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 

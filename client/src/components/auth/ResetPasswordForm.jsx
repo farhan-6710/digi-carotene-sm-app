@@ -10,7 +10,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
-import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
+import { validateNewPassword } from "@/utils/account/newPassword";
 
 const REDIRECT_DELAY_MS = 1200;
 

@@ -1,7 +1,7 @@
 import { format, isSameYear } from "date-fns";
 
-import { daysFromToday } from "@/utils/dashboard/dayText";
-import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
+import { daysFromToday } from "@/utils/shared/dayText";
+import { parseUrlDateParam } from "@/utils/shared/isoDay";
 
 // "Sat, Dec 26", with the year when it is another one
 export function formatShootDay(day, now = new Date()) {

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { statusLabels } from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postChoices";
 import { updatePostStatus } from "@/services/posts/postsService";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";

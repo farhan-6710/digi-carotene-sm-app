@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
 
 // "Add post" of a social media project, the main button of its page
 export function AddProjectPostButton({ project }) {

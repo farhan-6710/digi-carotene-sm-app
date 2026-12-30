@@ -1,4 +1,4 @@
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 export function filterPostsByDateRange(posts, range) {
   const from = serializeUrlDate(range.from);

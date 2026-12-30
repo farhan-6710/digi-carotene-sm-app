@@ -3,11 +3,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCheck } from "lucide-react";
 
 import { NotificationRow } from "@/components/notifications/NotificationRow";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";

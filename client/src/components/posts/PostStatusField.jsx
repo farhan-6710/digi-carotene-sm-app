@@ -1,5 +1,5 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
 
 // Picks the status of a post in its form
 export function PostStatusField({ value, onChange, disabled = false }) {

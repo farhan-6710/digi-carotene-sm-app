@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
-import { isEmail, toPhoneE164 } from "../lib/leadContact";
+import { isEmail, toPhoneE164 } from "../lib/emailAndPhone";
 
 // Find the leads and clients that have this phone number or email.
 // It is a POST because contact details do not belong in an address

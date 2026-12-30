@@ -6,7 +6,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { LateTasksNotice } from "@/components/tasks/filters/LateTasksNotice";
 import { TaskChangeDialogs } from "@/components/tasks/change-task/TaskChangeDialogs";
 import { TaskDrawer } from "@/components/tasks/open-task/TaskDrawer";
-import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
+import { TaskFormSheet } from "@/components/tasks/form/TaskFormSheet";
 import { TaskBoard } from "@/components/tasks/board/TaskBoard";
 import { TasksListView } from "@/components/tasks/list/TasksListView";
 import { TasksQuickAddBar } from "@/components/tasks/quick-add/TasksQuickAddBar";

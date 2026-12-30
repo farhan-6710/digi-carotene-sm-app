@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ComboBox } from "@/components/shared/ComboBox";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";
 

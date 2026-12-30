@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordColumns } from "@/components/shared/DetailColumns";
 import { TaskActivityList } from "@/components/tasks/open-task/TaskActivityList";
-import { TaskDescription } from "@/components/tasks/TaskDescription";
+import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/open-task/TaskDetailsCard";
 import { TaskHero } from "@/components/tasks/open-task/TaskHero";
 import { useMemberName } from "@/hooks/tasks/useMemberName";

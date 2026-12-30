@@ -1,5 +1,5 @@
-import { LEAD_DEAL_SUFFIX } from "@/constants/crm/leadFormOptions";
-import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
+import { LEAD_DEAL_SUFFIX } from "@/constants/leads/leadFormOptions";
+import { BUSINESS_TIMEZONE } from "@/constants/crm-settings/crmSettings";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {

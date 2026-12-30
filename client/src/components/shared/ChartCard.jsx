@@ -1,5 +1,5 @@
 import { FadeIn } from "@/components/shared/FadeIn";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 
 // A card with a title around a chart. Without data it shows emptyMessage.
 // contentOf: what the chart is of, such as the chosen number. It comes in softly when that changes

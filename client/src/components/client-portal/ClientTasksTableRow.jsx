@@ -6,7 +6,7 @@ import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/clientTables";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssignees";
 
 // One task of a client. When it waits for them, the line below the title says what for. A click opens it
 export function ClientTasksTableRow({ task }) {

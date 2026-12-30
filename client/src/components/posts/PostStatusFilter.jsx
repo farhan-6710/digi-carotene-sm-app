@@ -1,5 +1,5 @@
 import { FilterSelect } from "@/components/shared/FilterSelect";
-import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
 import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 
 const OPTIONS = [

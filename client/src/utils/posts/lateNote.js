@@ -1,6 +1,6 @@
-import { daysFromToday, lateText } from "@/utils/dashboard/dayText";
-import { isPostLate } from "@/utils/dashboard/isPostLate";
-import { parseDateTime } from "@/utils/posts/postDelayUtils";
+import { daysFromToday, lateText } from "@/utils/shared/dayText";
+import { isPostLate } from "@/utils/posts/isPostLate";
+import { parseDateTime } from "@/utils/posts/parsePostTime";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 // How late a post is that should be out: "Late since 10:00 AM" today, else "3 days late". Null when it is not late

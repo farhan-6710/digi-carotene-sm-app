@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { TaskRow } from "@/components/tasks/list/TaskRow";
 import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { isTaskOverdue } from "@/utils/tasks/taskDue";
 
 const GROUP_PAGE_SIZE = 10;
 

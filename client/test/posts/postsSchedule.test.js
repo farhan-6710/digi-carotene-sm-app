@@ -11,7 +11,7 @@ import {
 } from "@/utils/posts/postsCalendar";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
 import { toListRange } from "@/utils/posts/listPeriod";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // A Wednesday
 const NOW = new Date(2026, 11, 23, 14, 0);

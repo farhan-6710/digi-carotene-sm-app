@@ -2,7 +2,7 @@ import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { TaskPriorityText } from "@/components/tasks/TaskPriorityText";
 import { TaskStatusLabel } from "@/components/tasks/TaskStatusLabel";
 import { TaskTitleCell } from "@/components/tasks/list/TaskTitleCell";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssignees";
 
 // One task in the list on a phone: the title, the project and people, then the due date and status
 export function TaskPhoneCard({ task, project, checkbox, menu }) {

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { phoneCountryOptions } from "@/utils/crm/leadPhoneUtils";
+import { phoneCountryOptions } from "@/utils/shared/phone";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ComboBox } from "@/components/shared/ComboBox";

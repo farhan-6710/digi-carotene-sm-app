@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { updateLeadsInBulk } from "@/services/crm/leadsService";
+import { updateLeadsInBulk } from "@/services/leads/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before deleting a lead, then shows the deleted leads

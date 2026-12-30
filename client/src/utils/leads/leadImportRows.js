@@ -1,5 +1,5 @@
 import { META_ADS_SOURCE } from "@/constants/leads/leadImport";
-import { isValidEmail, toE164 } from "@/utils/crm/leadPhoneUtils";
+import { isValidEmail, toE164 } from "@/utils/shared/phone";
 
 export function titleCase(text) {
   return text

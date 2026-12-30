@@ -11,7 +11,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectTasksHero } from "@/components/projects/ProjectTasksHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/RecordColumns";
+import { RecordColumns } from "@/components/shared/DetailColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

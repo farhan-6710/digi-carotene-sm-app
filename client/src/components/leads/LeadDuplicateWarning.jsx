@@ -2,7 +2,7 @@ import { AlertTriangle } from "lucide-react";
 
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab. A client is only a name for who

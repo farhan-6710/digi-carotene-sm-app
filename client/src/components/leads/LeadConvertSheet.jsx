@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { convertLead, fetchMatchingClients } from "@/services/leads/leadConvertService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";

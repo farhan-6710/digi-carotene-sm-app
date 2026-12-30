@@ -3,9 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LEAD_UNASSIGNED_VALUE } from "@/constants/leads/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { updateLeadOwner } from "@/services/crm/leadsService";
+import { updateLeadOwner } from "@/services/leads/leadsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // The owner of a lead. Those who may reassign leads pick another one here, until the lead is converted

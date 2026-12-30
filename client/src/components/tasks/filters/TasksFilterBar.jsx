@@ -6,7 +6,7 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { TaskPeopleFilters } from "@/components/tasks/filters/TaskPeopleFilters";
-import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
+import { TaskSortSelect } from "@/components/tasks/filters/TaskSortSelect";
 import { TaskStatusFilter } from "@/components/tasks/filters/TaskStatusFilter";
 import { Button } from "@/components/ui/button";
 import {

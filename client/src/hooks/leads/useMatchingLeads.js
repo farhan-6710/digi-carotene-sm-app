@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { filterLeads, sortLeads } from "@/utils/leads/matchingLeads";
 
 // The leads that match the filters, in the chosen order. For the list and the board

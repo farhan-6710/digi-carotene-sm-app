@@ -1,7 +1,7 @@
 import { LeadTimelineChanges } from "@/components/leads/LeadTimelineChanges";
 import { LeadTimelineItem } from "@/components/leads/LeadTimelineItem";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // One day of the timeline of a lead. canEdit: may also close and delete what is planned

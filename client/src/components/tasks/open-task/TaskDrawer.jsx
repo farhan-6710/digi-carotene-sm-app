@@ -8,7 +8,7 @@ import { DRAGGED_ROW_SELECTOR } from "@/constants/shared/sortableList";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { StandStillContext } from "@/lib/standStillContext";
+import { StandStillContext } from "@/lib/noFadeInContext";
 
 // The panel on the right with the task of ?task= in the address. A form takes its place, and closing the form brings the
 // task back. keys: the tasks of the list behind it, for J and K

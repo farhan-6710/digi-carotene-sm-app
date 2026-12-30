@@ -3,7 +3,7 @@ import { cleanEmail, cleanText } from "../cleanText";
 import { isDate } from "../dates";
 import { isTime } from "../indiaTime";
 import { isFilled, isTextList } from "../isFilled";
-import { isEmail, toPhoneE164, toPhoneText } from "../leadContact";
+import { isEmail, toPhoneE164, toPhoneText } from "../emailAndPhone";
 import { isLostStage, isOpenStage, LEAD_STAGES, needsDealValue } from "./leadStages";
 
 const DEAL_TYPES = ["retainer", "one_time"];

@@ -3,11 +3,11 @@ import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { parseDateTime } from "@/utils/posts/postDelayUtils";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { isPostLate } from "@/utils/posts/isPostLate";
 import { getTaskPath, isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { isTaskOverdue } from "@/utils/tasks/taskDue";
 
 // "14:30" as "2:30 PM"
 export function toTimeText(clock) {

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { saveImportLog } from "@/services/leads/leadFilesService";
 import { importInGroups } from "@/utils/leads/importInGroups";
 import { autoMapHeaders } from "@/utils/leads/leadImportFile";

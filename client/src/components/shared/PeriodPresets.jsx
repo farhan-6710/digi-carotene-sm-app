@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { isSamePreset } from "@/utils/shared/periodUtils";
+import { isSamePreset } from "@/utils/shared/periods";
 
 // The quick choices, such as "Last month", inside PeriodPicker
 export function PeriodPresets({ presets, value, onChoose }) {

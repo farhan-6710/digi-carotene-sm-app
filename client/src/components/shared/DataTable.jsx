@@ -1,10 +1,10 @@
 import { Children, useId } from "react";
 
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { TableRowsSkeleton } from "@/components/shared/TableRowsSkeleton";

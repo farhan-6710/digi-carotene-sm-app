@@ -3,7 +3,7 @@ import { CalendarDays, Eye, Folder, Tag, UserCheck, UserPen, UserStar, Users } f
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { PersonName } from "@/components/shared/PersonName";
 import { TASK_TYPE_LABELS } from "@/constants/tasks/taskTypes";
-import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
+import { formatTaskEta } from "@/utils/tasks/taskDueText";
 
 const toPerson = (name) => (name ? <PersonName name={name} /> : "—");
 

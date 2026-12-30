@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { m, useAnimationControls, useInView, useReducedMotion } from "framer-motion";
 
 import { getEntranceDelay } from "@/lib/entranceTimes";
-import { StandStillContext } from "@/lib/standStillContext";
+import { StandStillContext } from "@/lib/noFadeInContext";
 
 const EASE = [0.22, 1, 0.36, 1];
 

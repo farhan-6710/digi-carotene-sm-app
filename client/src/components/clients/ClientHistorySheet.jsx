@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { AuditLogRow } from "@/components/settings/AuditLogRow";
+import { AuditLogRow } from "@/components/settings/HistoryRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";

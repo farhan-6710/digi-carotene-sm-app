@@ -7,7 +7,7 @@ import { ProductionPlanFormSheet } from "@/components/production-plans/Productio
 import { ProductionPlansFilters } from "@/components/production-plans/ProductionPlansFilters";
 import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
 import { PermissionButton } from "@/components/shared/PermissionButton";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   PLANS_ALL_CLIENTS,

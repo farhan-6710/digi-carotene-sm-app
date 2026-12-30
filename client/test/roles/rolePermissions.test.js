@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { SCREENS } from "@/constants/shared/permissions";
+import { SCREENS } from "@/constants/roles/roleScreens";
 import { allowAllScreens, allowEverything, cleanPermissions, describeRole } from "@/utils/roles/rolePermissions";
 
 const describe = (permissions) => describeRole({ is_admin: false, permissions }).replaceAll("\u00a0", " ");

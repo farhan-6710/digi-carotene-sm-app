@@ -1,6 +1,6 @@
 import { AnimatePresence } from "framer-motion";
 
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 

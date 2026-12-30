@@ -1,4 +1,4 @@
-import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS, LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS, LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";

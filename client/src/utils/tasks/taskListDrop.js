@@ -1,7 +1,7 @@
 import { TASK_DUE_GROUP_LABELS } from "@/constants/tasks/taskLayout";
 import { TASK_PRIORITIES } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUSES } from "@/constants/tasks/taskStatuses";
-import { addDays, daysUntil, getToday, weekStart } from "@/utils/tasks/rescheduleUtils";
+import { addDays, daysUntil, getToday, weekStart } from "@/utils/tasks/taskDue";
 
 // Days from today to the first day of a due group. Overdue, this week, earlier and no date take no drops
 function daysToGroup(group, now) {

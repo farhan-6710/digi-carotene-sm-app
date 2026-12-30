@@ -1,4 +1,4 @@
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 

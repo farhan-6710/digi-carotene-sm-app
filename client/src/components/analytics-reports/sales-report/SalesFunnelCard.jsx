@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 
 // Leads created in the period that reached each step, with % drop from the step before
 export function SalesFunnelCard({ metrics, scope }) {

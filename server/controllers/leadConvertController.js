@@ -2,7 +2,7 @@ import { isId } from "../lib/checkId";
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
-import { isEmail } from "../lib/leadContact";
+import { isEmail } from "../lib/emailAndPhone";
 import { getOrganisationId } from "../lib/organisation";
 import { sendClientInvite } from "../lib/emails/sendClientInvite";
 

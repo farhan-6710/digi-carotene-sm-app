@@ -2,7 +2,7 @@ import {
   differenceInCalendarDays, differenceInCalendarMonths, endOfMonth, format, isSameDay, startOfMonth, subDays, subMonths,
 } from "date-fns";
 
-import { formatPeriod } from "@/utils/shared/periodUtils";
+import { formatPeriod } from "@/utils/shared/periods";
 
 // The days to compare a period with: { from, to }. Whole months are compared with the months before, and a month that
 // still runs only until the same day. Other days are compared with as many days before them.

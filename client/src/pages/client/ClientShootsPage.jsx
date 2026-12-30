@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useShootFilters } from "@/hooks/shoot-bookings/useShootFilters";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
-import { isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
+import { isUpcomingShoot } from "@/utils/shoot-bookings/shootTimes";
 
 // The shoots of the signed-in client, who can book and cancel them
 export function ClientShootsPage() {

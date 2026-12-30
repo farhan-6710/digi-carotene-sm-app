@@ -1,8 +1,8 @@
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 
 // The Filter button of the sales numbers, next to the period: the owner, for managers and admins, and the source
 export function SalesFilterBar() {

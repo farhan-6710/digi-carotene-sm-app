@@ -1,6 +1,6 @@
 import { format, getDaysInMonth, isSameMonth, startOfMonth, subMonths } from "date-fns";
 
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // A month as PeriodPicker gives it, with January as 1
 const toMonth = (date) => ({ mode: "month", year: date.getFullYear(), month: date.getMonth() + 1 });

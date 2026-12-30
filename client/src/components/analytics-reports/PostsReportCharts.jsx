@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { DonutChart } from "@/components/shared/DonutChart";
-import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
+import { DonutChart } from "@/components/analytics-reports/DonutChart";
+import { HorizontalBarChart } from "@/components/analytics-reports/HorizontalBarChart";
 import { MonthlyTrendChart } from "@/components/analytics-reports/MonthlyTrendChart";
 import { PostActivityGraph } from "@/components/analytics-reports/PostActivityGraph";
 import { PostsTopClientsTable } from "@/components/analytics-reports/PostsTopClientsTable";
@@ -12,7 +12,7 @@ import {
   buildPostsTopClients,
   buildStatusBreakdown,
 } from "@/utils/analytics-reports/postsReportNumbers";
-import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { getPeriodRange } from "@/utils/shared/periods";
 
 // The Posts tab: posts by status, platform, month and client, and the activity of this year
 export function PostsReportCharts({ posts, allPosts, period, periodLabel }) {

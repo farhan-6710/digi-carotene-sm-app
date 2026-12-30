@@ -1,4 +1,4 @@
-import { DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
+import { DEFAULT_POST_TYPE } from "@/constants/posts/postChoices";
 
 // The form starts from the saved content, or empty for a new one (content: null)
 export function toContentForm(content) {

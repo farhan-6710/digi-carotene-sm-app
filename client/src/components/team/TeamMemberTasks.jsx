@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";

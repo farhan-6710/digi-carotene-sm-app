@@ -6,7 +6,7 @@ import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
 import { updateTask, updateTaskDue } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
-import { isTaskOverdue, rescheduledDue } from "@/utils/tasks/rescheduleUtils";
+import { isTaskOverdue, rescheduledDue } from "@/utils/tasks/taskDue";
 
 // What can be changed right in the list or on the board: status, priority and the day of a task.
 // TaskChangeDialogs shows the questions that some changes need

@@ -7,7 +7,7 @@ import { ALL_TASKS_PATH, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { TASK_FILTER_PARAMS, TASK_PROJECT_FILTER_PARAM } from "@/constants/tasks/taskFilters";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { encodeProjectKey } from "@/utils/projects/projectKind";
 
 const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 

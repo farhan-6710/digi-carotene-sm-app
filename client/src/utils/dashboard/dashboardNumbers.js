@@ -9,8 +9,8 @@ import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { formatShortDays, getDaysBefore, periodInWords } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
-import { getChangePercent } from "@/utils/growth/social-media/comparePeriods";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");

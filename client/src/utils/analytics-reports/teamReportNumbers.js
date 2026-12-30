@@ -1,4 +1,4 @@
-import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
+import { getRoleName } from "@/utils/team/teamMemberNames";
 
 // How many members have each role, the most common first. Members without a role count as "No role"
 export function buildRoleDistribution(members) {

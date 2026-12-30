@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 import { MultiSelect } from "@/components/shared/MultiSelect";
-import { SOCIAL_PLATFORMS } from "@/constants/posts/postsManagement";
+import { SOCIAL_PLATFORMS } from "@/constants/posts/postChoices";
 
 // Picks the social networks of a post
 export function SocialsSelect({ value, onChange, disabled = false }) {

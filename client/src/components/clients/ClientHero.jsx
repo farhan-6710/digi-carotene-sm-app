@@ -5,11 +5,11 @@ import { ClientNextStep } from "@/components/clients/ClientNextStep";
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/RecordFact";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordNumbers } from "@/components/shared/RecordNumbers";
+import { RecordFact } from "@/components/shared/DetailFact";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordNumbers } from "@/components/shared/DetailNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { getClientStatus } from "@/utils/clients/clientStatus";
 import { buildClientNumbers } from "@/utils/clients/clientNumbers";
 

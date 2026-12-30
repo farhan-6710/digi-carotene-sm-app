@@ -5,7 +5,7 @@ import { PostsWeekDays } from "@/components/posts-calendar/PostsWeekDays";
 import { formatHourLabel } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 import { getPostsOfHour } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const WORK_STARTS = 9;

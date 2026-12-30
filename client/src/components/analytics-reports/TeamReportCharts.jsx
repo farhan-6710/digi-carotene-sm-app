@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { PostsBreakdownTable } from "@/components/analytics-reports/PostsBreakdownTable";
-import { HorizontalBarChart } from "@/components/shared/HorizontalBarChart";
+import { HorizontalBarChart } from "@/components/analytics-reports/HorizontalBarChart";
 import {
   buildManagerWorkload,
   buildManagerWorkloadChart,

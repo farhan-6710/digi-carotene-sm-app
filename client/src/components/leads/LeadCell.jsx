@@ -3,10 +3,10 @@ import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { formatDealValue, formatIstDate } from "@/utils/leads/leadFormats";
 import { isLeadWaitingForMe } from "@/utils/leads/leadNextStep";
-import { formatPhone } from "@/utils/crm/leadPhoneUtils";
+import { formatPhone } from "@/utils/shared/phone";
 
 // One cell of the list. showCompany: write the company under the name, because it has no column of its own
 export function LeadCell({ lead, column, showCompany }) {

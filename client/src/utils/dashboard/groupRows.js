@@ -1,5 +1,5 @@
 import { MAX_SINGLE_ROWS } from "@/constants/dashboard/dashboard";
-import { dayText } from "@/utils/dashboard/dayText";
+import { dayText } from "@/utils/shared/dayText";
 
 // The first two names "and 5 more". A name that comes twice counts once
 function namesText(names) {

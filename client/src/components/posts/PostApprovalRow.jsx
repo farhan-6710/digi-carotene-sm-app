@@ -3,15 +3,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { PostApprovalRejectDialog } from "@/components/posts/PostApprovalRejectDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { NeedsYouRow } from "@/components/dashboard/NeedsYouRow";
+import { NeedsYouRow } from "@/components/dashboard/NeedsAttentionRow";
 import { Button } from "@/components/ui/button";
 import { reviewPostApproval } from "@/services/posts/postApprovalsService";
 import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalText";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { dayText } from "@/utils/dashboard/dayText";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { dayText } from "@/utils/shared/dayText";
 
 // A post for a past day that waits for this person's approval, with Approve and Reject. On the Dashboard and Notifications
 export function PostApprovalRow({ request }) {

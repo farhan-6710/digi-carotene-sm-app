@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { createSubtask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
-import { toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
+import { toTaskDueColumns } from "@/utils/tasks/taskDue";
 
 // Adds a subtask from a title alone: for the person who adds it, medium priority, due with its task
 export function QuickSubtaskInput({ parentTask }) {

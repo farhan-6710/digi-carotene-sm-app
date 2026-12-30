@@ -8,7 +8,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
-import { formatShootTime, isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime, isUpcomingShoot } from "@/utils/shoot-bookings/shootTimes";
 import { withShootField } from "@/utils/shoot-bookings/shootSlots";
 
 // Edits a shoot, for the team: the date and time while it is still ahead, and the notes of any shoot

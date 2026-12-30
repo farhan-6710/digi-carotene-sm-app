@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 
-import { parseDateTime } from "@/utils/posts/postDelayUtils";
+import { parseDateTime } from "@/utils/posts/parsePostTime";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 export function formatApprovalPostingTimeLabel(request) {

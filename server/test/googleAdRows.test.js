@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { nested, toAd, toAdDay, toAdset, toAdsetDay, toCampaignDay } from "../growth/googleAdRows";
+import { nested, toAd, toAdDay, toAdset, toAdsetDay, toCampaignDay } from "../results/googleAdRows";
 
 const TO_DATE = "2026-03-31";
 

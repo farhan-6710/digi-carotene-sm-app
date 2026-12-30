@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteUtils";
+import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteMessage";
 import { Button } from "@/components/ui/button";
 
 // The delete button above a table when rows are ticked. It asks first

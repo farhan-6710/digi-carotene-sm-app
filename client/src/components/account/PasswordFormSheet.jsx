@@ -8,7 +8,7 @@ import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/constants/account/accountPassword
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
-import { validateNewPassword } from "@/utils/account/accountPasswordUtils";
+import { validateNewPassword } from "@/utils/account/newPassword";
 import { getUserEmail } from "@/utils/auth/authUserDisplay";
 import { showToast } from "@/utils/shared/showToast";
 

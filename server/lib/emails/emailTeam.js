@@ -1,9 +1,9 @@
-import { buildAlertEmailHtml } from "../alertEmailHtml";
+import { buildAlertEmailHtml } from "./alertEmailHtml";
 import { cleanEmail } from "../cleanText";
 import { CLIENT_ORIGINS } from "../clientOrigins";
 import { getOrganisationId, getOrganisationName } from "../organisation";
 import { can } from "../permissions";
-import { sendEmail } from "../sendEmail";
+import { sendEmail } from "./sendEmail";
 
 // Run a function that sends email alerts, without making the person who saved something wait for it. An alert that
 // fails is logged and never stops what they saved. Without the key of the email service there are no alerts

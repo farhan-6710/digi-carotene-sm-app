@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { getNeedsAttentionRows, countByArea } from "@/utils/dashboard/needsAttention";
-import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
+import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canApprovePosts: true, canUpdatePost: () => true };

@@ -1,4 +1,4 @@
-import { SCREENS } from "@/constants/shared/permissions";
+import { SCREENS } from "@/constants/roles/roleScreens";
 
 // Every action of a screen, as far as it goes. A screen that is turned on starts like this
 export function allowEverything(screen) {

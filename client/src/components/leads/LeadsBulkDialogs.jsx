@@ -3,7 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { LeadTagDialog } from "@/components/leads/LeadTagDialog";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { countLeads } from "@/utils/leads/leadFormats";
 import { needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 

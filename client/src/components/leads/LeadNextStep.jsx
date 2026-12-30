@@ -3,7 +3,7 @@ import { CalendarClock, CheckSquare, Ellipsis, Users } from "lucide-react";
 import { LeadOpenItem } from "@/components/leads/LeadOpenItem";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { getClosedLeadText } from "@/utils/leads/leadNextStep";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 

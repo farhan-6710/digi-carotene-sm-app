@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ProjectMultiSelect } from "@/components/projects/ProjectMultiSelect";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { createProjectAssignment } from "@/services/projects/projectAssignmentsService";
-import { parseProjectKey } from "@/utils/projects/projectKindUtils";
+import { parseProjectKey } from "@/utils/projects/projectKind";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
 

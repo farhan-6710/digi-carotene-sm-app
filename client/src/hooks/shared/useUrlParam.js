@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router";
 
-import { parseUrlParam, withUrlParam } from "@/utils/shared/urlParamUtils";
+import { parseUrlParam, withUrlParam } from "@/utils/shared/urlParams";
 
 // One filter, tab or sort value kept in the address (`?name=value`), so a link opens the same view. The default is left
 // out, and a change does not add a step to the browser history

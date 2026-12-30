@@ -4,11 +4,11 @@ import {
   sumFollowersGained,
   sumPostInteractionTotals,
   toPostRow,
-} from "@/utils/growth/content/instagramPostMetrics";
+} from "@/utils/results/content/instagramPostMetrics";
 import { toPdfText } from "@/utils/analytics-reports/client-report/pdfText";
 import { firstLoadedDay, getOldDataNotes } from "@/utils/analytics-reports/client-report/reportNotes";
 import { formatReportDay } from "@/utils/analytics-reports/client-report/reportPeriod";
-import { formatCompact } from "@/utils/growth/shared/formatters";
+import { formatCompact } from "@/utils/results/shared/formatters";
 
 const MAX_CAPTION_LENGTH = 90;
 const POST_COLUMNS = ["Reach", "Views", "Likes", "Comments", "Saves", "Shares"];

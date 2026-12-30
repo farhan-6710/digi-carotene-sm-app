@@ -5,7 +5,7 @@ import { RoleScreenFields } from "@/components/roles/RoleScreenFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SCREENS } from "@/constants/shared/permissions";
+import { SCREENS } from "@/constants/roles/roleScreens";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createRole, updateRole } from "@/services/roles/rolesService";
 import { allowAllScreens, cleanPermissions } from "@/utils/roles/rolePermissions";

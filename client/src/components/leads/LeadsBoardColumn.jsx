@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { LeadsBoardCard } from "@/components/leads/LeadsBoardCard";
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
-import { VirtualizedList } from "@/components/shared/VirtualizedList";
+import { VirtualizedList } from "@/components/shared/LongList";
 import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/constants/shared/virtualizedList";
 import { cn } from "@/lib/utils";
 import { sumDealValues } from "@/utils/leads/leadTotals";

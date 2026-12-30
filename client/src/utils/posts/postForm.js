@@ -1,10 +1,10 @@
 import { format } from "date-fns";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postsManagement";
-import { parseDateTime } from "@/utils/posts/postDelayUtils";
-import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
-import { normalizePostTime } from "@/utils/posts/postTimeUtils";
+import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postChoices";
+import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postDateTime";
+import { normalizePostTime } from "@/utils/posts/postTimes";
 
 // The form of a new post at this day and time, with the project already chosen when it is opened from one
 export function newPostForm(date, project, time = DEFAULT_POST_TIME) {

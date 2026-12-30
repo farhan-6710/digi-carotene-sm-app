@@ -1,5 +1,5 @@
-import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKindUtils";
-import { isTaskOverdue, toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
+import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKind";
+import { isTaskOverdue, toTaskDueColumns } from "@/utils/tasks/taskDue";
 
 const lettersAndDigits = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 

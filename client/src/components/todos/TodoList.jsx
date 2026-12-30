@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { SquareCheckBig } from "lucide-react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";

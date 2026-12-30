@@ -1,6 +1,6 @@
 import { AUDIT_LOG_FILTERS } from "@/constants/settings/auditLog";
-import { getPeriodRange } from "@/utils/shared/periodUtils";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { getPeriodRange } from "@/utils/shared/periods";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The filters in the address. A filter that is not set is null
 export function readAuditFilters(searchParams) {

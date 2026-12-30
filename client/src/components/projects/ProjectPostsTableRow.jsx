@@ -1,7 +1,7 @@
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { statusLabels } from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postChoices";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { cn } from "@/lib/utils";

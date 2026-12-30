@@ -1,7 +1,7 @@
 import {
   GROWTH_AD_ACCOUNT_PARAM,
   GROWTH_ORGANIC_ACCOUNT_PARAM,
-} from "@/constants/growth/shared/growthUrlParams";
+} from "@/constants/results/shared/accountUrlParams";
 import { CLIENT_GROWTH_PATHS, TEAM_GROWTH_PATHS } from "@/constants/routes/socialMediaRoutes";
 
 export function buildProjectSocialMediaPath(portal, organicAccountId) {

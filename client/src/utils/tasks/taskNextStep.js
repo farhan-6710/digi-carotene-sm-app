@@ -1,5 +1,5 @@
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssignees";
 import { openBlockers } from "@/utils/tasks/taskBlockers";
 
 // One sentence that says what has to happen next with a task, for the person looking

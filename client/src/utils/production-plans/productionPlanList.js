@@ -1,6 +1,6 @@
 import { getWaitingPlans } from "@/utils/dashboard/waitingPlans";
 import { isOpenContent } from "@/utils/production-plans/planContentStatus";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The next shoot first, then the past ones, the newest first
 export function sortPlansByShoot(plans, now = new Date()) {

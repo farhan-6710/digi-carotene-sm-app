@@ -1,9 +1,9 @@
 import { Camera, Clapperboard } from "lucide-react";
 
 import { ProductionPlanNextStep } from "@/components/production-plans/ProductionPlanNextStep";
-import { RecordFact } from "@/components/shared/RecordFact";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordFact } from "@/components/shared/DetailFact";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordPicture } from "@/components/shared/DetailPicture";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { cn } from "@/lib/utils";
 import { isOpenContent } from "@/utils/production-plans/planContentStatus";

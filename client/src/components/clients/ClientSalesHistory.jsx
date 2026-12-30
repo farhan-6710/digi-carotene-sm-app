@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchLeadHistory } from "@/services/crm/leadsService";
+import { fetchLeadHistory } from "@/services/leads/leadsService";
 import { formatAuditTime } from "@/utils/settings/auditLogText";
 
 const SHOWN_NOTES = 5;

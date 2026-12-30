@@ -6,7 +6,7 @@ import { SHOOT_BOOKING_STATUS_LABELS } from "@/constants/shoot-bookings/shootBoo
 import { updateShootBookingStatus } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
-import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime } from "@/utils/shoot-bookings/shootTimes";
 
 // Asks before a shoot is completed or cancelled. It is open while there is a change: { booking, status }
 export function ChangeShootStatusDialog({ change, onClose }) {

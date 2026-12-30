@@ -6,7 +6,7 @@ import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlan
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { buildTaskCommentsPath, buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
-import { formatClock } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatClock } from "@/utils/shoot-bookings/shootTimes";
 
 // "5 minutes ago", and after a week the day, such as "Dec 10"
 export function getSentText(createdAt, now = new Date()) {

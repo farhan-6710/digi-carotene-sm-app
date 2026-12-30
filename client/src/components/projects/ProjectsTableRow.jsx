@@ -6,7 +6,7 @@ import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { ProjectTeamAvatars } from "@/components/projects/ProjectTeamAvatars";
 import { cn } from "@/lib/utils";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
-import { orderTeamMembersByIds } from "@/utils/team/teamMemberDisplayUtils";
+import { orderTeamMembersByIds } from "@/utils/team/teamMemberNames";
 
 // One project of any kind in its list. members: everyone in the agency, or undefined while their names are missing.
 // Without onToggleSelect there is no check box, without canSelect it can't be ticked, and without hasLinks there is no

@@ -4,10 +4,10 @@ import { useLocation } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { FadeInOnce } from "@/components/shared/FadeInOnce";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskActivityList } from "@/components/tasks/open-task/TaskActivityList";
-import { TaskComments } from "@/components/tasks/TaskComments";
+import { TaskComments } from "@/components/tasks/comments/TaskComments";
 import { TASK_COMMENTS_HASH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useMarkCommentsRead } from "@/hooks/tasks/useMarkCommentsRead";

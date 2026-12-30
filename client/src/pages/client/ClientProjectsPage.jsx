@@ -11,7 +11,7 @@ import { fetchDevProjectsByClientId } from "@/services/projects/devProjectsServi
 import { fetchOtherProjectsByClientId } from "@/services/projects/otherProjectsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
 import { buildClientProjectRows } from "@/utils/client-portal/clientProjectRows";
-import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { projectKindLabel } from "@/utils/projects/projectKind";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // The projects of the client, all three kinds in one table

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { PlanView } from "@/components/production-plans/PlanView";
+import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -10,7 +10,7 @@ import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
-import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/productionPlanAccess";
 
 const back = { to: CLIENT_PLANS_PATH, label: "Back to plans" };
 

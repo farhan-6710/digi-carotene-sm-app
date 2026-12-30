@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt } from "../growth/metaNumbers";
+import { hasAdDeliveryMetrics, mapCampaignStatus, parseMetricDecimal, parseMetricInt } from "../results/metaNumbers";
 import {
   extractResultActionTypes,
   parseConversions,
   parseConversionsForTypes,
   parseInsightConversions,
-} from "../growth/metaResults";
-import { toAdDay, toAdsetDay, toCampaignDay } from "../growth/metaAdRows";
+} from "../results/metaResults";
+import { toAdDay, toAdsetDay, toCampaignDay } from "../results/metaAdRows";
 
 const DELIVERED = { date_start: "2026-03-01", spend: "12.5", impressions: "100", clicks: "3" };
 

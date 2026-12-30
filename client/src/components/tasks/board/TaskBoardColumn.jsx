@@ -5,7 +5,7 @@ import { TaskBoardCard } from "@/components/tasks/board/TaskBoardCard";
 import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { VirtualizedList } from "@/components/shared/VirtualizedList";
+import { VirtualizedList } from "@/components/shared/LongList";
 import { cn } from "@/lib/utils";
 
 const CARD_HEIGHT_PX = 120; // about, until a card is measured

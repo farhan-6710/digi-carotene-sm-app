@@ -6,14 +6,14 @@ import { SalesNumbers } from "@/components/analytics-reports/sales-report/SalesN
 import { PageLayout } from "@/components/layout/PageLayout";
 import { AnalyticsReportsTabs } from "@/components/analytics-reports/AnalyticsReportsTabs";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermission } from "@/hooks/shared/usePermission";

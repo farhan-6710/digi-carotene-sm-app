@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
-import { SaveSettingsButtons } from "@/components/crm/settings/SaveSettingsButtons";
-import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm/crmSettings";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
+import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm-settings/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
 import { toFollowUpDefaults } from "@/utils/crm-settings/followUpDefaults";
 import { showToast } from "@/utils/shared/showToast";

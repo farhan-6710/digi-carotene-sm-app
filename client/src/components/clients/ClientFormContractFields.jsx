@@ -4,7 +4,7 @@ import { MultiSelect } from "@/components/shared/MultiSelect";
 import { Input } from "@/components/ui/input";
 import { CLIENT_LIFECYCLE_OPTIONS } from "@/constants/clients/clientAccount";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadActivityStatus } from "@/services/leads/leadActivitiesService";

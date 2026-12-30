@@ -1,5 +1,5 @@
 import { TASKS_ALL_CLIENTS, TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { encodeProjectKey } from "@/utils/projects/projectKind";
 
 // The project of a task as one text, such as "dev:<id>". "" without a project
 export function getTaskProjectKey(task) {

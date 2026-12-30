@@ -14,11 +14,11 @@ import { REPORT_START_PERIOD } from "@/constants/analytics-reports/client-report
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/connectedAccountsService";
+import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/results/connectedAccountsService";
 import { fetchOrganisation } from "@/services/organisation/organisationService";
 import { buildReportClients } from "@/utils/analytics-reports/client-report/reportClients";
 import { findPeriodProblem } from "@/utils/analytics-reports/client-report/reportPeriod";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // Analytics & Reports → Client report: choose a client, see what is in the report, then download it as a PDF or send it by email.
 // The address holds the client

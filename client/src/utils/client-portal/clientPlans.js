@@ -1,5 +1,5 @@
 import { getOwnWaitingApprovals } from "@/utils/production-plans/planContentStatus";
-import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/productionPlanAccess";
 
 // How many contents of a plan wait for the approval of the client
 export const countToApprove = (plan) =>

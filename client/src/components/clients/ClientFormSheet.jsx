@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ClientFormContactFields } from "@/components/clients/ClientFormContactFields";
 import { ClientFormContractFields } from "@/components/clients/ClientFormContractFields";
-import { ActiveStatusSwitchField } from "@/components/shared/ActiveStatusSwitchField";
+import { ActiveStatusSwitchField } from "@/components/clients/ClientActiveSwitch";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createClient, updateClient } from "@/services/clients/clientsService";

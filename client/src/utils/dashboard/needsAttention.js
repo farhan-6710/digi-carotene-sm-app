@@ -2,10 +2,10 @@ import { NEEDS_YOU_AREAS } from "@/constants/dashboard/dashboard";
 import { ALL_FOLLOW_UPS_PATH, buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { dayText, lateText } from "@/utils/dashboard/dayText";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { dayText, lateText } from "@/utils/shared/dayText";
 import { groupRows } from "@/utils/dashboard/groupRows";
-import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { isPostLate } from "@/utils/posts/isPostLate";
 import { getWaitingPlanRows } from "@/utils/dashboard/waitingPlans";
 import { getWaitingTaskRows } from "@/utils/dashboard/waitingTasks";
 

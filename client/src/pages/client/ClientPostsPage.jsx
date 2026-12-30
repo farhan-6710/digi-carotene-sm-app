@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CLIENT_LIST_PARAM, CLIENT_POSTS_CHOICES } from "@/constants/client-portal/listChoices";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

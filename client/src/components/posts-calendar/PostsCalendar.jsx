@@ -5,9 +5,9 @@ import { PostsHoursView } from "@/components/posts-calendar/PostsHoursView";
 import { PostsMonthView } from "@/components/posts-calendar/PostsMonthView";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { buildWeekDays, getCalendarTitle, getMonthSummary, groupPostsByDate } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The posts by month, week or day, with the chosen day beside it, or below it on a small screen.
 // view: "month", "week" or "day"

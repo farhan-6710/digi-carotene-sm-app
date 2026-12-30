@@ -1,7 +1,7 @@
 import { DEFAULT_LEAD_STAGE } from "@/constants/leads/leadStages";
 import { isoToIstDateTime } from "@/utils/leads/istDate";
 import { defaultFollowUp } from "@/utils/leads/leadFollowUpDates";
-import { DEFAULT_PHONE_COUNTRY, splitPhone } from "@/utils/crm/leadPhoneUtils";
+import { DEFAULT_PHONE_COUNTRY, splitPhone } from "@/utils/shared/phone";
 
 // The form for a new lead
 export function emptyLeadFormValues(ownerId, followUpOffsetDays) {

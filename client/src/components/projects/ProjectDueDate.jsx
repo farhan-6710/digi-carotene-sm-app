@@ -2,7 +2,7 @@ import { format } from "date-fns";
 
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The day a project is due. Red with "late" when that day is over and the project still runs
 export function ProjectDueDate({ project }) {

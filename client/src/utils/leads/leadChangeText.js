@@ -1,4 +1,4 @@
-import { LEAD_DEAL_TYPE_LABELS } from "@/constants/crm/leadFormOptions";
+import { LEAD_DEAL_TYPE_LABELS } from "@/constants/leads/leadFormOptions";
 
 const AUDIT_FIELD_LABELS = {
   created: "Created",

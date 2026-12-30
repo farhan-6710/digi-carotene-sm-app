@@ -1,6 +1,6 @@
-import { AuditLogRow } from "@/components/settings/AuditLogRow";
+import { AuditLogRow } from "@/components/settings/HistoryRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { PagedList } from "@/components/shared/PagedList";
 import {
   Sheet,

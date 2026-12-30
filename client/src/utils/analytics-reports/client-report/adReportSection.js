@@ -1,5 +1,5 @@
-import { buildCampaignRows } from "@/utils/growth/campaigns/campaignRows";
-import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
+import { buildCampaignRows } from "@/utils/results/campaigns/campaignRows";
+import { buildCampaignStatCards } from "@/utils/results/campaigns/campaignStatCards";
 import { toPdfText } from "@/utils/analytics-reports/client-report/pdfText";
 import { firstLoadedDay, getOldDataNotes } from "@/utils/analytics-reports/client-report/reportNotes";
 import { formatReportDay } from "@/utils/analytics-reports/client-report/reportPeriod";
@@ -10,7 +10,7 @@ import {
   formatFrequency,
   formatNumber,
   formatPercent,
-} from "@/utils/growth/shared/formatters";
+} from "@/utils/results/shared/formatters";
 
 function buildAdNotes(account, rows, { from, to }) {
   const firstDay = firstLoadedDay(account);

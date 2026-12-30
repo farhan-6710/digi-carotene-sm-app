@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ProjectSocialFields } from "@/components/projects/ProjectSocialFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { updateProjectSocials } from "@/services/projects/projectsService";
-import { toSocialsData, toSocialsForm } from "@/utils/projects/projectFormUtils";
+import { toSocialsData, toSocialsForm } from "@/utils/projects/projectForm";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
 

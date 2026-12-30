@@ -1,7 +1,7 @@
 import axios from "axios";
 
 import { API_URL } from "@/constants/API";
-import { readLastLine } from "@/utils/growth/shared/syncSteps";
+import { readLastLine } from "@/utils/results/shared/syncSteps";
 
 const UNAVAILABLE = "The assistant is unavailable right now. Try again in a moment.";
 

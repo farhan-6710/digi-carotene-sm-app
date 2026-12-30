@@ -1,4 +1,4 @@
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { DataTable } from "@/components/shared/DataTable";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";

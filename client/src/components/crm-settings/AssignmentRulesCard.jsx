@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 
 import { AssignmentRuleFormSheet } from "@/components/crm-settings/AssignmentRuleFormSheet";
 import { AssignmentRuleRow } from "@/components/crm-settings/AssignmentRuleRow";
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm-settings/DeleteAssignmentRuleDialog";
 import { FallbackOwnerField } from "@/components/crm-settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -13,7 +13,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { SortableList } from "@/components/shared/SortableList";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
 import { fetchAssignmentRules, updateAssignmentRuleOrder } from "@/services/crm-settings/assignmentRulesService";
 

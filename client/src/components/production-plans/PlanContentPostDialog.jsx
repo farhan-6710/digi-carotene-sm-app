@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
@@ -18,10 +18,10 @@ import {
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { movePlanContentToPost } from "@/services/production-plans/planContentsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
-import { toDateAndTime } from "@/utils/posts/postScheduleUtils";
+import { toDateAndTime } from "@/utils/posts/postDateTime";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks when a shot content is posted and puts it in the calendar of Posts. title: also the word on the button.

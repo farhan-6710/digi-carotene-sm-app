@@ -1,6 +1,6 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
-import { parseProjectKey } from "@/utils/projects/projectKindUtils";
-import { toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
+import { parseProjectKey } from "@/utils/projects/projectKind";
+import { toTaskDueColumns } from "@/utils/tasks/taskDue";
 import { availableTaskActions } from "@/utils/tasks/taskStatusActions";
 
 const MAX_DUE_SHIFT_DAYS = 365;

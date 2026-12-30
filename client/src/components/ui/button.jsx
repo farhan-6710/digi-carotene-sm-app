@@ -2,7 +2,7 @@ import { Slot } from "radix-ui";
 
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/utils/shared/shadcn";
+import { buttonVariants } from "@/utils/shared/buttonVariants";
 
 // The name of a button that shows only an icon: its title, or else its aria-label. With asChild the link inside can have them
 function getIconName({ title, "aria-label": label, children }, asChild) {

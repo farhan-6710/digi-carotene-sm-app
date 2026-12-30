@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { SettingSwitch } from "@/components/settings/SettingSwitch";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { useTheme } from "@/providers/themeContext";
-import { saveCompactSidebar, startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
+import { saveCompactSidebar, startsWithCompactSidebar } from "@/utils/settings/compactSidebar";
 
 // Settings → General: how the portal looks in this browser
 export function GeneralSettingsPage() {

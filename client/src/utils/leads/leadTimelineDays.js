@@ -1,4 +1,4 @@
-import { BUSINESS_TIMEZONE } from "@/constants/crm/crmSettings";
+import { BUSINESS_TIMEZONE } from "@/constants/crm-settings/crmSettings";
 import { addDaysToDate, istDateString } from "@/utils/leads/istDate";
 import { formatIstDate } from "@/utils/leads/leadFormats";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { waitsForPerson } from "@/utils/production-plans/planContentStatus";
-import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { daysAwayText, formatShootDay, isPastShoot } from "@/utils/production-plans/shootDay";
 

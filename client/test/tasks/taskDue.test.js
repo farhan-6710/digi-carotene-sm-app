@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { fromTaskDueAt, toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
+import { fromTaskDueAt, toTaskDueColumns } from "@/utils/tasks/taskDue";
 
 describe("toTaskDueColumns", () => {
   test("reads the date and time as IST", () => {

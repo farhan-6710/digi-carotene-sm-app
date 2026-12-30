@@ -3,7 +3,7 @@ import { CalendarClock, Trophy, Users, Wallet } from "lucide-react";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEAD_STATUS_STAGES, LIKELY_TEXT } from "@/constants/leads/leadStages";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { filterLeads } from "@/utils/leads/matchingLeads";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
 import { isLeadLate } from "@/utils/leads/leadNextStep";

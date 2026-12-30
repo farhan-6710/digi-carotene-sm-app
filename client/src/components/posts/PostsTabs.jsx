@@ -5,11 +5,11 @@ import { PageTabs } from "@/components/shared/PageTabs";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
-import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
+import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
 import { filterPostsByScope } from "@/utils/posts/filterPosts";
-import { POSTS_SHOW_PARAM, setPostsStatusParam } from "@/utils/posts/postsManagementUrlParams";
+import { POSTS_SHOW_PARAM, setPostsStatusParam } from "@/utils/posts/postsUrlParams";
 import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The parts of Posts: the schedule, the late posts and the changes to make, the last two with their number.
 // The chosen clients and projects stay, the status does not. filters: from usePostsFilterParams

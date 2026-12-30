@@ -1,4 +1,4 @@
-import { comparePostTimes } from "@/utils/posts/postTimeUtils";
+import { comparePostTimes } from "@/utils/posts/postTimes";
 
 const countByStatus = (posts, status) => posts.filter((post) => post.status === status).length;
 

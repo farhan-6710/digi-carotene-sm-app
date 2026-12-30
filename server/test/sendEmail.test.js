@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { sendEmail } from "../lib/sendEmail";
+import { sendEmail } from "../lib/emails/sendEmail";
 import { EMAIL_FROM, EMAIL_KEY, emailError, fakeEmail } from "./fakeEmail";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));

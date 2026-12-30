@@ -6,7 +6,7 @@ import {
   LEAD_IMPORT_DUPLICATE_MODES,
   LEAD_IMPORT_PREVIEW_HEADERS,
 } from "@/constants/leads/leadImport";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

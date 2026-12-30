@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { SCREENS } from "@/constants/shared/permissions";
+import { SCREENS } from "@/constants/roles/roleScreens";
 import { can, getScope } from "@/utils/shared/permissions";
 
 const designer = {

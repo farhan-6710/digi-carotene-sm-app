@@ -2,8 +2,8 @@ import { CalendarClock, Pencil } from "lucide-react";
 import { Link } from "react-router";
 
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/RecordFact";
-import { RecordHero } from "@/components/shared/RecordHero";
+import { RecordFact } from "@/components/shared/DetailFact";
+import { RecordHero } from "@/components/shared/DetailHero";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { TaskMenu } from "@/components/tasks/open-task/TaskMenu";

@@ -6,7 +6,7 @@ import { MoreMenu } from "@/components/shared/MoreMenu";
 import { buildPostsDayPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { parseUrlDateParam } from "@/utils/shared/urlDateParams";
+import { parseUrlDateParam } from "@/utils/shared/isoDay";
 
 // The last actions on the page of a post: its day, its production plan and Delete. onDeleted: runs after a delete
 export function PostMoreMenu({ post, onDeleted }) {

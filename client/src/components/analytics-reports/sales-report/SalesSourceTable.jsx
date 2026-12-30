@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { SalesTableCard } from "@/components/analytics-reports/sales-report/SalesTableCard";
 import { Progress } from "@/components/ui/progress";
 import { SALES_NUMBER_LINK_CLASS, SALES_TD_CLASS } from "@/constants/analytics-reports/sales-report/salesReport";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { formatPercent } from "@/utils/analytics-reports/sales-report/salesFormats";
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { formatDealTotals } from "@/utils/leads/leadFormats";

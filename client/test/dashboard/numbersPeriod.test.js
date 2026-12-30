@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { formatShortDays, getDaysBefore } from "@/utils/dashboard/numbersPeriod";
-import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { getPeriodRange } from "@/utils/shared/periods";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const before = (period, now = NOW) => {

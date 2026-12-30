@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { orderBreakdowns } from "../growth/adBreakdown";
-import { toCell } from "../growth/breakdownNumbers";
-import { buildBreakdown } from "../growth/breakdownRows";
+import { orderBreakdowns } from "../results/adBreakdown";
+import { toCell } from "../results/breakdownNumbers";
+import { buildBreakdown } from "../results/breakdownRows";
 
 const cell = (patch) => ({ spend: "10", impressions: "100", reach: "50", clicks: "2", ...patch });
 const build = (breakdowns, insights, byAge = []) => {

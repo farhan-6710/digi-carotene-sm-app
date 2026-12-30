@@ -1,6 +1,6 @@
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 import { TASK_TYPE_LABELS } from "@/constants/tasks/taskTypes";
-import { formatTaskEta } from "@/utils/tasks/taskDisplayUtils";
+import { formatTaskEta } from "@/utils/tasks/taskDueText";
 import { cn } from "@/lib/utils";
 
 const CHIP_CLASS = "rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground";

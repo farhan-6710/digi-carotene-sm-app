@@ -14,7 +14,7 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientStatus";
-import { filterByActiveStatus } from "@/utils/shared/activeStatusFilterUtils";
+import { filterByActiveStatus } from "@/utils/clients/filterClientsByStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // True when the renewal is late or in the next 30 days

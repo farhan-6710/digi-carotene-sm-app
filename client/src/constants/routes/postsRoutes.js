@@ -4,7 +4,7 @@ import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import {
   parseUrlDateParam,
   serializeUrlDate,
-} from "@/utils/shared/urlDateParams";
+} from "@/utils/shared/isoDay";
 import {
   POSTS_DATE_PARAM,
   POSTS_FROM_DAY,
@@ -14,7 +14,7 @@ import {
   POSTS_PROJECT_PARAM,
   POSTS_SHOW_PARAM,
   POSTS_TIME_PARAM,
-} from "@/utils/posts/postsManagementUrlParams";
+} from "@/utils/posts/postsUrlParams";
 
 export const POSTS_PATH = `${TEAM_PORTAL_BASE_PATH}/posts`;
 export const ADD_POSTS_PATH = `${POSTS_PATH}/add`;

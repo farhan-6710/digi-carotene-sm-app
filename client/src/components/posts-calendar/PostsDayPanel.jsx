@@ -6,11 +6,11 @@ import { PostsDayPost } from "@/components/posts-calendar/PostsDayPost";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { Button } from "@/components/ui/button";
 import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The chosen day beside the calendar, with all its posts. Another day comes in softly
 export function PostsDayPanel({ day, posts, isLoading }) {

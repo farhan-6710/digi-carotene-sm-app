@@ -4,7 +4,7 @@ import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
 import { cn } from "@/lib/utils";
-import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
+import { getRoleName } from "@/utils/team/teamMemberNames";
 
 // One team member in the list. A click opens the team member. isAdmin: the person looking may change the team
 export function TeamMembersTableRow({ member, gridClass, isAdmin, isSelected, onToggleSelect }) {

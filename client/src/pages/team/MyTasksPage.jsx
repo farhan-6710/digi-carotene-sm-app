@@ -13,7 +13,7 @@ import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
-import { withUrlParams } from "@/utils/shared/urlParamUtils";
+import { withUrlParams } from "@/utils/shared/urlParams";
 import { matchTasks } from "@/utils/tasks/taskPageFilters";
 
 const NO_TASKS = [];

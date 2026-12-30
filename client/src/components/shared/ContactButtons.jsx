@@ -2,7 +2,7 @@ import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatPhone, toE164, whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
+import { formatPhone, toE164, whatsAppUrl } from "@/utils/shared/phone";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // How to reach a lead, client or team member: the number, WhatsApp, the email and the website, each one click away.

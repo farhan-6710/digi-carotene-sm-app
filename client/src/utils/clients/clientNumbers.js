@@ -3,10 +3,10 @@ import { format, parseISO } from "date-fns";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { getRenewal } from "@/utils/clients/clientStatus";
-import { isPostLate } from "@/utils/dashboard/isPostLate";
-import { POSTS_CLIENTS_PARAM, POSTS_SHOW_PARAM } from "@/utils/posts/postsManagementUrlParams";
+import { isPostLate } from "@/utils/posts/isPostLate";
+import { POSTS_CLIENTS_PARAM, POSTS_SHOW_PARAM } from "@/utils/posts/postsUrlParams";
 import { daysAwayText } from "@/utils/production-plans/shootDay";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 const shortDay = (day) => format(parseISO(day), "MMM d");
 

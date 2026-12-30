@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { DEFAULT_TASK_COLUMNS, TASK_COLUMN_IDS, TASK_COLUMNS_STORAGE_KEY } from "@/constants/tasks/taskColumns";
 import { DEFAULT_TASK_GROUP, TASK_GROUP_PARAM, TASK_GROUPS } from "@/constants/tasks/taskLayout";
 import { withTitleColumn } from "@/utils/tasks/taskColumns";
-import { usePersistedColumnIds } from "@/hooks/shared/usePersistedColumnIds";
+import { usePersistedColumnIds } from "@/hooks/shared/useSavedColumns";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 
 const ALLOWED = new Set(TASK_COLUMN_IDS);

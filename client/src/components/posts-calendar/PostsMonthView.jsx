@@ -3,7 +3,7 @@ import { useId } from "react";
 import { PostsMonthDay } from "@/components/posts-calendar/PostsMonthDay";
 import { WEEKDAYS } from "@/constants/posts/postsViews";
 import { buildMonthDays } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The calendar of a month. A click on a day shows its posts beside it
 export function PostsMonthView({ selectedDate, onSelectDate, postsByDate }) {

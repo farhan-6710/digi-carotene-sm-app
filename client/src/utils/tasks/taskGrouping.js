@@ -1,7 +1,7 @@
 import { TASK_DUE_GROUP_LABELS } from "@/constants/tasks/taskLayout";
 import { TASK_PRIORITY_LABELS, TASK_PRIORITIES } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuses";
-import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/rescheduleUtils";
+import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/taskDue";
 
 const UNASSIGNED_LABEL = "Unassigned";
 const NO_PROJECT_LABEL = "No project";

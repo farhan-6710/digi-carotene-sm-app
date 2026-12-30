@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { SubtaskAssignees } from "@/components/tasks/form/SubtaskAssignees";
 import { TaskPrioritySelect } from "@/components/tasks/form/TaskPrioritySelect";

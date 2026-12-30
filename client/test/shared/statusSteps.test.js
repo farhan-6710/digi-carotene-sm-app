@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { statusOptions } from "@/constants/posts/postsManagement";
+import { statusOptions } from "@/constants/posts/postChoices";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { TASK_STATUSES } from "@/constants/tasks/taskStatuses";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";

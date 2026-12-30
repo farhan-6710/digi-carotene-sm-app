@@ -1,7 +1,7 @@
 import { TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { formatTaskEtaShort } from "@/utils/tasks/taskDisplayUtils";
-import { fromTaskDueAt } from "@/utils/tasks/rescheduleUtils";
+import { formatTaskEtaShort } from "@/utils/tasks/taskDueText";
+import { fromTaskDueAt } from "@/utils/tasks/taskDue";
 
 const FIELD_LABELS = {
   status: "status",

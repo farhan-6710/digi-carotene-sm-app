@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 
-import { StandStillContext } from "@/lib/standStillContext";
+import { StandStillContext } from "@/lib/noFadeInContext";
 
 // The title of the page that was open last. The page of one record has no such title, so it gives the text of its link back
 let lastHeading = null;

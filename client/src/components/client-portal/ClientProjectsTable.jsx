@@ -5,7 +5,7 @@ import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/clientTables";
 import { cn } from "@/lib/utils";
-import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { projectKindLabel } from "@/utils/projects/projectKind";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
 // The projects of the client, all three kinds. A click opens the project

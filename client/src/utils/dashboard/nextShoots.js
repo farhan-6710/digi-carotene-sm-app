@@ -1,5 +1,5 @@
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
-import { daysFromToday } from "@/utils/dashboard/dayText";
+import { daysFromToday } from "@/utils/shared/dayText";
 
 // The production plans whose shoot is today or in the next days
 export const getNextShoots = (plans, now = new Date()) =>

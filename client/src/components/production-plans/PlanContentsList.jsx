@@ -2,11 +2,11 @@ import { Plus } from "lucide-react";
 
 import { PlanContentRow } from "@/components/production-plans/PlanContentRow";
 import { PlanContentsFilter } from "@/components/production-plans/PlanContentsFilter";
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SortableList } from "@/components/shared/SortableList";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

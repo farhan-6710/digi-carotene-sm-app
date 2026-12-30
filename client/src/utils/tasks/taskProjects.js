@@ -1,5 +1,5 @@
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
+import { encodeProjectKey } from "@/utils/projects/projectKind";
 
 // Group headings in the task project picker, in display order
 const TASK_PROJECT_GROUPS = {

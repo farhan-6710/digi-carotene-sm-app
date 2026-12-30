@@ -5,9 +5,9 @@ import { LeadDealValueField } from "@/components/leads/LeadDealValueField";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
-import { OTHER_LOST_REASON } from "@/constants/crm/crmSettings";
+import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { cn } from "@/lib/utils";
 import { lostReasonOptions } from "@/utils/leads/leadStageRules";
 

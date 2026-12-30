@@ -1,4 +1,4 @@
-import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { ClientsReportTableRow } from "@/components/analytics-reports/ClientsReportTableRow";
 import { DataTable } from "@/components/shared/DataTable";

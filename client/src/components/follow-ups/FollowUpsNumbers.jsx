@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 
 import { StatsCards } from "@/components/shared/StatsCards";
 import { FOLLOW_UPS_SHOW_PARAM } from "@/constants/follow-ups/followUps";
-import { withUrlParam } from "@/utils/shared/urlParamUtils";
+import { withUrlParam } from "@/utils/shared/urlParams";
 
 // How much there is to do, by kind. A click shows only that kind, a second click everything again.
 // day: null for today, else a picked day, which has only follow-ups and meetings

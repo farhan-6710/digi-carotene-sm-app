@@ -5,7 +5,7 @@ import { formatClientDate, getRenewal } from "@/utils/clients/clientStatus";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { buildLatePostsPath, countLatePosts } from "@/utils/clients/clientNumbers";
 import { daysAwayText } from "@/utils/production-plans/shootDay";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // What to do next for a client, the most urgent first: { text, action, to }. Without `to` the action opens the form of
 // the client. permission: what the action needs. Null when there is nothing to do. smProject: the social media project that new posts belong to

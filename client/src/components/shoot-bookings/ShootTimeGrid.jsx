@@ -3,7 +3,7 @@ import { useId } from "react";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatClock } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatClock } from "@/utils/shoot-bookings/shootTimes";
 
 // A grid of times to pick one from
 export function ShootTimeGrid({

@@ -6,7 +6,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { fetchOrganisation } from "@/services/organisation/organisationService";
-import { toE164, whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
+import { toE164, whatsAppUrl } from "@/utils/shared/phone";
 
 const LINK_CLASS = "text-primary hover:underline";
 

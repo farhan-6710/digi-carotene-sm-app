@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/utils/production-plans/productionPlanAccess";
 import { getPlanNextStep } from "@/utils/production-plans/productionPlanNextStep";
 import { getPlanStepNames } from "@/utils/production-plans/productionPlanProgress";
 

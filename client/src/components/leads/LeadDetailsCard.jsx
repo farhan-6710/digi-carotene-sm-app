@@ -1,5 +1,5 @@
 import { DetailsCard } from "@/components/shared/DetailsCard";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { buildLeadDetails, missingLeadFields } from "@/utils/leads/leadDetails";
 
 // What else is known about a lead. The empty fields stand together in one row, so the team knows what to ask

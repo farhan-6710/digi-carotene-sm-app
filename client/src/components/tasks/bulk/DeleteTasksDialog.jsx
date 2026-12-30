@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { deleteTasks } from "@/services/tasks/tasksService";
-import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteUtils";
+import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteMessage";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 

@@ -1,9 +1,9 @@
-import { fetchCampaigns } from "@/services/growth/adNumbersService";
+import { fetchCampaigns } from "@/services/results/adNumbersService";
 import {
   fetchInstagramFollowers,
   fetchInstagramPosts,
   fetchInstagramProfiles,
-} from "@/services/growth/instagramService";
+} from "@/services/results/instagramService";
 import { buildAdSection } from "@/utils/analytics-reports/client-report/adReportSection";
 import { buildFollowersSection, buildInstagramSection } from "@/utils/analytics-reports/client-report/organicReportSection";
 

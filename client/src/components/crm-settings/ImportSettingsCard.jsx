@@ -4,10 +4,10 @@ import { AnimatePresence } from "framer-motion";
 import { Download, Upload } from "lucide-react";
 
 import { LeadImportSheet } from "@/components/leads/LeadImportSheet";
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchLeads } from "@/services/crm/leadsService";
+import { fetchLeads } from "@/services/leads/leadsService";
 import { downloadLeadImportTemplate } from "@/utils/leads/leadImportFile";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Button } from "@/components/ui/button";

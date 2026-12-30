@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ClientPostStatus } from "@/components/client-portal/ClientPostStatus";
 import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { groupClientPosts } from "@/utils/client-portal/clientPosts";

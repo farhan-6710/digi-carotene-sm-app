@@ -1,5 +1,5 @@
 import { SHOOT_BOOKING_STATUS_LABELS } from "@/constants/shoot-bookings/shootBookings";
-import { hasShootStarted, isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
+import { hasShootStarted, isUpcomingShoot } from "@/utils/shoot-bookings/shootTimes";
 
 const slotKey = (booking) => `${booking.shoot_date} ${booking.start_time}`;
 

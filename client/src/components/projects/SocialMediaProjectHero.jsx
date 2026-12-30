@@ -6,8 +6,8 @@ import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectMonth } from "@/components/projects/ProjectMonth";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordPicture } from "@/components/shared/DetailPicture";
 import { getMonthNextStep, getMonthProgress } from "@/utils/projects/monthProgress";
 
 // The top card of a social media project: whose it is, how the month goes, and what to add next.

@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { PlanView } from "@/components/production-plans/PlanView";
+import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
 import { ShareLayout } from "@/components/share/ShareLayout";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { fetchSharedPlan } from "@/services/share/shareService";
-import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
+import { GUEST_PLAN_ACCESS } from "@/utils/production-plans/productionPlanAccess";
 
 // A production plan for a guest with a share link: the shoot, how far it is and its contents, view only
 export function SharedProductionPlanPage() {

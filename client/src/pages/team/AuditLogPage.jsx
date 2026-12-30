@@ -9,9 +9,9 @@ import { DataTable } from "@/components/shared/DataTable";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
-import { fetchAuditLog } from "@/services/crm/auditLogService";
+import { fetchAuditLog } from "@/services/settings/auditLogService";
 import {
   readAuditFilters,
   readAuditPage,

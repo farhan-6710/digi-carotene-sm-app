@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
 import { OrganisationKeyRow } from "@/components/organisation/OrganisationKeyRow";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";

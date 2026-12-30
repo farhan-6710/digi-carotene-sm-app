@@ -1,4 +1,4 @@
-import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
 import { LATE_COLOR, POST_COLORS } from "@/utils/posts/postColor";
 
 const COLORS = [

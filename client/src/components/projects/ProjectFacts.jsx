@@ -3,7 +3,7 @@ import { CalendarCheck } from "lucide-react";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/RecordFact";
+import { RecordFact } from "@/components/shared/DetailFact";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
 
 // The line below the name of a project: its status, who manages it and, with hasDueDate, until when it runs.

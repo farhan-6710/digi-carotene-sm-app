@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 
 import { lazyPage } from "@/app/lazyPage";
-import { adsRoutes, socialMediaRoutes } from "@/app/routes/growthRoutes";
+import { adsRoutes, socialMediaRoutes } from "@/app/routes/resultsRoutes";
 import { PortalRoute } from "@/components/auth/PortalRoute";
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
@@ -21,7 +21,7 @@ export const clientRoutes = {
         { path: "plans/:planId", element: lazyPage(() => import("@/pages/client/ClientProductionPlanDetailPage"), "ClientProductionPlanDetailPage") },
         { path: "shoots", element: lazyPage(() => import("@/pages/client/ClientShootsPage"), "ClientShootsPage") },
         { path: "projects", element: lazyPage(() => import("@/pages/client/ClientProjectsPage"), "ClientProjectsPage") },
-        { path: "projects/:projectId", element: lazyPage(() => import("@/pages/client/ClientProjectDetailPage"), "ClientProjectDetailPage") },
+        { path: "projects/:projectId", element: lazyPage(() => import("@/pages/client/ClientSocialMediaProjectDetailPage"), "ClientProjectDetailPage") },
         { path: "projects/development/:projectId", element: lazyPage(() => import("@/pages/client/ClientDevProjectDetailPage"), "ClientDevProjectDetailPage") },
         { path: "projects/other/:projectId", element: lazyPage(() => import("@/pages/client/ClientOtherProjectDetailPage"), "ClientOtherProjectDetailPage") },
         { path: "tasks", element: lazyPage(() => import("@/pages/client/ClientTasksPage"), "ClientTasksPage") },
@@ -29,7 +29,7 @@ export const clientRoutes = {
         { path: "tasks/:taskId/subtasks/:subtaskId", element: lazyPage(() => import("@/pages/client/ClientSubtaskDetailPage"), "ClientSubtaskDetailPage") },
         {
           path: "results",
-          element: lazyPage(() => import("@/pages/client/ClientResultsOutlet"), "ClientResultsOutlet"),
+          element: lazyPage(() => import("@/pages/client/ClientResultsPages"), "ClientResultsOutlet"),
           children: [...socialMediaRoutes, { path: "ads", children: adsRoutes }],
         },
         { path: "account", element: lazyPage(() => import("@/pages/client/ClientAccountPage"), "ClientAccountPage") },

@@ -8,7 +8,7 @@ import {
   parsePostsStatusParam,
   setFilterIdsParam,
   setPostsStatusParam,
-} from "@/utils/posts/postsManagementUrlParams";
+} from "@/utils/posts/postsUrlParams";
 
 // The client, project and status filters of every list of posts. They are in the address, so a link keeps them
 export function usePostsFilterParams() {

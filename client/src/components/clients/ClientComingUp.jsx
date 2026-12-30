@@ -1,13 +1,13 @@
 import { ClientComingUpRow } from "@/components/clients/ClientComingUpRow";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { buildPostsPath } from "@/constants/routes/postsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { getComingUp } from "@/utils/clients/clientComingUp";
-import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsManagementUrlParams";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsUrlParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // "Coming up" on the client page: the next posts and shoots. postsQuery: the posts of the client.
 // A client who never had a post or shoot does not see it

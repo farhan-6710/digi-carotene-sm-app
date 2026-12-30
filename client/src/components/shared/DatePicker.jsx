@@ -10,7 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
 
 // A button that shows the chosen day and opens a calendar
 export function DatePicker({

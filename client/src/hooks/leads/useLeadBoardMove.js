@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { updateLeadStage } from "@/services/crm/leadsService";
+import { updateLeadStage } from "@/services/leads/leadsService";
 import { withMovedCards } from "@/utils/leads/leadsBoard";
 import { canLeaveStage, missingStageFields } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";

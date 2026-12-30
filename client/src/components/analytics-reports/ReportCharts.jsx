@@ -6,14 +6,14 @@ import { TeamReportCharts } from "@/components/analytics-reports/TeamReportChart
 import { PostsReportCharts } from "@/components/analytics-reports/PostsReportCharts";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAllPosts } from "@/services/posts/postsService";
 import { fetchAllProjects } from "@/services/projects/projectsService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
-import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { getPeriodRange } from "@/utils/shared/periods";
 
 // The charts and tables of one report: "posts", "clients" or "team". Everything loads once, so another period loads nothing
 export function ReportCharts({ report, period, periodLabel }) {

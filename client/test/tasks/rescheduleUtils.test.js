@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { daysUntil, isTaskOverdue, rescheduledDue } from "@/utils/tasks/rescheduleUtils";
+import { daysUntil, isTaskOverdue, rescheduledDue } from "@/utils/tasks/taskDue";
 import { makeTask } from "./taskFixtures";
 
 const task = makeTask({ eta_date: "2026-12-10", eta_time: "11:00 AM" });

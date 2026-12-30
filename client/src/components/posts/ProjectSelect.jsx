@@ -1,7 +1,7 @@
 import { FolderKanban } from "lucide-react";
 import { useMemo } from "react";
 
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";

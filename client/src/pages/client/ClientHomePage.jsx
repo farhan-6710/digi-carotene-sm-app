@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { ClientNeedsYou } from "@/components/client-portal/ClientNeedsYou";
+import { ClientNeedsYou } from "@/components/client-portal/ClientNeedsAttention";
 import { ClientNextPosts } from "@/components/client-portal/ClientNextPosts";
 import { ClientNextShoots } from "@/components/client-portal/ClientNextShoots";
 import { ClientNumbers } from "@/components/client-portal/ClientNumbers";

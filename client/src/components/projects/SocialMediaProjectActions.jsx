@@ -4,7 +4,7 @@ import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useGrowthAccountsByClientId } from "@/hooks/growth/shared/useGrowthAccountsByClientId";
+import { useGrowthAccountsByClientId } from "@/hooks/results/shared/useAccountsOfClient";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { createProjectShareLink } from "@/services/share/shareService";
 import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectResultsPaths";

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { LEAD_COLUMN_IDS } from "@/constants/leads/leadColumns";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { exportLeads } from "@/services/leads/leadFilesService";
 import { downloadCsv } from "@/utils/leads/csv";

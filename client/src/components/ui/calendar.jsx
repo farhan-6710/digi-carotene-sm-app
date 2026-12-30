@@ -8,7 +8,7 @@ import {
   ChevronRightIcon,
   ChevronDownIcon,
 } from "lucide-react";
-import { buttonVariants } from "@/utils/shared/shadcn";
+import { buttonVariants } from "@/utils/shared/buttonVariants";
 
 function Calendar({
   className,

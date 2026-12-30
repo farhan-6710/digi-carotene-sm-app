@@ -6,7 +6,7 @@ import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
 import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
 import { showToast } from "@/utils/shared/showToast";
-import { daysUntil, isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { daysUntil, isTaskOverdue } from "@/utils/tasks/taskDue";
 
 // Moves a task to another day. Asks for the date when no day is chosen yet, and for the reason when the task is late.
 // Show it only while there is a task to move

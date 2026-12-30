@@ -1,4 +1,4 @@
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { TaskPeopleSelect } from "@/components/tasks/form/TaskPeopleSelect";
 import { TaskPrioritySelect } from "@/components/tasks/form/TaskPrioritySelect";
 import { TaskProjectSelect } from "@/components/tasks/form/TaskProjectSelect";

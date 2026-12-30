@@ -6,7 +6,7 @@ import {
   isDarkTheme,
   resolveInitialThemePreference,
   setStoredThemePreference,
-} from "@/utils/shared/themePreferenceStorage";
+} from "@/utils/shared/savedTheme";
 
 // Run before the first paint so stored dark mode does not flash light theme.
 applyStoredThemeClassToDocument();

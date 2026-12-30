@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/crm/settings/CrmSettingsCard";
-import { SaveSettingsButtons } from "@/components/crm/settings/SaveSettingsButtons";
+import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";

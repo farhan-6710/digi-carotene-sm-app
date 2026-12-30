@@ -10,7 +10,7 @@ import { BRAND } from "@/constants/shared/brand";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { getBottomNavLinks } from "@/utils/layout/sidebarLinks";
-import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
+import { startsWithCompactSidebar } from "@/utils/settings/compactSidebar";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
 // portalName: the small text under the logo for Digi Carotene, others see their organisation.

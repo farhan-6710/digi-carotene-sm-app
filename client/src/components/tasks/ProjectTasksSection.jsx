@@ -8,9 +8,9 @@ import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { TaskChangeDialogs } from "@/components/tasks/change-task/TaskChangeDialogs";
 import { TaskDrawer } from "@/components/tasks/open-task/TaskDrawer";
-import { TaskFormSheet } from "@/components/tasks/TaskFormSheet";
+import { TaskFormSheet } from "@/components/tasks/form/TaskFormSheet";
 import { TaskStatusFilter } from "@/components/tasks/filters/TaskStatusFilter";
-import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
+import { TaskSortSelect } from "@/components/tasks/filters/TaskSortSelect";
 import { TasksTable } from "@/components/tasks/list/TasksTable";
 import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskFilters";
@@ -18,8 +18,8 @@ import { NO_MATCH_MESSAGE } from "@/constants/tasks/quickViews";
 import { DEFAULT_TASK_COLUMNS } from "@/constants/tasks/taskColumns";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
-import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
+import { encodeProjectKey } from "@/utils/projects/projectKind";
+import { filterProjectTasks } from "@/utils/tasks/taskLists";
 
 const NO_TASKS = [];
 

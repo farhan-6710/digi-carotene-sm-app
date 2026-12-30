@@ -22,8 +22,8 @@ import {
   parsePostsListDateRange,
   POSTS_VIEW_PARAM,
   setPostsListDateRange,
-} from "@/utils/posts/postsManagementUrlParams";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+} from "@/utils/posts/postsUrlParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 const VIEW_IDS = ["list", ...CALENDAR_VIEWS.map((view) => view.id)];
 

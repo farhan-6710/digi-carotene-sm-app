@@ -1,6 +1,6 @@
 import { LEAD_COLUMN_LABELS } from "@/constants/leads/leadColumns";
 import { formatIstDate, formatIstDateTime, formatDealValue } from "@/utils/leads/leadFormats";
-import { maskPhone } from "@/utils/crm/leadPhoneUtils";
+import { maskPhone } from "@/utils/shared/phone";
 
 // Lead id → stage → most recent time the lead entered that stage
 export function stageDatesByLead(history) {

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -11,7 +11,7 @@ import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRou
 import { buildProjectDetailPath, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
-import { projectKindLabel } from "@/utils/projects/projectKindUtils";
+import { projectKindLabel } from "@/utils/projects/projectKind";
 
 const buildPath = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 

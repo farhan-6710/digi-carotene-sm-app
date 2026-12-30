@@ -8,7 +8,7 @@ import {
   SOCIAL_PLATFORMS,
   statusLabels,
   statusOptions,
-} from "@/constants/posts/postsManagement";
+} from "@/constants/posts/postChoices";
 
 export function buildStatusBreakdown(posts) {
   return statusOptions.map((status) => ({

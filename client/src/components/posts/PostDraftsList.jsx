@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatPostScheduleLabel } from "@/utils/posts/postScheduleUtils";
+import { formatPostScheduleLabel } from "@/utils/posts/postDateTime";
 
 // The posts on the Add posts page that will be saved together. A click opens one in the form
 export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove }) {

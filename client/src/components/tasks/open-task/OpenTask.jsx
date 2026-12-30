@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
+import { DataTableEmpty } from "@/components/shared/EmptyState";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { SubtaskView } from "@/components/tasks/open-task/SubtaskView";

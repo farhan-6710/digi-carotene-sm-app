@@ -2,9 +2,9 @@ import { CalendarDays } from "lucide-react";
 import { Link } from "react-router";
 
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
+import { PostStatusMenu } from "@/components/posts/PostStatusMenu";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { statusLabels } from "@/constants/posts/postsManagement";
+import { statusLabels } from "@/constants/posts/postChoices";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { DASHBOARD_ICONS } from "@/constants/dashboard/dashboard";
 import { cn } from "@/lib/utils";

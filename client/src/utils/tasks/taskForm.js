@@ -1,7 +1,7 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
-import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKindUtils";
-import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postScheduleUtils";
-import { isTaskOverdue, toTaskDueColumns } from "@/utils/tasks/rescheduleUtils";
+import { projectKeyToTaskProjectIds } from "@/utils/projects/projectKind";
+import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postDateTime";
+import { isTaskOverdue, toTaskDueColumns } from "@/utils/tasks/taskDue";
 import { getTaskProjectKey } from "@/utils/tasks/taskProjectFilters";
 
 export const emptyTaskFormValues = () => ({

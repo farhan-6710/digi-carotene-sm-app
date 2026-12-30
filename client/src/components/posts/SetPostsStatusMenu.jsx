@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { statusLabels, statusOptions } from "@/constants/posts/postsManagement";
+import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
 import { updatePostStatuses } from "@/services/posts/postsService";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { showToast } from "@/utils/shared/showToast";

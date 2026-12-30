@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { REPORT_PLATFORM_LABEL, REPORT_PLATFORMS } from "@/constants/analytics-reports/client-report/clientReport";
-import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
+import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
 import { NO_CLIENT_GROUP } from "@/utils/analytics-reports/client-report/reportClients";
 
 // The accounts of the chosen client, each with a tick to put it in the report, and which platforms are not connected

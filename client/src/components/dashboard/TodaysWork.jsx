@@ -8,13 +8,13 @@ import { DASHBOARD_ROW_CLASS } from "@/constants/dashboard/dashboard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { fetchFollowUps } from "@/services/crm/followUpsService";
+import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
 import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/dashboard/dashboardService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getNeedsAttentionRows } from "@/utils/dashboard/needsAttention";
 import { buildTodaysRows } from "@/utils/dashboard/todaysRows";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };

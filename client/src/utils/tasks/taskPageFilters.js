@@ -4,9 +4,9 @@ import {
   TASKS_ALL_CLIENTS,
   TASKS_ALL_PROJECTS,
 } from "@/constants/tasks/taskFilters";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { isTaskOverdue } from "@/utils/tasks/taskDue";
 import { filterTasksByFilters, filterTasksByPeriod } from "@/utils/tasks/taskFilters";
-import { filterTasksList } from "@/utils/tasks/taskListUtils";
+import { filterTasksList } from "@/utils/tasks/taskLists";
 
 // The tasks that match everything set on the page. list: what useTaskListFilters returns
 export function matchTasks(tasks, list, teamMemberId, now) {

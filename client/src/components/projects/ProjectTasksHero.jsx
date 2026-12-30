@@ -5,17 +5,17 @@ import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
-import { RecordHero } from "@/components/shared/RecordHero";
-import { RecordNumbers } from "@/components/shared/RecordNumbers";
-import { RecordPicture } from "@/components/shared/RecordPicture";
+import { RecordHero } from "@/components/shared/DetailHero";
+import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { RecordPicture } from "@/components/shared/DetailPicture";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Button } from "@/components/ui/button";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { buildTaskNumbers } from "@/utils/projects/projectNumbers";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
-import { filterProjectTasks } from "@/utils/tasks/taskListUtils";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { filterProjectTasks } from "@/utils/tasks/taskLists";
 
 // The top card of a development or other project: whose it is, when it is due, how many tasks are open, and the task
 // that is due first. tasks: from useAllTasks, undefined when they did not load.

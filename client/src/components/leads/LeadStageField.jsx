@@ -5,8 +5,8 @@ import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { updateLeadStage } from "@/services/crm/leadsService";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { updateLeadStage } from "@/services/leads/leadsService";
 import { missingStageFields } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";
 

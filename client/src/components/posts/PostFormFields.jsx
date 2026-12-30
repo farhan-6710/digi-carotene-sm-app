@@ -1,4 +1,4 @@
-import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
+import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
 import { PostLinkFields } from "@/components/posts/PostLinkFields";
 import { PostStatusField } from "@/components/posts/PostStatusField";
 import { PostTypeSelect } from "@/components/posts/PostTypeSelect";

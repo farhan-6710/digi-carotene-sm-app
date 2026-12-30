@@ -1,5 +1,5 @@
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
-import { encodeProjectKey } from "@/utils/projects/projectKindUtils";
+import { getProjectDisplayLabel } from "@/utils/projects/projectForm";
+import { encodeProjectKey } from "@/utils/projects/projectKind";
 import { fetchDevProjects } from "@/services/projects/devProjectsService";
 import { fetchOtherProjects } from "@/services/projects/otherProjectsService";
 import { fetchProjects } from "@/services/projects/projectsService";

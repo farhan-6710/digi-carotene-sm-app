@@ -1,6 +1,6 @@
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
-import { isEmail } from "../lib/leadContact";
+import { isEmail } from "../lib/emailAndPhone";
 import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
 

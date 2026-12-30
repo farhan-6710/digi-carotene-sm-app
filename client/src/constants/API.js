@@ -3,7 +3,7 @@ import { ASSISTANT_API } from "@/constants/api-addresses/assistantApi";
 import { CLIENTS_API } from "@/constants/api-addresses/clientsApi";
 import { CRM_API } from "@/constants/api-addresses/crmApi";
 import { DASHBOARD_API } from "@/constants/api-addresses/dashboardApi";
-import { GROWTH_API } from "@/constants/api-addresses/growthApi";
+import { GROWTH_API } from "@/constants/api-addresses/resultsApi";
 import { NOTIFICATIONS_API } from "@/constants/api-addresses/notificationsApi";
 import { ORGANISATION_API } from "@/constants/api-addresses/organisationApi";
 import { POSTS_API } from "@/constants/api-addresses/postsApi";

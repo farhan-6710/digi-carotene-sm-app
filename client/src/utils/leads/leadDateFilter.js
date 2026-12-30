@@ -2,7 +2,7 @@ import { endOfDay, format, isThisYear, isValid, parseISO } from "date-fns";
 
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
 import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/leads/istDate";
-import { formatDays } from "@/utils/shared/periodUtils";
+import { formatDays } from "@/utils/shared/periods";
 
 const DAY_MS = 86_400_000;
 

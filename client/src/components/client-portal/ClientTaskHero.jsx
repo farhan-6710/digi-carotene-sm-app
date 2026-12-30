@@ -2,8 +2,8 @@ import { CalendarClock } from "lucide-react";
 
 import { ClientTaskDue } from "@/components/client-portal/ClientTaskDue";
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/RecordFact";
-import { RecordHero } from "@/components/shared/RecordHero";
+import { RecordFact } from "@/components/shared/DetailFact";
+import { RecordHero } from "@/components/shared/DetailHero";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { CLIENT_TASK_STEP_NAMES, getClientNextStepText, getClientTaskStatus } from "@/utils/client-portal/clientTasks";
 

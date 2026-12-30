@@ -1,10 +1,10 @@
 import { LeadDuplicateWarning } from "@/components/leads/LeadDuplicateWarning";
 import { LeadPhoneInput } from "@/components/leads/LeadPhoneInput";
-import { LeadSelectField } from "@/components/leads/LeadSelectField";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
+import { LeadSelectField } from "@/components/shared/SelectField";
+import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
+import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // The fields every lead needs: name, phone or email, source and owner. Says when someone with the same contact is there

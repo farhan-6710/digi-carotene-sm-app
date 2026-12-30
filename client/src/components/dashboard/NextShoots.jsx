@@ -3,7 +3,7 @@ import { Camera } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { Progress } from "@/components/ui/progress";
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
@@ -11,7 +11,7 @@ import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
-import { dayText } from "@/utils/dashboard/dayText";
+import { dayText } from "@/utils/shared/dayText";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import "@aejkatappaja/phantom-ui";
 
-import { StandStillContext } from "@/lib/standStillContext";
+import { StandStillContext } from "@/lib/noFadeInContext";
 
 // The grey shimmer while something loads. phantom-ui measures the layout inside and draws over it. It also handles
 // `inert`, `aria-busy` and reduced motion. Show it only while loading: it cuts off what is larger than its box

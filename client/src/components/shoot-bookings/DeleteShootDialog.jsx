@@ -5,7 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
-import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime } from "@/utils/shoot-bookings/shootTimes";
 
 // Asks before deleting a shoot. It is open while there is a booking
 export function DeleteShootDialog({ booking, onClose }) {

@@ -7,7 +7,7 @@ import { PeriodPresets } from "@/components/shared/PeriodPresets";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PERIOD_PRESETS } from "@/constants/shared/periods";
-import { formatPeriod } from "@/utils/shared/periodUtils";
+import { formatPeriod } from "@/utils/shared/periods";
 
 // One button with the chosen period. It opens the quick choices, the months of a year and a calendar for own dates.
 // value: see constants/shared/periods, null when nothing is chosen. A page without quick choices or dates turns

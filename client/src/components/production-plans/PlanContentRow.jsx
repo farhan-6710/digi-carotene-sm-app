@@ -4,7 +4,7 @@ import { PlanContentApprovalButtons } from "@/components/production-plans/PlanCo
 import { PlanContentShootButton } from "@/components/production-plans/PlanContentShootButton";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
+import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postChoices";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 import { getContentStatus, isOpenContent, isRejected } from "@/utils/production-plans/planContentStatus";

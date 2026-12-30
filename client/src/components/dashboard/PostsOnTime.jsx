@@ -8,7 +8,7 @@ import { PostsOnTimeChart } from "@/components/dashboard/PostsOnTimeChart";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchPosts } from "@/services/posts/postsService";

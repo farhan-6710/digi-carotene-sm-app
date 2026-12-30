@@ -3,7 +3,7 @@ import { cleanEmail } from "../cleanText";
 import { formatDay } from "../dates";
 import { isPastInIndia } from "../indiaTime";
 import { getOrganisationId, getOrganisationName } from "../organisation";
-import { escapeHtml, sendEmail } from "../sendEmail";
+import { escapeHtml, sendEmail } from "./sendEmail";
 
 const VENUE_LABELS = { client_location: "Client location", in_office: "In office", online: "Online" };
 

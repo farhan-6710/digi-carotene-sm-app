@@ -6,9 +6,9 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { WAITING_POSTS_TEXTS } from "@/constants/posts/postsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
-import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
+import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
 import { filterPostsByScope } from "@/utils/posts/filterPosts";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The late posts, or those with changes to make, whatever their date. show: "late" or "changes"
 export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }) {

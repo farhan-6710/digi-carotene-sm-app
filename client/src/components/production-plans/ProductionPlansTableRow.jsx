@@ -6,7 +6,7 @@ import { StatusLabel } from "@/components/shared/StatusLabel";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { cn } from "@/lib/utils";
-import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";

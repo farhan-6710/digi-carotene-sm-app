@@ -1,4 +1,4 @@
-import { MoreDetails } from "@/components/leads/MoreDetails";
+import { MoreDetails } from "@/components/shared/MoreDetails";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { TaskPeopleSelect } from "@/components/tasks/form/TaskPeopleSelect";
 import { Switch } from "@/components/ui/switch";

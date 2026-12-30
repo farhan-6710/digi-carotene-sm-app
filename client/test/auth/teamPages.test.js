@@ -5,7 +5,7 @@ import { teamRoutes } from "@/app/routes/teamRoutes";
 import { PermissionRoute } from "@/components/auth/PermissionRoute";
 import { TEAM_SEARCH_PAGES } from "@/constants/layout/teamSearchPages";
 import { TEAM_SIDEBAR } from "@/constants/layout/teamSidebar";
-import { SCREENS } from "@/constants/shared/permissions";
+import { SCREENS } from "@/constants/roles/roleScreens";
 import { getHomePath } from "@/utils/auth/homePath";
 import { can } from "@/utils/shared/permissions";
 

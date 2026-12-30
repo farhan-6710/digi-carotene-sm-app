@@ -6,7 +6,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { PageContent } from "@/components/layout/PageContent";
 import { PlanContentFormSheet } from "@/components/production-plans/PlanContentFormSheet";
-import { PlanView } from "@/components/production-plans/PlanView";
+import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
@@ -21,7 +21,7 @@ import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchProductionPlan } from "@/services/production-plans/productionPlansService";
 import { createPlanShareLink } from "@/services/share/shareService";
-import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
+import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { goBack } from "@/utils/shared/goBack";
 import { canGenerateShareLink } from "@/utils/share/shareAccess";
 

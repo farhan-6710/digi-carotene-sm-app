@@ -2,7 +2,7 @@ import { differenceInCalendarDays, format, getDaysInMonth, parseISO } from "date
 
 import { PROMISED_POST_TYPES } from "@/constants/projects/promisedPosts";
 import { getMonthDays } from "@/utils/posts/monthDays";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 

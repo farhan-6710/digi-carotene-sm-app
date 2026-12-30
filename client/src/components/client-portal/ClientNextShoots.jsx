@@ -2,11 +2,11 @@ import { Camera } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
+import { DashboardCardLink } from "@/components/shared/CardLink";
 import { buildClientProductionPlanDetailPath, CLIENT_SHOOTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
-import { formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
+import { formatShootTime } from "@/utils/shoot-bookings/shootTimes";
 
 // One booked shoot: the day, the time and its plan
 function renderShoot(booking) {

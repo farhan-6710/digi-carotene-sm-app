@@ -4,7 +4,7 @@ import { ProjectManagerSelect } from "@/components/projects/ProjectManagerSelect
 import { ProjectTeamMembersSelect } from "@/components/projects/ProjectTeamMembersSelect";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
-import { withManager } from "@/utils/projects/projectFormUtils";
+import { withManager } from "@/utils/projects/projectForm";
 
 // The manager and the team members in a project form. The manager cannot also be a team member.
 // project: the saved project, or null for a new one

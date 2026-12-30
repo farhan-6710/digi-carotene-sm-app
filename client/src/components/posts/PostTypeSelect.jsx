@@ -1,5 +1,5 @@
 import { ComboBox } from "@/components/shared/ComboBox";
-import { POST_TYPES, postTypeLabels } from "@/constants/posts/postsManagement";
+import { POST_TYPES, postTypeLabels } from "@/constants/posts/postChoices";
 
 const OPTIONS = POST_TYPES.map((type) => ({ value: type, label: postTypeLabels[type] }));
 

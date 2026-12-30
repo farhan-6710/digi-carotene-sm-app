@@ -1,6 +1,6 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { extractDue } from "@/utils/tasks/quickAddDates";
-import { getToday } from "@/utils/tasks/rescheduleUtils";
+import { getToday } from "@/utils/tasks/taskDue";
 
 // Words after `!`
 const PRIORITY_WORDS = {

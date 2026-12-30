@@ -1,7 +1,7 @@
 import { isSameMonth } from "date-fns";
 
-import { comparePostTimes } from "@/utils/posts/postTimeUtils";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { comparePostTimes } from "@/utils/posts/postTimes";
+import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
 
 // The day a post went out, or the day it is planned for
 export const getPostDay = (post) => (post.status === "posted" && post.posted_date) || post.to_be_posted_date;

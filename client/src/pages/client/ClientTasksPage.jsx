@@ -4,17 +4,17 @@ import { useQuery } from "@tanstack/react-query";
 import { ClientTasksTable } from "@/components/client-portal/ClientTasksTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { TaskSortSelect } from "@/components/tasks/TaskSortSelect";
+import { TaskSortSelect } from "@/components/tasks/filters/TaskSortSelect";
 import { CLIENT_LIST_PARAM, CLIENT_TASKS_CHOICES } from "@/constants/client-portal/listChoices";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClientTasks } from "@/services/tasks/taskPageService";
 import { groupClientTasks } from "@/utils/client-portal/clientTasks";
-import { filterClientTasks } from "@/utils/tasks/taskListUtils";
+import { filterClientTasks } from "@/utils/tasks/taskLists";
 
 const SHOW_VALUES = CLIENT_TASKS_CHOICES.map(({ id }) => id);
 const EMPTY_MESSAGES = {

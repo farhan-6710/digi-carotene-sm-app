@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TabFadeIn } from "@/components/shared/TabFadeIn";
+import { TabFadeIn } from "@/components/shared/FadeInOnChange";
 import { DASHBOARD_PAGE_SIZE } from "@/constants/dashboard/dashboard";
 
 // A list on the Dashboard with its title, as high as the card next to it, with five rows on a page.

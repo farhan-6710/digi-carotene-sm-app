@@ -3,7 +3,7 @@ import { CalendarDays, CircleCheck, TriangleAlert } from "lucide-react";
 
 import { getDaysLeft } from "@/utils/projects/monthProgress";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
-import { daysUntil, isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
+import { daysUntil, isTaskOverdue } from "@/utils/tasks/taskDue";
 
 const countStatus = (items, status) => items.filter((item) => item.status === status).length;
 const isOpenTask = (task) => task.status !== "done" && task.status !== "cancelled";

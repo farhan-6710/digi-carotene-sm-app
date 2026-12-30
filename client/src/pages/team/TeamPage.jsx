@@ -19,7 +19,7 @@ import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchRoles } from "@/services/roles/rolesService";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { getRoleName } from "@/utils/team/teamMemberDisplayUtils";
+import { getRoleName } from "@/utils/team/teamMemberNames";
 
 // The list of team members
 export function TeamPage() {

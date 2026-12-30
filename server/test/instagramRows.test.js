@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toMediaType, getPostPicture, toFollowerDays, toPost } from "../growth/instagramRows";
+import { toMediaType, getPostPicture, toFollowerDays, toPost } from "../results/instagramRows";
 
 const NUMBERS = { reach: 5, impressions: 9, saves: 1, shares: 2, reposts: 0 };
 

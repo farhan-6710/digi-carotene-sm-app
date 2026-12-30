@@ -1,4 +1,4 @@
-import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
+import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postChoices";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 

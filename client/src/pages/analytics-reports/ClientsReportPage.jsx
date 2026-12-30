@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
-import { getPeriodRange } from "@/utils/shared/periodUtils";
+import { getPeriodRange } from "@/utils/shared/periods";
 import { REPORT_PRESETS } from "@/constants/analytics-reports/client-report/clientReport";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ReportCharts } from "@/components/analytics-reports/ReportCharts";
@@ -24,7 +24,7 @@ import {
 import { formatReportRange } from "@/utils/analytics-reports/clientsReportFormat";
 import { buildReportStatCards } from "@/utils/analytics-reports/clientsReportCards";
 import { buildClientReportSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // Analytics & Reports → Clients: the posts per client for a date range, and the charts about clients below them. The address holds the range and the statuses, so a report can be shared
 export function ClientsReportPage() {

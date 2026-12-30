@@ -1,4 +1,4 @@
-import { isPostLate } from "@/utils/dashboard/isPostLate";
+import { isPostLate } from "@/utils/posts/isPostLate";
 
 export const LATE_COLOR = "var(--destructive)";
 

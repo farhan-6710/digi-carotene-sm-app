@@ -3,7 +3,7 @@ import { Check, CalendarClock, MessageCircle, Phone } from "lucide-react";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { Button } from "@/components/ui/button";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { whatsAppUrl } from "@/utils/crm/leadPhoneUtils";
+import { whatsAppUrl } from "@/utils/shared/phone";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // Call or message the lead of a row, then log what happened. onOpen gets the form to open: log, done or reschedule.

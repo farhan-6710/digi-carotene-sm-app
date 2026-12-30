@@ -1,6 +1,6 @@
 import { format, parseISO, subDays } from "date-fns";
 
-import { STORED_DAYS } from "@/constants/growth/social-media/socialMedia";
+import { STORED_DAYS } from "@/constants/results/social-media/socialMedia";
 import { formatReportDay } from "@/utils/analytics-reports/client-report/reportPeriod";
 
 const toDay = (date) => format(date, "yyyy-MM-dd");

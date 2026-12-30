@@ -7,7 +7,7 @@ import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 import { getPostsOfHour } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/urlDateParams";
+import { serializeUrlDate } from "@/utils/shared/isoDay";
 
 // One hour of the week or the day, with its posts. A click on the free space adds a post at that time.
 // hour null: the posts without a time. getPosts(day): the posts of a day

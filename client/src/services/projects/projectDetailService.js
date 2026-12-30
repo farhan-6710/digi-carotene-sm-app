@@ -1,7 +1,7 @@
 import { fetchPostsByProjectId } from "@/services/posts/postsService";
 import { fetchProject } from "@/services/projects/projectsService";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
-import { orderTeamMembersByIds } from "@/utils/team/teamMemberDisplayUtils";
+import { orderTeamMembersByIds } from "@/utils/team/teamMemberNames";
 
 // Get a social media project with its posts and team members. The project is null when the user may not see it
 export async function fetchProjectDetail(projectId) {
