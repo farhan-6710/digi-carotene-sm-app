@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toQuickAddTask, isQuickAddDuePast } from "@/utils/tasks/quickAddTask";
-import { resolveMentions } from "@/utils/tasks/quickAddMentions";
+import { findMentionedPeople, toQuickAddTask, isQuickAddDuePast } from "@/utils/tasks/quickAddTask";
 import { parseQuickAdd } from "@/utils/tasks/quickAddParser";
 
 // Monday 14 December 2026, 11:00 in India.
@@ -74,7 +73,7 @@ describe("parseQuickAdd errors", () => {
   });
 });
 
-describe("resolveMentions", () => {
+describe("findMentionedPeople", () => {
   const members = [
     { id: "1", member_name: "Sriram Kumar" },
     { id: "2", member_name: "Asha Rao" },
@@ -82,11 +81,11 @@ describe("resolveMentions", () => {
   ];
 
   test("matches a word of the name and the signed-in person", () => {
-    expect(resolveMentions(["sri", "me"], members, "9")).toEqual({ ids: ["1", "9"], problems: [] });
+    expect(findMentionedPeople(["sri", "me"], members, "9")).toEqual({ ids: ["1", "9"], problems: [] });
   });
 
   test("reports unknown and ambiguous names", () => {
-    const result = resolveMentions(["zed", "as"], members, null);
+    const result = findMentionedPeople(["zed", "as"], members, null);
     expect(result.ids).toEqual([]);
     expect(result.problems).toEqual(["No one is called @zed.", "Several people match @as."]);
   });

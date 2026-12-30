@@ -62,7 +62,7 @@ const FOLLOWED_GROUP = {
   action: "Open these tasks", isLate: true,
 };
 
-// The waiting tasks as rows for "What needs you"
+// The waiting tasks as rows for "Needs attention"
 export function getWaitingTaskRows(tasks, memberId, now) {
   const { reviews, late, followed } = getWaitingTasks(tasks, memberId, now);
   return {

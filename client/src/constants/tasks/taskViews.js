@@ -7,12 +7,3 @@ export const READY_MADE_TASK_VIEWS = [
   { id: "no_reviewer", name: "No reviewer", query: "reviewer=none" },
   { id: "recently_done", name: "Recently done", query: "status=done&sort=updated&group=none" },
 ];
-
-// A saved view remembers its page: "my" or "all"
-export const VIEW_PAGE_PARAM = "page";
-
-// Opening a task is not part of a view
-export const VIEW_EXCLUDED_PARAMS = ["task"];
-
-// Views from before the list was grouped by due date do not name their group. They were made with this one
-export const OLD_VIEW_GROUP = "status";

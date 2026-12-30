@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { NeedsYou } from "@/components/dashboard/NeedsYou";
+import { NeedsAttention } from "@/components/dashboard/NeedsAttention";
 import { PostsOnTime } from "@/components/dashboard/PostsOnTime";
 import { TodayCard } from "@/components/dashboard/TodayCard";
 import { TodoList } from "@/components/todos/TodoList";
@@ -12,14 +12,14 @@ import { fetchFollowUps } from "@/services/crm/followUpsService";
 import { fetchTodaysPlans, fetchTodaysPosts, fetchTodaysShoots } from "@/services/dashboard/dashboardService";
 import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
-import { buildNeedsYou } from "@/utils/dashboard/needsYou";
+import { getNeedsAttentionRows } from "@/utils/dashboard/needsAttention";
 import { buildTodaysRows } from "@/utils/dashboard/todaysRows";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
-// The chart and today by time, below it what needs you and your to-dos. On a phone the work comes first and the chart last
+// The chart and today by time, below it what needs attention and your to-dos. On a phone the work comes first and the chart last
 export function TodaysWork() {
   const { can } = usePermission();
   const canReadPosts = can("posts.read");
@@ -67,7 +67,7 @@ export function TodaysWork() {
     ...AGAIN_ON_RETURN,
   });
 
-  const needsYou = buildNeedsYou(
+  const needsAttentionRows = getNeedsAttentionRows(
     {
       approvals: approvals.data,
       tasks: tasks.data,
@@ -100,8 +100,8 @@ export function TodaysWork() {
         ]}
       />
       <div className="min-w-0 max-lg:order-first">
-        <NeedsYou
-          rows={needsYou}
+        <NeedsAttention
+          rows={needsAttentionRows}
           parts={[
             { name: "approvals", query: approvals },
             { name: "tasks", query: tasks },

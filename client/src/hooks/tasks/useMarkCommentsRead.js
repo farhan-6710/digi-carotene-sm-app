@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { MARK_READ_DELAY_MS } from "@/constants/tasks/unreadComments";
 import { markCommentsRead } from "@/services/tasks/taskCommentsService";
+
+// A quick open and close is not a read
+const MARK_READ_DELAY_MS = 1000;
 
 // Marks the comments of an open task as read while they are shown, and again after every new comment
 export function useMarkCommentsRead({ taskId, commentCount, isShown }) {

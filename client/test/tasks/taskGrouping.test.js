@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { dueBucket, groupTasks } from "@/utils/tasks/taskGrouping";
-import { taskGridStyle, withTitleColumn } from "@/utils/tasks/taskListLayout";
+import { getDueGroup, groupTasks } from "@/utils/tasks/taskGrouping";
+import { taskGridStyle, withTitleColumn } from "@/utils/tasks/taskColumns";
 import { makeTask } from "./taskFixtures";
 
 // Monday 14 December 2026, 11:00 in India.
@@ -37,9 +37,9 @@ describe("groupTasks", () => {
   });
 });
 
-describe("dueBucket", () => {
+describe("getDueGroup", () => {
   test("splits tasks by India calendar day and Monday week", () => {
-    const bucket = (eta_date, extra = {}) => dueBucket(task("x", { eta_date, ...extra }), now);
+    const bucket = (eta_date, extra = {}) => getDueGroup(task("x", { eta_date, ...extra }), now);
     expect(bucket("2026-12-10")).toBe("overdue");
     expect(bucket("2026-12-14")).toBe("today");
     expect(bucket("2026-12-15")).toBe("tomorrow");

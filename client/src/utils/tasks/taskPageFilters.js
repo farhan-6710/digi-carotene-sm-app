@@ -1,6 +1,9 @@
-import { TASKS_ALL_CLIENTS, TASKS_ALL_PROJECTS } from "@/constants/tasks/taskFilters";
-import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
-import { DEFAULT_TASK_TAB } from "@/constants/tasks/taskTabs";
+import {
+  DEFAULT_TASK_STATUS_FILTER,
+  DEFAULT_TASK_TAB,
+  TASKS_ALL_CLIENTS,
+  TASKS_ALL_PROJECTS,
+} from "@/constants/tasks/taskFilters";
 import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
 import { filterTasksByFilters, filterTasksByPeriod } from "@/utils/tasks/taskFilters";
 import { filterTasksList } from "@/utils/tasks/taskListUtils";

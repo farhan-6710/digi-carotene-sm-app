@@ -1,6 +1,26 @@
-import { QUICK_ADD_DEFAULT_TIME, QUICK_ADD_PRIORITIES, QUICK_ADD_TYPES } from "@/constants/tasks/quickAdd";
+import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { extractDue } from "@/utils/tasks/quickAddDates";
-import { istDate } from "@/utils/tasks/taskFilters";
+import { getToday } from "@/utils/tasks/rescheduleUtils";
+
+// Words after `!`
+const PRIORITY_WORDS = {
+  high: "high", urgent: "high", h: "high",
+  medium: "medium", med: "medium", m: "medium",
+  low: "low", l: "low",
+};
+
+// Words after `#`
+const TYPE_WORDS = {
+  design: "design",
+  video: "video_edit", video_edit: "video_edit", edit: "video_edit",
+  copy: "copy", writing: "copy",
+  ads: "ads", ad: "ads",
+  posting: "posting", post: "posting",
+  report: "report",
+  meeting: "meeting", call: "meeting",
+  admin: "admin",
+  other: "other",
+};
 
 const MENTION = /(^|\s)@([\w.-]*\w)/g;
 const PRIORITY = /(^|\s)!(\w+)/g;
@@ -15,8 +35,9 @@ function takeMarked(text, pattern) {
 
 function pickOne(words, table, mark) {
   if (words.length === 0) return { ok: true, value: null };
-  const found = table[words[words.length - 1].toLowerCase()];
-  return found ? { ok: true, value: found } : { ok: false, error: `Unknown word "${mark}${words[words.length - 1]}".` };
+  const word = words.at(-1);
+  const found = table[word.toLowerCase()];
+  return found ? { ok: true, value: found } : { ok: false, error: `Unknown word "${mark}${word}".` };
 }
 
 // "Menu design @Sriram tomorrow 5pm !high #design" → title, person, due date, priority and type. The last `!` and `#`
@@ -26,9 +47,9 @@ export function parseQuickAdd(input, now) {
   const priorityWords = takeMarked(mentions.rest, PRIORITY);
   const typeWords = takeMarked(priorityWords.rest, TYPE);
 
-  const priority = pickOne(priorityWords.words, QUICK_ADD_PRIORITIES, "!");
+  const priority = pickOne(priorityWords.words, PRIORITY_WORDS, "!");
   if (!priority.ok) return priority;
-  const type = pickOne(typeWords.words, QUICK_ADD_TYPES, "#");
+  const type = pickOne(typeWords.words, TYPE_WORDS, "#");
   if (!type.ok) return type;
   const due = extractDue(typeWords.rest, now);
   if (!due.ok) return due;
@@ -44,8 +65,8 @@ export function parseQuickAdd(input, now) {
       priority: priority.value,
       type: type.value,
       due: {
-        date: due.value.date ?? istDate(now.getTime()),
-        time: due.value.time ?? QUICK_ADD_DEFAULT_TIME,
+        date: due.value.date ?? getToday(now),
+        time: due.value.time ?? END_OF_DAY_TIME,
         isDefault: due.value.date === null,
       },
     },

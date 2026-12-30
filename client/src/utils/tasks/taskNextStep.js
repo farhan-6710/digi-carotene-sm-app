@@ -1,6 +1,6 @@
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
-import { openBlockers } from "@/utils/tasks/taskDependencies";
+import { openBlockers } from "@/utils/tasks/taskBlockers";
 
 // One sentence that says what has to happen next with a task, for the person looking
 export function getNextStepText(task, { teamMemberId, reviewerName }) {

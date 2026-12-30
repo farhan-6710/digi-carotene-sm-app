@@ -1,16 +1,4 @@
-export const TASK_SORTS = [
-  "eta_asc",
-  "eta_desc",
-  "priority_desc",
-  "priority_asc",
-  "title_asc",
-  "newest",
-  "oldest",
-  "updated",
-];
-
 export const TASK_SORT_PARAM = "sort";
-
 export const DEFAULT_TASK_SORT = "eta_asc";
 
 export const TASK_SORT_LABELS = {
@@ -23,3 +11,5 @@ export const TASK_SORT_LABELS = {
   oldest: "Oldest first",
   updated: "Recently updated",
 };
+
+export const TASK_SORTS = Object.keys(TASK_SORT_LABELS);

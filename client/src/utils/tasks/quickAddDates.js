@@ -1,5 +1,13 @@
-import { MONTH_PREFIXES, MONTH_WORDS, QUICK_ADD_DEFAULT_TIME, WEEKDAY_PREFIXES, WEEKDAY_WORDS } from "@/constants/tasks/quickAdd";
-import { addDays, istDate, weekStart } from "@/utils/tasks/taskFilters";
+import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
+import { addDays, getToday, weekStart } from "@/utils/tasks/rescheduleUtils";
+
+// Sunday is 0, as in `Date.getUTCDay`
+const WEEKDAY_PREFIXES = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const MONTH_PREFIXES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+// Whole words only, so "Monthly" or "Decor" are not dates
+const WEEKDAY_WORDS = "sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?";
+const MONTH_WORDS =
+  "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 
 const LEAD = String.raw`(?:(?:due|on|by|at)\s+)?`;
 const WEEKDAY = new RegExp(String.raw`\b${LEAD}(next\s+)?(${WEEKDAY_WORDS})\b`, "i");
@@ -30,9 +38,7 @@ function monthDayDate(day, month, today) {
   return isRealDate(date) ? date : null;
 }
 
-function cut(text, match) {
-  return `${text.slice(0, match.index)} ${text.slice((match.index ?? 0) + match[0].length)}`;
-}
+const cut = (text, match) => `${text.slice(0, match.index)} ${text.slice(match.index + match[0].length)}`;
 
 function findDate(text, today) {
   let match = text.match(ISO);
@@ -65,7 +71,7 @@ function findTime(text) {
 
 // Takes a date and a time out of the text. A time alone means today; a date alone means the end of that day
 export function extractDue(text, now) {
-  const today = istDate(now.getTime());
+  const today = getToday(now);
   let rest = text;
   let date = null;
   let time = null;
@@ -81,7 +87,7 @@ export function extractDue(text, now) {
     time = clock.time;
     rest = cut(rest, clock.match);
   }
-  if (date && !time) time = QUICK_ADD_DEFAULT_TIME;
+  if (date && !time) time = END_OF_DAY_TIME;
   if (time && !date) date = today;
   return { ok: true, value: { rest, date, time } };
 }

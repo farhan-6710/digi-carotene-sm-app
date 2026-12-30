@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
-import { TasksWorkspace } from "@/components/tasks/TasksWorkspace";
-import { ViewAsPicker } from "@/components/tasks/ViewAsPicker";
+import { TasksPageContent } from "@/components/tasks/TasksPageContent";
+import { ViewAsPicker } from "@/components/tasks/filters/ViewAsPicker";
 import { TASKS_SHOW_PARAM, WAITING_TASKS_LABELS } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { MY_TASKS_EMPTY_MESSAGES } from "@/constants/tasks/quickViews";
-import { VIEW_AS_PARAM } from "@/constants/tasks/taskFilters";
-import { DEFAULT_TASK_STATUS_FILTER, TASK_STATUS_FILTER_PARAM } from "@/constants/tasks/taskStatusFilter";
+import { VIEW_AS_PARAM, DEFAULT_TASK_STATUS_FILTER, TASK_STATUS_FILTER_PARAM } from "@/constants/tasks/taskFilters";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
@@ -73,7 +72,7 @@ export function MyTasksPage() {
   };
 
   return (
-    <TasksWorkspace
+    <TasksPageContent
       page="my"
       tasks={show ? waitingTasks[show] : (myTasks.data ?? NO_TASKS)}
       tasksQuery={show ? waitingQuery : myTasks}

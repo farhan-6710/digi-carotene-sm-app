@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { toTaskData, emptyTaskFormValues } from "@/utils/tasks/taskFormUtils";
+import { toTaskData, emptyTaskFormValues } from "@/utils/tasks/taskForm";
 
 const validEta = {
   year: 2026,
@@ -15,7 +15,7 @@ function baseValues() {
     ...emptyTaskFormValues(),
     projectKey: "sm:proj-1",
     title: "Ship it",
-    assigneeKeys: ["team:tm-1"],
+    assigneeIds: ["tm-1"],
     eta: validEta,
   };
 }
@@ -47,7 +47,7 @@ describe("toTaskData", () => {
   test("errors when there are no assignees", () => {
     const result = toTaskData({
       ...baseValues(),
-      assigneeKeys: [],
+      assigneeIds: [],
     });
     expect(result).toEqual({
       ok: false,
@@ -66,8 +66,8 @@ describe("toTaskData", () => {
   test("drops followers who are assignees", () => {
     const result = toTaskData({
       ...baseValues(),
-      assigneeKeys: ["team:tm-1"],
-      followerKeys: ["team:tm-1", "team:tm-2"],
+      assigneeIds: ["tm-1"],
+      followerIds: ["tm-1", "tm-2"],
     });
     expect(result.ok).toBe(true);
     if (!result.ok) return;

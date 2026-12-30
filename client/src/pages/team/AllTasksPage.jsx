@@ -1,6 +1,6 @@
-import { TasksWorkspace } from "@/components/tasks/TasksWorkspace";
+import { TasksPageContent } from "@/components/tasks/TasksPageContent";
 import { ALL_TASKS_QUICK_VIEWS } from "@/constants/tasks/quickViews";
-import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskStatusFilter";
+import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskFilters";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
 import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
@@ -45,7 +45,7 @@ export function AllTasksPage() {
   };
 
   return (
-    <TasksWorkspace
+    <TasksPageContent
       page="all"
       tasks={tasks}
       tasksQuery={tasksQuery}

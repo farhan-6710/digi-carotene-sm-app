@@ -1,5 +1,3 @@
-const TASK_TYPES = ["design", "video_edit", "copy", "ads", "posting", "report", "meeting", "admin", "other"];
-
 export const TASK_TYPE_LABELS = {
   design: "Design",
   video_edit: "Video edit",
@@ -12,4 +10,4 @@ export const TASK_TYPE_LABELS = {
   other: "Other",
 };
 
-export const TASK_TYPE_OPTIONS = TASK_TYPES.map((type) => ({ value: type, label: TASK_TYPE_LABELS[type] }));
+export const TASK_TYPE_OPTIONS = Object.entries(TASK_TYPE_LABELS).map(([value, label]) => ({ value, label }));

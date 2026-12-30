@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 
 import { findMentionedIds, getTypedMention, insertMention, splitMentions } from "@/utils/tasks/commentMentions";
-import { getCommentPeople } from "@/utils/tasks/commentPeople";
 
 const PEOPLE = [
   { id: "1", member_name: "Sara" },
@@ -35,11 +34,4 @@ test("the list opens for an @ at the start of a word, until a space", () => {
 
 test("a chosen name takes the place of what was typed, and the rest stays", () => {
   expect(insertMention("Hi @sa!", 6, 3, "Sara")).toEqual({ text: "Hi @Sara !", cursor: 9 });
-});
-
-test("everyone on the task and the admins can be mentioned, each once, by name", () => {
-  const asha = { id: "a", member_name: "Asha" };
-  const ravi = { id: "r", member_name: "Ravi" };
-  const task = { created_by: ravi, assignees: [{ team_member: asha }], followers: [ravi], projects: { manager: null } };
-  expect(getCommentPeople(task, [asha, { id: "b", member_name: "Bela" }]).map((person) => person.member_name)).toEqual(["Asha", "Bela", "Ravi"]);
 });

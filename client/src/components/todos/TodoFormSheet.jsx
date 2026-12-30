@@ -7,7 +7,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createTodo, updateTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
-import { toTodoData, toTodoForm } from "@/utils/todos/todoFormUtils";
+import { toTodoData, toTodoForm } from "@/utils/todos/todoForm";
 
 // Adds or edits a to-do. todo: null adds a new one
 export function TodoFormSheet({ todo, onClose }) {

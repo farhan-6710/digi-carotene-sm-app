@@ -5,21 +5,22 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { ChangeTaskStatusDialogs } from "@/components/tasks/ChangeTaskStatusDialogs";
-import { QuickSubtaskInput } from "@/components/tasks/QuickSubtaskInput";
-import { SubtaskRow } from "@/components/tasks/SubtaskRow";
+import { ChangeTaskStatusDialogs } from "@/components/tasks/change-task/ChangeTaskStatusDialogs";
+import { QuickSubtaskInput } from "@/components/tasks/subtasks/QuickSubtaskInput";
+import { SubtaskRow } from "@/components/tasks/subtasks/SubtaskRow";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { SUBTASKS_PAGE_SIZE } from "@/constants/tasks/taskDrawer";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useChangeTaskStatus } from "@/hooks/tasks/useChangeTaskStatus";
 import { fetchSubtasks } from "@/services/tasks/taskPageService";
+
+const SUBTASKS_PAGE_SIZE = 10;
 
 // The subtasks of an open task: add, tick and open them. Whoever may create tasks can add one.
 // buildPath gets a subtask. onOpenForm: opens the form for a new one. readOnly: for the client portal, where it is
 // not shown without subtasks
 export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = false }) {
-  const { can } = usePermission();
+  const canCreate = usePermission().can("tasks.create");
   const status = useChangeTaskStatus();
 
   // Fetch the subtasks using the tasks API
@@ -32,6 +33,11 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
   const doneCount = counted.filter((subtask) => subtask.status === "done").length;
 
   if (readOnly && subtasks?.length === 0) return null;
+
+  // Who may add one gets the field to do so instead
+  if (!canCreate && !subtasksQuery.isError && subtasks?.length === 0) {
+    return <SectionCard title="Subtasks" description="No subtasks yet." />;
+  }
 
   return (
     <SectionCard
@@ -48,7 +54,7 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
         )
       }
     >
-      {!readOnly && can("tasks.create") ? <QuickSubtaskInput parentTask={parentTask} /> : null}
+      {!readOnly && canCreate ? <QuickSubtaskInput parentTask={parentTask} /> : null}
       {subtasksQuery.isError ? (
         <ErrorBanner message={subtasksQuery.error.message} onRetry={() => void subtasksQuery.refetch()} />
       ) : null}

@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { canDeleteTask, canEditTask, managesTask } from "@/utils/tasks/taskAccessUtils";
+import { canDeleteTask, canEditTask, managesTask } from "@/utils/tasks/taskAccess";
 
 // What the signed-in team member may do with one task. A task has more owners than one column, so ask here and not
 // with can("tasks.update", task). A client gets false everywhere

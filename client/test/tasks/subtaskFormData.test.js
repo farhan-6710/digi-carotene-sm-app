@@ -1,14 +1,14 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
-import { toSubtaskData, emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskFormUtils";
+import { toSubtaskData, emptySubtaskFormValues, subtaskToFormValues } from "@/utils/tasks/subtaskForm";
 import { makeSubtask } from "./taskFixtures";
 
 const filled = {
   ...emptySubtaskFormValues(),
   title: "Write copy",
   description: "Draft the reel caption",
-  assigneeKeys: ["team:tm-1"],
+  assigneeIds: ["tm-1"],
   eta: { year: 2026, month: 4, day: 1, time: DEFAULT_POST_TIME },
 };
 
@@ -16,7 +16,7 @@ describe("toSubtaskData", () => {
   test("requires title, assignees and a due date", () => {
     expect(toSubtaskData(emptySubtaskFormValues()).ok).toBe(false);
     expect(toSubtaskData({ ...filled, title: "  " }).ok).toBe(false);
-    expect(toSubtaskData({ ...filled, assigneeKeys: [] }).ok).toBe(false);
+    expect(toSubtaskData({ ...filled, assigneeIds: [] }).ok).toBe(false);
     expect(toSubtaskData(filled).ok).toBe(true);
   });
 
@@ -28,6 +28,6 @@ describe("toSubtaskData", () => {
 test("editing keeps the people and the version of a subtask", () => {
   const assignees = [{ team_member_id: "m1", team_member: { id: "m1", member_name: "Asha" } }];
   const values = subtaskToFormValues(makeSubtask({ assignees, version: 7, eta_time: "5:00 PM" }));
-  expect(values).toMatchObject({ version: 7, description: "", assigneeKeys: ["team:m1"] });
+  expect(values).toMatchObject({ version: 7, description: "", assigneeIds: ["m1"] });
   expect(toSubtaskData(values).value).toMatchObject({ assignee_ids: ["m1"] });
 });

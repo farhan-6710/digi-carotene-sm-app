@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { TaskFormFields } from "@/components/tasks/TaskFormFields";
-import { TaskFormMoreFields } from "@/components/tasks/TaskFormMoreFields";
-import { TaskLateConfirm } from "@/components/tasks/TaskLateConfirm";
+import { TaskFormFields } from "@/components/tasks/form/TaskFormFields";
+import { TaskFormMoreFields } from "@/components/tasks/form/TaskFormMoreFields";
 import { useTaskProjects } from "@/hooks/tasks/useTaskProjects";
 import { createTask, updateTask } from "@/services/tasks/tasksService";
 import { parseProjectKey } from "@/utils/projects/projectKindUtils";
@@ -16,8 +16,8 @@ import {
   isFormDuePast,
   taskToFormValues,
   toTaskData,
-} from "@/utils/tasks/taskFormUtils";
-import { getProjectAssociatedMemberIds } from "@/utils/tasks/taskProjectUtils";
+} from "@/utils/tasks/taskForm";
+import { getProjectMemberIds } from "@/utils/tasks/taskProjects";
 
 // Adds or edits a task: the needed fields first, the rest under "More details". task: null adds a new one, on the
 // project of projectKey if there is one. Show it only while it is open
@@ -34,7 +34,7 @@ export function TaskFormSheet({ task, projectKey = "", onClose }) {
   const { projects } = useTaskProjects();
   const chosen = parseProjectKey(values.projectKey);
   const project = chosen ? projects[chosen.kind].find((item) => item.id === chosen.id) : undefined;
-  const projectMemberIds = useMemo(() => (project ? getProjectAssociatedMemberIds(project) : null), [project]);
+  const projectMemberIds = useMemo(() => (project ? getProjectMemberIds(project) : null), [project]);
 
   // Save the task using the tasks API
   const saveMutation = useMutation({
@@ -78,10 +78,16 @@ export function TaskFormSheet({ task, projectKey = "", onClose }) {
         <TaskFormFields {...fieldProps} />
         <TaskFormMoreFields {...fieldProps} isEditing={task !== null} />
       </FormSheet>
-      <TaskLateConfirm
+      <ConfirmDialog
         open={isAskingLate}
         onOpenChange={setIsAskingLate}
-        onConfirm={() => saveMutation.mutate(taskData.value)}
+        title="Add a late task?"
+        description="This due time has already passed, so the task will be late from the start."
+        confirmLabel="Add task"
+        onConfirm={() => {
+          setIsAskingLate(false);
+          saveMutation.mutate(taskData.value);
+        }}
       />
     </>
   );

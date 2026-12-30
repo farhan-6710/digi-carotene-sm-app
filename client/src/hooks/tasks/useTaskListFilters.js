@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { DEFAULT_TASK_VIEW, TASK_VIEW_PARAM, TASK_VIEWS } from "@/constants/tasks/taskBoard";
+import { DEFAULT_TASK_VIEW, TASK_VIEW_PARAM, TASK_VIEWS } from "@/constants/tasks/taskLayout";
 import {
   TASK_CLIENT_FILTER_PARAM,
   TASK_DUE_FILTERS,
@@ -9,14 +9,14 @@ import {
   TASKS_ALL_CLIENTS,
   TASK_PROJECT_FILTER_PARAM,
   TASKS_ALL_PROJECTS,
-} from "@/constants/tasks/taskFilters";
-import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
-import {
   DEFAULT_TASK_STATUS_FILTER,
   TASK_STATUS_FILTER_PARAM,
   TASK_STATUS_FILTERS,
-} from "@/constants/tasks/taskStatusFilter";
-import { DEFAULT_TASK_TAB, TASK_TAB_PARAM, TASK_TABS } from "@/constants/tasks/taskTabs";
+  DEFAULT_TASK_TAB,
+  TASK_TAB_PARAM,
+  TASK_TABS,
+} from "@/constants/tasks/taskFilters";
+import { DEFAULT_TASK_SORT, TASK_SORT_PARAM, TASK_SORTS } from "@/constants/tasks/taskSort";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { withUrlParams } from "@/utils/shared/urlParamUtils";

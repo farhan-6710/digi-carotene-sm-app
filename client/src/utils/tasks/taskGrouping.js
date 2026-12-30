@@ -1,19 +1,16 @@
-import {
-  NO_PROJECT_LABEL,
-  TASK_DUE_BUCKET_LABELS,
-  TASK_DUE_BUCKETS,
-  UNASSIGNED_LABEL,
-} from "@/constants/tasks/taskGrouping";
+import { TASK_DUE_GROUP_LABELS } from "@/constants/tasks/taskLayout";
 import { TASK_PRIORITY_LABELS, TASK_PRIORITIES } from "@/constants/tasks/taskPriorities";
 import { TASK_STATUS_LABELS, TASK_STATUSES } from "@/constants/tasks/taskStatuses";
-import { isTaskOverdue } from "@/utils/tasks/rescheduleUtils";
-import { addDays, istDate, weekStart } from "@/utils/tasks/taskFilters";
+import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/rescheduleUtils";
+
+const UNASSIGNED_LABEL = "Unassigned";
+const NO_PROJECT_LABEL = "No project";
 
 // The due group a task belongs to
-export function dueBucket(task, now) {
+export function getDueGroup(task, now) {
   if (!task.eta_date || !task.eta_time) return "no_date";
   if (isTaskOverdue(task, now)) return "overdue";
-  const today = istDate(now.getTime());
+  const today = getToday(now);
   const thisWeek = weekStart(today);
   if (task.eta_date < today) return "earlier";
   if (task.eta_date === today) return "today";
@@ -28,15 +25,17 @@ function assigneeNames(task) {
   const names = task.assignees.flatMap((assignee) => assignee.team_member?.member_name ?? []);
   return names.length ? names : [UNASSIGNED_LABEL];
 }
+
 const projectNames = (task) => [task.projects?.project_name ?? NO_PROJECT_LABEL];
 
+// By a fixed order of ids, without the empty groups
 function ordered(tasks, ids, labels, keyOf) {
   return ids
-    .map((id) => ({ id, label: labels[id] ?? id, tasks: tasks.filter((task) => keyOf(task) === id) }))
+    .map((id) => ({ id, label: labels[id], tasks: tasks.filter((task) => keyOf(task) === id) }))
     .filter((group) => group.tasks.length > 0);
 }
 
-// By name, A to Z, with the empty bucket last
+// By name, A to Z, with the empty group last
 function byName(tasks, namesOf, emptyLabel) {
   const names = [...new Set(tasks.flatMap(namesOf))].sort((a, b) =>
     a === emptyLabel ? 1 : b === emptyLabel ? -1 : a.localeCompare(b),
@@ -50,9 +49,9 @@ export function groupTasks(tasks, groupBy, now) {
     case "status":
       return ordered(tasks, TASK_STATUSES, TASK_STATUS_LABELS, (task) => task.status);
     case "priority":
-      return ordered(tasks, [...TASK_PRIORITIES].reverse(), TASK_PRIORITY_LABELS, (task) => task.priority);
+      return ordered(tasks, TASK_PRIORITIES.toReversed(), TASK_PRIORITY_LABELS, (task) => task.priority);
     case "due":
-      return ordered(tasks, TASK_DUE_BUCKETS, TASK_DUE_BUCKET_LABELS, (task) => dueBucket(task, now));
+      return ordered(tasks, Object.keys(TASK_DUE_GROUP_LABELS), TASK_DUE_GROUP_LABELS, (task) => getDueGroup(task, now));
     case "assignee":
       return byName(tasks, assigneeNames, UNASSIGNED_LABEL);
     case "project":

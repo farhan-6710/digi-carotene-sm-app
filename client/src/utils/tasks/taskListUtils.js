@@ -1,9 +1,28 @@
-import { filterTasksByTab } from "@/utils/tasks/taskAccessUtils";
-import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
-import { filterTasksByClient } from "@/utils/tasks/taskClientFilterUtils";
-import { filterTasksByProject } from "@/utils/tasks/taskProjectFilterUtils";
-import { sortTasks } from "@/utils/tasks/taskSortUtils";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
+import { formatAssigneeLabel } from "@/utils/tasks/taskAssigneeUtils";
+import { filterTasksByClient, filterTasksByProject } from "@/utils/tasks/taskProjectFilters";
+import { sortTasks } from "@/utils/tasks/taskSort";
+
+// The tasks of a tab: all, raised by me, or raised for me
+function filterTasksByTab(tasks, tab, teamMemberId) {
+  if (!teamMemberId || tab === "all") return tasks;
+  if (tab === "raised_by_me") return tasks.filter((task) => task.created_by_team_member_id === teamMemberId);
+
+  return tasks.filter(
+    (task) =>
+      task.assignees.some((assignee) => assignee.team_member_id === teamMemberId) ||
+      task.assigned_to_team_member_id === teamMemberId ||
+      task.followers.some((member) => member.id === teamMemberId),
+  );
+}
+
+function filterTasksByStatus(tasks, statusFilter) {
+  if (statusFilter === "all") return tasks;
+  if (statusFilter === "incomplete") {
+    return tasks.filter((task) => task.status !== "done" && task.status !== "cancelled");
+  }
+  return tasks.filter((task) => task.status === statusFilter);
+}
 
 // Status → search → sort: the last steps of every task list
 function applyTaskListView(tasks, view, searchFields) {
@@ -30,11 +49,10 @@ export function taskMatchesProject(task, projectKind, projectId) {
 
 // Team tasks page: tab → client → project, then status, search and sort
 export function filterTasksList(tasks, filters) {
-  const scoped = filterTasksByProject(
-    filterTasksByClient(filterTasksByTab(tasks, filters.tab, filters.teamMemberId), filters.clientFilter),
-    filters.projectFilter,
-  );
-  return applyTaskListView(scoped, filters, (task) => [
+  const inTab = filterTasksByTab(tasks, filters.tab, filters.teamMemberId);
+  const ofClient = filterTasksByClient(inTab, filters.clientFilter);
+  const ofProject = filterTasksByProject(ofClient, filters.projectFilter);
+  return applyTaskListView(ofProject, filters, (task) => [
     ...baseSearchFields(task),
     task.projects?.project_name,
     task.projects?.clients?.client_name,
@@ -60,12 +78,4 @@ export function filterClientTasks(tasks, view) {
     task.projects?.project_name,
     formatAssigneeLabel(task.assignees, { empty: "" }),
   ]);
-}
-
-function filterTasksByStatus(tasks, statusFilter) {
-  if (statusFilter === "all") return tasks;
-  if (statusFilter === "incomplete") {
-    return tasks.filter((task) => task.status !== "done" && task.status !== "cancelled");
-  }
-  return tasks.filter((task) => task.status === statusFilter);
 }
