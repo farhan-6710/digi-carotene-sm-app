@@ -93,7 +93,7 @@ describe("saving the CRM settings", () => {
 
 test("the CRM settings need a login", async () => {
   fakeSupabase();
-  const addresses = ["/crm-settings", "/assignment-rules", "/crm-preferences", "/audit-log", "/sales-overview"];
+  const addresses = ["/crm-settings", "/assignment-rules", "/crm-preferences", "/audit-log", "/sales-report"];
   for (const address of [...addresses, "/leads/counts", "/leads/overdue-follow-ups/count"]) {
     expect((await send("GET", address)).statusCode).toBe(401);
   }

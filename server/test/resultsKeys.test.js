@@ -19,7 +19,7 @@ const database = (account, more = {}) => ({
   "/rest/v1/": [200, []],
   ...more,
 });
-const sync = (login = token) => send("POST", `/growth/ad-accounts/${ID}/sync`, { token: login });
+const sync = (login = token) => send("POST", `/results/ad-accounts/${ID}/sync`, { token: login });
 const usedMetaKeys = (calls) => [...new Set(calls.meta.map((url) => url.searchParams.get("access_token")))];
 const signedInWith = (calls) => calls.googleSignIn.map((body) => decodeJwt(body.get("assertion")).iss);
 
@@ -134,10 +134,10 @@ describe("without a key that works", () => {
   const CASES = [
     ["a Meta update", META, "Meta", () => sync()],
     ["a Google update", GOOGLE, "Google Ads", () => sync()],
-    ["a breakdown", META, "Meta", () => send("GET", `/growth/campaigns/77/breakdown?ad_account_id=${ID}&breakdowns=age`, { token })],
-    ["a Facebook Page", PAGE, "Meta", () => send("GET", `/growth/organic-accounts/${ID}/facebook-numbers`, { token })],
-    ["a new Google account", [], "Google Ads", () => post("/growth/ad-accounts", GOOGLE)],
-    ["a new Instagram account", [], "Meta", () => post("/growth/organic-accounts", { platform: "instagram", account_id: "178" })],
+    ["a breakdown", META, "Meta", () => send("GET", `/results/campaigns/77/breakdown?ad_account_id=${ID}&breakdowns=age`, { token })],
+    ["a Facebook Page", PAGE, "Meta", () => send("GET", `/results/organic-accounts/${ID}/facebook-numbers`, { token })],
+    ["a new Google account", [], "Google Ads", () => post("/results/ad-accounts", GOOGLE)],
+    ["a new Instagram account", [], "Meta", () => post("/results/organic-accounts", { platform: "instagram", account_id: "178" })],
   ];
   const expectNothingAsked = (calls) => expect([...calls.meta, ...calls.googleSignIn, ...calls.google, ...writes(calls)]).toEqual([]);
 
@@ -176,6 +176,6 @@ describe("without a key that works", () => {
     expect([answer.statusCode, answer.json()]).toEqual([500, { error: "Something went wrong. Please try again." }]);
     expect(String(console.error.mock.calls[0][0])).toContain("ORGANISATION_KEYS_SECRET is missing");
     expectNothingAsked(calls);
-    expect((await send("GET", "/growth/ad-accounts", { token })).statusCode).toBe(200);
+    expect((await send("GET", "/results/ad-accounts", { token })).statusCode).toBe(200);
   });
 });

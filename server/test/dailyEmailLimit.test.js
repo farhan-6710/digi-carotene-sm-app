@@ -134,7 +134,7 @@ describe("who waits for the email reads that the limit is reached", () => {
       Object.entries(fields).forEach(([name, value]) => form.append(name, value));
       const request = new Response(form);
       const body = Buffer.from(await request.arrayBuffer());
-      return send("POST", "/growth/report-emails", { token, body, type: request.headers.get("content-type") });
+      return send("POST", "/results/report-emails", { token, body, type: request.headers.get("content-type") });
     };
     const refused = await emailReport(["a@example.com", "b@example.com", "c@example.com"]);
     expect([refused.statusCode, refused.json()]).toEqual([429, { error: LIMIT_REACHED }]);

@@ -29,7 +29,7 @@ const auto = {
   ...manual, mode: "auto", method: "top3", window_days: 7, lookback_days: 90, min_results: 10, reason: null,
   best_windows: [{ start: "2026-10-12", end: "2026-10-18" }], auto_advance: true,
 };
-const create = (body) => send("POST", "/growth/benchmarks", { token, body });
+const create = (body) => send("POST", "/results/benchmarks", { token, body });
 
 test("nobody gets in without a login", async () => {
   const calls = fakeSupabase();
@@ -38,7 +38,7 @@ test("nobody gets in without a login", async () => {
     ["PUT", `benchmarks/${ID}/status`], ["PUT", `benchmarks/${ID}/new-best-dismissal`],
   ];
   for (const [method, path] of addresses) {
-    expect((await send(method, `/growth/${path}?ad_account_id=${ACCOUNT}`, { body: {} })).statusCode).toBe(401);
+    expect((await send(method, `/results/${path}?ad_account_id=${ACCOUNT}`, { body: {} })).statusCode).toBe(401);
   }
   expect(calls).toHaveLength(0);
 });
@@ -46,7 +46,7 @@ test("nobody gets in without a login", async () => {
 describe("reading benchmarks", () => {
   test("the history of one campaign is newest first, with readable periods", async () => {
     const calls = fakeSupabase({ [TABLE]: [200, [{ id: ID, best_windows: ["[2026-10-12,2026-10-19)"] }]] });
-    const answer = await send("GET", `/growth/benchmarks?ad_account_id=${ACCOUNT}&level=campaign&item_id=c1`, { token });
+    const answer = await send("GET", `/results/benchmarks?ad_account_id=${ACCOUNT}&level=campaign&item_id=c1`, { token });
     expect(answer.json()).toEqual([{ id: ID, best_windows: [{ start: "2026-10-12", end: "2026-10-18" }] }]);
     expect(params(calls[0]).get("order")).toBe("created_at.desc,id.asc");
     expect([params(calls[0]).get("level"), params(calls[0]).get("item_id")]).toEqual(["eq.campaign", "eq.c1"]);
@@ -55,13 +55,13 @@ describe("reading benchmarks", () => {
   test("the history needs a campaign or an ad set", async () => {
     fakeSupabase();
     for (const query of ["level=ad&item_id=a1", "level=campaign", "level=campaign&item_id="]) {
-      expect((await send("GET", `/growth/benchmarks?ad_account_id=${ACCOUNT}&${query}`, { token })).statusCode).toBe(400);
+      expect((await send("GET", `/results/benchmarks?ad_account_id=${ACCOUNT}&${query}`, { token })).statusCode).toBe(400);
     }
   });
 
   test("the campaign list gets only the active ones", async () => {
     const calls = fakeSupabase({ [TABLE]: [200, [{ campaign_id: "c1", values: {} }]] });
-    await send("GET", `/growth/active-benchmarks?ad_account_id=${ACCOUNT}`, { token });
+    await send("GET", `/results/active-benchmarks?ad_account_id=${ACCOUNT}`, { token });
     expect([params(calls[0]).get("level"), params(calls[0]).get("status")]).toEqual(["eq.campaign", "eq.active"]);
   });
 });
@@ -160,7 +160,7 @@ describe("saving a benchmark", () => {
 });
 
 describe("approving and rejecting", () => {
-  const review = (status, level = "campaign") => send("PUT", `/growth/benchmarks/${ID}/status`, { token, body: { level, status } });
+  const review = (status, level = "campaign") => send("PUT", `/results/benchmarks/${ID}/status`, { token, body: { level, status } });
   const waiting = { [`GET ${TABLE}`]: [200, { id: ID, status: "pending", ad_account_id: ACCOUNT, level: "campaign", item_id: "c1" }] };
 
   test.each(["SM Executive", null])("a %s may not do it", async (role) => {
@@ -208,7 +208,7 @@ describe("approving and rejecting", () => {
 });
 
 describe("dismissing 'New best'", () => {
-  const dismiss = () => send("PUT", `/growth/benchmarks/${ID}/new-best-dismissal`, { token, body: { level: "campaign" } });
+  const dismiss = () => send("PUT", `/results/benchmarks/${ID}/new-best-dismissal`, { token, body: { level: "campaign" } });
 
   test("hides it for 14 days, only on the active benchmark", async () => {
     const calls = fakeSupabase({ ...asRole("Admin"), ...saved });

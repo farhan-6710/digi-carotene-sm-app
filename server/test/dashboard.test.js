@@ -4,7 +4,7 @@ import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
-const load = async (part) => send("GET", `/today/${part}`, { token: await makeToken() });
+const load = async (part) => send("GET", `/dashboard/${part}`, { token: await makeToken() });
 
 const MY_PROJECTS = "/rest/v1/rpc/dc_my_project_ids";
 
@@ -90,7 +90,7 @@ test("asks the database as the signed-in user, and a role without access gets em
   const fetchSpy = vi.spyOn(globalThis, "fetch");
   const token = await makeToken();
   for (const part of ["posts", "plans", "shoots"]) {
-    const answer = await send("GET", `/today/${part}`, { token });
+    const answer = await send("GET", `/dashboard/${part}`, { token });
     expect([answer.statusCode, answer.json()]).toEqual([200, []]);
   }
   const reads = fetchSpy.mock.calls.filter(([url]) => /rest\/v1\/(dc_posts|dc_production_plans|dc_shoot_bookings)/.test(url));
@@ -100,5 +100,5 @@ test("asks the database as the signed-in user, and a role without access gets em
 
 test("Today needs a login", async () => {
   fakeSupabase();
-  for (const part of ["posts", "plans", "shoots"]) expect((await send("GET", `/today/${part}`)).statusCode).toBe(401);
+  for (const part of ["posts", "plans", "shoots"]) expect((await send("GET", `/dashboard/${part}`)).statusCode).toBe(401);
 });

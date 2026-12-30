@@ -33,7 +33,7 @@ test("gives every step, then the result", async () => {
 test("an error in the last line is an error with that text", async () => {
   answerWith(`${STEP}{"error":"Too many calls"}\n`);
   await expect(syncAdAccount("7", options)).rejects.toThrow("Too many calls");
-  expect(axios.mock.calls[0][0].url).toMatch(/\/growth\/ad-accounts\/7\/sync$/);
+  expect(axios.mock.calls[0][0].url).toMatch(/\/results\/ad-accounts\/7\/sync$/);
 });
 
 test("a reply without a last line is never a success", async () => {

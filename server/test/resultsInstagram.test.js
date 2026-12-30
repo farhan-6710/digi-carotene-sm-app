@@ -6,7 +6,7 @@ const PROFILE = "6f1c1d5e-0000-4000-8000-0000000000b1";
 const ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
-const get = (path) => send("GET", `/growth/${path}`, { token });
+const get = (path) => send("GET", `/results/${path}`, { token });
 
 const PROFILES = "/rest/v1/dc_growth_organic_profiles";
 const POSTS = "/rest/v1/dc_growth_organic_posts";
@@ -17,7 +17,7 @@ const profile = { username: "shop", organic_account_id: ACCOUNT };
 test("nobody gets in without a login", async () => {
   const calls = fakeSupabase();
   for (const path of ["instagram-profiles", `instagram-posts?profile_id=${PROFILE}`, "instagram-posts/1", `instagram-followers?profile_id=${PROFILE}`]) {
-    expect((await send("GET", `/growth/${path}`)).statusCode).toBe(401);
+    expect((await send("GET", `/results/${path}`)).statusCode).toBe(401);
   }
   expect(calls).toHaveLength(0);
 });

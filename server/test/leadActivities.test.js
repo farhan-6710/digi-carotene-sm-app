@@ -221,6 +221,6 @@ test("the Meetings page leaves out deleted leads", async () => {
   expect(params(calls[0]).get("lead.deleted_at")).toBe("is.null");
 });
 
-test.each(["/lead-activities", "/lead-meetings", "/crm-today"])("%s needs a login", async (address) => {
+test.each(["/lead-activities", "/lead-meetings", "/lead-follow-ups"])("%s needs a login", async (address) => {
   expect((await send("GET", address)).statusCode).toBe(401);
 });

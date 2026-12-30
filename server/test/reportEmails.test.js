@@ -7,7 +7,7 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn() } }));
 
-const ADDRESS = "/growth/report-emails";
+const ADDRESS = "/results/report-emails";
 const TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Editor/Designer") }] };
 const NOT_TEAM = { "/rest/v1/dc_profiles": [200, { team_members: memberWith("m1", "Sales Manager") }] };
 const MB = 1024 * 1024;
@@ -141,7 +141,7 @@ test("5 MB is the maximum, and the message says so, also when the form is too la
 
 test("the larger limit is only for this address", async () => {
   fakeSupabase(TEAM);
-  const answer = await send("POST", "/growth/benchmarks", { token, body: { text: "x".repeat(2 * MB) } });
+  const answer = await send("POST", "/results/benchmarks", { token, body: { text: "x".repeat(2 * MB) } });
   expect(answer.statusCode).toBe(413);
 });
 

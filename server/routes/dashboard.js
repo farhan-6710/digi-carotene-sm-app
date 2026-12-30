@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import { getTodaysPlans, getTodaysPosts, getTodaysShoots } from "../controllers/dashboardController";
 
-// Addresses for the Dashboard, under /today
+// Addresses for the Dashboard, under /dashboard
 const router = Router();
 
 router.get("/posts", getTodaysPosts);

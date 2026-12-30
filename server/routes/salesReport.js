@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import { getSalesReport } from "../controllers/salesReportController";
 
-// The address for the Sales report, under /sales-overview
+// The address for the Sales report, under /sales-report
 const router = Router();
 
 router.get("/", getSalesReport);

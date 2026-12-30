@@ -18,7 +18,7 @@ const fakeRole = (role, answers = {}) =>
     "/rest/v1/": [200, []],
   });
 
-const load = async (query = "") => send("GET", `/crm-today${query}`, { token: await makeToken() });
+const load = async (query = "") => send("GET", `/lead-follow-ups${query}`, { token: await makeToken() });
 
 afterEach(() => vi.useRealTimers());
 

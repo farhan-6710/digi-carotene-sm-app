@@ -5,7 +5,7 @@ import { fakeSupabase, makeToken, send } from "./testApp";
 const ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
-const get = (path) => send("GET", `/growth/${path}`, { token });
+const get = (path) => send("GET", `/results/${path}`, { token });
 
 const ACCOUNT_ROW = "/rest/v1/dc_growth_ad_accounts";
 const CAMPAIGN_DAYS = "/rest/v1/dc_growth_campaign_daily_metrics";
@@ -18,7 +18,7 @@ const callsTo = (calls, start) => calls.filter((call) => call.path.startsWith(st
 test("every address needs a login and an ad account", async () => {
   const calls = fakeSupabase();
   for (const path of ["campaigns", "campaigns/1", "adsets/1", "ads/1"]) {
-    expect((await send("GET", `/growth/${path}?ad_account_id=${ACCOUNT}`)).statusCode).toBe(401);
+    expect((await send("GET", `/results/${path}?ad_account_id=${ACCOUNT}`)).statusCode).toBe(401);
     expect((await get(path)).statusCode).toBe(400);
     expect((await get(`${path}?ad_account_id=mine`)).statusCode).toBe(400);
   }

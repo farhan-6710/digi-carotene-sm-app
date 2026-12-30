@@ -6,7 +6,7 @@ const ACCOUNT = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 const callsTo = (calls, start) => calls.filter((call) => `${call.method} ${call.path}`.includes(start));
-const getLearning = (path) => send("GET", `/growth/${path}/learning?ad_account_id=${ACCOUNT}`, { token });
+const getLearning = (path) => send("GET", `/results/${path}/learning?ad_account_id=${ACCOUNT}`, { token });
 
 const DAYS = "/rest/v1/dc_growth_campaign_daily_metrics";
 const ADSET_DAYS = "/rest/v1/dc_growth_adset_daily_metrics";
@@ -21,8 +21,8 @@ const benchmark = { id: "b1", values: { roas: 3 }, best_windows: ["[2026-10-12,2
 test("every address needs a login and an ad account", async () => {
   const calls = fakeSupabase();
   for (const path of ["campaigns/c1", "adsets/s1", "ads/a1"]) {
-    expect((await send("GET", `/growth/${path}/learning?ad_account_id=${ACCOUNT}`)).statusCode).toBe(401);
-    expect((await send("GET", `/growth/${path}/learning`, { token })).statusCode).toBe(400);
+    expect((await send("GET", `/results/${path}/learning?ad_account_id=${ACCOUNT}`)).statusCode).toBe(401);
+    expect((await send("GET", `/results/${path}/learning`, { token })).statusCode).toBe(400);
   }
   expect(calls).toHaveLength(0);
 });

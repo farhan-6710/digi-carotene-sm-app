@@ -15,8 +15,8 @@ const GOOGLE = { ...META, platform: "google_ads", ad_account_id: "123-456-7890",
 const INSTAGRAM = { platform: "instagram", account_name: "Shop", account_id: " 178 ", client_id: CLIENT_ID };
 const FACEBOOK = { ...INSTAGRAM, platform: "facebook" };
 
-const connectAd = (body) => send("POST", "/growth/ad-accounts", { token, body });
-const connectOrganic = (body) => send("POST", "/growth/organic-accounts", { token, body });
+const connectAd = (body) => send("POST", "/results/ad-accounts", { token, body });
+const connectOrganic = (body) => send("POST", "/results/organic-accounts", { token, body });
 
 // `saved` is the account as the database gives it back
 const database = (saved, more = {}) => ({
@@ -66,8 +66,8 @@ afterEach(() => {
 describe("who may connect", () => {
   test("nobody without a login", async () => {
     const calls = fakeProviders();
-    expect((await send("POST", "/growth/ad-accounts", { body: META })).statusCode).toBe(401);
-    expect((await send("POST", "/growth/organic-accounts", { body: INSTAGRAM })).statusCode).toBe(401);
+    expect((await send("POST", "/results/ad-accounts", { body: META })).statusCode).toBe(401);
+    expect((await send("POST", "/results/organic-accounts", { body: INSTAGRAM })).statusCode).toBe(401);
     expect(calls.supabase).toHaveLength(0);
   });
 

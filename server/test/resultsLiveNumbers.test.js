@@ -9,7 +9,7 @@ const ACCOUNT = { id: ID, platform: "meta_ads", ad_account_id: "act_1" };
 const PAGE = { id: ID, platform: "facebook", account_id: "55", followers: 1200 };
 
 const saved = (account) => ({ "GET /rest/v1/dc_growth_": [200, account] });
-const get = (path) => send("GET", `/growth${path}`, { token });
+const get = (path) => send("GET", `/results${path}`, { token });
 const breakdown = (query, level = "campaigns") => get(`/${level}/77/breakdown?ad_account_id=${ID}&${query}`);
 const facebook = (query = "") => get(`/organic-accounts/${ID}/facebook-numbers${query}`);
 
@@ -26,7 +26,7 @@ afterEach(() => {
 test("nobody gets in without a login", async () => {
   const calls = fakeProviders();
   for (const path of [`/campaigns/77/breakdown?ad_account_id=${ID}&breakdowns=age`, `/organic-accounts/${ID}/facebook-numbers`]) {
-    expect((await send("GET", `/growth${path}`)).statusCode).toBe(401);
+    expect((await send("GET", `/results${path}`)).statusCode).toBe(401);
   }
   expect(calls.meta).toHaveLength(0);
 });

@@ -43,7 +43,7 @@ export function SpendChart({ days, currencyCode }) {
         <ChartContainer config={CHART_CONFIG} className="aspect-auto h-60 w-full">
           <ComposedChart data={points} margin={{ left: -4, right: -12, top: 8 }}>
             <defs>
-              <linearGradient id="growthSpend" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="var(--color-spend)" stopOpacity={0.3} />
                 <stop offset="95%" stopColor="var(--color-spend)" stopOpacity={0} />
               </linearGradient>
@@ -60,7 +60,7 @@ export function SpendChart({ days, currencyCode }) {
               dataKey="spend"
               stroke="var(--color-spend)"
               strokeWidth={2}
-              fill="url(#growthSpend)"
+              fill="url(#spendFill)"
             />
             <Line
               yAxisId="conversions"

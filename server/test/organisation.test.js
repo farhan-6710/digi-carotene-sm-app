@@ -24,14 +24,14 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 test("every address needs a login", async () => {
   const calls = fakeSupabase();
-  for (const [method, address] of [["POST", "/organisations"], ["GET", "/organisation"], ["PUT", "/organisation"]]) {
+  for (const [method, address] of [["POST", "/organisation"], ["GET", "/organisation"], ["PUT", "/organisation"]]) {
     expect((await send(method, address)).statusCode).toBe(401);
   }
   expect(calls).toHaveLength(0);
 });
 
 describe("creating an organisation", () => {
-  const create = async (body) => send("POST", "/organisations", { token: await makeToken({ userId: randomUUID() }), body });
+  const create = async (body) => send("POST", "/organisation", { token: await makeToken({ userId: randomUUID() }), body });
   const FORM = { organisation_name: " Sunrise Media ", member_name: " Asha " };
 
   test("is one database call, and answers only the id", async () => {
@@ -65,7 +65,7 @@ describe("creating an organisation", () => {
   test("waits after 10 tries in 15 minutes, and another person can go on", async () => {
     fakeSupabase({ [CREATE]: [200, ORGANISATION_ID] });
     const own = await makeToken({ userId: randomUUID() });
-    const tryAgain = () => send("POST", "/organisations", { token: own, body: FORM });
+    const tryAgain = () => send("POST", "/organisation", { token: own, body: FORM });
     for (let count = 0; count < 10; count += 1) expect((await tryAgain()).statusCode).toBe(201);
     expect((await tryAgain()).statusCode).toBe(429);
     expect((await create(FORM)).statusCode).toBe(201);

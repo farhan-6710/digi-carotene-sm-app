@@ -13,8 +13,8 @@ const META = { id: ID, platform: "meta_ads", ad_account_id: "act_1" };
 const GOOGLE = { id: ID, platform: "google_ads", ad_account_id: "1234567890", manager_id: "1112223334" };
 const INSTAGRAM = { id: ID, platform: "instagram", account_id: "178" };
 
-const syncAd = () => send("POST", `/growth/ad-accounts/${ID}/sync`, { token });
-const syncOrganic = () => send("POST", `/growth/organic-accounts/${ID}/sync`, { token });
+const syncAd = () => send("POST", `/results/ad-accounts/${ID}/sync`, { token });
+const syncOrganic = () => send("POST", `/results/organic-accounts/${ID}/sync`, { token });
 
 // What the database answers: the account, and one old row next to the row that is saved now
 const database = (account, more = {}) => ({
@@ -59,8 +59,8 @@ afterEach(() => {
 
 test("nobody gets in without a login, and Meta is not called", async () => {
   const calls = fakeProviders();
-  expect((await send("POST", `/growth/ad-accounts/${ID}/sync`)).statusCode).toBe(401);
-  expect((await send("POST", `/growth/organic-accounts/${ID}/sync`)).statusCode).toBe(401);
+  expect((await send("POST", `/results/ad-accounts/${ID}/sync`)).statusCode).toBe(401);
+  expect((await send("POST", `/results/organic-accounts/${ID}/sync`)).statusCode).toBe(401);
   expect(calls.meta).toHaveLength(0);
 });
 

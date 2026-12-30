@@ -13,14 +13,14 @@ const META = { platform: "meta_ads", account_name: "Shop ads", ad_account_id: "1
 const GOOGLE = { ...META, platform: "google_ads", ad_account_id: "123-456-7890", manager_id: "987 654-3210" };
 
 const saved = { "PATCH /rest/v1/dc_growth_": [200, { id: ID }] };
-const putAd = (body) => send("PUT", `/growth/ad-accounts/${ID}`, { token, body });
+const putAd = (body) => send("PUT", `/results/ad-accounts/${ID}`, { token, body });
 
 describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
   const body = path === "ad-accounts" ? META : ORGANIC;
 
   test("nobody gets in without a login", async () => {
     const calls = fakeSupabase();
-    for (const [method, url] of [["GET", `/growth/${path}`], ["PUT", `/growth/${path}/${ID}`], ["DELETE", `/growth/${path}/${ID}`]]) {
+    for (const [method, url] of [["GET", `/results/${path}`], ["PUT", `/results/${path}/${ID}`], ["DELETE", `/results/${path}/${ID}`]]) {
       expect((await send(method, url, { body })).statusCode).toBe(401);
     }
     expect(calls).toHaveLength(0);
@@ -28,28 +28,28 @@ describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
 
   test("lists what the database lets this user see, oldest first", async () => {
     const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, [{ id: ID }]] });
-    expect((await send("GET", `/growth/${path}`, { token })).json()).toMatchObject([{ id: ID }]);
+    expect((await send("GET", `/results/${path}`, { token })).json()).toMatchObject([{ id: ID }]);
     expect(params(calls[0]).get("order")).toBe("created_at.asc,id.asc");
     expect(params(calls[0]).has("client_id")).toBe(false);
   });
 
   test("a client in the address only narrows the list", async () => {
     const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, []] });
-    await send("GET", `/growth/${path}?client_id=${CLIENT_ID}`, { token });
+    await send("GET", `/results/${path}?client_id=${CLIENT_ID}`, { token });
     expect(params(calls[0]).get("client_id")).toBe(`eq.${CLIENT_ID}`);
-    expect((await send("GET", `/growth/${path}?client_id=mine`, { token })).statusCode).toBe(400);
+    expect((await send("GET", `/results/${path}?client_id=mine`, { token })).statusCode).toBe(400);
   });
 
   test("changing or removing nothing is a 404, such as for a client", async () => {
     fakeSupabase({ "PATCH /rest/v1/dc_growth_": [200, []], "DELETE /rest/v1/dc_growth_": [200, []] });
-    expect((await send("PUT", `/growth/${path}/${ID}`, { token, body })).statusCode).toBe(404);
-    expect((await send("DELETE", `/growth/${path}/${ID}`, { token })).statusCode).toBe(404);
-    expect((await send("DELETE", `/growth/${path}/broken`, { token })).statusCode).toBe(404);
+    expect((await send("PUT", `/results/${path}/${ID}`, { token, body })).statusCode).toBe(404);
+    expect((await send("DELETE", `/results/${path}/${ID}`, { token })).statusCode).toBe(404);
+    expect((await send("DELETE", `/results/${path}/broken`, { token })).statusCode).toBe(404);
   });
 
   test("removes an account", async () => {
     const calls = fakeSupabase({ "DELETE /rest/v1/dc_growth_": [200, [{ id: ID }]] });
-    expect((await send("DELETE", `/growth/${path}/${ID}`, { token })).json()).toEqual({ success: true });
+    expect((await send("DELETE", `/results/${path}/${ID}`, { token })).json()).toEqual({ success: true });
     expect(params(calls[0]).get("id")).toBe(`eq.${ID}`);
   });
 
@@ -57,7 +57,7 @@ describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
     const calls = fakeSupabase();
     const idColumn = path === "ad-accounts" ? "ad_account_id" : "account_id";
     for (const wrong of [{ platform: "tiktok" }, { account_name: " " }, { [idColumn]: "" }, { client_id: "Acme" }]) {
-      const answer = await send("PUT", `/growth/${path}/${ID}`, { token, body: { ...body, ...wrong } });
+      const answer = await send("PUT", `/results/${path}/${ID}`, { token, body: { ...body, ...wrong } });
       expect(answer.statusCode).toBe(400);
     }
     expect(calls).toHaveLength(0);
@@ -65,7 +65,7 @@ describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
 });
 
 describe("changing an organic account", () => {
-  const put = (body) => send("PUT", `/growth/organic-accounts/${ID}`, { token, body });
+  const put = (body) => send("PUT", `/results/organic-accounts/${ID}`, { token, body });
 
   test("saves trimmed values, and no client as null", async () => {
     const calls = fakeSupabase(saved);
@@ -113,7 +113,7 @@ describe("changing an ad account", () => {
     expect(sentBody(calls)).not.toHaveProperty("client_name");
 
     fakeSupabase({ "GET /rest/v1/dc_growth_": [200, [{ id: ID, client_id: null, client: null }]] });
-    const list = await send("GET", "/growth/ad-accounts", { token });
+    const list = await send("GET", "/results/ad-accounts", { token });
     expect(list.json()).toEqual([{ id: ID, client_id: null, client_name: "" }]);
   });
 

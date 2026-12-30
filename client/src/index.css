@@ -254,7 +254,7 @@
   background: var(--muted-foreground);
 }
 
-/* Pulse assistant chat (Growth & Analytics) — ring, arc, and wave motion. */
+/* Pulse assistant chat on the results pages — ring, arc, and wave motion. */
 @utility animate-orbit {
   transform-box: view-box;
   transform-origin: center;

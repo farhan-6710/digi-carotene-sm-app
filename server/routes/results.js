@@ -25,7 +25,7 @@ import { syncAdAccount, syncOrganicAccount } from "../controllers/syncAccountCon
 import { checkAdAccountId, checkId } from "../lib/checkId";
 import { emailLimit } from "../lib/rateLimits";
 
-// Addresses for Growth, under /growth
+// Addresses for the results of social media and ads, under /results
 const router = Router();
 
 router.param("id", checkId);
