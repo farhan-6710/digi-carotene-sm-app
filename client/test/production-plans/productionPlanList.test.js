@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { waitsForPerson } from "@/utils/production-plans/planContentStatus";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
-import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/planList";
+import { groupPlans, sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { daysAwayText, formatShootDay, isPastShoot } from "@/utils/production-plans/shootDay";
 
 const now = new Date(2026, 11, 23);

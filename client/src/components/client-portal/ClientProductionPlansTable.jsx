@@ -7,7 +7,7 @@ import { buildClientProductionPlanDetailPath } from "@/constants/routes/clientPo
 import { cn } from "@/lib/utils";
 import { countToApprove } from "@/utils/client-portal/clientPlans";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
-import { getPlanProgress } from "@/utils/production-plans/planProgress";
+import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 

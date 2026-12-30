@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ContentFormFields } from "@/components/production-plans/ContentFormFields";
+import { PlanContentFormFields } from "@/components/production-plans/PlanContentFormFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { createPlanContent, updatePlanContent } from "@/services/production-plans/planContentsService";
 import { toContentData, toContentForm } from "@/utils/production-plans/planContentForm";
@@ -9,7 +9,7 @@ import { refreshProductionPlans } from "@/utils/production-plans/refreshProducti
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds or edits a content of a plan. content: null adds a new one
-export function ContentFormSheet({ plan, content, onClose }) {
+export function PlanContentFormSheet({ plan, content, onClose }) {
   const queryClient = useQueryClient();
   const [savedForm] = useState(() => toContentForm(content));
   const [form, setForm] = useState(savedForm);
@@ -38,7 +38,7 @@ export function ContentFormSheet({ plan, content, onClose }) {
       onSave={() => saveMutation.mutate()}
       onClose={onClose}
     >
-      <ContentFormFields
+      <PlanContentFormFields
         plan={plan}
         form={form}
         onFieldChange={(field, value) => setForm((current) => ({ ...current, [field]: value }))}

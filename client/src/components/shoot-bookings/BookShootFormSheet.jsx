@@ -67,12 +67,7 @@ export function BookShootFormSheet({ plans, onClose }) {
           />
         </div>
       ) : null}
-      <ShootNotesField
-        label="Notes"
-        value={form.notes}
-        onChange={(notes) => changeField("notes", notes)}
-        disabled={isSaving}
-      />
+      <ShootNotesField value={form.notes} onChange={(notes) => changeField("notes", notes)} disabled={isSaving} />
     </FormSheet>
   );
 }

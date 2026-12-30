@@ -2,17 +2,17 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { CalendarPlus, Camera } from "lucide-react";
 
-import { PlanPostDialog } from "@/components/production-plans/PlanPostDialog";
+import { PlanContentPostDialog } from "@/components/production-plans/PlanContentPostDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
+import { useUpdatePlanContent } from "@/hooks/production-plans/useUpdatePlanContent";
 import { isAllApproved, isOpenContent, isShotContent } from "@/utils/production-plans/planContentStatus";
 
 // "Shoot completed" once all three have approved: it asks when the content is posted and puts it in the calendar.
 // Someone who may not add posts only marks it as shot. Then "Add to calendar" waits for someone who may
-export function ContentShootButton({ content, clientId, access }) {
+export function PlanContentShootButton({ content, clientId, access }) {
   const [isPlanOpen, setIsPlanOpen] = useState(false);
-  const update = useUpdateContent(content.id);
+  const update = useUpdatePlanContent(content.id);
 
   const canComplete = access.canCompleteShoot && isOpenContent(content) && isAllApproved(content);
   const canAdd = access.canAddPosts && isShotContent(content);
@@ -37,7 +37,7 @@ export function ContentShootButton({ content, clientId, access }) {
       </Button>
       <AnimatePresence>
         {isPlanOpen ? (
-          <PlanPostDialog content={content} clientId={clientId} title={title} onClose={() => setIsPlanOpen(false)} />
+          <PlanContentPostDialog content={content} clientId={clientId} title={title} onClose={() => setIsPlanOpen(false)} />
         ) : null}
       </AnimatePresence>
     </>

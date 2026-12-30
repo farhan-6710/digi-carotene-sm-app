@@ -6,7 +6,7 @@ import { refreshProductionPlans } from "@/utils/production-plans/refreshProducti
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before deleting a content of a plan
-export function DeleteContentDialog({ content, open, onOpenChange, onDeleted }) {
+export function DeletePlanContentDialog({ content, open, onOpenChange, onDeleted }) {
   const queryClient = useQueryClient();
 
   // Delete the content, then refresh every page that shows the plan

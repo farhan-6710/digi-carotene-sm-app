@@ -1,6 +1,6 @@
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { APPROVALS } from "@/constants/production-plans/approvals";
-import { countWaiting } from "@/utils/production-plans/planProgress";
+import { countWaiting } from "@/utils/production-plans/productionPlanProgress";
 
 // Whose turn it is, as a row of choices above the contents: first the person looking, then the others.
 // A client sees only their own turn, and what the team still does. A choice without contents is left out, and so is the

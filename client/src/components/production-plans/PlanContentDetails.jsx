@@ -3,7 +3,7 @@ import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
 // Every detail of a content as text. What is empty is left out, except the script, which is the work to do
-export function ContentDetails({ content, plan }) {
+export function PlanContentDetails({ content, plan }) {
   const shootDate = content.shoot_date ?? plan.shoot_date;
   const facts = [
     { label: "Type", value: postTypeLabels[content.post_type || DEFAULT_POST_TYPE] },

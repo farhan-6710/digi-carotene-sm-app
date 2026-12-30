@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 
-import { ContentRow } from "@/components/production-plans/ContentRow";
+import { PlanContentRow } from "@/components/production-plans/PlanContentRow";
 import { PlanContentsFilter } from "@/components/production-plans/PlanContentsFilter";
 import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
@@ -19,7 +19,7 @@ import { filterContents } from "@/utils/production-plans/planContentStatus";
 // Who may edit the contents can drag them into another order.
 // onAddContent: adds a content, for the team.
 // onOpen: gets the clicked content and the contents that are in the list
-export function ProductionPlanContentsList({ plan, contents, access, onAddContent, onOpen }) {
+export function PlanContentsList({ plan, contents, access, onAddContent, onOpen }) {
   const [show, setShow] = useUrlParam(CONTENTS_SHOW_PARAM, "all", CONTENTS_SHOW_VALUES);
   const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
     items: contents,
@@ -61,7 +61,7 @@ export function ProductionPlanContentsList({ plan, contents, access, onAddConten
             onSort={saveOrder}
             rowClassName="px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5"
             renderRow={(content) => (
-              <ContentRow
+              <PlanContentRow
                 content={content}
                 plan={plan}
                 number={sortedItems.indexOf(content) + 1}

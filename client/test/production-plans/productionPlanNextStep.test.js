@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 
 import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
-import { getPlanNextStep } from "@/utils/production-plans/planNextStep";
-import { getPlanStepNames } from "@/utils/production-plans/planProgress";
+import { getPlanNextStep } from "@/utils/production-plans/productionPlanNextStep";
+import { getPlanStepNames } from "@/utils/production-plans/productionPlanProgress";
 
 const plan = { manager_id: "ben", shoot_incharge_id: "chitra" };
 const manager = getTeamPlanAccess({ memberId: "ben", isApprover: true, canEditContents: true, canAddPosts: true }, plan);

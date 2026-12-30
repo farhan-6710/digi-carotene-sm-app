@@ -5,7 +5,7 @@ import { countToApprove, groupClientPlans } from "@/utils/client-portal/clientPl
 import { groupClientTasks } from "@/utils/client-portal/clientTasks";
 import { dayText } from "@/utils/dashboard/dayText";
 import { groupRows } from "@/utils/dashboard/groupRows";
-import { sortPlansByShoot } from "@/utils/production-plans/planList";
+import { sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 
 const PLANS_GROUP = {
   id: "plans", kind: "plan", title: "plans to approve", to: CLIENT_PLANS_TO_APPROVE_PATH, action: "Open these plans",

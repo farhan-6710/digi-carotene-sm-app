@@ -1,13 +1,13 @@
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { APPROVAL_STATUS_LABELS, CLIENT_APPROVAL_STATUS_LABELS } from "@/constants/production-plans/approvals";
-import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
+import { useUpdatePlanContent } from "@/hooks/production-plans/useUpdatePlanContent";
 import { cn } from "@/lib/utils";
 
 // One of the three approvals: who gives it, and below that the answer, or a switch for those who may change it.
 // isClient: with the words for a client
-export function ContentApprovalRow({ content, approval, personName, canChange, isClient }) {
-  const update = useUpdateContent(content.id);
+export function PlanContentApprovalRow({ content, approval, personName, canChange, isClient }) {
+  const update = useUpdatePlanContent(content.id);
   const status = content[approval.name];
   const labels = isClient ? CLIENT_APPROVAL_STATUS_LABELS : APPROVAL_STATUS_LABELS;
   const choices = Object.entries(labels).map(([id, label]) => ({

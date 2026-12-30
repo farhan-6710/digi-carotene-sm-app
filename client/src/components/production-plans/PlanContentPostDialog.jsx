@@ -26,7 +26,7 @@ import { showToast } from "@/utils/shared/showToast";
 
 // Asks when a shot content is posted and puts it in the calendar of Posts. title: also the word on the button.
 // Show it only while it is open
-export function PlanPostDialog({ content, clientId, title, onClose }) {
+export function PlanContentPostDialog({ content, clientId, title, onClose }) {
   const queryClient = useQueryClient();
   const [plannedFor, setPlannedFor] = useState(null);
   const [pickedProjectId, setPickedProjectId] = useState("");

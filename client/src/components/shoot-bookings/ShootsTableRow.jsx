@@ -8,7 +8,7 @@ import { getShootStatus } from "@/utils/shoot-bookings/shootBookingList";
 import { formatDuration, formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
 
 // One shoot in the list. isTeamView: with the client, and a link to the plan. actions: the buttons, or null
-export function ShootBookingsTableRow({ booking, gridClass, isTeamView, canComplete, actions }) {
+export function ShootsTableRow({ booking, gridClass, isTeamView, canComplete, actions }) {
   return (
     <div className={cn("grid items-center gap-2 px-4 py-3 text-sm sm:gap-4 sm:px-5", gridClass)}>
       {isTeamView ? <p className="font-semibold wrap-anywhere">{booking.client_name || <EmptyCell />}</p> : null}

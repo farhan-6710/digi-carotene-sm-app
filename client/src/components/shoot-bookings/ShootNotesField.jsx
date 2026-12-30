@@ -1,10 +1,10 @@
 import { formFieldClassName } from "@/constants/shared/formStyles";
 
 // The notes of a shoot
-export function ShootNotesField({ label, value, onChange, disabled }) {
+export function ShootNotesField({ value, onChange, disabled }) {
   return (
     <label className="block text-xs font-semibold text-muted-foreground">
-      {label}
+      Notes
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}

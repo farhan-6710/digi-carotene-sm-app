@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
-import { ContentApprovalButtons } from "@/components/production-plans/ContentApprovalButtons";
-import { ContentShootButton } from "@/components/production-plans/ContentShootButton";
+import { PlanContentApprovalButtons } from "@/components/production-plans/PlanContentApprovalButtons";
+import { PlanContentShootButton } from "@/components/production-plans/PlanContentShootButton";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
@@ -24,7 +24,7 @@ function getSummary(content, plan) {
 
 // One content in the list of a plan: what it is, what is still missing and the one action for the person looking.
 // A click opens all its details
-export function ContentRow({ content, plan, number, access, onOpen }) {
+export function PlanContentRow({ content, plan, number, access, onOpen }) {
   const isOpen = isOpenContent(content);
   const isRejectedNow = !access.isClient && isOpen && isRejected(content);
 
@@ -48,8 +48,8 @@ export function ContentRow({ content, plan, number, access, onOpen }) {
           </p>
         </div>
         <div className="relative z-10 flex w-fit shrink-0 empty:hidden">
-          <ContentApprovalButtons content={content} access={access} size="sm" />
-          <ContentShootButton content={content} clientId={plan.client_id} access={access} />
+          <PlanContentApprovalButtons content={content} access={access} size="sm" />
+          <PlanContentShootButton content={content} clientId={plan.client_id} access={access} />
           {access.canOpenPosts && content.moved_to_post_id ? (
             <Button asChild variant="outline" size="sm">
               <Link to={buildPostDetailPath(content.moved_to_post_id)}>Open post</Link>

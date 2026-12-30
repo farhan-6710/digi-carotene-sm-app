@@ -1,10 +1,10 @@
 import { DataTable } from "@/components/shared/DataTable";
-import { ShootBookingsTableRow } from "@/components/shoot-bookings/ShootBookingsTableRow";
+import { ShootsTableRow } from "@/components/shoot-bookings/ShootsTableRow";
 import { SHOOT_BOOKINGS_TABLE, TEAM_SHOOT_BOOKINGS_TABLE } from "@/constants/shoot-bookings/shootBookings";
 
 // The list of shoots. isTeamView: with the client of each shoot. renderActions: the buttons of one shoot; without it
 // there is no column for them
-export function ShootBookingsTable({
+export function ShootsTable({
   title,
   bookings,
   isLoading,
@@ -31,7 +31,7 @@ export function ShootBookingsTable({
       actions={filters}
     >
       {bookings.map((booking) => (
-        <ShootBookingsTableRow
+        <ShootsTableRow
           key={booking.id}
           booking={booking}
           gridClass={gridClass}

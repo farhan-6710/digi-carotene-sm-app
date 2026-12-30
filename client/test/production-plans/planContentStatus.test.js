@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { filterContents, getContentStatus, waitsForPerson } from "@/utils/production-plans/planContentStatus";
 import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
-import { getPlanProgress } from "@/utils/production-plans/planProgress";
+import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
 
 const plan = { manager_id: "ben", shoot_incharge_id: "chitra" };
 const manager = getTeamPlanAccess({ memberId: "ben", isApprover: true, canEditContents: true, canAddPosts: true }, plan);

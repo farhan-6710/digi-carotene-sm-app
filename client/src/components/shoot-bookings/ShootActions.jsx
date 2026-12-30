@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { isShootToComplete } from "@/utils/shoot-bookings/shootBookingList";
 
 // The buttons of one shoot, for who may change or delete shoots: "Complete" once it has started, then the rest
-export function ShootBookingActions({ booking, canUpdate, canDelete, onEdit, onDelete, onStatusChange }) {
+export function ShootActions({ booking, canUpdate, canDelete, onEdit, onDelete, onStatusChange }) {
   const complete = () => onStatusChange({ booking, status: "completed" });
   const isToComplete = isShootToComplete(booking);
 

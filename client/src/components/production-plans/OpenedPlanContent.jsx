@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 
-import { ContentFormSheet } from "@/components/production-plans/ContentFormSheet";
-import { ContentSheet } from "@/components/production-plans/ContentSheet";
+import { PlanContentFormSheet } from "@/components/production-plans/PlanContentFormSheet";
+import { PlanContentSheet } from "@/components/production-plans/PlanContentSheet";
 
 // The sheet with all details of the open content, or its form while it is edited.
 // opened: { id, ids } or null. ids: the contents that "Previous" and "Next" go through
-export function OpenContent({ plan, contents, access, opened, onOpenedChange }) {
+export function OpenedPlanContent({ plan, contents, access, opened, onOpenedChange }) {
   const [isEditing, setIsEditing] = useState(false);
   const content = opened ? contents.find(({ id }) => id === opened.id) : null;
   const place = opened ? opened.ids.indexOf(opened.id) : -1;
@@ -15,8 +15,8 @@ export function OpenContent({ plan, contents, access, opened, onOpenedChange }) 
   return (
     <AnimatePresence>
       {content && !isEditing ? (
-        <ContentSheet
-          key="ContentSheet"
+        <PlanContentSheet
+          key="PlanContentSheet"
           content={content}
           plan={plan}
           access={access}
@@ -28,7 +28,7 @@ export function OpenContent({ plan, contents, access, opened, onOpenedChange }) 
         />
       ) : null}
       {content && isEditing ? (
-        <ContentFormSheet key="ContentFormSheet" plan={plan} content={content} onClose={() => setIsEditing(false)} />
+        <PlanContentFormSheet key="PlanContentFormSheet" plan={plan} content={content} onClose={() => setIsEditing(false)} />
       ) : null}
     </AnimatePresence>
   );

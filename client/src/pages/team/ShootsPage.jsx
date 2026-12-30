@@ -10,8 +10,8 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { ChangeShootStatusDialog } from "@/components/shoot-bookings/ChangeShootStatusDialog";
 import { DeleteShootDialog } from "@/components/shoot-bookings/DeleteShootDialog";
 import { EditShootFormSheet } from "@/components/shoot-bookings/EditShootFormSheet";
-import { ShootBookingActions } from "@/components/shoot-bookings/ShootBookingActions";
-import { ShootBookingsTable } from "@/components/shoot-bookings/ShootBookingsTable";
+import { ShootActions } from "@/components/shoot-bookings/ShootActions";
+import { ShootsTable } from "@/components/shoot-bookings/ShootsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SHOOT_BOOKING_STATUS_PARAM, SHOOTS_SHOW_OPTIONS } from "@/constants/shoot-bookings/shootBookings";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -46,7 +46,30 @@ export function ShootsPage() {
     label,
     count: bookings.data ? groups[value].length : undefined,
   }));
-  const { emptyMessage } = SHOOTS_SHOW_OPTIONS.find((option) => option.value === show);
+
+  // What the table says when it has no rows
+  const isSearching = searchQuery.trim() !== "";
+  const emptyMessage = SHOOTS_SHOW_OPTIONS.find((option) => option.value === show).emptyMessage;
+  const emptyPicture = show === "to-complete" ? "all-caught-up" : "no-shoots";
+
+  const renderActions = (booking) => (
+    <ShootActions
+      booking={booking}
+      canUpdate={canUpdate}
+      canDelete={canDelete}
+      onEdit={setEditingBooking}
+      onDelete={setDeletingBooking}
+      onStatusChange={setStatusChange}
+    />
+  );
+  const search = (
+    <TableSearchInput
+      value={searchQuery}
+      onChange={setSearchQuery}
+      placeholder="Search shoots"
+      disabled={bookings.isPending}
+    />
+  );
 
   return (
     <PageLayout
@@ -69,40 +92,16 @@ export function ShootsPage() {
     >
       {bookings.isLoadingError ? null : (
         <TabFadeIn tab={show}>
-          <ShootBookingsTable
+          <ShootsTable
             title="Shoots"
             bookings={groups[show]}
             isLoading={bookings.isPending}
-            emptyPicture={searchQuery.trim() ? "nothing-found" : show === "to-complete" ? "all-caught-up" : "no-shoots"}
-            emptyMessage={searchQuery.trim() ? "No shoots match your search." : emptyMessage}
+            emptyPicture={isSearching ? "nothing-found" : emptyPicture}
+            emptyMessage={isSearching ? "No shoots match your search." : emptyMessage}
             isTeamView
             canComplete={canUpdate}
-            renderActions={
-              canUpdate || canDelete
-                ? (booking) => (
-                    <ShootBookingActions
-                      booking={booking}
-                      canUpdate={canUpdate}
-                      canDelete={canDelete}
-                      onEdit={setEditingBooking}
-                      onDelete={setDeletingBooking}
-                      onStatusChange={setStatusChange}
-                    />
-                  )
-                : undefined
-            }
-            filters={
-              <TableFilters
-                search={
-                  <TableSearchInput
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                    placeholder="Search shoots"
-                    disabled={bookings.isPending}
-                  />
-                }
-              />
-            }
+            renderActions={canUpdate || canDelete ? renderActions : undefined}
+            filters={<TableFilters search={search} />}
           />
         </TabFadeIn>
       )}

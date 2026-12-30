@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Copy, MoreHorizontal, Trash2 } from "lucide-react";
 
-import { DeleteContentDialog } from "@/components/production-plans/DeleteContentDialog";
+import { DeletePlanContentDialog } from "@/components/production-plans/DeletePlanContentDialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -16,7 +16,7 @@ import { refreshProductionPlans } from "@/utils/production-plans/refreshProducti
 import { showToast } from "@/utils/shared/showToast";
 
 // Duplicate and Delete of a content
-export function ContentMoreMenu({ content, planId, onDeleted }) {
+export function PlanContentMoreMenu({ content, planId, onDeleted }) {
   const queryClient = useQueryClient();
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
@@ -49,7 +49,7 @@ export function ContentMoreMenu({ content, planId, onDeleted }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <DeleteContentDialog
+      <DeletePlanContentDialog
         content={content}
         open={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}

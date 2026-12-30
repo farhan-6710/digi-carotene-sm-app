@@ -60,12 +60,7 @@ export function EditShootFormSheet({ booking, onClose }) {
           Only the notes can change, because this shoot is no longer ahead.
         </p>
       )}
-      <ShootNotesField
-        label="Notes"
-        value={form.notes}
-        onChange={(notes) => changeField("notes", notes)}
-        disabled={isSaving}
-      />
+      <ShootNotesField value={form.notes} onChange={(notes) => changeField("notes", notes)} disabled={isSaving} />
     </FormSheet>
   );
 }

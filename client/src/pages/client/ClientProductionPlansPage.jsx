@@ -13,7 +13,7 @@ import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { groupClientPlans } from "@/utils/client-portal/clientPlans";
-import { sortPlansByShoot } from "@/utils/production-plans/planList";
+import { sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const SHOW_VALUES = CLIENT_PLANS_CHOICES.map(({ id }) => id);

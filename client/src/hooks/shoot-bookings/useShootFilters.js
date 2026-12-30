@@ -8,7 +8,7 @@ import { matchesTableSearch } from "@/utils/shared/tableSearch";
 const STATUS_VALUES = ["all", "booked", "completed", "cancelled"];
 
 // The status filter, kept in the address, and the search on plan and notes, in the client portal
-export function useShootBookingFilters(bookings) {
+export function useShootFilters(bookings) {
   const [status, setStatus] = useUrlParam(SHOOT_BOOKING_STATUS_PARAM, "all", STATUS_VALUES);
   const [searchQuery, setSearchQuery] = useState("");
 
