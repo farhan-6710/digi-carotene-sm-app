@@ -2,14 +2,14 @@ import { Navigate } from "react-router";
 
 import { lazyPage } from "@/app/lazyPage";
 import { adsRoutes, socialMediaRoutes } from "@/app/routes/growthRoutes";
-import { ClientRoute } from "@/components/auth/ClientRoute";
+import { PortalRoute } from "@/components/auth/PortalRoute";
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { CLIENT_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 
-// Client portal (`/client-portal/*`).
+// Client portal (`/client-portal/*`)
 export const clientRoutes = {
   path: CLIENT_PORTAL_BASE_PATH,
-  element: <ClientRoute />,
+  element: <PortalRoute portal="client" />,
   children: [
     { index: true, element: <Navigate to={CLIENT_HOME} replace /> },
     {

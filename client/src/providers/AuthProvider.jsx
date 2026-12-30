@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -9,7 +9,7 @@ import { fetchProfile } from "@/services/account/accountService";
 import { logout } from "@/services/auth/authService";
 import { finishAuthLink, hasAuthLink } from "@/utils/auth/finishAuthLink";
 import { getHomePath } from "@/utils/auth/homePath";
-import { hasClientPortalAccess, hasTeamPortalAccess, isPendingAccess } from "@/utils/auth/profile";
+import { hasClientPortalAccess, hasTeamPortalAccess } from "@/utils/auth/profile";
 
 // Sign out on every device, then forget the login here, also when the server cannot be reached
 async function signOut() {
@@ -28,8 +28,6 @@ export function AuthProvider({ children }) {
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [linkError, setLinkError] = useState(null);
   const signedInUserId = useRef(user?.id ?? null);
-
-  const clearPasswordRecovery = useCallback(() => setIsPasswordRecovery(false), []);
 
   // Load the profile, and again when the user returns to the tab: their access may have changed
   const profileQuery = useQuery({
@@ -64,36 +62,24 @@ export function AuthProvider({ children }) {
   }, [followSession]);
 
   const profile = (user && profileQuery.data) || null;
-  const loading = isOpeningLink || (Boolean(user) && profileQuery.isPending);
-  const hasProfileError = Boolean(user) && profileQuery.isLoadingError;
-  const refreshProfile = profileQuery.refetch;
-
-  const value = useMemo(
-    () => ({
-      user,
-      profile,
-      role: profile?.role ?? null,
-      access: profile?.access ?? null,
-      clientId: profile?.client_id ?? null,
-      teamMemberId: profile?.team_member_id ?? null,
-      isTeam: hasTeamPortalAccess(profile),
-      isClient: hasClientPortalAccess(profile),
-      isPending: isPendingAccess(profile),
-      homePath: getHomePath(profile),
-      loading,
-      isOpeningLink,
-      hasProfileError,
-      isPasswordRecovery,
-      linkError,
-      clearPasswordRecovery,
-      refreshProfile,
-      signOut,
-    }),
-    [
-      user, profile, loading, isOpeningLink, hasProfileError,
-      isPasswordRecovery, linkError, clearPasswordRecovery, refreshProfile,
-    ],
-  );
+  const value = {
+    user,
+    profile,
+    access: profile?.access ?? null,
+    clientId: profile?.client_id ?? null,
+    teamMemberId: profile?.team_member_id ?? null,
+    isTeam: hasTeamPortalAccess(profile),
+    isClient: hasClientPortalAccess(profile),
+    homePath: getHomePath(profile),
+    loading: isOpeningLink || (Boolean(user) && profileQuery.isPending),
+    isOpeningLink,
+    hasProfileError: Boolean(user) && profileQuery.isLoadingError,
+    isPasswordRecovery,
+    linkError,
+    clearPasswordRecovery: () => setIsPasswordRecovery(false),
+    refreshProfile: profileQuery.refetch,
+    signOut,
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

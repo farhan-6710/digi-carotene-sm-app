@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
-import { AuthOAuthSignIn } from "@/components/auth/AuthOAuthSignIn";
+import { AuthGoogleButton } from "@/components/auth/AuthGoogleButton";
 import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
@@ -65,7 +65,7 @@ export function LoginForm() {
           Sign in
         </AuthSubmitButton>
       </form>
-      <AuthOAuthSignIn disabled={isSubmitting} onError={setError} onBeforeSignIn={() => setError(null)} />
+      <AuthGoogleButton disabled={isSubmitting} onError={setError} onBeforeSignIn={() => setError(null)} />
       <AuthSwitchLink question="First time here?" label="Create your account" to={AUTH_FORM_TYPES.signup} />
     </>
   );

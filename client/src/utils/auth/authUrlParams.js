@@ -1,7 +1,10 @@
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { AUTH_PATH } from "@/constants/routes/authRoutes";
 
-// next: the page to open after signing in
+// Whether the address names a form that exists
+export const isAuthFormType = (value) => Object.values(AUTH_FORM_TYPES).includes(value);
+
+// The address of a form of the sign-in page. next: the page to open after signing in
 export function buildAuthUrl(formType = AUTH_FORM_TYPES.login, next = null) {
   const params = new URLSearchParams();
   params.set(AUTH_FORM_TYPE_PARAM, formType);
@@ -11,13 +14,7 @@ export function buildAuthUrl(formType = AUTH_FORM_TYPES.login, next = null) {
 
 // Logged-out deep link: `/auth?form-type=login&next=<path>`.
 export function buildLoginRedirect(pathname, search) {
-  const params = new URLSearchParams();
-  params.set(AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES.login);
-  const next = `${pathname}${search}`;
-  if (next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/auth")) {
-    params.set("next", next);
-  }
-  return `${AUTH_PATH}?${params.toString()}`;
+  return buildAuthUrl(AUTH_FORM_TYPES.login, safeNextPath(`${pathname}${search}`));
 }
 
 // Only same-site paths. Blocks open redirects.

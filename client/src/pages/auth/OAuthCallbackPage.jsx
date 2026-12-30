@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
-import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/constants/routes/oauthRoutes";
+import { OAUTH_CALLBACK_MESSAGE_TYPE } from "@/constants/routes/authRoutes";
 import { getSession } from "@/lib/session";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { finishAuthLink } from "@/utils/auth/finishAuthLink";

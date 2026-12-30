@@ -1,7 +1,7 @@
 import { matchRoutes } from "react-router";
 import { describe, expect, test } from "vitest";
 
-import { teamRoutes } from "@/app/routes/team-routes/teamRoutes";
+import { teamRoutes } from "@/app/routes/teamRoutes";
 import { PermissionRoute } from "@/components/auth/PermissionRoute";
 import { TEAM_SEARCH_PAGES } from "@/constants/layout/teamSearchPages";
 import { TEAM_SIDEBAR } from "@/constants/layout/teamSidebar";
@@ -13,11 +13,13 @@ import { ROLES } from "./sampleRoles";
 
 const OPEN_FOR_EVERYONE = ["", "tasks/to-dos", "settings/general", "notifications", "account"].map((page) => `/team-portal/${page}`);
 
-// What the address asks for: { permission } or { onlyAdmin }, and null when it is open for the whole team
+// What the address asks for: { permission } or { onlyAdmin }, and null when it is open for the whole team.
+// PermissionRoute checks it, so it stands above every page
 function neededFor(path) {
   const matches = matchRoutes([teamRoutes], path);
   expect(matches, path).not.toBeNull();
-  return matches.find(({ route }) => route.element?.type === PermissionRoute)?.route.element.props ?? null;
+  expect(matches.some(({ route }) => route.element?.type === PermissionRoute), path).toBe(true);
+  return matches.find(({ route }) => route.handle)?.route.handle ?? null;
 }
 
 function opens(access, path) {

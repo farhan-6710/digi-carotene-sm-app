@@ -1,6 +1,18 @@
 import { describe, expect, test } from "vitest";
 
-import { buildAuthUrl, buildLoginRedirect, safeNextPath } from "@/utils/auth/authUrlParams";
+import { buildAuthUrl, buildLoginRedirect, isAuthFormType, safeNextPath } from "@/utils/auth/authUrlParams";
+
+describe("isAuthFormType", () => {
+  test("accepts known form types", () => {
+    expect(isAuthFormType("login")).toBe(true);
+    expect(isAuthFormType("reset-password")).toBe(true);
+  });
+
+  test("rejects null and unknown values", () => {
+    expect(isAuthFormType(null)).toBe(false);
+    expect(isAuthFormType("admin")).toBe(false);
+  });
+});
 
 describe("deep links", () => {
   test("a signed-out visit asks to sign in and remembers the page", () => {

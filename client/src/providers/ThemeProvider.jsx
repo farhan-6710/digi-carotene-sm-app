@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ThemeContext } from "@/providers/themeContext";
 import {
@@ -21,16 +21,7 @@ export function ThemeProvider({ children }) {
     setStoredThemePreference(theme);
   }, [isDarkMode, theme]);
 
-  const setDarkMode = useCallback((enabled) => {
-    setTheme(enabled ? "dark" : "light");
-  }, []);
+  const setDarkMode = (enabled) => setTheme(enabled ? "dark" : "light");
 
-  const value = useMemo(
-    () => ({ isDarkMode, setDarkMode }),
-    [isDarkMode, setDarkMode],
-  );
-
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ isDarkMode, setDarkMode }}>{children}</ThemeContext.Provider>;
 }

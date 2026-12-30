@@ -1,16 +1,16 @@
-import { Link, Navigate, useLocation, useSearchParams } from "react-router";
+import { Link, Navigate, useSearchParams } from "react-router";
 
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
 import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
+import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 import { LogoPage } from "@/components/site/LogoPage";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPE_PARAM, AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { CREATE_ORGANISATION_PATH } from "@/constants/routes/authRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { isAuthFormType, resolveAuthRedirectPath } from "@/utils/auth/authPageUtils";
-import { buildAuthUrl, safeNextPath } from "@/utils/auth/authUrlParams";
-import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
+import { buildAuthUrl, isAuthFormType, safeNextPath } from "@/utils/auth/authUrlParams";
+import { getPageAfterSignIn } from "@/utils/auth/pageAfterSignIn";
 
 // Sign in, sign up and new password, in one page
 export function AuthPage() {
@@ -25,17 +25,14 @@ export function AuthPage() {
     isOpeningLink,
     hasProfileError,
   } = useAuth();
-  const location = useLocation();
   const [searchParams] = useSearchParams();
 
-  const rawFormType = searchParams.get(AUTH_FORM_TYPE_PARAM);
-  const formType = isAuthFormType(rawFormType)
-    ? rawFormType
-    : AUTH_FORM_TYPES.login;
+  const formType = searchParams.get(AUTH_FORM_TYPE_PARAM);
   const nextParam = searchParams.get("next");
 
-  if (!isAuthFormType(rawFormType)) {
-    return <Navigate to={buildAuthUrl(formType, nextParam)} replace />;
+  // An address without a form opens the sign-in form
+  if (!isAuthFormType(formType)) {
+    return <Navigate to={buildAuthUrl(AUTH_FORM_TYPES.login, nextParam)} replace />;
   }
 
   // A link from an email is being opened: wait for what it was for
@@ -53,24 +50,16 @@ export function AuthPage() {
     return <FullPageSpinner />;
   }
 
-  const showResetPassword =
-    isPasswordRecovery || formType === AUTH_FORM_TYPES.resetPassword;
+  const showResetPassword = isPasswordRecovery || formType === AUTH_FORM_TYPES.resetPassword;
 
   // Recovery session must stay on this page to set a new password.
   if (user && !showResetPassword) {
-    const requestedPath =
-      safeNextPath(nextParam) ??
-      location.state?.from?.pathname;
-    const redirectPath = resolveAuthRedirectPath({ requestedPath, homePath, isTeam, isClient });
-    return <Navigate to={redirectPath} replace />;
+    const page = getPageAfterSignIn({ requestedPath: safeNextPath(nextParam), homePath, isTeam, isClient });
+    return <Navigate to={page} replace />;
   }
 
   // Reset link without an active recovery session — send them to forgot-password.
-  if (
-    formType === AUTH_FORM_TYPES.resetPassword &&
-    !isPasswordRecovery &&
-    !user
-  ) {
+  if (formType === AUTH_FORM_TYPES.resetPassword && !isPasswordRecovery && !user) {
     return <Navigate to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword)} replace />;
   }
 

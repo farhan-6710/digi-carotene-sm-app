@@ -1,32 +1,12 @@
-function isTeamRole(role) {
-  return role === "team";
-}
-
-function isClientRole(role) {
-  return role === "client";
-}
-
 export function hasTeamPortalAccess(profile) {
-  return (
-    profile !== null &&
-    isTeamRole(profile.role) &&
-    profile.team_member_id !== null
-  );
+  return profile?.role === "team" && profile.team_member_id !== null;
 }
 
 export function hasClientPortalAccess(profile) {
-  return (
-    profile !== null &&
-    isClientRole(profile.role) &&
-    profile.client_id !== null
-  );
+  return profile?.role === "client" && profile.client_id !== null;
 }
 
-// True when the user should stay on /user-portal until access is granted.
+// True for someone who has no portal yet, so they stay on /user-portal
 export function isPendingAccess(profile) {
-  if (!profile) {
-    return true;
-  }
-
   return !hasTeamPortalAccess(profile) && !hasClientPortalAccess(profile);
 }

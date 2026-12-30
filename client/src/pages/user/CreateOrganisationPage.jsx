@@ -18,7 +18,7 @@ export function CreateOrganisationPage() {
   const [memberName, setMemberName] = useState(() => getUserDisplayName(user));
   usePageInfo("Create organisation");
 
-  // Create the organisation, then load the profile again. UserRoute opens the team portal once there is access.
+  // Create the organisation, then load the profile again. PortalRoute opens the team portal once there is access.
   // After an error the profile loads too: another tab may have created it, or someone added this email
   const createMutation = useMutation({
     mutationFn: () => createOrganisation({ organisation_name: organisationName.trim(), member_name: memberName.trim() }),

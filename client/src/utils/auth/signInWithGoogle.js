@@ -1,4 +1,4 @@
-import { OAUTH_CALLBACK_MESSAGE_TYPE, OAUTH_CALLBACK_PATH } from "@/constants/routes/oauthRoutes";
+import { OAUTH_CALLBACK_MESSAGE_TYPE, OAUTH_CALLBACK_PATH } from "@/constants/routes/authRoutes";
 import { getSession, onSessionChange, saveCodeVerifier } from "@/lib/session";
 import { startGoogleLogin } from "@/services/auth/authService";
 

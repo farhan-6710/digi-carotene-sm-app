@@ -1,16 +1,19 @@
-import { Link, Navigate, Outlet } from "react-router";
+import { Link, Navigate, Outlet, useMatches } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 
-// Opens its pages only with this permission, or with onlyAdmin only for admins. Everyone else goes to their home page,
-// which they may always open. A role that changes closes an open page at once
-export function PermissionRoute({ permission, onlyAdmin = false }) {
+// Opens a page of the team portal only for who may see it: its line in teamRoutes names the permission, or onlyAdmin.
+// Everyone else goes to their home page, which they may always open. A role that changes closes an open page at once
+export function PermissionRoute() {
   const { homePath } = useAuth();
   const { isAdmin, can } = usePermission();
-  const mayOpen = onlyAdmin ? isAdmin : can(permission);
-  if (mayOpen) return <Outlet />;
+  const needed = useMatches().find((match) => match.handle)?.handle;
+
+  // A page that names nothing is open for the whole team
+  if (!needed) return <Outlet />;
+  if (needed.onlyAdmin ? isAdmin : can(needed.permission)) return <Outlet />;
 
   return (
     <>

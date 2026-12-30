@@ -4,7 +4,6 @@ export const PLANS_PATH = `${TEAM_PORTAL_BASE_PATH}/plans`;
 export const PLANS_CLIENT_PARAM = "client";
 export const PLANS_ALL_CLIENTS = "all";
 
-
 // Only the plans that wait for the person looking: ?show=approve or ?show=rejected
 export const PLANS_SHOW_PARAM = "show";
 export const PLANS_SHOW_OPTIONS = [

@@ -9,12 +9,7 @@ import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { openGooglePopup, signInWithGoogle } from "@/utils/auth/signInWithGoogle";
 
 // The Google button under the sign-in and sign-up forms
-export function AuthOAuthSignIn({
-  disabled = false,
-  isSignup = false,
-  onError,
-  onBeforeSignIn,
-}) {
+export function AuthGoogleButton({ disabled = false, isSignup = false, onError, onBeforeSignIn }) {
   const [searchParams] = useSearchParams();
   const authUrl = buildAuthUrl(isSignup ? AUTH_FORM_TYPES.signup : AUTH_FORM_TYPES.login, searchParams.get("next"));
 
@@ -30,10 +25,8 @@ export function AuthOAuthSignIn({
     onBeforeSignIn();
     const popup = openGooglePopup();
     if (popup) googleMutation.mutate(popup);
-    else onError( "Your browser blocked the Google window. Allow popups for this site and try again.");
+    else onError("Your browser blocked the Google window. Allow popups for this site and try again.");
   };
-
-  const isBusy = disabled || googleMutation.isPending;
 
   return (
     <>
@@ -48,7 +41,7 @@ export function AuthOAuthSignIn({
         variant="outline"
         className="w-full"
         onClick={onGoogleClick}
-        disabled={isBusy}
+        disabled={disabled || googleMutation.isPending}
       >
         {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
         {googleMutation.isPending ? "Waiting for Google…" : "Continue with Google"}

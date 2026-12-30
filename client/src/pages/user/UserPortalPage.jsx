@@ -18,7 +18,7 @@ export function UserPortalPage() {
   const title = isPaused ? "Your organisation is paused" : "Access pending";
   usePageInfo(title);
 
-  // Load the profile again. UserRoute then opens the portal once there is access
+  // Load the profile again. PortalRoute then opens the portal once there is access
   const checkAccess = useMutation({
     mutationFn: () => refreshProfile({ throwOnError: true }),
     onSuccess: ({ data }) => {
