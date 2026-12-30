@@ -9,6 +9,8 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
+// Run after it: faster access rules for clients
+const SPEED_SCRIPT = new URL("client-portal-speed.private.sql", ROOT);
 
 // The files that made the live database
 const BEFORE = "5806da2b";
@@ -66,6 +68,7 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const tables = await getTables(db);
   const before = await getAllRows(db, tables);
   await runAsOwner(db, script);
+  await runAsOwner(db, readFileSync(SPEED_SCRIPT, "utf8"));
   const after = await getAllRows(db, tables);
 
   test("makes the same database as the four files", async () => {

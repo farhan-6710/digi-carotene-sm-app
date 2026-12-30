@@ -97,7 +97,7 @@ What the table does not say:
 ### Add a screen or an action
 
 1. Name it in `client/src/constants/roles/roleScreens.js` and in `server/lib/permissionList.js`.
-2. Write the policies with `(select dc_permission('projects', 'update'))`, which answers `'all'`, `'own'` or null. The `(select …)` makes it run once per query. Never name a role.
+2. Write the policies with `(select dc_permission('projects', 'update'))`, which answers `'all'`, `'own'` or null. The `(select …)` makes it run once per query. Never name a role. A read rule with a slow check asks `dc_is_team_profile()` first, so a client skips it.
 3. Check it in the controller: `can(member, "projects.update", project)`.
 4. In the client ask only with `usePermission()`. A page names its permission in `teamRoutes.jsx`, as `handle: { permission: "projects.read" }`, and the same one in the sidebar or search list. A test compares them.
 5. Existing roles do not have it yet. An admin switches it on.

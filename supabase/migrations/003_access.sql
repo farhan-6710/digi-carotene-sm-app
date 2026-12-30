@@ -38,11 +38,12 @@ create policy "Only own organisation" on public.dc_clients as restrictive for al
   using (organisation_id = (select public.dc_current_organisation_id()));
 create policy "Portal users read own client" on public.dc_clients for select to authenticated
   using (id = (select public.dc_current_profile_client_id()));
+-- Asks for a team member first, so a client skips the slow checks. The projects do the same
 create policy "Team read clients" on public.dc_clients for select to authenticated
-  using ((select public.dc_permission('clients', 'read')) = 'all'
+  using ((select public.dc_is_team_profile()) and ((select public.dc_permission('clients', 'read')) = 'all'
     or ((select public.dc_permission('clients', 'read')) = 'own' and created_by = (select public.dc_current_team_member_id()))
     or (select public.dc_permission('leads', 'read')) is not null
-    or id in (select public.dc_my_client_ids()));
+    or id in (select public.dc_my_client_ids())));
 create policy "Team create clients" on public.dc_clients for insert to authenticated
   with check ((select public.dc_permission('clients', 'create')) is not null);
 create policy "Team update clients" on public.dc_clients for update to authenticated
@@ -64,10 +65,10 @@ create policy "Only own organisation" on public.dc_sm_projects as restrictive fo
 create policy "Portal users read own sm projects" on public.dc_sm_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read sm projects" on public.dc_sm_projects for select to authenticated
-  using ((select public.dc_permission('projects', 'read')) = 'all'
+  using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.sm_project_id = dc_sm_projects.id)));
+    or (exists (select 1 from public.dc_tasks t where t.sm_project_id = dc_sm_projects.id))));
 create policy "Team create sm projects" on public.dc_sm_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update sm projects" on public.dc_sm_projects for update to authenticated
@@ -103,10 +104,10 @@ create policy "Only own organisation" on public.dc_dev_projects as restrictive f
 create policy "Portal users read own dev projects" on public.dc_dev_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read dev projects" on public.dc_dev_projects for select to authenticated
-  using ((select public.dc_permission('projects', 'read')) = 'all'
+  using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.dev_project_id = dc_dev_projects.id)));
+    or (exists (select 1 from public.dc_tasks t where t.dev_project_id = dc_dev_projects.id))));
 create policy "Team create dev projects" on public.dc_dev_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update dev projects" on public.dc_dev_projects for update to authenticated
@@ -142,10 +143,10 @@ create policy "Only own organisation" on public.dc_other_projects as restrictive
 create policy "Portal users read own other projects" on public.dc_other_projects for select to authenticated
   using (client_id = (select public.dc_current_profile_client_id()));
 create policy "Team read other projects" on public.dc_other_projects for select to authenticated
-  using ((select public.dc_permission('projects', 'read')) = 'all'
+  using ((select public.dc_is_team_profile()) and ((select public.dc_permission('projects', 'read')) = 'all'
     or ((select public.dc_permission('projects', 'read')) = 'own' and (
       (select public.dc_current_team_member_id()) in (manager_id, created_by) or id in (select public.dc_my_project_ids())))
-    or (exists (select 1 from public.dc_tasks t where t.other_project_id = dc_other_projects.id)));
+    or (exists (select 1 from public.dc_tasks t where t.other_project_id = dc_other_projects.id))));
 create policy "Team create other projects" on public.dc_other_projects for insert to authenticated
   with check ((select public.dc_permission('projects', 'create')) is not null);
 create policy "Team update other projects" on public.dc_other_projects for update to authenticated
@@ -296,8 +297,9 @@ create policy "Team delete shoot bookings" on public.dc_shoot_bookings for delet
 -- dc_tasks
 create policy "Only own organisation" on public.dc_tasks as restrictive for all to authenticated
   using (organisation_id = (select public.dc_current_organisation_id()));
+-- Asks for a client first, so the team skips a slow check for every task
 create policy "Portal users read accessible tasks" on public.dc_tasks for select to authenticated
-  using (public.dc_client_can_access_task(id));
+  using ((select public.dc_current_profile_client_id()) is not null and public.dc_client_can_access_task(id));
 create policy "Team read tasks" on public.dc_tasks for select to authenticated
   using ((select public.dc_permission('tasks', 'read')) = 'all'
     or ((select public.dc_permission('tasks', 'read')) = 'own' and (
