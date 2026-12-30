@@ -1,57 +1,21 @@
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 // The rows that are ticked. allVisibleIds: the rows of the filtered list. A row that leaves the list, after a filter or a
 // delete, is no longer ticked
 export function useBulkSelection(allVisibleIds) {
-  const [selectedIds, setSelectedIds] = useState([]);
+  const [tickedIds, setTickedIds] = useState([]);
 
-  const visibleSet = useMemo(
-    () => new Set(allVisibleIds.filter(Boolean)),
-    [allVisibleIds],
-  );
-
-  const visibleSelectedIds = useMemo(
-    () => selectedIds.filter((id) => visibleSet.has(id)),
-    [selectedIds, visibleSet],
-  );
-
-  const isSelected = useCallback(
-    (id) => visibleSelectedIds.includes(id),
-    [visibleSelectedIds],
-  );
-
-  const toggle = useCallback((id) => {
-    if (!id) return;
-    setSelectedIds((current) =>
-      current.includes(id)
-        ? current.filter((row) => row !== id)
-        : [...current, id],
-    );
-  }, []);
-
-  const allVisibleSelected =
-    allVisibleIds.length > 0 &&
-    allVisibleIds.every((id) => visibleSelectedIds.includes(id));
-
-  const toggleAllVisible = useCallback(() => {
-    setSelectedIds((current) => {
-      const everySelected =
-        allVisibleIds.length > 0 &&
-        allVisibleIds.every((id) => current.includes(id));
-      return everySelected ? [] : [...allVisibleIds];
-    });
-  }, [allVisibleIds]);
-
-  const clear = useCallback(() => {
-    setSelectedIds([]);
-  }, []);
+  const visibleIds = new Set(allVisibleIds);
+  const selectedIds = tickedIds.filter((id) => visibleIds.has(id));
+  const allVisibleSelected = allVisibleIds.length > 0 && selectedIds.length === allVisibleIds.length;
 
   return {
-    selectedIds: visibleSelectedIds,
-    isSelected,
-    toggle,
-    toggleAllVisible,
-    clear,
+    selectedIds,
     allVisibleSelected,
+    isSelected: (id) => selectedIds.includes(id),
+    toggle: (id) =>
+      setTickedIds((current) => (current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id])),
+    toggleAllVisible: () => setTickedIds(allVisibleSelected ? [] : allVisibleIds),
+    clear: () => setTickedIds([]),
   };
 }

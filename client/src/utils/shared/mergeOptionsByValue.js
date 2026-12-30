@@ -1,16 +1,5 @@
 // Several lists of options as one, each value once. The last list wins
-export function mergeOptionsByValue(
-  ...groups
-) {
-  const map = new Map();
-
-  for (const group of groups) {
-    for (const option of group) {
-      if (option.value) {
-        map.set(option.value, option);
-      }
-    }
-  }
-
-  return [...map.values()];
+export function mergeOptionsByValue(...lists) {
+  const options = lists.flat().filter((option) => option.value);
+  return [...new Map(options.map((option) => [option.value, option])).values()];
 }

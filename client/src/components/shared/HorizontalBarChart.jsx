@@ -11,7 +11,6 @@ export function HorizontalBarChart({
   color = "var(--chart-1)",
   emptyMessage,
   valueLabel = "Posts",
-  labelWidth = 120,
   action,
 }) {
   const chartHeight = Math.max(data.length * 44, 160);
@@ -43,7 +42,7 @@ export function HorizontalBarChart({
             dataKey="label"
             tickLine={false}
             axisLine={false}
-            width={labelWidth}
+            width={120}
             className="text-muted-foreground font-medium"
           />
           <ChartTooltip

@@ -3,10 +3,11 @@ import { CalendarIcon, ChevronDown } from "lucide-react";
 
 import { PeriodDates } from "@/components/shared/PeriodDates";
 import { PeriodMonths } from "@/components/shared/PeriodMonths";
+import { PeriodPresets } from "@/components/shared/PeriodPresets";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { PERIOD_PRESETS } from "@/constants/shared/periods";
-import { formatPeriod, isSamePreset } from "@/utils/shared/periodUtils";
+import { formatPeriod } from "@/utils/shared/periodUtils";
 
 // One button with the chosen period. It opens the quick choices, the months of a year and a calendar for own dates.
 // value: see constants/shared/periods, null when nothing is chosen. A page without quick choices or dates turns
@@ -48,25 +49,7 @@ export function PeriodPicker({
           <PeriodDates value={value} onApply={choose} onBack={() => setShowDates(false)} />
         ) : (
           <>
-            {presets.length > 0 ? (
-              <div className="grid grid-cols-2 gap-1">
-                {presets.map((preset) => {
-                  const isChosen = isSamePreset(preset.value, value);
-                  return (
-                    <Button
-                      key={preset.label}
-                      type="button"
-                      size="sm"
-                      variant={isChosen ? "primary" : "ghost"}
-                      aria-pressed={isChosen}
-                      onClick={() => choose(preset.value)}
-                    >
-                      {preset.label}
-                    </Button>
-                  );
-                })}
-              </div>
-            ) : null}
+            <PeriodPresets presets={presets} value={value} onChoose={choose} />
             <PeriodMonths value={value} onChoose={choose} />
             {hasDates ? (
               <Button type="button" variant="outline" size="sm" onClick={() => setShowDates(true)}>

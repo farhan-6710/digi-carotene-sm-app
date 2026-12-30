@@ -51,7 +51,6 @@ export function BulkDeleteBar({
         title="Delete selected?"
         description="This cannot be undone."
         confirmLabel="Delete"
-        cancelLabel="Cancel"
         confirmVariant="destructive"
         loading={isDeleting}
         onConfirm={async () => {

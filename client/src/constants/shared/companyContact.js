@@ -14,5 +14,4 @@ export const companyContact = {
   emailHref: `mailto:${BRAND.contact.email}`,
   address: BRAND.contact.address,
   hours: BRAND.contact.hours,
-  domain: BRAND.domain,
 };

@@ -1,39 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
 
-// The open page of a table or list whose rows are all loaded already
-export function useTablePagination({ total, resetKey, enabled = true, pageSize = TABLE_PAGE_SIZE }) {
-  const [page, setPageState] = useState(1);
+// The open page of a table or list whose rows are all loaded already. start and end cut out its rows.
+// resetKey: when it changes, such as with another filter, page 1 opens
+export function useTablePagination({ total, resetKey, pageSize = TABLE_PAGE_SIZE }) {
+  const [chosenPage, setPage] = useState(1);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync page to new list identity
-    setPageState(1);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- another list starts on page 1
+    setPage(1);
   }, [resetKey]);
 
-  const pageCount = useMemo(
-    () => Math.max(1, Math.ceil(Math.max(total, 0) / pageSize)),
-    [total, pageSize],
-  );
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  // The list can get shorter, such as after a delete
+  const page = Math.min(chosenPage, pageCount);
+  const start = (page - 1) * pageSize;
 
-  const pageSafe = enabled ? Math.min(Math.max(page, 1), pageCount) : 1;
-
-  const setPage = useCallback(
-    (next) => {
-      setPageState(Math.min(Math.max(next, 1), pageCount));
-    },
-    [pageCount],
-  );
-
-  const start = enabled ? (pageSafe - 1) * pageSize : 0;
-  const end = enabled ? start + pageSize : total;
-
-  return {
-    page: pageSafe,
-    pageCount,
-    setPage,
-    start,
-    end,
-    showPagination: enabled && total > pageSize,
-  };
+  return { page, pageCount, setPage, start, end: start + pageSize };
 }

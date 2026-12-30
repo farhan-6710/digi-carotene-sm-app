@@ -1,33 +1,15 @@
-import { useMemo } from "react";
 import { Cell, Label, Pie, PieChart } from "recharts";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 // A card with a ring chart and its legend
-export function DonutChart({
-  title,
-  description,
-  data,
-  centerLabel = "Total",
-}) {
-  const total = useMemo(
-    () => data.reduce((sum, entry) => sum + entry.value, 0),
-    [data],
-  );
-
-  const config = useMemo(() => {
-    return Object.fromEntries(
-      data.map((entry) => [entry.key, { label: entry.label, color: entry.color }]),
-    );
-  }, [data]);
+export function DonutChart({ title, description, data, centerLabel = "Total" }) {
+  const total = data.reduce((sum, entry) => sum + entry.value, 0);
+  const config = Object.fromEntries(data.map((entry) => [entry.key, { label: entry.label, color: entry.color }]));
 
   return (
-    <ChartCard
-      title={title}
-      description={description}
-      isEmpty={total === 0}
-    >
+    <ChartCard title={title} description={description} isEmpty={total === 0}>
       <div className="flex h-full flex-wrap items-center justify-center gap-x-10 gap-y-4">
         <ChartContainer config={config} className="aspect-square h-52">
           <PieChart>
@@ -44,31 +26,7 @@ export function DonutChart({
               {data.map((entry) => (
                 <Cell key={entry.key} fill={entry.color} stroke="var(--card)" />
               ))}
-              <Label
-                content={({ viewBox }) => {
-                  if (!viewBox || !("cx" in viewBox)) {
-                    return null;
-                  }
-                  return (
-                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                      <tspan
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        className="fill-foreground text-2xl font-semibold"
-                      >
-                        {total}
-                      </tspan>
-                      <tspan
-                        x={viewBox.cx}
-                        y={(viewBox.cy ?? 0) + 20}
-                        className="fill-muted-foreground text-xs"
-                      >
-                        {centerLabel}
-                      </tspan>
-                    </text>
-                  );
-                }}
-              />
+              <Label content={({ viewBox }) => <CenterText viewBox={viewBox} total={total} label={centerLabel} />} />
             </Pie>
           </PieChart>
         </ChartContainer>
@@ -78,6 +36,24 @@ export function DonutChart({
   );
 }
 
+// The total in the middle of the ring, with its label below it
+function CenterText({ viewBox, total, label }) {
+  if (!viewBox || !("cx" in viewBox)) return null;
+
+  const { cx, cy = 0 } = viewBox;
+  return (
+    <text x={cx} y={cy} textAnchor="middle">
+      <tspan x={cx} y={cy} className="fill-foreground text-2xl font-semibold">
+        {total}
+      </tspan>
+      <tspan x={cx} y={cy + 20} className="fill-muted-foreground text-xs">
+        {label}
+      </tspan>
+    </text>
+  );
+}
+
+// The colour, name and number of each part
 function LegendDots({ data }) {
   return (
     <div className="flex flex-col gap-2">

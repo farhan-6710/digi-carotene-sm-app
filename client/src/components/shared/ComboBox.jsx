@@ -5,7 +5,11 @@ import { ComboBoxOptionList } from "@/components/shared/ComboBoxOptionList";
 import { useComboBox } from "@/hooks/shared/useComboBox";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
-import { comboBoxInputClassName } from "@/utils/shared/comboBoxUtils";
+
+const INPUT_CLASS = cn(
+  "h-10 w-full cursor-text rounded-md border border-border bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
+  "placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
+);
 
 // A field to pick one option from a list with search. id: for its <label>; without one, listTitle is its name
 export function ComboBox({
@@ -41,7 +45,7 @@ export function ComboBox({
             onClick={combo.handleClick}
             placeholder={placeholder}
             disabled={disabled}
-            className={comboBoxInputClassName}
+            className={INPUT_CLASS}
           />
           <ButtonTooltip label="Show the list">
             <button

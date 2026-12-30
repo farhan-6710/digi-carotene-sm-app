@@ -1,38 +1,24 @@
 import { useMemo } from "react";
 
-import { useMeasuredWindow } from "@/hooks/shared/useMeasuredWindow";
+import { useVisibleRows } from "@/hooks/shared/useVisibleRows";
 import { cn } from "@/lib/utils";
 
 // A long list that only draws the rows near the scroll position. Rows may have any height. For tables, use the pages of
 // DataTable
-export function VirtualizedList({
-  items,
-  estimateSize,
-  getItemKey,
-  children,
-  className,
-  empty,
-  onWheel,
-}) {
-  const keys = useMemo(
-    () => items.map((item, index) => getItemKey(item, index)),
-    [items, getItemKey],
-  );
+export function VirtualizedList({ items, estimateSize, getItemKey, children, className, empty, onWheel }) {
+  const keys = useMemo(() => items.map(getItemKey), [items, getItemKey]);
   const { scrollRef, measureRow, onScroll, offsets, start, end, totalHeight } =
-    useMeasuredWindow({ keys, estimateSize });
+    useVisibleRows({ keys, estimateSize });
 
   return (
     <div
       ref={scrollRef}
-      className={cn(
-        "min-h-0 overflow-y-auto [overflow-anchor:none]",
-        className,
-      )}
+      className={cn("min-h-0 overflow-y-auto [overflow-anchor:none]", className)}
       onScroll={onScroll}
       onWheel={onWheel}
     >
       {items.length === 0 ? (
-        (empty ?? null)
+        empty
       ) : (
         <div className="relative w-full" style={{ height: totalHeight }}>
           {items.slice(start, end).map((item, offset) => {

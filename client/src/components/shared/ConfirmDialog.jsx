@@ -1,5 +1,4 @@
-import { Loader2 } from "lucide-react";
-
+import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,19 +23,12 @@ export function ConfirmDialog({
   children,
   onConfirm,
 }) {
-  async function handleConfirm() {
-    await onConfirm();
-  }
-
-  function handleOpenChange(next) {
-    if (loading) {
-      return;
-    }
-    onOpenChange(next);
-  }
+  const changeOpen = (isOpen) => {
+    if (!loading) onOpenChange(isOpen);
+  };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -49,15 +41,8 @@ export function ConfirmDialog({
               {cancelLabel}
             </Button>
           </DialogClose>
-          <Button
-            type="button"
-            variant={confirmVariant}
-            onClick={() => void handleConfirm()}
-            disabled={loading}
-          >
-            {loading ? (
-              <Loader2 className="animate-spin" aria-hidden="true" />
-            ) : null}
+          <Button type="button" variant={confirmVariant} onClick={() => onConfirm()} disabled={loading}>
+            {loading ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {confirmLabel}
           </Button>
         </DialogFooter>

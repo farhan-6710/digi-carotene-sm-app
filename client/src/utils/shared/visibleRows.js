@@ -19,15 +19,15 @@ function findRowAt(offsets, y) {
   return Math.max(0, low);
 }
 
-// Rows to mount: those touching [scrollTop, scrollTop + viewHeight] plus `overscan` above and below.
-export function getVisibleRange(offsets, scrollTop, viewHeight, overscan) {
+// Rows to mount: those touching [scrollTop, scrollTop + viewHeight] plus `extraRows` above and below.
+export function getVisibleRange(offsets, scrollTop, viewHeight, extraRows) {
   const count = offsets.length - 1;
   if (count <= 0) return { start: 0, end: 0 };
 
   const firstVisible = findRowAt(offsets, scrollTop);
   const lastVisible = findRowAt(offsets, Math.max(scrollTop, scrollTop + viewHeight - 1));
   return {
-    start: Math.max(0, firstVisible - overscan),
-    end: Math.min(count, lastVisible + 1 + overscan),
+    start: Math.max(0, firstVisible - extraRows),
+    end: Math.min(count, lastVisible + 1 + extraRows),
   };
 }

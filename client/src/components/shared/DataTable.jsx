@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { Children, useId } from "react";
 
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { cn } from "@/lib/utils";
@@ -8,9 +8,11 @@ import { DataTableEmpty } from "@/components/shared/DataTableEmpty";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { TableRowsSkeleton } from "@/components/shared/TableRowsSkeleton";
-import { TABLE_HORIZONTAL_SCROLL_CLASS, TABLE_MIN_WIDTH_PX } from "@/constants/shared/dataTable";
-import { useDataTableRows } from "@/hooks/shared/useDataTableRows";
+import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { getPhoneTableStyles } from "@/utils/shared/phoneTableStyles";
+
+// A table is never narrower than this. A phone shows cards instead
+const TABLE_MIN_WIDTH_PX = 704;
 
 // The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns.
 // Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
@@ -38,24 +40,26 @@ export function DataTable({
   footer,
   contentOf,
 }) {
-  const paginationEnabled = paginated && !isLoading && !isEmpty;
-  const { visibleChildren, page, pageCount, setPage, showPagination } =
-    useDataTableRows(children, paginationEnabled);
+  const rows = Children.toArray(children);
+  // Other rows, such as after a filter, start on page 1
+  const { page, pageCount, setPage, start, end } = useTablePagination({
+    total: rows.length,
+    resetKey: rows.map((row) => row.key).join("\0"),
+  });
+  const isPaged = paginated && !isLoading && !isEmpty;
+  const pager =
+    footer ??
+    (isPaged && pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} /> : null);
 
   const tableId = useId();
-  const tab = `${contentOf} ${page} ${isLoading}`;
 
   return (
     <FadeIn as="section" className="w-full min-w-0 overflow-hidden raised-card">
-      <DataTableTitleBar
-        title={title}
-        description={description}
-        actions={actions}
-        count={count}
-      />
+      <DataTableTitleBar title={title} description={description} actions={actions} count={count} />
 
       <style>{getPhoneTableStyles(tableId, columns)}</style>
-      <div data-table={tableId} className={TABLE_HORIZONTAL_SCROLL_CLASS}>
+      {/* Scrolls sideways without bouncing at the ends. `relative` keeps hidden labels inside it */}
+      <div data-table={tableId} className="relative max-w-full overflow-x-auto overscroll-x-none">
         {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
         <div
           className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
@@ -69,23 +73,19 @@ export function DataTable({
             onColumnMove={onColumnMove}
           />
 
-          <TabFadeIn tab={tab}>
+          <TabFadeIn tab={`${contentOf} ${page} ${isLoading}`}>
             {isLoading ? (
               <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
             ) : isEmpty ? (
               <DataTableEmpty picture={emptyPicture} message={emptyMessage} action={emptyAction} />
             ) : (
-              <div className="divide-y divide-border/60">{visibleChildren}</div>
+              <div className="divide-y divide-border/60">{isPaged ? rows.slice(start, end) : rows}</div>
             )}
           </TabFadeIn>
         </div>
       </div>
 
-      {footer || showPagination ? (
-        <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">
-          {footer ?? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />}
-        </div>
-      ) : null}
+      {pager ? <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">{pager}</div> : null}
     </FadeIn>
   );
 }

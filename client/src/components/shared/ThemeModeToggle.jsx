@@ -3,7 +3,6 @@ import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 
 import { useTheme } from "@/providers/themeContext";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { REDUCED_MOTION_QUERY } from "@/constants/shared/reducedMotion";
 
@@ -12,7 +11,7 @@ function isInside(rect, x, y) {
 }
 
 // The sun or moon button that switches between light and dark
-export function ThemeModeToggle({ variant = "ghost", className }) {
+export function ThemeModeToggle({ variant = "ghost" }) {
   const { isDarkMode, setDarkMode } = useTheme();
   const buttonRef = useRef(null);
   const transitionRef = useRef(null);
@@ -84,10 +83,7 @@ export function ThemeModeToggle({ variant = "ghost", className }) {
       variant={variant}
       size="icon"
       title={isDarkMode ? "Light mode" : "Dark mode"}
-      className={cn(className)}
-      aria-label={
-        isDarkMode ? "Switch to light theme" : "Switch to dark theme"
-      }
+      aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => switchTheme(!isDarkMode)}
     >
       <Icon aria-hidden="true" />
