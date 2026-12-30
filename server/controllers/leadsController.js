@@ -2,9 +2,9 @@ import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
-import { findDealProblem } from "../lib/leadColumns";
-import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
-import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
+import { findDealProblem } from "../lib/leads/leadColumns";
+import { emailNewOwner, getLeadBefore } from "../lib/emails/leadEmails";
+import { isLostStage, LEAD_STAGES } from "../lib/leads/leadStages";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 // What the list, the board and the edit form show

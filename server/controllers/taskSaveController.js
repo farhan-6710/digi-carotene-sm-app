@@ -1,20 +1,22 @@
 import { isIdList } from "../lib/checkId";
-import { insertTask, saveTaskPeople } from "../lib/saveTask";
+import { insertTask, saveTaskPeople } from "../lib/tasks/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
-import { findTaskProblem, findTaskProjectProblem, toTaskColumns, toTaskProjectColumns } from "../lib/taskColumns";
-import { emailNewAssignees, getAssigneeIds } from "../lib/taskEmails";
+import {
+  findTaskProblem,
+  findTaskProjectProblem,
+  PROJECT_COLUMNS,
+  toTaskColumns,
+  toTaskProjectColumns,
+} from "../lib/tasks/taskColumns";
+import { emailNewAssignees, getAssigneeIds } from "../lib/emails/taskEmails";
 import { tellOrganisation } from "../lib/tellOrganisation";
+import { toGroups } from "../lib/toGroups";
 
 const CHANGED_BY_OTHERS = "Someone else updated this. Reload the page and try again.";
 const DELETE_DENIED = "You can delete only tasks you created that are still To do.";
 
-// The ids of a delete go into its address, so they go in groups
-const GROUP_SIZE = 200;
-
 // A new task needs these. null makes the check ask for what was not sent
 const REQUIRED = { title: null, priority: null, due_at: null, assignee_ids: [] };
-
-const PROJECT_COLUMNS = ["sm_project_id", "dev_project_id", "other_project_id"];
 
 // Create a task. Answers { id, key, title }
 export async function createTask(req, res) {
@@ -103,8 +105,7 @@ export async function deleteTasks(req, res) {
 
   const ids = [...new Set(req.body.ids)];
   let deleted = 0;
-  for (let from = 0; from < ids.length; from += GROUP_SIZE) {
-    const group = ids.slice(from, from + GROUP_SIZE);
+  for (const group of toGroups(ids)) {
     const { data } = await res.locals.supabase.from("dc_tasks").delete().in("id", group).select("id").throwOnError();
     deleted += data.length;
   }

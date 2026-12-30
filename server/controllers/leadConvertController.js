@@ -4,7 +4,7 @@ import { isOwnAddress } from "../lib/clientOrigins";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/leadContact";
 import { getOrganisationId } from "../lib/organisation";
-import { sendInvite } from "../lib/sendInvite";
+import { sendClientInvite } from "../lib/emails/sendClientInvite";
 
 const PROJECT_TYPES = ["social", "ads", "website"];
 const MATCH_LIMIT = 5;
@@ -80,7 +80,7 @@ export async function convertLead(req, res) {
   let invite_failed = false;
   if (invite) {
     try {
-      await sendInvite(await getOrganisationId(supabase), client.email, redirect_to);
+      await sendClientInvite(await getOrganisationId(supabase), client.email, redirect_to);
     } catch (inviteError) {
       console.error(`The invite of a converted lead failed: ${inviteError.message}`);
       invite_failed = true;

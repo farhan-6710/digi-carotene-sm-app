@@ -1,5 +1,5 @@
 import { isId, isIdList } from "../lib/checkId";
-import { emailAboutComment, emailNewMentions, getMentions } from "../lib/commentEmails";
+import { emailAboutComment, emailNewMentions, getMentions } from "../lib/emails/commentEmails";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { getClientId, getTeamMemberId } from "../lib/signedInUser";

@@ -1,6 +1,6 @@
 import { getAdmins, isLastAdmin, LAST_ADMIN } from "../lib/admins";
-import { handOverTasks } from "../lib/handOverTasks";
-import { emailNewOwners } from "../lib/leadEmails";
+import { handOverTasks } from "../lib/tasks/handOverTasks";
+import { emailNewOwners } from "../lib/emails/leadEmails";
 import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";

@@ -1,13 +1,12 @@
 import { isId } from "./checkId";
 import { cleanEmail, cleanText } from "./cleanText";
 import { isDate } from "./dates";
-import { isFilled } from "./isFilled";
+import { isFilled, isTextList } from "./isFilled";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIFECYCLES = ["onboarding", "active", "at_risk", "paused", "churned"];
 
 const isAmount = (value) => Number.isFinite(value) && value >= 0;
-const isTextList = (value) => Array.isArray(value) && value.every(isFilled);
 
 // Why this client can't be saved, or null when it can. The form shows this text in a toast.
 // `!= null` skips a value that is empty or was not sent

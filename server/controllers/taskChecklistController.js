@@ -1,9 +1,9 @@
 import { isId, isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
-import { insertTask } from "../lib/saveTask";
+import { insertTask } from "../lib/tasks/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import { getNextPlace, saveOrder } from "../lib/sortOrder";
-import { toTaskColumns } from "../lib/taskColumns";
+import { toTaskColumns } from "../lib/tasks/taskColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 // Each person sees and changes only their own items: the database decides that

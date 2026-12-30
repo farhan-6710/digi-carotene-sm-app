@@ -1,8 +1,9 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { getReachableProjectIds } from "../lib/ownProjects";
-import { findProjectProblem, isCodeLink, toProjectColumns } from "../lib/projectColumns";
-import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { isCodeLink } from "../lib/isCodeLink";
+import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
+import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 

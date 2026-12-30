@@ -1,8 +1,8 @@
 import { isFilled } from "../lib/isFilled";
-import { findLeadProblem, toLeadColumns } from "../lib/leadColumns";
-import { emailNewOwner, getLeadBefore } from "../lib/leadEmails";
-import { isOpenStage } from "../lib/leadStages";
-import { saveNextFollowUp } from "../lib/saveNextFollowUp";
+import { findLeadProblem, toLeadColumns } from "../lib/leads/leadColumns";
+import { emailNewOwner, getLeadBefore } from "../lib/emails/leadEmails";
+import { isOpenStage } from "../lib/leads/leadStages";
+import { saveNextFollowUp } from "../lib/leads/saveNextFollowUp";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 // Save what belongs to a lead that is already saved, and give the names of what failed.

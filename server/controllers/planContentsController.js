@@ -1,7 +1,7 @@
-import { emailPlanApprovals } from "../lib/approvalEmails";
+import { emailPlanApprovals } from "../lib/emails/approvalEmails";
 import { isId, isIdList } from "../lib/checkId";
-import { sendInBackground } from "../lib/emailTeam";
-import { PLAN_NOT_FOUND } from "../lib/planColumns";
+import { sendInBackground } from "../lib/emails/emailTeam";
+import { PLAN_NOT_FOUND } from "../lib/plans/planColumns";
 import {
   CONTENT_COLUMNS,
   CONTENT_NOT_FOUND,
@@ -9,7 +9,7 @@ import {
   findContentProblem,
   findShootCompletedProblem,
   toContentColumns,
-} from "../lib/planContentColumns";
+} from "../lib/plans/planContentColumns";
 import { getNextPlace, saveOrder } from "../lib/sortOrder";
 import { tellOrganisation } from "../lib/tellOrganisation";
 

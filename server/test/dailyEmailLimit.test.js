@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { countEmails, DAILY_EMAIL_LIMIT } from "../lib/dailyEmailLimit";
+import { countEmails, DAILY_EMAIL_LIMIT } from "../lib/emails/dailyEmailLimit";
 import { fakeEmail } from "./fakeEmail";
 import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";

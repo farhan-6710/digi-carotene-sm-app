@@ -1,8 +1,8 @@
 import { isId, isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { saveAdminsOnPlan } from "../lib/planAdmins";
-import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/planColumns";
-import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/planContentColumns";
+import { saveAdminsOnPlan } from "../lib/plans/planAdmins";
+import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/plans/planColumns";
+import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/plans/planContentColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_production_plans";

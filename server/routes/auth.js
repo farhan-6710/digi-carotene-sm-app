@@ -1,17 +1,19 @@
 import { Router } from "express";
 
-import { requestPasswordReset, updatePassword } from "../controllers/accountController";
 import {
   exchangeCode,
   login,
   logout,
   refreshSession,
+  requestPasswordReset,
   signup,
   startGoogleLogin,
+  updatePassword,
 } from "../controllers/authController";
 import { loginLimit, refreshLimit } from "../lib/rateLimits";
-import { requireUser } from "../lib/requireUser";
+import { requireUser } from "../lib/login/requireUser";
 
+// Addresses for signing in and passwords, under /auth
 const router = Router();
 
 // These run by themselves or must always work, so they come before the login limit

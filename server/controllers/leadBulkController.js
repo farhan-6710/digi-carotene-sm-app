@@ -1,14 +1,12 @@
 import { isId, isIdList } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
-import { findDealProblem } from "../lib/leadColumns";
-import { emailNewOwners } from "../lib/leadEmails";
-import { isLostStage, LEAD_STAGES } from "../lib/leadStages";
+import { findDealProblem } from "../lib/leads/leadColumns";
+import { emailNewOwners } from "../lib/emails/leadEmails";
+import { isLostStage, LEAD_STAGES } from "../lib/leads/leadStages";
 import { tellOrganisation } from "../lib/tellOrganisation";
+import { toGroups } from "../lib/toGroups";
 
 const ACTIONS = ["stage", "owner", "tag", "delete", "restore"];
-
-// The ids of an update go into its address, so they go in groups
-const GROUP_SIZE = 200;
 
 // Why this can't be done, or null when it can
 function findProblem(body) {
@@ -24,11 +22,11 @@ function findProblem(body) {
 
 // Give the leads that have no deal value this one
 async function fillMissingValues(supabase, ids, { expected_value_monthly, deal_type }) {
-  for (let from = 0; from < ids.length; from += GROUP_SIZE) {
+  for (const group of toGroups(ids)) {
     await supabase
       .from("dc_leads")
       .update({ expected_value_monthly, deal_type })
-      .in("id", ids.slice(from, from + GROUP_SIZE))
+      .in("id", group)
       .is("expected_value_monthly", null)
       .is("deleted_at", null)
       .throwOnError();

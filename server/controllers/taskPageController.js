@@ -1,15 +1,13 @@
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
-import { getClientId, getTeamMember } from "../lib/signedInUser";
-import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/taskRow";
+import { getTeamMember } from "../lib/signedInUser";
+import { selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/tasks/taskRow";
+import { toGroups } from "../lib/toGroups";
 
 // The same answer for a task that is missing and one that is hidden
 const NOT_FOUND = { error: "Task not found." };
 
 const TASK_KEY = /^[a-z]+-\d+$/i;
-
-// The keys go into the address of the query, so they go in groups
-const GROUP_SIZE = 200;
 
 // One task by its id or key. Null when it does not exist or the database hides it from the user
 async function findTask(supabase, column, value) {
@@ -75,23 +73,13 @@ export async function findTasksByKey(req, res) {
   }
 
   const tasks = [];
-  for (let from = 0; from < keys.length; from += GROUP_SIZE) {
+  for (const group of toGroups(keys)) {
     const { data } = await res.locals.supabase
       .from("dc_tasks")
       .select("id, key, title, status")
-      .in("key", keys.slice(from, from + GROUP_SIZE))
+      .in("key", group)
       .throwOnError();
     tasks.push(...data);
   }
   res.json(tasks);
-}
-
-// Get the tasks of the signed-in client, without subtasks and the newest change first. The database shows a client
-// only the tasks on their own projects that are marked as visible to them
-export async function getClientTasks(_req, res) {
-  const clientId = await getClientId(res.locals);
-  if (!clientId) return res.json([]);
-
-  const rows = await getAllRows(selectTasks(res.locals.supabase).is("parent_id", null));
-  res.json(rows.map((row) => toClientTask(toTask(row))));
 }

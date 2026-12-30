@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { toClientTask, toTask } from "../lib/taskRow";
+import { toClientTask, toTask } from "../lib/tasks/taskRow";
 
 const row = (values) => ({
   id: "t1", due_at: "2026-12-20T11:30:00+00:00", sm_project: null, dev_project: null, other_project: null,

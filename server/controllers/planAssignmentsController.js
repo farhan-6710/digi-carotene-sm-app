@@ -1,5 +1,5 @@
 import { isId } from "../lib/checkId";
-import { PLAN_NOT_FOUND } from "../lib/planColumns";
+import { PLAN_NOT_FOUND } from "../lib/plans/planColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 // An assignment is one team member on one plan. It is active while ended_at is null

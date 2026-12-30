@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { findContentOfPost } from "../lib/planContentColumns";
+import { findContentOfPost } from "../lib/plans/planContentColumns";
 import { isPostStatus, POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postColumns";
 
 // True when the filters in the address can be used

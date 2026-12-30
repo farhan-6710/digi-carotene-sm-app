@@ -1,4 +1,4 @@
-import { sendAlertEmail } from "./lib/emailTeam";
+import { sendAlertEmail } from "./lib/emails/emailTeam";
 
 // Sends one email alert to check the email service, the same way the app sends them:
 // bun run test-email you@example.com

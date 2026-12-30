@@ -2,9 +2,8 @@ import cors from "cors";
 import express from "express";
 
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
-import { fillEmptyBody } from "./lib/fillEmptyBody";
 import { handleErrors } from "./lib/handleErrors";
-import { requireUser } from "./lib/requireUser";
+import { requireUser } from "./lib/login/requireUser";
 import assignmentRules from "./routes/assignmentRules";
 import assistant from "./routes/assistant";
 import auditLog from "./routes/auditLog";
@@ -12,15 +11,16 @@ import auth from "./routes/auth";
 import clients from "./routes/clients";
 import crmPicklists from "./routes/crmPicklists";
 import crmPreferences from "./routes/crmPreferences";
-import crmSavedViews from "./routes/crmSavedViews";
 import crmSettings from "./routes/crmSettings";
 import crmToday from "./routes/crmToday";
+import dashboard from "./routes/dashboard";
 import devProjects from "./routes/devProjects";
 import growth from "./routes/growth";
 import leadActivities from "./routes/leadActivities";
 import leadFollowUps from "./routes/leadFollowUps";
 import leadMeetings from "./routes/leadMeetings";
 import leadNotes from "./routes/leadNotes";
+import leadSavedViews from "./routes/leadSavedViews";
 import leads from "./routes/leads";
 import notifications from "./routes/notifications";
 import organisation from "./routes/organisation";
@@ -33,7 +33,7 @@ import profile from "./routes/profile";
 import projectAssignments from "./routes/projectAssignments";
 import projects from "./routes/projects";
 import roles from "./routes/roles";
-import salesOverview from "./routes/salesOverview";
+import salesReport from "./routes/salesReport";
 import search from "./routes/search";
 import share from "./routes/share";
 import shootBookings from "./routes/shootBookings";
@@ -43,7 +43,6 @@ import taskDependencies from "./routes/taskDependencies";
 import taskSavedViews from "./routes/taskSavedViews";
 import tasks from "./routes/tasks";
 import teamMembers from "./routes/teamMembers";
-import today from "./routes/today";
 import todos from "./routes/todos";
 
 // The whole server without its port, so the tests use the same one
@@ -60,7 +59,12 @@ app.get("/health", (_req, res) => {
 // Browsers may call this API only from the client addresses. Bodies are JSON
 app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: "1mb" }));
-app.use(fillEmptyBody);
+
+// A request without a body gets an empty one, so every controller can read req.body
+app.use((req, _res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.use("/auth", auth);
 app.use("/share", share);
@@ -84,14 +88,14 @@ app.use("/post-approvals", postApprovals);
 app.use("/production-plans", productionPlans);
 app.use("/shoot-bookings", shootBookings);
 app.use("/notifications", notifications);
-app.use("/today", today);
+app.use("/today", dashboard);
 app.use("/todos", todos);
 app.use("/assignment-rules", assignmentRules);
 app.use("/assistant", assistant);
 app.use("/audit-log", auditLog);
 app.use("/crm-picklists", crmPicklists);
 app.use("/crm-preferences", crmPreferences);
-app.use("/crm-saved-views", crmSavedViews);
+app.use("/crm-saved-views", leadSavedViews);
 app.use("/crm-settings", crmSettings);
 app.use("/crm-today", crmToday);
 app.use("/growth", growth);
@@ -100,7 +104,7 @@ app.use("/lead-activities", leadActivities);
 app.use("/lead-follow-ups", leadFollowUps);
 app.use("/lead-meetings", leadMeetings);
 app.use("/lead-notes", leadNotes);
-app.use("/sales-overview", salesOverview);
+app.use("/sales-overview", salesReport);
 app.use("/task-checklist-items", taskChecklistItems);
 app.use("/task-comments", taskComments);
 app.use("/task-dependencies", taskDependencies);

@@ -1,7 +1,8 @@
 import { Router } from "express";
 
 import { deletePost, getPost, getPosts } from "../controllers/postsController";
-import { createPost, updatePost, updatePostStatus, updatePostStatuses } from "../controllers/postSaveController";
+import { createPost, updatePost } from "../controllers/postSaveController";
+import { updatePostStatus, updatePostStatuses } from "../controllers/postStatusController";
 import { checkId } from "../lib/checkId";
 
 // Addresses for social media posts, under /posts

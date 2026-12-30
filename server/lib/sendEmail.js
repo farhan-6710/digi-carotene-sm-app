@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-import { countEmails } from "./dailyEmailLimit";
+import { countEmails } from "./emails/dailyEmailLimit";
 import { getKey, providerError } from "./providerError";
 
 // So a dead connection does not hold a request for minutes

@@ -1,18 +1,15 @@
 import { Router } from "express";
 
-import { getMyTasks, getNeedsAttention } from "../controllers/myTasksController";
 import { updateTasksInBulk } from "../controllers/taskBulkController";
 import { createChecklistItem, getChecklist } from "../controllers/taskChecklistController";
 import { createTaskComment, getTaskComments } from "../controllers/taskCommentsController";
 import { copyTask } from "../controllers/taskCopyController";
 import { addTaskDependency, getTaskDependencies } from "../controllers/taskDependenciesController";
-import {
-  findTasksByKey, getClientTasks, getSubtasks, getTask, getTaskActivity,
-} from "../controllers/taskPageController";
+import { findTasksByKey, getSubtasks, getTask, getTaskActivity } from "../controllers/taskPageController";
 import { createSubtask, createTask, deleteTask, deleteTasks, updateTask } from "../controllers/taskSaveController";
 import { updateTaskDue, updateTaskStatus } from "../controllers/taskStatusController";
 import { getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadController";
-import { getTasks } from "../controllers/tasksController";
+import { getClientTasks, getMyTasks, getNeedsAttention, getTasks } from "../controllers/tasksController";
 import { checkId } from "../lib/checkId";
 
 // Addresses for tasks, under /tasks. A subtask is a task too, so /:id also works for one. Fixed words come before an :id

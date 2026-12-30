@@ -1,12 +1,13 @@
-import { emailPostRequester } from "../lib/approvalEmails";
+import { emailPostRequester } from "../lib/emails/approvalEmails";
 import { cleanText } from "../lib/cleanText";
-import { sendInBackground } from "../lib/emailTeam";
+import { sendInBackground } from "../lib/emails/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
-import { getReachableProjectIds } from "../lib/ownProjects";
+import { getReachableProjectIds } from "../lib/projects/ownProjects";
 import { can } from "../lib/permissions";
-import { insertPost, POST_REQUEST_TABLE, saveReview } from "../lib/postApprovalRequest";
-import { findPostProblem } from "../lib/postColumns";
+import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
+
+const TABLE = "dc_post_approval_requests";
 
 // !inner leaves out the requests of a project that this user may not see
 const COLUMNS = `id, project_id, post_payload, created_at, requested_by_team_member_id,
@@ -42,7 +43,7 @@ export async function getPostApprovals(_req, res) {
   if (!can(member, "posts.approve")) return res.json([]);
 
   const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
-  const query = supabase.from(POST_REQUEST_TABLE).select(COLUMNS).order("created_at").order("id");
+  const query = supabase.from(TABLE).select(COLUMNS).order("created_at").order("id");
   const requests = await getAllRows(onlyReviewable(query, projectIds));
   res.json(requests.map(toApproval));
 }
@@ -56,7 +57,7 @@ export async function getPostApprovalsCount(_req, res) {
   // head: only the number, no rows, so it is also right above 1,000
   const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
   const query = supabase
-    .from(POST_REQUEST_TABLE)
+    .from(TABLE)
     .select("id, projects:dc_sm_projects!inner ( id )", { count: "exact", head: true });
   const { count } = await onlyReviewable(query, projectIds).throwOnError();
   res.json({ count: count ?? 0 });
@@ -72,7 +73,7 @@ export async function reviewPostApproval(req, res) {
   if (!can(member, "posts.approve")) return res.status(403).json(NOT_ALLOWED);
 
   const projectIds = await getReachableProjectIds(supabase, member, "posts.read");
-  const query = supabase.from(POST_REQUEST_TABLE).select(COLUMNS).eq("id", req.params.id);
+  const query = supabase.from(TABLE).select(COLUMNS).eq("id", req.params.id);
   const { data: request } = await onlyReviewable(query, projectIds).maybeSingle().throwOnError();
   if (!request) return res.status(409).json(NOT_PENDING);
 
@@ -83,15 +84,27 @@ export async function reviewPostApproval(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   // An approved request becomes a post first, and then the review is saved
-  const postId = isApproved ? await insertPost(supabase, post) : null;
-  const isSaved = await saveReview(supabase, request.id, {
-    status,
-    reviewed_by_team_member_id: member.id,
-    reviewed_at: new Date().toISOString(),
-    approved_post_id: postId,
-    rejection_reason: isApproved ? null : cleanText(rejection_reason),
-  });
-  if (!isSaved) {
+  let postId = null;
+  if (isApproved) {
+    const { data } = await supabase.from("dc_posts").insert(toNewPostColumns(post)).select("id").single().throwOnError();
+    postId = data.id;
+  }
+
+  // Only when nobody else was first
+  const { data: reviewed } = await supabase
+    .from(TABLE)
+    .update({
+      status,
+      reviewed_by_team_member_id: member.id,
+      reviewed_at: new Date().toISOString(),
+      approved_post_id: postId,
+      rejection_reason: isApproved ? null : cleanText(rejection_reason),
+    })
+    .eq("id", request.id)
+    .eq("status", "pending")
+    .select("id")
+    .throwOnError();
+  if (!reviewed.length) {
     // Someone else reviewed it at the same moment, so this post is one too many
     if (postId) await supabase.from("dc_posts").delete().eq("id", postId).throwOnError();
     return res.status(409).json(NOT_PENDING);

@@ -1,8 +1,8 @@
 import { isId } from "../lib/checkId";
-import { getReachableProjectIds } from "../lib/ownProjects";
-import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projectTeam";
+import { getReachableProjectIds } from "../lib/projects/ownProjects";
+import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
-import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/smProjectColumns";
+import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/projects/smProjectColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_sm_project_team_members";

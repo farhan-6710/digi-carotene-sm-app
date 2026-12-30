@@ -2,9 +2,7 @@ import { isIdList } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { can } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
-
-// The ids of a read go into its address, so they go in groups
-const GROUP_SIZE = 200;
+import { toGroups } from "../lib/toGroups";
 
 // Get what an export adds to the list: when these leads entered each stage. It writes the export in the audit log.
 // The browser makes the file. Answers [{ lead_id, to_stage, changed_at }]
@@ -20,11 +18,11 @@ export async function exportLeads(req, res) {
 
   const { supabase } = res.locals;
   const history = [];
-  for (let from = 0; from < ids.length; from += GROUP_SIZE) {
+  for (const group of toGroups(ids)) {
     const query = supabase
       .from("dc_lead_stage_history")
       .select("lead_id, to_stage, changed_at")
-      .in("lead_id", ids.slice(from, from + GROUP_SIZE))
+      .in("lead_id", group)
       .order("id");
     history.push(...(await getAllRows(query)));
   }

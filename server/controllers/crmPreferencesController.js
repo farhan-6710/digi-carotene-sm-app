@@ -1,4 +1,4 @@
-import { isFilled } from "../lib/isFilled";
+import { isTextList } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
 const TABLE = "dc_crm_user_preferences";
@@ -24,7 +24,7 @@ export async function getCrmPreferences(_req, res) {
 // Save the signed-in member's own preferences, and answer them
 export async function updateCrmPreferences(req, res) {
   const { lead_columns } = req.body;
-  if (!Array.isArray(lead_columns) || !lead_columns.every(isFilled)) {
+  if (!isTextList(lead_columns)) {
     return res.status(400).json({ error: "Pick the columns from the list." });
   }
 

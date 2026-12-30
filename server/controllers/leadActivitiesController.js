@@ -1,7 +1,7 @@
 import { cleanText } from "../lib/cleanText";
-import { sendInBackground } from "../lib/emailTeam";
+import { sendInBackground } from "../lib/emails/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
-import { emailCancelledMeeting } from "../lib/sendMeetingInvites";
+import { emailCancelledMeeting } from "../lib/emails/meetingEmails";
 
 // The table of each kind of activity, and the status that means done
 const KINDS = {

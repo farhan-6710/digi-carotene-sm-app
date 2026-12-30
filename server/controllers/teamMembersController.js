@@ -2,7 +2,7 @@ import { getAdmins, LAST_ADMIN } from "../lib/admins";
 import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
-import { linkLogin } from "../lib/linkLogin";
+import { linkLogin } from "../lib/login/linkLogin";
 import { isAdmin } from "../lib/signedInUser";
 import { getOrganisationId } from "../lib/organisation";
 import { tellOrganisation } from "../lib/tellOrganisation";
