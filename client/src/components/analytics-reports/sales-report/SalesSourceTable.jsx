@@ -7,10 +7,10 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/constants/crm/salesOverview";
-import { formatDealTotals } from "@/utils/crm/leadListFormatUtils";
-import { formatPercent } from "@/utils/crm/salesFormatUtils";
-import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+} from "@/constants/analytics-reports/sales-report/salesReport";
+import { formatDealTotals } from "@/utils/leads/leadFormats";
+import { formatPercent } from "@/utils/analytics-reports/sales-report/salesFormats";
+import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { Progress } from "@/components/ui/progress";

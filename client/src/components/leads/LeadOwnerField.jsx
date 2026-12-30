@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LEAD_UNASSIGNED_VALUE } from "@/constants/crm/leadList";
+import { LEAD_UNASSIGNED_VALUE } from "@/constants/leads/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";

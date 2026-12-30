@@ -13,11 +13,11 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/constants/crm/salesOverview";
+} from "@/constants/analytics-reports/sales-report/salesReport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
-import { bucketStart, scopedActivityTrend } from "@/utils/crm/activityTrendUtils";
-import { formatIstDate } from "@/utils/crm/leadListFormatUtils";
+import { fetchSalesReport } from "@/services/analytics-reports/sales-report/salesReportService";
+import { bucketStart, scopedActivityTrend } from "@/utils/analytics-reports/sales-report/activityTrend";
+import { formatIstDate } from "@/utils/leads/leadFormats";
 
 const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
 
@@ -30,7 +30,7 @@ export function ActivityTrendCard({ filters }) {
   // Fetch the work since that day using the sales overview API
   const overview = useQuery({
     queryKey: QUERY_KEYS.SALES_OVERVIEW(from),
-    queryFn: () => fetchSalesOverview({ from }),
+    queryFn: () => fetchSalesReport({ from }),
     gcTime: 0,
   });
 

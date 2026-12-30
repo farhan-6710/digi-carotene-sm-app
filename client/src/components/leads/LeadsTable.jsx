@@ -3,12 +3,12 @@ import { DataTable } from "@/components/shared/DataTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { Button } from "@/components/ui/button";
-import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/constants/crm/leadColumns";
+import { LEAD_COLUMN_LABELS, LEAD_COLUMN_MIN_PX } from "@/constants/leads/leadColumns";
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
-import { useLeadSelection } from "@/hooks/crm/useLeadSelection";
+import { useLeadSelection } from "@/hooks/leads/useLeadSelection";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { leadGridStyle } from "@/utils/crm/leadColumnUtils";
-import { countActiveLeadFilters } from "@/utils/crm/leadListParams";
+import { leadGridStyle } from "@/utils/leads/leadsTableColumns";
+import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 
 // The leads that match the filters, one page at a time. renderTools: the search, or what to do with the selected leads
 export function LeadsTable({ matchingLeads, list, columns, isLoading, showDeleted, renderTools, onAdd, onEdit }) {

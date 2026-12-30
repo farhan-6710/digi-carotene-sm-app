@@ -14,9 +14,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useExportLeads } from "@/hooks/crm/useExportLeads";
+import { useExportLeads } from "@/hooks/leads/useExportLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { countLeads } from "@/utils/crm/leadListFormatUtils";
+import { countLeads } from "@/utils/leads/leadFormats";
 
 // "More" above the list: the saved views, the columns, import, export and the deleted leads.
 // list: what useLeadListFilters gives. leads: all of them. matchingLeads: those that match the filters

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { deleteSavedView } from "@/services/crm/crmSavedViewsService";
+import { deleteSavedView } from "@/services/leads/savedViewsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before deleting a saved view. It is open while there is a view

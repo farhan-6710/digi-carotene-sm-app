@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { createSavedView } from "@/services/crm/crmSavedViewsService";
+import { createSavedView } from "@/services/leads/savedViewsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Saves the filters of the list under a name. query: the filters, as they are in the address

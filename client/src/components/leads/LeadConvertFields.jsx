@@ -1,6 +1,6 @@
 import { LeadConvertMemberSelect } from "@/components/leads/LeadConvertMemberSelect";
 import { LeadConvertProjectFields } from "@/components/leads/LeadConvertProjectFields";
-import { CONVERT_TEXT_FIELDS } from "@/constants/crm/leadConvert";
+import { CONVERT_TEXT_FIELDS } from "@/constants/leads/leadConvert";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Checkbox } from "@/components/ui/checkbox";
 

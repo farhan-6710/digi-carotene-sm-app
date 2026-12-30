@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LeadFormMainFields } from "@/components/leads/LeadFormMainFields";
 import { LeadFormDetailFields } from "@/components/leads/LeadFormDetailFields";
 import { LeadFollowUpPicker } from "@/components/leads/LeadFollowUpPicker";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { LeadFormStageFields } from "@/components/leads/LeadFormStageFields";
 import { MoreDetails } from "@/components/leads/MoreDetails";
 import { FormSheet } from "@/components/shared/FormSheet";
@@ -12,7 +12,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { createLead, findLeadDuplicates, updateLead } from "@/services/crm/leadsService";
-import { emptyLeadFormValues, leadToFormValues, toLeadData } from "@/utils/crm/leadFormUtils";
+import { emptyLeadFormValues, leadToFormValues, toLeadData } from "@/utils/leads/leadForm";
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds or edits a lead: the few needed fields first, the rest under "More details". lead: null adds a new one.

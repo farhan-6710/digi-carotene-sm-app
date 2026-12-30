@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DeletedLeadsNotice } from "@/components/leads/DeletedLeadsNotice";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
-import { LeadNumbers } from "@/components/leads/LeadNumbers";
+import { LeadsNumbers } from "@/components/leads/LeadsNumbers";
 import { LeadsBulkBar } from "@/components/leads/LeadsBulkBar";
 import { LeadsFilterBar } from "@/components/leads/LeadsFilterBar";
 import { LeadsListMenu } from "@/components/leads/LeadsListMenu";
@@ -13,13 +13,13 @@ import { LeadsTable } from "@/components/leads/LeadsTable";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useLeadHistoryFilter } from "@/hooks/crm/useLeadHistoryFilter";
-import { useLeadListFilters } from "@/hooks/crm/useLeadListFilters";
-import { useMatchingLeads } from "@/hooks/crm/useMatchingLeads";
+import { useLeadHistoryFilter } from "@/hooks/leads/useLeadHistoryFilter";
+import { useLeadListFilters } from "@/hooks/leads/useLeadListFilters";
+import { useMatchingLeads } from "@/hooks/leads/useMatchingLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { fetchCrmPreferences } from "@/services/crm/crmPreferencesService";
+import { fetchCrmPreferences } from "@/services/leads/crmPreferencesService";
 import { fetchDeletedLeads, fetchLeads } from "@/services/crm/leadsService";
-import { toLeadColumnIds } from "@/utils/crm/leadColumnUtils";
+import { toLeadColumnIds } from "@/utils/leads/leadsTableColumns";
 
 const NO_LEADS = [];
 
@@ -89,7 +89,7 @@ export function LeadsPage() {
       {showDeleted ? <DeletedLeadsNotice onApplyView={list.applyView} /> : null}
       {leadsQuery.isLoadingError || byHistory.isLoadingError ? null : (
         <>
-          {showDeleted ? null : <LeadNumbers leads={leads} list={list} isLoading={isLoading} />}
+          {showDeleted ? null : <LeadsNumbers leads={leads} list={list} isLoading={isLoading} />}
           <LeadsTable
             matchingLeads={matchingLeads}
             list={list}

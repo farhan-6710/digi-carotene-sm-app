@@ -14,10 +14,10 @@ import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { useOverviewFilters } from "@/hooks/crm/useOverviewFilters";
+import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { fetchSalesOverview } from "@/services/crm/salesOverviewService";
+import { fetchSalesReport } from "@/services/analytics-reports/sales-report/salesReportService";
 
 // Analytics & Reports → Sales: what needs action now, the results of a period, and the reasons behind them
 export function SalesReportPage() {
@@ -25,7 +25,7 @@ export function SalesReportPage() {
   const canAddLead = usePermission().can("leads.create");
   // The range is null for "All"
   const { range, periodLabel, periodProps } = usePeriod();
-  const { filters, canViewTeam, setOwnerIds, setSources } = useOverviewFilters();
+  const { filters, canViewTeam, setOwnerIds, setSources } = useSalesReportFilters();
   const config = useCrmConfig();
   const members = useCrmMembers();
   const from = range?.from.toISOString();
@@ -34,7 +34,7 @@ export function SalesReportPage() {
   // Fetch the leads, stage changes and activities of the period using the sales overview API
   const overview = useQuery({
     queryKey: QUERY_KEYS.SALES_OVERVIEW(from, to),
-    queryFn: () => fetchSalesOverview({ from, to }),
+    queryFn: () => fetchSalesReport({ from, to }),
     // The leads change on other pages, so never show older numbers first
     gcTime: 0,
   });

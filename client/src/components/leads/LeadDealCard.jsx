@@ -2,8 +2,8 @@ import { LeadOwnerField } from "@/components/leads/LeadOwnerField";
 import { LeadWinProgress } from "@/components/leads/LeadWinProgress";
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { Button } from "@/components/ui/button";
-import { formatDealValue } from "@/utils/crm/leadListFormatUtils";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { formatDealValue } from "@/utils/leads/leadFormats";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // What a lead is worth, its win chance while it is open, and its owner, who changes right here. onEdit: opens the form, where the value is.
 // Without it the lead can't be changed

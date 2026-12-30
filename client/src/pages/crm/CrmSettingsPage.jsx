@@ -1,7 +1,7 @@
 import { Navigate, useSearchParams } from "react-router";
 
-import { CrmSettingsContent } from "@/components/crm/settings/CrmSettingsContent";
-import { CrmSettingsMenu } from "@/components/crm/settings/CrmSettingsMenu";
+import { CrmSettingsContent } from "@/components/crm-settings/CrmSettingsContent";
+import { CrmSettingsMenu } from "@/components/crm-settings/CrmSettingsMenu";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";

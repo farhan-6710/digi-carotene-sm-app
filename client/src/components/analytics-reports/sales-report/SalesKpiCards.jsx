@@ -1,9 +1,9 @@
 import { CalendarRange, Percent, Timer, Trophy, UserPlus, Wallet } from "lucide-react";
 
 import { StatsCards } from "@/components/shared/StatsCards";
-import { SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/crm/salesOverview";
-import { formatDays, formatDelta, formatHours, formatInr, formatPercent } from "@/utils/crm/salesFormatUtils";
-import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+import { SPEED_TO_LEAD_TARGET_HOURS } from "@/constants/analytics-reports/sales-report/salesReport";
+import { formatDays, formatDelta, formatHours, formatInr, formatPercent } from "@/utils/analytics-reports/sales-report/salesFormats";
+import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 
 // The results of the period: leads, wins, value and speed. A click opens the list of these leads
 export function SalesKpiCards({ metrics, scope }) {

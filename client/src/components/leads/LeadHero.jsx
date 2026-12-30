@@ -10,8 +10,8 @@ import { RecordHero } from "@/components/shared/RecordHero";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { isLeadWaitingForMe } from "@/utils/crm/leadNextStepUtils";
-import { daysInStage } from "@/utils/crm/leadStageUtils";
+import { isLeadWaitingForMe } from "@/utils/leads/leadNextStep";
+import { daysInStage } from "@/utils/leads/leadStageRules";
 
 // The top card of a lead: who it is, how to reach them, the stage, and what to do next.
 // canEdit: may change this lead. openItems: what is planned, soonest first. onOpen gets the name of the form to open, onCloseItem the item that is done

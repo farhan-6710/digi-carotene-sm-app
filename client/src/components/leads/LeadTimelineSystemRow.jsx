@@ -1,6 +1,6 @@
-import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
-import { timelineClockLabel } from "@/utils/crm/leadTimelineDayUtils";
-import { timelineTimeLabel } from "@/utils/crm/leadTimelineUtils";
+import { TIMELINE_ICONS } from "@/constants/leads/leadTimeline";
+import { timelineClockLabel } from "@/utils/leads/leadTimelineDays";
+import { timelineTimeLabel } from "@/utils/leads/leadTimeline";
 
 // One-line stage / field change: quieter than notes and activities
 export function LeadTimelineSystemRow({ entry, authorName }) {

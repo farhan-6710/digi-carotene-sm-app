@@ -1,4 +1,4 @@
-import { LEAD_OUTCOME_LABELS, LEAD_OUTCOMES } from "@/constants/crm/leadActivities";
+import { LEAD_OUTCOME_LABELS, LEAD_OUTCOMES } from "@/constants/leads/leadActivities";
 import { cn } from "@/lib/utils";
 
 // Outcome chips: Connected · No answer · Busy/Call back · Wrong number · Not interested

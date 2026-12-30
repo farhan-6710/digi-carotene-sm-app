@@ -2,7 +2,7 @@ import {
   LEAD_IMPORT_FIELD_LABELS,
   LEAD_IMPORT_FIELDS,
   LEAD_IMPORT_NOT_MAPPED as NOT_MAPPED,
-} from "@/constants/crm/leadImport";
+} from "@/constants/leads/leadImport";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // Pick which file column feeds each lead field (auto-matched first)

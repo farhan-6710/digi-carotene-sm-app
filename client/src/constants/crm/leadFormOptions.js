@@ -3,7 +3,7 @@ import {
   LEAD_ACTIVITY_PRIORITY_LABELS,
   LEAD_MEETING_VENUES,
   LEAD_MEETING_VENUE_LABELS,
-} from "@/constants/crm/leadActivities";
+} from "@/constants/leads/leadActivities";
 
 export const VENUE_SELECT_OPTIONS = LEAD_MEETING_VENUES.map((venue) => ({
   value: venue,

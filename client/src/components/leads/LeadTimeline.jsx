@@ -3,18 +3,18 @@ import { useState } from "react";
 import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntryDialog";
 import { LeadNoteForm } from "@/components/leads/LeadNoteForm";
 import { LeadTimelineItem } from "@/components/leads/LeadTimelineItem";
-import { LeadTimelineSystemRun } from "@/components/leads/LeadTimelineSystemRun";
+import { LeadTimelineChanges } from "@/components/leads/LeadTimelineChanges";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
-import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/crm/leadTimeline";
+import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/leads/leadTimeline";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
-import { groupTimelineByDay } from "@/utils/crm/leadTimelineDayUtils";
-import { filterTimeline } from "@/utils/crm/leadTimelineUtils";
+import { groupTimelineByDay } from "@/utils/leads/leadTimelineDays";
+import { filterTimeline } from "@/utils/leads/leadTimeline";
 
 // Everything that happened with a lead, newest first, by day and in pages, with a field for a new note.
 // canEdit: may also close and delete what is planned
@@ -59,7 +59,7 @@ export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntr
                 <ol className="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-4 before:w-px before:bg-border">
                   {day.blocks.map((block) =>
                     block.type === "system" ? (
-                      <LeadTimelineSystemRun key={block.id} entries={block.entries} memberName={memberName} />
+                      <LeadTimelineChanges key={block.id} entries={block.entries} memberName={memberName} />
                     ) : (
                       <LeadTimelineItem
                         key={block.entry.id}

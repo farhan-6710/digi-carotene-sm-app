@@ -9,8 +9,8 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { createLeadTask } from "@/services/crm/leadActivitiesService";
-import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/crm/leadFollowUpPickUtils";
+import { createLeadTask } from "@/services/leads/leadActivitiesService";
+import { fromPickerValue, quickPickValue, toPickerValue } from "@/utils/leads/leadFollowUpDates";
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds a task to a lead

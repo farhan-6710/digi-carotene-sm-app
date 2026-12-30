@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
+import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 import { ChartCard } from "@/components/shared/ChartCard";
 import { TablePagination } from "@/components/shared/TablePagination";
 import {
@@ -8,9 +8,9 @@ import {
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
-} from "@/constants/crm/salesOverview";
+} from "@/constants/analytics-reports/sales-report/salesReport";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
-import { buildSalesLeadsLink } from "@/utils/crm/salesLeadLinks";
+import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { cn } from "@/lib/utils";
 
 // Work logged per owner in the period, plus their open leads and overdue follow-ups now

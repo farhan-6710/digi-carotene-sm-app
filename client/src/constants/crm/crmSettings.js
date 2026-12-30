@@ -1,4 +1,4 @@
-import { DEFAULT_STAGE_CONFIG } from "@/constants/crm/leadStages";
+import { DEFAULT_STAGE_CONFIG } from "@/constants/leads/leadStages";
 
 // All dates and times of the CRM are in India time
 export const BUSINESS_TIMEZONE = "Asia/Kolkata";

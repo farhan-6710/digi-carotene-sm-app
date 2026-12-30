@@ -1,4 +1,4 @@
-import { CONVERT_NO_OWNER } from "@/constants/crm/leadConvert";
+import { CONVERT_NO_OWNER } from "@/constants/leads/leadConvert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // Team member picker with a "none" choice

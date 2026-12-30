@@ -8,11 +8,11 @@ import { LeadImportPreviewStep } from "@/components/leads/LeadImportPreviewStep"
 import { LeadImportSummaryStep } from "@/components/leads/LeadImportSummaryStep";
 import { Button } from "@/components/ui/button";
 import { SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { IMPORT_LEADS, LEAD_IMPORT_MAX_ROWS } from "@/constants/crm/leadImport";
+import { IMPORT_LEADS, LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
-import { saveImportLog } from "@/services/crm/leadFilesService";
-import { importInGroups } from "@/utils/crm/importInGroups";
+import { saveImportLog } from "@/services/leads/leadFilesService";
+import { importInGroups } from "@/utils/leads/importInGroups";
 import { autoMapHeaders, buildImportRows, buildPicklistLookup } from "@/utils/crm/leadImportUtils";
 import { showToast } from "@/utils/shared/showToast";
 

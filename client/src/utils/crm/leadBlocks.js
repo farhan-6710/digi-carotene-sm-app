@@ -1,4 +1,4 @@
-import { LOST_STAGES } from "@/constants/crm/leadStages";
+import { LOST_STAGES } from "@/constants/leads/leadStages";
 
 const BLOCKS = 5;
 

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { READY_MADE_LEAD_VIEWS } from "@/constants/crm/leadViews";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchSavedViews } from "@/services/crm/crmSavedViewsService";
+import { fetchSavedViews } from "@/services/leads/savedViewsService";
 
 const VIEW_CLASS = "min-w-0 flex-1 cursor-pointer rounded-md px-3 py-2.5 text-left max-sm:[overflow-wrap:anywhere] sm:truncate hover:bg-muted";
 

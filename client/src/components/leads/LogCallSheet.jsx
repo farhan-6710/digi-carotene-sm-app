@@ -12,10 +12,10 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { createLeadCall } from "@/services/crm/leadActivitiesService";
-import { followUpAfterCall } from "@/utils/crm/leadFollowUpPickUtils";
-import { isPastDue } from "@/utils/crm/leadListFormatUtils";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { createLeadCall } from "@/services/leads/leadActivitiesService";
+import { followUpAfterCall } from "@/utils/leads/leadFollowUpDates";
+import { isPastDue } from "@/utils/leads/leadFormats";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";
 
 // Saves a call or message that just happened, and when to talk to the lead again. A closed lead needs no next step

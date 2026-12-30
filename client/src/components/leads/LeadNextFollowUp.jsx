@@ -1,7 +1,7 @@
 import { EmptyCell } from "@/components/shared/EmptyCell";
-import { formatIstDateTime } from "@/utils/crm/leadListFormatUtils";
-import { isLeadLate } from "@/utils/crm/leadNextStepUtils";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
+import { formatIstDateTime } from "@/utils/leads/leadFormats";
+import { isLeadLate } from "@/utils/leads/leadNextStep";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // When the next follow-up of a lead is due. A late one is red and says so
 export function LeadNextFollowUp({ lead }) {

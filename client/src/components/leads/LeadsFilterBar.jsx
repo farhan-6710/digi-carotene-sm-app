@@ -12,12 +12,12 @@ import {
   LEAD_FOLLOW_UP_FILTER_TEXT,
   LEAD_NO_SOURCE,
   OWNER_ME,
-} from "@/constants/crm/leadList";
+} from "@/constants/leads/leadList";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { formatLeadDateFilter } from "@/utils/crm/leadDateRange";
-import { countActiveLeadFilters } from "@/utils/crm/leadListParams";
+import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
+import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 
 const DATE_OPTIONS = LEAD_DATE_PRESETS.map((preset) => ({ value: preset, label: LEAD_DATE_PRESET_LABELS[preset] }));
 const FOLLOW_UP_OPTIONS = LEAD_FOLLOW_UP_FILTER_OPTIONS.map((option) => ({

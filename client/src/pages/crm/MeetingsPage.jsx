@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
-import { MeetingForms } from "@/components/crm/MeetingForms";
-import { MeetingsTableRow } from "@/components/crm/MeetingsTableRow";
+import { MeetingForms } from "@/components/meetings/MeetingForms";
+import { MeetingsTableRow } from "@/components/meetings/MeetingsTableRow";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterSelect } from "@/components/shared/FilterSelect";
@@ -18,15 +18,15 @@ import {
   MEETINGS_TEXTS,
   MEETINGS_WHEN_OPTIONS,
   MEETINGS_WHEN_PARAM,
-} from "@/constants/crm/meetings";
+} from "@/constants/meetings/meetings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { fetchLeadMeetings } from "@/services/crm/leadMeetingsService";
-import { istDateString } from "@/utils/crm/istDateUtils";
-import { isMeetingOf, meetingsOfView } from "@/utils/crm/meetingUtils";
+import { fetchLeadMeetings } from "@/services/meetings/leadMeetingsService";
+import { istDateString } from "@/utils/leads/istDate";
+import { isMeetingOf, meetingsOfView } from "@/utils/meetings/meetings";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const VIEWS = MEETINGS_WHEN_OPTIONS.map((item) => item.id);

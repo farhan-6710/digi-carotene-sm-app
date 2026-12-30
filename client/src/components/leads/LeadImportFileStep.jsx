@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Download, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { LEAD_IMPORT_ACCEPT } from "@/constants/crm/leadImport";
-import { readLeadImportFile } from "@/utils/crm/leadImportFileUtils";
+import { LEAD_IMPORT_ACCEPT } from "@/constants/leads/leadImport";
+import { readLeadImportFile } from "@/utils/leads/leadImportFile";
 import { downloadLeadImportTemplate } from "@/utils/crm/leadImportUtils";
 
 // The first step of the import: pick the file. It is read here in the browser

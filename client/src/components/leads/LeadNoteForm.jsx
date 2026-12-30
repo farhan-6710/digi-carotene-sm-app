@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
-import { createLeadNote } from "@/services/crm/leadActivitiesService";
+import { createLeadNote } from "@/services/leads/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Adds a note to a lead. The field grows with the text

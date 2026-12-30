@@ -1,5 +1,5 @@
 import { LeadConvertMemberSelect } from "@/components/leads/LeadConvertMemberSelect";
-import { CONVERT_NO_OWNER, CONVERT_PROJECT_TYPES } from "@/constants/crm/leadConvert";
+import { CONVERT_NO_OWNER, CONVERT_PROJECT_TYPES } from "@/constants/leads/leadConvert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // Type and manager of the first project

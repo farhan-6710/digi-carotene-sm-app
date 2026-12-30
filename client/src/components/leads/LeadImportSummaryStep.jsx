@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { downloadCsv } from "@/utils/crm/csvUtils";
+import { downloadCsv } from "@/utils/leads/csv";
 
 // The last step of the import: what was saved, and the rows that were not as a file
 export function LeadImportSummaryStep({ summary, headers }) {

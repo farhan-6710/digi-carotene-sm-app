@@ -11,9 +11,9 @@ import { RecordColumns } from "@/components/shared/RecordColumns";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { isOpenStage } from "@/utils/crm/leadStageUtils";
-import { openTimelineItems } from "@/utils/crm/leadTimelineDayUtils";
-import { buildLeadTimeline } from "@/utils/crm/leadTimelineUtils";
+import { isOpenStage } from "@/utils/leads/leadStageRules";
+import { openTimelineItems } from "@/utils/leads/leadTimelineDays";
+import { buildLeadTimeline } from "@/utils/leads/leadTimeline";
 
 // The page of a lead once it has loaded: who it is and the next step, then what happened, with the facts on the right.
 // data is the lead with everything on its timeline. errorBanner: shown when it did not load again

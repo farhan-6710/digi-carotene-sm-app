@@ -10,9 +10,9 @@ import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { convertLead, fetchMatchingClients } from "@/services/crm/leadConvertService";
+import { convertLead, fetchMatchingClients } from "@/services/leads/leadConvertService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
-import { leadToConvertValues, toConvertData } from "@/utils/crm/leadConvertUtils";
+import { leadToConvertValues, toConvertData } from "@/utils/leads/leadConvertForm";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
 

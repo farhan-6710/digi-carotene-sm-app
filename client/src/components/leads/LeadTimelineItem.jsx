@@ -2,9 +2,9 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 import { LeadTimelineNoteEditor } from "@/components/leads/LeadTimelineNoteEditor";
-import { TIMELINE_ICONS } from "@/constants/crm/leadTimeline";
-import { timelineClockLabel } from "@/utils/crm/leadTimelineDayUtils";
-import { timelineTimeLabel } from "@/utils/crm/leadTimelineUtils";
+import { TIMELINE_ICONS } from "@/constants/leads/leadTimeline";
+import { timelineClockLabel } from "@/utils/leads/leadTimelineDays";
+import { timelineTimeLabel } from "@/utils/leads/leadTimeline";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";

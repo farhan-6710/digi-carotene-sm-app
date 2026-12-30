@@ -5,7 +5,7 @@ import {
   LEAD_IMPORT_DUPLICATE_LABELS,
   LEAD_IMPORT_DUPLICATE_MODES,
   LEAD_IMPORT_PREVIEW_HEADERS,
-} from "@/constants/crm/leadImport";
+} from "@/constants/leads/leadImport";
 import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";

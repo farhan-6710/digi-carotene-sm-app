@@ -2,9 +2,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { LEAD_COLUMN_CHOICES, LEAD_COLUMN_IDS, LEAD_COLUMN_LABELS } from "@/constants/crm/leadColumns";
+import { LEAD_COLUMN_CHOICES, LEAD_COLUMN_IDS, LEAD_COLUMN_LABELS } from "@/constants/leads/leadColumns";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { updateCrmPreferences } from "@/services/crm/crmPreferencesService";
+import { updateCrmPreferences } from "@/services/leads/crmPreferencesService";
 import { showToast } from "@/utils/shared/showToast";
 
 const SAVE_COLUMNS = ["save-lead-columns"];

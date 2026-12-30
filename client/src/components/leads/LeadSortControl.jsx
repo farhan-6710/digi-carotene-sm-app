@@ -2,7 +2,7 @@ import { ArrowDownWideNarrow, ArrowUpNarrowWide } from "lucide-react";
 
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { Button } from "@/components/ui/button";
-import { LEAD_SORT_DEFAULT_DIR, LEAD_SORT_KEYS, LEAD_SORT_TEXT } from "@/constants/crm/leadList";
+import { LEAD_SORT_DEFAULT_DIR, LEAD_SORT_KEYS, LEAD_SORT_TEXT } from "@/constants/leads/leadList";
 
 const SORT_OPTIONS = LEAD_SORT_KEYS.map((key) => ({ value: key, label: LEAD_SORT_TEXT[key] }));
 

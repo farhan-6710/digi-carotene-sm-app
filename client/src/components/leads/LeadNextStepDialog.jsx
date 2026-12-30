@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { quickPickValue } from "@/utils/crm/leadFollowUpPickUtils";
+import { quickPickValue } from "@/utils/leads/leadFollowUpDates";
 import { showToast } from "@/utils/shared/showToast";
 
 // Picks when to follow up next, with an optional note. saveFollowUp gets { date, time, note }.

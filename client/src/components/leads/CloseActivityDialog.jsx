@@ -5,7 +5,7 @@ import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { LEAD_FIELD_LABEL_CLASS } from "@/constants/crm/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { updateLeadActivityStatus } from "@/services/crm/leadActivitiesService";
+import { updateLeadActivityStatus } from "@/services/leads/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before marking a call, meeting, task or follow-up as done, and for a meeting what came out of it.

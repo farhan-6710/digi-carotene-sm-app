@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { deleteLeadActivity, deleteLeadNote } from "@/services/crm/leadActivitiesService";
+import { deleteLeadActivity, deleteLeadNote } from "@/services/leads/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before deleting a note or an activity from the timeline. It is open while there is an entry

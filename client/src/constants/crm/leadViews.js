@@ -1,4 +1,4 @@
-import { LEAD_STATUS_STAGES } from "@/constants/crm/leadStages";
+import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 
 const OPEN_STAGE_PARAM = LEAD_STATUS_STAGES.active.join(",");
 

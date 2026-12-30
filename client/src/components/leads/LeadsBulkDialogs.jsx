@@ -4,8 +4,8 @@ import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog"
 import { LeadTagDialog } from "@/components/leads/LeadTagDialog";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { countLeads } from "@/utils/crm/leadListFormatUtils";
-import { needsExpectedValue, needsLostReason } from "@/utils/crm/leadStageUtils";
+import { countLeads } from "@/utils/leads/leadFormats";
+import { needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 
 // What the bar of selected leads asks before it changes them. asking: { action, value }, or null when nothing is open
 export function LeadsBulkDialogs({ asking, count, lacksValue, isSaving, onClose, onConfirm }) {

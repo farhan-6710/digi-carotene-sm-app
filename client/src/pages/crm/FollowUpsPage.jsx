@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { FollowUpsToDo } from "@/components/crm/FollowUpsToDo";
-import { LastContactTable } from "@/components/crm/LastContactTable";
-import { LeadActivitiesTable } from "@/components/crm/LeadActivitiesTable";
+import { FollowUpsToDo } from "@/components/follow-ups/FollowUpsToDo";
+import { LastContactTable } from "@/components/follow-ups/LastContactTable";
+import { LeadActivitiesTable } from "@/components/follow-ups/LeadActivitiesTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { PageTabs } from "@/components/shared/PageTabs";
-import { FOLLOW_UPS_TAB_PARAM, FOLLOW_UPS_TABS, SCOPE_ALL, SCOPE_ME } from "@/constants/crm/followUps";
+import { FOLLOW_UPS_TAB_PARAM, FOLLOW_UPS_TABS, SCOPE_ALL, SCOPE_ME } from "@/constants/follow-ups/followUps";
 import { FOLLOW_UPS_OWNER_PARAM } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";

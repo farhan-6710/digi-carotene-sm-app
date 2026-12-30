@@ -1,6 +1,6 @@
-import { LEAD_IMPORT_FIELDS, LEAD_IMPORT_HEADER_ALIASES, LEAD_IMPORT_FIELD_LABELS } from "@/constants/crm/leadImport";
-import { importRowErrors, toImportColumns } from "@/utils/crm/leadImportRowUtils";
-import { downloadCsv } from "@/utils/crm/csvUtils";
+import { LEAD_IMPORT_FIELDS, LEAD_IMPORT_HEADER_ALIASES, LEAD_IMPORT_FIELD_LABELS } from "@/constants/leads/leadImport";
+import { importRowErrors, toImportColumns } from "@/utils/leads/leadImportRows";
+import { downloadCsv } from "@/utils/leads/csv";
 
 function normalizeHeader(header) {
   return header.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");

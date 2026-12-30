@@ -1,6 +1,6 @@
-import { scopeLeads } from "@/utils/crm/salesPeriodUtils";
-import { istDateString } from "@/utils/crm/istDateUtils";
-import { isClosedStage } from "@/utils/crm/leadStageUtils";
+import { scopeLeads } from "@/utils/analytics-reports/sales-report/salesPeriod";
+import { istDateString } from "@/utils/leads/istDate";
+import { isClosedStage } from "@/utils/leads/leadStageRules";
 
 // Work logged per owner in the period, plus their current open book
 export function buildRepActivity(ownerIds, leads, activities, now) {
