@@ -62,11 +62,11 @@ export function ClientHomePage() {
         </Button>
       }
     >
+      <ClientNumbers posts={posts} bookings={bookings} />
       <div className={DASHBOARD_ROW_CLASS}>
         <ClientNeedsAttention plans={plans} tasks={tasks} />
         <ClientNextShoots bookings={bookings} />
       </div>
-      <ClientNumbers posts={posts} bookings={bookings} />
       <div className={DASHBOARD_ROW_CLASS}>
         <ClientNextPosts posts={posts} />
         <ClientSocialLinks projects={smProjects} />
