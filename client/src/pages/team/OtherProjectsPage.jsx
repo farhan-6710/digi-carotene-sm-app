@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { OtherProjectFormSheet } from "@/components/projects/OtherProjectFormSheet";
 import { ProjectsList } from "@/components/projects/ProjectsList";
-import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
+import { buildOtherProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteOtherProjectsByIds, fetchOtherProjects } from "@/services/projects/otherProjectsService";
 

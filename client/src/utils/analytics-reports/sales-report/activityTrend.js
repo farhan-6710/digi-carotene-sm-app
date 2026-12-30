@@ -1,11 +1,12 @@
-import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/leads/istDate";
+import { istDateString, weekdayOfDate } from "@/utils/leads/istDate";
 import { scopeLeads } from "@/utils/analytics-reports/sales-report/salesPeriod";
+import { addDays } from "@/utils/shared/isoDay";
 
 // First day ("yyyy-MM-dd", IST) of the day / Monday week / month that is `back` periods ago
 export function bucketStart(grain, back, now) {
   const today = istDateString(now);
-  if (grain === "day") return addDaysToDate(today, -back);
-  if (grain === "week") return addDaysToDate(today, -((weekdayOfDate(today) + 6) % 7) - 7 * back);
+  if (grain === "day") return addDays(today, -back);
+  if (grain === "week") return addDays(today, -((weekdayOfDate(today) + 6) % 7) - 7 * back);
   const [year, month] = today.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1 - back, 1)).toISOString().slice(0, 10);
 }

@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
-import { GoogleIcon } from "@/components/auth/GoogleIcon";
+import { GoogleColorIcon } from "@/components/auth/GoogleColorIcon";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
@@ -43,7 +43,7 @@ export function AuthGoogleButton({ disabled = false, isSignup = false, onError, 
         onClick={onGoogleClick}
         disabled={disabled || googleMutation.isPending}
       >
-        {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleIcon />}
+        {googleMutation.isPending ? <LoadingSpinner size="sm" /> : <GoogleColorIcon />}
         {googleMutation.isPending ? "Waiting for Google…" : "Continue with Google"}
       </Button>
     </>

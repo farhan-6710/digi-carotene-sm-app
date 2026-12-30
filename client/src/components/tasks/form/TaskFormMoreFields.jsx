@@ -2,7 +2,7 @@ import { MoreDetails } from "@/components/shared/MoreDetails";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { TaskPeopleSelect } from "@/components/tasks/form/TaskPeopleSelect";
 import { Switch } from "@/components/ui/switch";
-import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { TASK_TYPE_OPTIONS } from "@/constants/tasks/taskTypes";
 
 // The seldom needed fields of a task: followers, type and if the client sees it. Open when editing
@@ -18,7 +18,7 @@ export function TaskFormMoreFields({ values, projectMemberIds, onFieldChange, di
         disabled={disabled}
       />
       <div className="space-y-2">
-        <p className={TASK_FIELD_LABEL_CLASS}>Type</p>
+        <p className={FIELD_LABEL_CLASS}>Type</p>
         <ComboBox
           value={values.type}
           onChange={(type) => type && onFieldChange("type", type)}

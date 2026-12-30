@@ -1,5 +1,5 @@
 import { CLIENT_PLANS_PATH, CLIENT_POSTS_PATH, CLIENT_SHOOTS_PATH } from "@/constants/routes/clientPortalRoutes";
-import { CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
+import { CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { SHOOT_BOOKING_STATUS_PARAM } from "@/constants/shoot-bookings/shootBookings";
 
 // The choices above the lists of the client portal. The first one is what opens. The chosen one is in the address: ?show=

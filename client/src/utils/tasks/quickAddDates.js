@@ -1,5 +1,6 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
-import { addDays, getToday, weekStart } from "@/utils/tasks/taskDue";
+import { addDays } from "@/utils/shared/isoDay";
+import { getToday, weekStart } from "@/utils/tasks/taskDue";
 
 // Sunday is 0, as in `Date.getUTCDay`
 const WEEKDAY_PREFIXES = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];

@@ -4,7 +4,7 @@ import { format, parseISO } from "date-fns";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
-import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { showToast } from "@/utils/shared/showToast";
 import { daysUntil, isTaskOverdue } from "@/utils/tasks/taskDue";
 
@@ -34,7 +34,7 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
     >
       {day ? null : <DatePicker value={date} onChange={setDate} disabled={isSaving} />}
       {isLate ? (
-        <label className={TASK_FIELD_LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Reason for delay *
           <Input
             className="mt-2 font-normal text-foreground"

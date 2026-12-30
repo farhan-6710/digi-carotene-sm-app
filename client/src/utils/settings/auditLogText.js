@@ -4,6 +4,7 @@ import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { CLIENT_LIFECYCLE_LABELS } from "@/constants/clients/clientAccount";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { AUDIT_ACTION_LABELS } from "@/constants/settings/auditLog";
+import { formatInr } from "@/utils/shared/formatInr";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const istDateTime = new Intl.DateTimeFormat("en-IN", {
@@ -15,21 +16,9 @@ const istDateTime = new Intl.DateTimeFormat("en-IN", {
   minute: "2-digit",
 });
 
-const rupees = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-
 // "3 Dec 2026, 7:30 pm IST"
 export function formatAuditTime(iso) {
   return `${keepTimeTogether(istDateTime.format(new Date(iso)))}\u00a0IST`;
-}
-
-export function formatRupees(value) {
-  if (value === null || value === "") return "—";
-  const amount = Number(value);
-  return Number.isFinite(amount) ? rupees.format(amount) : String(value);
 }
 
 export function auditActionLabel(field) {
@@ -43,7 +32,8 @@ export function formatAuditValue(field, value, lookups) {
   if (field === "stage") return lookups.stageLabel(value);
   if (field === "source") return lookups.sourceLabel(value);
   if (field === "expected_value_monthly" || field === "retainer_monthly") {
-    return formatRupees(value);
+    // The log saves every value as text
+    return Number.isFinite(Number(value)) ? formatInr(Number(value)) : value;
   }
   if (field === "deal_type") return LEAD_DEAL_TYPE_LABELS[value] ?? value;
   if (field === "lifecycle") {

@@ -1,4 +1,5 @@
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
+import { addDays } from "@/utils/shared/isoDay";
 
 // A task stores one `due_at` timestamp. Forms and lists use a day in India such as "2026-12-20" and a time such as "5:00 PM"
 
@@ -33,8 +34,6 @@ export function fromTaskDueAt(dueAt) {
 
 // Today in India, such as "2026-12-28"
 export const getToday = (now) => fromTaskDueAt(now).eta_date;
-
-export const addDays = (date, days) => new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
 
 // Monday of the week that holds the day
 export function weekStart(date) {

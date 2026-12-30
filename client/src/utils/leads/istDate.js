@@ -14,11 +14,6 @@ export function istDateString(now = new Date()) {
   return dateFormatter.format(now);
 }
 
-export function addDaysToDate(date, days) {
-  const [y, m, d] = splitDate(date);
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
 // 0 = Sunday … 6 = Saturday
 export function weekdayOfDate(date) {
   const [y, m, d] = splitDate(date);

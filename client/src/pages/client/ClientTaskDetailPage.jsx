@@ -14,7 +14,7 @@ import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskComments } from "@/components/tasks/comments/TaskComments";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { Button } from "@/components/ui/button";
-import { buildClientSubtaskDetailPath, CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
+import { buildClientSubtaskDetailPath, CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
 

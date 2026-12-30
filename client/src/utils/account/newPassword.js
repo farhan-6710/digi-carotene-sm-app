@@ -1,4 +1,4 @@
-import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/constants/account/accountPassword";
+export const ACCOUNT_PASSWORD_MIN_LENGTH = 6;
 
 // Returns an error message, or null when the new password can be saved.
 export function validateNewPassword(password, confirm) {

@@ -6,10 +6,10 @@ import {
   formatDays,
   formatDelta,
   formatHours,
-  formatPercent,
+  formatRatio,
 } from "@/utils/analytics-reports/sales-report/salesFormats";
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
-import { formatInr } from "@/utils/leads/leadFormats";
+import { formatInr } from "@/utils/shared/formatInr";
 
 // The results of the period: leads, wins, value and speed. A click opens the list of these leads
 export function SalesKpiCards({ metrics, scope }) {
@@ -35,7 +35,7 @@ export function SalesKpiCards({ metrics, scope }) {
       id: "win-rate",
       icon: Percent,
       label: "Win rate",
-      value: formatPercent(kpis.winRate),
+      value: formatRatio(kpis.winRate),
       description: `${kpis.won} won, ${kpis.lost} lost`,
       href: buildSalesLeadsLink(scope, { becameInPeriod: ["won", "lost"] }),
     },

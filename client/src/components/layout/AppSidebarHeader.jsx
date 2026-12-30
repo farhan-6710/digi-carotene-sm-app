@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { cn } from "@/lib/utils";
 import { getSidebarSmallText } from "@/utils/layout/sidebarSmallText";

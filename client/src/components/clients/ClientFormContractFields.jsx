@@ -81,7 +81,6 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
           label="Contract start"
           value={values.contractStart}
           onChange={(date) => onFieldChange("contractStart", date)}
-          clearable
           onClear={() => onFieldChange("contractStart", "")}
           disabled={disabled}
         />
@@ -89,7 +88,6 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
           label="Renewal date"
           value={values.renewalDate}
           onChange={(date) => onFieldChange("renewalDate", date)}
-          clearable
           onClear={() => onFieldChange("renewalDate", "")}
           disabled={disabled}
         />

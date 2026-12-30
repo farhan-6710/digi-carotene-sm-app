@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { Button } from "@/components/ui/button";
-import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
+import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
 

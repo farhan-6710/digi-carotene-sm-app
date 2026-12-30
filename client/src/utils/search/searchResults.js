@@ -1,7 +1,7 @@
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { buildDevProjectDetailPath } from "@/constants/routes/devProjectsRoutes";
-import { buildOtherProjectDetailPath } from "@/constants/routes/otherProjectsRoutes";
+import { buildDevProjectDetailPath } from "@/constants/routes/projectsRoutes";
+import { buildOtherProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { ALL_TASKS_PATH, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";

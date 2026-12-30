@@ -58,7 +58,6 @@ export function PlanContentFormFields({ plan, form, onFieldChange, disabled }) {
         value={form.shootDate}
         onChange={(day) => onFieldChange("shootDate", day)}
         placeholder={plan.shoot_date ? `Same as the plan: ${formatShootDay(plan.shoot_date)}` : "Select date"}
-        clearable
         onClear={() => onFieldChange("shootDate", "")}
         disabled={disabled}
       />

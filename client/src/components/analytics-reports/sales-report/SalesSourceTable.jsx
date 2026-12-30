@@ -4,7 +4,7 @@ import { SalesTableCard } from "@/components/analytics-reports/sales-report/Sale
 import { Progress } from "@/components/ui/progress";
 import { SALES_NUMBER_LINK_CLASS, SALES_TD_CLASS } from "@/constants/analytics-reports/sales-report/salesReport";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
-import { formatPercent } from "@/utils/analytics-reports/sales-report/salesFormats";
+import { formatRatio } from "@/utils/analytics-reports/sales-report/salesFormats";
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
 
@@ -31,7 +31,7 @@ export function SalesSourceTable({ metrics, scope }) {
         <td className={SALES_TD_CLASS}>
           <span className="flex items-center justify-end gap-2">
             <Progress value={(winRate ?? 0) * 100} className="h-1.5 w-16" aria-hidden="true" />
-            {formatPercent(winRate)}
+            {formatRatio(winRate)}
           </span>
         </td>
         <td className={SALES_TD_CLASS}>{formatDealTotals(wonValue)}</td>

@@ -1,10 +1,11 @@
 import { buildAddPostsPath, buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { formatClientDate, getRenewal } from "@/utils/clients/clientStatus";
+import { getRenewal } from "@/utils/clients/clientStatus";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { buildLatePostsPath, countLatePosts } from "@/utils/clients/clientNumbers";
 import { daysAwayText } from "@/utils/production-plans/shootDay";
+import { formatDate } from "@/utils/shared/formatDate";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
 // What to do next for a client, the most urgent first: { text, action, to }. Without `to` the action opens the form of
@@ -23,10 +24,10 @@ export function getClientNextStep({ client, posts, plans, hasProjects, smProject
 
   const renewal = getRenewal(client, now);
   if (renewal?.isLate) {
-    return { text: `The contract ended on ${formatClientDate(client.renewal_date)}. Is it renewed?`, action: "Set new date" };
+    return { text: `The contract ended on ${formatDate(client.renewal_date)}. Is it renewed?`, action: "Set new date" };
   }
   if (renewal?.isSoon) {
-    return { text: `The contract ends on ${formatClientDate(client.renewal_date)}. Ask if they renew it.`, action: "Set new date" };
+    return { text: `The contract ends on ${formatDate(client.renewal_date)}. Ask if they renew it.`, action: "Set new date" };
   }
 
   if (!hasProjects) return { text: "Add their first project.", action: "Go to projects", to: PROJECTS_PATH, permission: "projects.create" };

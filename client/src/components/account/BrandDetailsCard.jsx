@@ -1,8 +1,7 @@
 import { AccountCard } from "@/components/account/AccountCard";
+import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
 import { mergeProjectSocials } from "@/utils/client-portal/mergeProjectSocials";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
-
-const NETWORK_LABELS = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn", youtube: "YouTube" };
 
 function WebLink({ url, children }) {
   return (
@@ -27,7 +26,7 @@ export function BrandDetailsCard({ client, projects }) {
       value: profiles.length > 0 ? (
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           {profiles.map(([network, url]) => (
-            <WebLink key={network} url={url}>{NETWORK_LABELS[network]}</WebLink>
+            <WebLink key={network} url={url}>{SOCIAL_PLATFORMS.find(({ key }) => key === network).label}</WebLink>
           ))}
         </span>
       ) : (

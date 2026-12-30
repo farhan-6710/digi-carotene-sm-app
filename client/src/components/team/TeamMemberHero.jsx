@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { DetailFact } from "@/components/shared/DetailFact";
@@ -19,19 +17,9 @@ export function TeamMemberHero({ member, projects, plans, tasks, back, canManage
   const planCount = plans.planAssignments.length + plans.roleAssignedPlans.length;
   const step = getMemberNextStep({ member, projectCount, planCount, tasks });
 
-  // A number that opens a page is a link
   const numbers = buildWorkloadNumbers({
     memberId: member.id, projectCount, managedCount, planCount, tasks,
-  }).map(({ href, ...number }) => ({
-    ...number,
-    value: href ? (
-      <Link to={href} className="underline decoration-1 underline-offset-4 hover:decoration-2">
-        {number.value}
-      </Link>
-    ) : (
-      number.value
-    ),
-  }));
+  });
 
   return (
     <DetailHero

@@ -1,5 +1,6 @@
-import { addDaysToDate, istDateString, istDueAt } from "@/utils/leads/istDate";
+import { istDateString, istDueAt } from "@/utils/leads/istDate";
 import { formatIstDate } from "@/utils/leads/leadFormats";
+import { addDays } from "@/utils/shared/isoDay";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const startsAt = (meeting) => istDueAt({ date: meeting.from_date, time: meeting.from_time }).getTime();
@@ -25,7 +26,7 @@ export const isMeetingOf = (meeting, memberId) =>
 // "Today", "Tomorrow" or "3 Dec 2026"
 export function meetingDayText(date, today = istDateString()) {
   if (date === today) return "Today";
-  if (date === addDaysToDate(today, 1)) return "Tomorrow";
+  if (date === addDays(today, 1)) return "Tomorrow";
   return formatIstDate(`${date}T12:00:00+05:30`);
 }
 

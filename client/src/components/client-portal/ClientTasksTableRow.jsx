@@ -3,7 +3,7 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENT_TASKS_TABLE } from "@/constants/client-portal/clientTables";
-import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
+import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { cn } from "@/lib/utils";
 import { getClientTaskStatus } from "@/utils/client-portal/clientTasks";
 import { formatAssigneeLabel } from "@/utils/tasks/taskAssignees";

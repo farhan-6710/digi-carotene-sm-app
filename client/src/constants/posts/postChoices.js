@@ -1,4 +1,5 @@
-export const SOCIAL_PLATFORMS = [
+// The networks a post can go to
+export const POST_PLATFORMS = [
   "Instagram",
   "Facebook",
   "LinkedIn",

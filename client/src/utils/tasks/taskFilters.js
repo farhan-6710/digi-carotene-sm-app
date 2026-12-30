@@ -1,6 +1,6 @@
 import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/constants/tasks/taskFilters";
-import { toIsoDay } from "@/utils/shared/isoDay";
-import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/taskDue";
+import { addDays, toIsoDay } from "@/utils/shared/isoDay";
+import { getToday, isTaskOverdue, weekStart } from "@/utils/tasks/taskDue";
 
 export const splitList = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
 

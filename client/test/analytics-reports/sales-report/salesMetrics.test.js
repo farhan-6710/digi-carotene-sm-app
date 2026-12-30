@@ -11,7 +11,7 @@ import {
   buildSalesKpis,
   buildSourcePerformance,
 } from "@/utils/analytics-reports/sales-report/salesPipelineMetrics";
-import { groupHistoryByLead, median, previousPeriod } from "@/utils/analytics-reports/sales-report/salesPeriod";
+import { groupHistoryByLead, medianOrNull, previousPeriod } from "@/utils/analytics-reports/sales-report/salesPeriod";
 
 // 3 Dec 2026, 19:23 IST.
 const NOW = new Date("2026-12-03T13:53:00.000Z");
@@ -41,9 +41,9 @@ const change = (lead_id, to_stage, changed_at) => ({
 
 describe("period helpers", () => {
   test("median of odd / even / empty lists", () => {
-    expect(median([5, 1, 3])).toBe(3);
-    expect(median([1, 2, 3, 4])).toBe(2.5);
-    expect(median([])).toBeNull();
+    expect(medianOrNull([5, 1, 3])).toBe(3);
+    expect(medianOrNull([1, 2, 3, 4])).toBe(2.5);
+    expect(medianOrNull([])).toBeNull();
   });
 
   test("previous period has the same length and ends before the start", () => {

@@ -19,7 +19,6 @@ export function DatePicker({
   onChange,
   disabled = false,
   placeholder = "Select date",
-  clearable = false,
   onClear,
 }) {
   const [open, setOpen] = useState(false);
@@ -77,7 +76,7 @@ export function DatePicker({
         <span className="block text-xs font-semibold text-muted-foreground">
           {label}
         </span>
-        {clearable && value && onClear ? (
+        {value && onClear ? (
           <Button
             type="button"
             variant="link"

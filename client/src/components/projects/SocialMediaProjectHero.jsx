@@ -4,9 +4,9 @@ import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { AddProjectPostButton } from "@/components/projects/AddProjectPostButton";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectMonth } from "@/components/projects/ProjectMonth";
-import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
 import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNextStep } from "@/components/shared/DetailNextStep";
 import { DetailPicture } from "@/components/shared/DetailPicture";
 import { getMonthNextStep, getMonthProgress } from "@/utils/projects/monthProgress";
 
@@ -26,9 +26,9 @@ export function SocialMediaProjectHero({ project, posts, back, onEdit, onDelete 
       actions={<SocialMediaProjectActions project={project} onEdit={onEdit} onDelete={onDelete} />}
       nextStep={
         progress ? (
-          <ProjectNextStep button={<AddProjectPostButton project={project} />}>
+          <DetailNextStep button={<AddProjectPostButton project={project} />}>
             {project.is_active ? getMonthNextStep(progress, today) : "This project is inactive."}
-          </ProjectNextStep>
+          </DetailNextStep>
         ) : null
       }
     >

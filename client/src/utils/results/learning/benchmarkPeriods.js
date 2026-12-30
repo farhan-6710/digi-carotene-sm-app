@@ -1,5 +1,6 @@
 import { kpisFromMetricRows, median, totalResults, totalSpend } from "@/utils/results/learning/kpiValues";
-import { addDays, getToday } from "@/utils/results/learning/learningDays";
+import { getToday } from "@/utils/results/learning/learningDays";
+import { addDays } from "@/utils/shared/isoDay";
 
 // Newer days may still be incomplete
 const NEWEST_DAY_AGO = 3;

@@ -1,10 +1,10 @@
 import {
-  addDaysToDate,
   isoToIstDateTime,
   istDateString,
   weekdayOfDate,
 } from "@/utils/leads/istDate";
 import { isPastDue } from "@/utils/leads/leadFormats";
+import { addDays } from "@/utils/shared/isoDay";
 
 const DEFAULT_FOLLOW_UP_TIME = "11:00 AM";
 
@@ -13,12 +13,12 @@ export function quickPickValue(pick, time = DEFAULT_FOLLOW_UP_TIME) {
   const today = istDateString();
   const nextMonday = ((8 - weekdayOfDate(today)) % 7) || 7;
   const daysAhead = { tomorrow: 1, in_3_days: 3, next_monday: nextMonday }[pick];
-  return { date: addDaysToDate(today, daysAhead), time };
+  return { date: addDays(today, daysAhead), time };
 }
 
 // Default next step for a new lead: today + the CRM settings offset, 11 AM
 export function defaultFollowUp(offsetDays) {
-  return { date: addDaysToDate(istDateString(), Math.max(1, offsetDays)), time: DEFAULT_FOLLOW_UP_TIME };
+  return { date: addDays(istDateString(), Math.max(1, offsetDays)), time: DEFAULT_FOLLOW_UP_TIME };
 }
 
 // The follow-up that the form for a call starts with: the one that is still to come, else the default

@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "@/app/App";
 import "@/lib/axios";
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 import { removeOldLogin } from "@/lib/session";
 
 import "./index.css";

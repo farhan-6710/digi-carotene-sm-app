@@ -4,8 +4,8 @@ import { Link } from "react-router";
 import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
-import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNextStep } from "@/components/shared/DetailNextStep";
 import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { DetailPicture } from "@/components/shared/DetailPicture";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
@@ -47,7 +47,7 @@ export function ProjectTasksHero({ project, projectKind, tasks, back, onEdit, on
       }
       nextStep={
         hasNextStep ? (
-          <ProjectNextStep
+          <DetailNextStep
             title={nextTask ? "Due first" : "Next step"}
             button={
               nextTask ? (
@@ -64,7 +64,7 @@ export function ProjectTasksHero({ project, projectKind, tasks, back, onEdit, on
             ) : (
               noTaskText
             )}
-          </ProjectNextStep>
+          </DetailNextStep>
         ) : null
       }
     >

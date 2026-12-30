@@ -2,7 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { buildClientReportSummaries, buildReportStatsFromSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
 import { buildReportStatCards } from "@/utils/analytics-reports/clientsReportCards";
-import { formatPostedOn, formatReportRange, formatReportTableDate } from "@/utils/analytics-reports/clientsReportFormat";
+import { formatPostedOn, formatReportRange } from "@/utils/analytics-reports/clientsReportFormat";
+import { formatDate } from "@/utils/shared/formatDate";
 
 const BASE_POST = {
   id: "post",
@@ -113,7 +114,7 @@ describe("buildReportStatCards", () => {
 
 describe("formatters", () => {
   test("format dates and posted-on text", () => {
-    expect(formatReportTableDate("2026-03-10")).toBe("Mar 10, 2026");
+    expect(formatDate("2026-03-10")).toBe("Mar 10, 2026");
     expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00\u00a0AM");
     expect(formatPostedOn(null, "10:00 AM")).toBe("—");
   });

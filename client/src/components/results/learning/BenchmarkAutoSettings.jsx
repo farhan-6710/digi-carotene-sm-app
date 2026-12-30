@@ -3,12 +3,12 @@ import { MoreDetails } from "@/components/shared/MoreDetails";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_METHOD_OPTIONS,
   BENCHMARK_WINDOW_DAYS,
 } from "@/constants/results/learning/learning";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { formatDay } from "@/utils/results/learning/learningDays";
 
 const WINDOW_OPTIONS = BENCHMARK_WINDOW_DAYS.map((days) => ({ value: String(days), label: `${days} days` }));

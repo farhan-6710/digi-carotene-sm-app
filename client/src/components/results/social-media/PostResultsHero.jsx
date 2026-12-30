@@ -6,6 +6,7 @@ import { ZoomPicture } from "@/components/results/detail/ZoomPicture";
 import { UsualText } from "@/components/results/social-media/UsualText";
 import { DetailFact } from "@/components/shared/DetailFact";
 import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNextStep } from "@/components/shared/DetailNextStep";
 import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { Button } from "@/components/ui/button";
 import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
@@ -42,15 +43,15 @@ export function PostResultsHero({ post, username, usual, verdict, back, actions 
       }
       nextStep={
         verdict ? (
-          <section aria-label="Next step" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <div className="min-w-0 flex-1 basis-60">
-              <h2 className="text-xs text-muted-foreground">Next step</h2>
-              <p className="mt-0.5 font-medium">{verdict.tip}</p>
-            </div>
-            <Button asChild variant="outline">
-              <Link to={`${postsPath}?${bestPosts}`}>See the best posts</Link>
-            </Button>
-          </section>
+          <DetailNextStep
+            button={
+              <Button asChild variant="outline">
+                <Link to={`${postsPath}?${bestPosts}`}>See the best posts</Link>
+              </Button>
+            }
+          >
+            {verdict.tip}
+          </DetailNextStep>
         ) : null
       }
     >

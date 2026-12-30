@@ -25,6 +25,13 @@ export function parseIsoDay(value) {
   return date;
 }
 
+// "2026-12-23" and 2 give "2026-12-25". A negative count goes back
+export function addDays(day, count) {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + count);
+  return date.toISOString().slice(0, 10);
+}
+
 // A date as "2026-12-23", for the address and the API
 export function toIsoDay(date) {
   const year = date.getFullYear();

@@ -5,7 +5,7 @@ import {
 } from "@/utils/analytics-reports/reportMonths";
 import { POST_COLORS } from "@/utils/posts/postColor";
 import {
-  SOCIAL_PLATFORMS,
+  POST_PLATFORMS,
   statusLabels,
   statusOptions,
 } from "@/constants/posts/postChoices";
@@ -20,7 +20,7 @@ export function buildStatusBreakdown(posts) {
 }
 
 export function buildPlatformDistribution(posts) {
-  return SOCIAL_PLATFORMS.map((platform) => ({
+  return POST_PLATFORMS.map((platform) => ({
     label: platform,
     value: posts.filter((post) => post.socials?.includes(platform)).length,
   }))

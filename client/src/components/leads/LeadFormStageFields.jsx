@@ -1,8 +1,7 @@
 import { LeadDealValueField } from "@/components/leads/LeadDealValueField";
 import { SelectField } from "@/components/shared/SelectField";
 import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
-import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { lostReasonOptions, needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 

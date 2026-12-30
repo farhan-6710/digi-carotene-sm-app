@@ -1,5 +1,8 @@
 import { cn } from "@/lib/utils";
 
+// The name above a field
+export const FIELD_LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
+
 // A plain text area or field, with the look of Input
 export const formFieldClassName = cn(
   "mt-2 w-full [&:is(input)]:h-10 rounded-md border border-border bg-card px-3 py-2 text-base font-normal text-foreground transition-colors outline-none sm:text-sm",

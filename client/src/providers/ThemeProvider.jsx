@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { ThemeContext } from "@/providers/themeContext";
-import {
-  showSavedTheme,
-  isDarkTheme,
-  getFirstTheme,
-  saveTheme,
-} from "@/utils/shared/savedTheme";
+import { getFirstTheme, saveTheme, showSavedTheme } from "@/utils/shared/savedTheme";
 
 // Run before the first paint so stored dark mode does not flash light theme.
 showSavedTheme();
@@ -14,7 +9,7 @@ showSavedTheme();
 // Keeps light or dark for the whole app and in this browser. Read it with useTheme
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getFirstTheme);
-  const isDarkMode = isDarkTheme(theme);
+  const isDarkMode = theme === "dark";
 
   useEffect(() => {
     document.body.classList.toggle("dark", isDarkMode);

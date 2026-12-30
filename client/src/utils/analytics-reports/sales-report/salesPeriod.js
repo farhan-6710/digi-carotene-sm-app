@@ -15,7 +15,8 @@ export function previousPeriod(period) {
   return { from: new Date(to.getTime() - length), to };
 }
 
-export function median(values) {
+// Null without values, so the report shows "—" and never 0
+export function medianOrNull(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);

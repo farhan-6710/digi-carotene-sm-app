@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { AppHeaderSearch } from "@/components/search/AppHeaderSearch";
 import { Button } from "@/components/ui/button";
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 
 // The top of every page: search, New, light or dark, notifications and your account. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team

@@ -1,5 +1,6 @@
 import { LEAD_DEAL_SUFFIX } from "@/constants/leads/leadFormOptions";
 import { BUSINESS_TIMEZONE } from "@/constants/crm-settings/crmSettings";
+import { formatInr } from "@/utils/shared/formatInr";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
@@ -17,12 +18,6 @@ const dateTimeFormat = new Intl.DateTimeFormat("en-IN", {
   minute: "2-digit",
 });
 
-const inrFormat = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
-
 // "3 Dec 2026" in IST. Empty for null
 export function formatIstDate(iso) {
   return iso ? dateFormat.format(new Date(iso)) : "";
@@ -31,11 +26,6 @@ export function formatIstDate(iso) {
 // "3 Dec, 7:30 pm" in IST. The time never breaks over two lines. Empty for null
 export function formatIstDateTime(iso) {
   return iso ? keepTimeTogether(dateTimeFormat.format(new Date(iso))) : "";
-}
-
-// "₹25,000"; empty when there is no amount
-export function formatInr(amount) {
-  return amount === null || amount === undefined ? "" : inrFormat.format(amount);
 }
 
 // "₹25,000/mo" or "₹1,50,000 one-time"; empty when no amount is set

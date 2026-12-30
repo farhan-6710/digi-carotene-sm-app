@@ -1,4 +1,3 @@
-import { format, parseISO } from "date-fns";
 import { CalendarDays, CalendarPlus, Link2, Users } from "lucide-react";
 import { Link } from "react-router";
 
@@ -8,8 +7,7 @@ import { PersonName } from "@/components/shared/PersonName";
 import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFields";
 import { buildTeamMemberDetailPath } from "@/constants/routes/teamMembersRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
-
-const formatDay = (date) => format(date, "MMM d, yyyy");
+import { formatDate } from "@/utils/shared/formatDate";
 
 // The people of a project, one below the other. isLinked: each opens the page of that person
 function TeamNames({ members, isLinked }) {
@@ -42,8 +40,8 @@ export function ProjectDetailsCard({ project, teamMembers }) {
       icon: Users,
     },
     links.some((link) => link?.trim()) && { label: "Links", value: <ProjectLinks project={project} />, icon: Link2 },
-    project.start_date && { label: "Start date", value: formatDay(parseISO(project.start_date)), icon: CalendarDays },
-    { label: "Added", value: formatDay(new Date(project.created_at)), icon: CalendarPlus },
+    project.start_date && { label: "Start date", value: formatDate(project.start_date), icon: CalendarDays },
+    { label: "Added", value: formatDate(project.created_at), icon: CalendarPlus },
   ].filter(Boolean);
 
   return <DetailsCard details={details} text={project.description} />;

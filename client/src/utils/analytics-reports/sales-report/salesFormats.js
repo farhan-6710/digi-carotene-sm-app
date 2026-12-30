@@ -1,4 +1,5 @@
-export function formatPercent(ratio) {
+// 0.25 as "25%", or "—" when it is not known
+export function formatRatio(ratio) {
   return ratio === null ? "—" : `${Math.round(ratio * 100)}%`;
 }
 
@@ -7,6 +8,7 @@ export function formatHours(hours) {
   return hours < 1 ? `${Math.round(hours * 60)} min` : `${hours.toFixed(1)} h`;
 }
 
+// A number of days, such as "4.5 d"
 export function formatDays(days) {
   return days === null ? "—" : `${days.toFixed(days < 10 ? 1 : 0)} d`;
 }

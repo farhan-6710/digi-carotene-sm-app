@@ -1,7 +1,8 @@
 import { endOfDay, format, isThisYear, isValid, parseISO } from "date-fns";
 
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
-import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/leads/istDate";
+import { istDateString, weekdayOfDate } from "@/utils/leads/istDate";
+import { addDays } from "@/utils/shared/isoDay";
 import { formatDateRange } from "@/utils/shared/periods";
 
 const DAY_MS = 86_400_000;
@@ -27,9 +28,9 @@ export function formatLeadDateFilter(value) {
   return `${format(range.from, "MMM d")} – ${format(range.to, "MMM d")}`;
 }
 
-// Start of an IST calendar day, `addDays` from today
-export function istDayStart(now, addDays = 0) {
-  return new Date(`${addDaysToDate(istDateString(now), addDays)}T00:00:00+05:30`);
+// Start of an IST calendar day, `daysAhead` from today
+export function istDayStart(now, daysAhead = 0) {
+  return new Date(`${addDays(istDateString(now), daysAhead)}T00:00:00+05:30`);
 }
 
 // Earliest instant included by a date preset (IST calendar); null = no limit

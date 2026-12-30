@@ -1,8 +1,8 @@
-import { format, parseISO } from "date-fns";
 import { CalendarDays, CircleCheck, TriangleAlert } from "lucide-react";
 
 import { getDaysLeft } from "@/utils/projects/monthProgress";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
+import { formatDate } from "@/utils/shared/formatDate";
 import { daysUntil, isTaskOverdue } from "@/utils/tasks/taskDue";
 
 const countStatus = (items, status) => items.filter((item) => item.status === status).length;
@@ -30,7 +30,7 @@ function getDueHint(days) {
 // The day a project is due. Only a project that still runs says how many days are left or that it is late
 function getDueNumber(project, now) {
   if (!project.eta_date) return { label: "Due", value: "No date" };
-  const value = format(parseISO(project.eta_date), "MMM d, yyyy");
+  const value = formatDate(project.eta_date);
   if (getProjectStatus(project) !== "active") return { label: "Due", value };
 
   const days = daysUntil(project.eta_date, now);

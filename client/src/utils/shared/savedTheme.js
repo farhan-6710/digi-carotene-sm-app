@@ -12,10 +12,6 @@ export function saveTheme(theme) {
   localStorage.setItem(THEME_STORAGE_KEY, theme);
 }
 
-export function isDarkTheme(theme) {
-  return theme === "dark";
-}
-
 // The theme the user chose, or else the one the page started with
 export function getFirstTheme() {
   const stored = getStoredThemePreference();

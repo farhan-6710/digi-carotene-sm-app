@@ -1,6 +1,7 @@
 import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 import { datePresetStart } from "@/utils/leads/leadDateFilter";
-import { formatDealTotals, formatInr } from "@/utils/leads/leadFormats";
+import { formatDealTotals } from "@/utils/leads/leadFormats";
+import { formatInr } from "@/utils/shared/formatInr";
 
 // Retainer amounts (per month) and one-time project totals, summed apart because they are not comparable
 export function sumDealValues(leads) {

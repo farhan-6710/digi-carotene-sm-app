@@ -7,7 +7,7 @@ import {
 import { sumDealValues } from "@/utils/leads/leadTotals";
 import {
   isInPeriod,
-  median,
+  medianOrNull,
   previousPeriod,
   reachedStage,
 } from "@/utils/analytics-reports/sales-report/salesPeriod";
@@ -41,8 +41,8 @@ export function buildSalesKpis(leads, history, period) {
     lost,
     winRate: wonRows.length + lost > 0 ? wonRows.length / (wonRows.length + lost) : null,
     wonValue: sumDealValues(wonLeads),
-    speedToLeadHours: median(speeds),
-    salesCycleDays: median(cycles),
+    speedToLeadHours: medianOrNull(speeds),
+    salesCycleDays: medianOrNull(cycles),
   };
 }
 

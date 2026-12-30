@@ -6,7 +6,7 @@ import { AppBottomNav } from "@/components/layout/AppBottomNav";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AppMobileSidebar } from "@/components/layout/AppMobileSidebar";
 import { AppSidebar } from "@/components/layout/AppSidebar";
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { getBottomNavLinks } from "@/utils/layout/sidebarLinks";

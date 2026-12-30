@@ -1,7 +1,7 @@
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // Who agreed to a client target and when, and why the benchmark is what it is
 export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
@@ -25,7 +25,6 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
             label="Agreement date"
             value={values.agreed_on}
             onChange={(day) => onFieldChange("agreed_on", day)}
-            clearable
             onClear={() => onFieldChange("agreed_on", "")}
             disabled={disabled}
           />

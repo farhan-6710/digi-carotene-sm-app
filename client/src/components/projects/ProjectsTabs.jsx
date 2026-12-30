@@ -1,6 +1,6 @@
 import { PageTabs } from "@/components/shared/PageTabs";
-import { DEV_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
-import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
+import { DEV_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { OTHER_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { PROMISED_POSTS_PATH, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 

@@ -2,12 +2,12 @@ import { FolderKanban } from "lucide-react";
 import { Link } from "react-router";
 
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
-import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNextStep } from "@/components/shared/DetailNextStep";
 import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { DetailPicture } from "@/components/shared/DetailPicture";
 import { Button } from "@/components/ui/button";
-import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
+import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { isWaitingForClient } from "@/utils/client-portal/clientTasks";
 
 // The top card of a project for the client: how it goes, and what waits for them.
@@ -27,7 +27,7 @@ export function ClientProjectHero({ project, eyebrow, back, actions, hasDueDate,
       needsYou={waiting.length > 0}
       nextStep={
         firstTask ? (
-          <ProjectNextStep
+          <DetailNextStep
             title={waiting.length === 1 ? "This task waits for you" : `${waiting.length} tasks wait for you. The first one`}
             button={
               <Button variant="accent" asChild>
@@ -36,7 +36,7 @@ export function ClientProjectHero({ project, eyebrow, back, actions, hasDueDate,
             }
           >
             {firstTask.title}
-          </ProjectNextStep>
+          </DetailNextStep>
         ) : (
           nextStep
         )

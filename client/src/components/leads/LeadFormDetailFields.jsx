@@ -2,8 +2,7 @@ import { SelectField } from "@/components/shared/SelectField";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { TagInput } from "@/components/shared/TagInput";
-import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 
 const TEXT_FIELDS = [

@@ -1,4 +1,4 @@
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 
 // How much of a chat goes along with a new question. The server takes at most 30 entries and 1 MB
 export const MAX_HISTORY = 30;

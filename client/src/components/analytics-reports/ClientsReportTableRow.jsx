@@ -1,9 +1,10 @@
 import { statusLabels } from "@/constants/posts/postChoices";
 import { CLIENTS_REPORT_TABLE } from "@/constants/analytics-reports/clientsReportTable";
-import { formatPostedOn, formatReportTableDate } from "@/utils/analytics-reports/clientsReportFormat";
+import { formatPostedOn } from "@/utils/analytics-reports/clientsReportFormat";
 import { POST_COLORS } from "@/utils/posts/postColor";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { cn } from "@/lib/utils";
+import { formatDate } from "@/utils/shared/formatDate";
 
 // One post under a client in the report
 export function ClientsReportTableRow({ post, clientName }) {
@@ -20,7 +21,7 @@ export function ClientsReportTableRow({ post, clientName }) {
       </div>
 
       <div className="text-sm text-foreground">
-        {formatReportTableDate(post.to_be_posted_date)}
+        {formatDate(post.to_be_posted_date)}
       </div>
 
       <div className="text-sm text-muted-foreground">

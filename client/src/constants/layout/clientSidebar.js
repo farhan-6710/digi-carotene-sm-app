@@ -9,7 +9,7 @@ import {
   CLIENT_RESULTS_PATH,
   CLIENT_SHOOTS_PATH,
 } from "@/constants/routes/clientPortalRoutes";
-import { CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
+import { CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalRoutes";
 
 // The sidebar of the client portal. On a phone its first links are in the bar at the bottom. words: what the search finds a page by too, such as its old name
 export const CLIENT_SIDEBAR = [

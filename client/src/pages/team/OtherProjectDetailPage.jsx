@@ -13,7 +13,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
-import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
+import { OTHER_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";

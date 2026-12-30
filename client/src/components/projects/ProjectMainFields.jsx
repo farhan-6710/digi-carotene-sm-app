@@ -61,7 +61,6 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
             label="Start date"
             value={form.startDate}
             onChange={(day) => changeField("startDate", day)}
-            clearable
             onClear={() => changeField("startDate", "")}
             disabled={disabled}
           />
@@ -69,7 +68,6 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
             label="Due date"
             value={form.etaDate}
             onChange={(day) => changeField("etaDate", day)}
-            clearable
             onClear={() => changeField("etaDate", "")}
             disabled={disabled}
           />

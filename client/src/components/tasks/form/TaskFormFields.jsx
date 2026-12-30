@@ -3,8 +3,7 @@ import { TaskPeopleSelect } from "@/components/tasks/form/TaskPeopleSelect";
 import { TaskPrioritySelect } from "@/components/tasks/form/TaskPrioritySelect";
 import { TaskProjectSelect } from "@/components/tasks/form/TaskProjectSelect";
 import { Button } from "@/components/ui/button";
-import { formFieldClassName } from "@/constants/shared/formStyles";
-import { TASK_FIELD_LABEL_CLASS } from "@/constants/tasks/taskForm";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +15,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
 
   return (
     <>
-      <label className={TASK_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Task name *
         <input
           value={values.title}
@@ -26,7 +25,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
           className={formFieldClassName}
         />
       </label>
-      <label className={TASK_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Description
         <textarea
           value={values.description}
@@ -37,7 +36,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
         />
       </label>
       <div className="space-y-2">
-        <p className={TASK_FIELD_LABEL_CLASS}>Project *</p>
+        <p className={FIELD_LABEL_CLASS}>Project *</p>
         <TaskProjectSelect
           value={values.projectKey}
           onChange={(projectKey) => onFieldChange("projectKey", projectKey)}
@@ -72,7 +71,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
         disabled={disabled}
       />
       <div className="space-y-2">
-        <p className={TASK_FIELD_LABEL_CLASS}>Priority</p>
+        <p className={FIELD_LABEL_CLASS}>Priority</p>
         <TaskPrioritySelect
           value={values.priority}
           onChange={(priority) => onFieldChange("priority", priority)}

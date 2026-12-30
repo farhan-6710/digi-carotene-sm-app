@@ -10,7 +10,6 @@ import { ClientsReportTable } from "@/components/analytics-reports/ClientsReport
 import { AnalyticsReportsTabs } from "@/components/analytics-reports/AnalyticsReportsTabs";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
@@ -80,8 +79,9 @@ export function ClientsReportPage() {
         />
       )}
 
-      <FadeIn>
-        <SectionHeading heading="Clients in numbers" actions={<PeriodPicker {...charts.periodProps} />} />
+      <FadeIn className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+        <h2 className="section-title">Clients in numbers</h2>
+        <PeriodPicker {...charts.periodProps} />
       </FadeIn>
       <ReportCharts report="clients" period={charts.period} periodLabel={charts.periodLabel} />
     </PageLayout>

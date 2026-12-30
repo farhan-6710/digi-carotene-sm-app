@@ -1,3 +1,5 @@
+import { addDays } from "@/utils/shared/isoDay";
+
 // A day is text such as "2026-10-12", in UTC
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -5,12 +7,6 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export const getToday = () => new Date().toISOString().slice(0, 10);
 
 export const toDay = (moment) => moment.slice(0, 10);
-
-export function addDays(day, count) {
-  const date = new Date(`${day}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + count);
-  return date.toISOString().slice(0, 10);
-}
 
 // "12 Oct", with the year when it is not this year
 export function formatDay(iso) {

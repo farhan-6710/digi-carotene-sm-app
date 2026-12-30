@@ -1,4 +1,4 @@
-import { BRAND } from "@/constants/shared/brand";
+import { BRAND } from "@brand";
 
 function digitsOnly(value) {
   return value.replace(/\D/g, "");

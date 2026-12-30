@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/constants/account/accountPassword";
+import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/utils/account/newPassword";
 import { validateNewPassword } from "@/utils/account/newPassword";
 
 describe("validateNewPassword", () => {

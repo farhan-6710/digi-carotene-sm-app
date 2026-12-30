@@ -1,5 +1,5 @@
 // The Google logo, for the sign-in button
-export function GoogleIcon() {
+export function GoogleColorIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">
       <path

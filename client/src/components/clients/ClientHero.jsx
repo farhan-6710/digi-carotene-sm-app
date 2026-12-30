@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
 import { ClientNextStep } from "@/components/clients/ClientNextStep";
 import { ContactButtons } from "@/components/shared/ContactButtons";
@@ -20,17 +18,7 @@ export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDel
   const services = client.services.map((key) => picklistLabel("service", key)).join(", ");
   const owner = client.account_owner?.member_name;
 
-  // A number that opens a page is a link
-  const numbers = buildClientNumbers(client, posts, plans).map(({ href, ...number }) => ({
-    ...number,
-    value: href ? (
-      <Link to={href} className="underline decoration-1 underline-offset-4 hover:decoration-2">
-        {number.value}
-      </Link>
-    ) : (
-      number.value
-    ),
-  }));
+  const numbers = buildClientNumbers(client, posts, plans);
 
   return (
     <DetailHero

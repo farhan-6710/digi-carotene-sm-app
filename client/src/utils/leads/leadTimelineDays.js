@@ -1,6 +1,7 @@
 import { BUSINESS_TIMEZONE } from "@/constants/crm-settings/crmSettings";
-import { addDaysToDate, istDateString } from "@/utils/leads/istDate";
+import { istDateString } from "@/utils/leads/istDate";
 import { formatIstDate } from "@/utils/leads/leadFormats";
+import { addDays } from "@/utils/shared/isoDay";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 const clockFormat = new Intl.DateTimeFormat("en-IN", { timeZone: BUSINESS_TIMEZONE, hour: "numeric", minute: "2-digit" });
@@ -13,8 +14,8 @@ export function timelineClockLabel(iso) {
 function dayLabel(key, iso) {
   const today = istDateString(new Date());
   if (key === today) return "Today";
-  if (key === addDaysToDate(today, -1)) return "Yesterday";
-  if (key === addDaysToDate(today, 1)) return "Tomorrow";
+  if (key === addDays(today, -1)) return "Yesterday";
+  if (key === addDays(today, 1)) return "Tomorrow";
   return formatIstDate(iso);
 }
 

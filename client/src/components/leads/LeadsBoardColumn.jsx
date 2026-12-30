@@ -3,10 +3,12 @@ import { useState } from "react";
 import { LeadsBoardCard } from "@/components/leads/LeadsBoardCard";
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { LongList } from "@/components/shared/LongList";
-import { LEAD_BOARD_CARD_ESTIMATE_PX } from "@/constants/shared/virtualizedList";
 import { cn } from "@/lib/utils";
 import { sumDealValues } from "@/utils/leads/leadTotals";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
+
+// The guessed height of a card with its gap, until the card is on the screen and measured
+const CARD_HEIGHT_PX = 140;
 
 // Stays the same function, so LongList does not measure every card again
 const getLeadKey = (lead) => lead.id;
@@ -46,7 +48,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDrag
       </header>
       <LongList
         items={leads}
-        estimateSize={LEAD_BOARD_CARD_ESTIMATE_PX}
+        estimateSize={CARD_HEIGHT_PX}
         getItemKey={getLeadKey}
         className={cn("px-2 pb-2", !isFullWidth && "max-h-[calc(100vh-14rem)] min-h-24")}
         empty={<p className="px-2 py-6 text-center text-xs text-muted-foreground">No leads in this stage</p>}

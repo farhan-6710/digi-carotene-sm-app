@@ -1,11 +1,6 @@
-import { differenceInCalendarDays, format, parseISO } from "date-fns";
+import { differenceInCalendarDays, parseISO } from "date-fns";
 
 import { CLIENT_LIFECYCLE_LABELS, RENEWAL_WINDOW_DAYS } from "@/constants/clients/clientAccount";
-
-// "2026-12-03" → "Dec 3, 2026" (date-only columns, no time zone shift).
-export function formatClientDate(date) {
-  return date ? format(parseISO(date), "MMM d, yyyy") : "—";
-}
 
 // "Tomorrow", "In 12 days" or "3 days late"
 function describeDays(days) {

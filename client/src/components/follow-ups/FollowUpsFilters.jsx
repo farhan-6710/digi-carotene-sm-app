@@ -23,7 +23,6 @@ export function FollowUpsFilters({ search, onSearchChange, order, onOrderChange,
         value={day ?? ""}
         onChange={onDayChange}
         placeholder="Today"
-        clearable
         onClear={() => onDayChange("")}
       />
     </TableFilters>

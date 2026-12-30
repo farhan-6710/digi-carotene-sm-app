@@ -1,9 +1,7 @@
-import { addDays, differenceInCalendarDays } from "date-fns";
+import { differenceInCalendarDays } from "date-fns";
 
 import { STORED_DAYS } from "@/constants/results/social-media/socialMedia";
-import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
-
-const moveDay = (day, count) => toIsoDay(addDays(parseIsoDay(day), count));
+import { addDays, parseIsoDay } from "@/utils/shared/isoDay";
 
 // The days right before the period, as many as the period has numbers for: { from, to, days }. lastDay: the last day
 // with numbers, so December until the 23rd is compared with 23 days and not with a whole month.
@@ -15,8 +13,8 @@ export function getPeriodBefore({ from, to }, lastDay) {
   if (end < from) return null;
 
   const days = differenceInCalendarDays(parseIsoDay(end), parseIsoDay(from)) + 1;
-  const before = { from: moveDay(from, -days), to: moveDay(from, -1), days };
-  return before.from < moveDay(lastDay, 1 - STORED_DAYS) ? null : before;
+  const before = { from: addDays(from, -days), to: addDays(from, -1), days };
+  return before.from < addDays(lastDay, 1 - STORED_DAYS) ? null : before;
 }
 
 // How much a number changed, in whole percent. Null when there was nothing before, because no percentage says that

@@ -1,5 +1,5 @@
-import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS, FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 

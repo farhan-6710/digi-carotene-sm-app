@@ -1,8 +1,7 @@
 import { LeadDuplicateWarning } from "@/components/leads/LeadDuplicateWarning";
 import { LeadPhoneInput } from "@/components/leads/LeadPhoneInput";
 import { SelectField } from "@/components/shared/SelectField";
-import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";

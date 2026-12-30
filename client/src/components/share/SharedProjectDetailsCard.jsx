@@ -1,11 +1,9 @@
-import { format, parseISO } from "date-fns";
 import { CalendarDays, Link2 } from "lucide-react";
 
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { SOCIAL_PLATFORMS } from "@/constants/shared/socialPlatforms";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
-
-const formatDay = (day) => (day ? format(parseISO(day), "MMM d, yyyy") : null);
+import { formatDate } from "@/utils/shared/formatDate";
 
 // The channels of a project that have a link, by name
 function ChannelLinks({ socials }) {
@@ -31,9 +29,9 @@ function ChannelLinks({ socials }) {
 export function SharedProjectDetailsCard({ project }) {
   const hasChannels = SOCIAL_PLATFORMS.some(({ key }) => project.socials?.[key]?.trim());
   const details = [
-    { label: "Channels", value: hasChannels ? <ChannelLinks socials={project.socials} /> : null, icon: Link2 },
-    { label: "Start date", value: formatDay(project.start_date), icon: CalendarDays },
-  ].filter(({ value }) => value);
+    hasChannels && { label: "Channels", value: <ChannelLinks socials={project.socials} />, icon: Link2 },
+    project.start_date && { label: "Start date", value: formatDate(project.start_date), icon: CalendarDays },
+  ].filter(Boolean);
 
   return details.length > 0 ? <DetailsCard details={details} /> : null;
 }
