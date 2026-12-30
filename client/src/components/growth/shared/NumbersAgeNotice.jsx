@@ -5,7 +5,7 @@ import { formatSyncAge } from "@/utils/growth/shared/syncAge";
 
 // How new the numbers are: a quiet line, or a notice when they are older than a day or were never loaded.
 // onRefetch: adds the button. Leave it out where "Update numbers" already stands on the page
-export function GrowthStaleDataBanner({ lastSyncedAt, isStale, onRefetch, refetchDisabled = false }) {
+export function NumbersAgeNotice({ lastSyncedAt, isStale, onRefetch, refetchDisabled = false }) {
   if (!isStale) {
     return <p className="text-xs text-muted-foreground">Numbers updated {formatSyncAge(lastSyncedAt)}.</p>;
   }

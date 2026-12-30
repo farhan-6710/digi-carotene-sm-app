@@ -1,11 +1,11 @@
 import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
 import { MetricsTable } from "@/components/growth/tables/MetricsTable";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { formatAdMetric } from "@/utils/growth/campaigns/metricsTable";
 
 // The ads of one ad set. A click opens one
 export function AdsTable({ view, adAccountId, columnChoice }) {
-  const { buildAdDetailPath } = useGrowthPaths();
+  const { buildAdDetailPath } = useResultsPaths();
 
   return (
     <MetricsTable

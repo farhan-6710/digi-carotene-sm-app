@@ -8,7 +8,7 @@ import { AccountsTable } from "@/components/growth/accounts/AccountsTable";
 import { AdAccountFormSheet } from "@/components/growth/accounts/AdAccountFormSheet";
 import { ConnectAccountMenu } from "@/components/growth/accounts/ConnectAccountMenu";
 import { OrganicAccountFormSheet } from "@/components/growth/accounts/OrganicAccountFormSheet";
-import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
+import { UpdateNumbersModal } from "@/components/growth/shared/UpdateNumbersModal";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -18,7 +18,7 @@ import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/connectedAccountsService";
 import { filterAccountRows, toAccountRows } from "@/utils/growth/accounts/accountRows";
 
 // The cards above the list. A click shows only those accounts
@@ -80,7 +80,7 @@ export function ConnectedAccountsPage() {
               <FormSheet account={openForm.account} clientName={openForm.clientName} onClose={() => setOpenForm(null)} />
             ) : null}
           </AnimatePresence>
-          <GrowthRefetchModal {...modalProps} />
+          <UpdateNumbersModal {...modalProps} />
         </>
       }
     >

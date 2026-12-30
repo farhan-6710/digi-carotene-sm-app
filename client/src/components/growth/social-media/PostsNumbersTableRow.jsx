@@ -3,13 +3,13 @@ import { useLocation } from "react-router";
 
 import { PostPicture } from "@/components/growth/social-media/PostPicture";
 import { DataTableRow } from "@/components/shared/DataTableRow";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { cn } from "@/lib/utils";
 
 // One post with its numbers. order: the number that sorts the table stands out.
 // A click on an Instagram post opens it. Facebook gives us no pictures and no page of a post
 export function PostsNumbersTableRow({ post, numbers, order, gridClass, isFacebook }) {
-  const { buildPostDetailPath } = useGrowthPaths();
+  const { buildPostDetailPath } = useResultsPaths();
   const { search } = useLocation();
   const rowClass = cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass);
 

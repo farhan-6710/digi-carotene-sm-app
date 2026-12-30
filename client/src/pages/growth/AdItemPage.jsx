@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { AdItemHeader } from "@/components/growth/detail/AdItemHeader";
 import { AdItemHero } from "@/components/growth/detail/AdItemHero";
 import { AdItemResults } from "@/components/growth/detail/AdItemResults";
-import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
-import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
+import { ItemNotLoaded } from "@/components/growth/detail/ItemNotLoaded";
+import { PreviousNextButtons } from "@/components/growth/detail/PreviousNextButtons";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -13,7 +13,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
-import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
+import { useResultsPeriod } from "@/hooks/growth/shared/useResultsPeriod";
 import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchAd, fetchAdset, fetchCampaign } from "@/services/growth/adNumbersService";
 import { buildAdView, buildAdsetView, buildCampaignView } from "@/utils/growth/campaigns/adItemView";
@@ -31,7 +31,7 @@ export function AdItemPage() {
   const itemPaths = useAdItemPaths();
   const { level, itemId, label, back } = itemPaths;
   const { queryKey, fetchItem, buildView } = LEVELS[level];
-  const { range, periodProps, periodLabel } = useGrowthDateRange();
+  const { range, periodProps, periodLabel } = useResultsPeriod();
 
   // Fetch every stored day once. Another period only filters them here
   const query = useQuery({
@@ -50,7 +50,7 @@ export function AdItemPage() {
   if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
   if (!view) {
     return (
-      <GrowthDetailError
+      <ItemNotLoaded
         back={back}
         entity={label.charAt(0).toUpperCase() + label.slice(1)}
         message={error ?? `This ${label} was not found.`}
@@ -66,7 +66,7 @@ export function AdItemPage() {
       <FadeIn kind="heading" className="flex items-center justify-between gap-2">
         <PeriodPicker {...periodProps} size="default" />
         <div className="flex gap-2">
-          <GrowthDetailPager
+          <PreviousNextButtons
             entity={label}
             previousHref={page.previous_id ? itemPaths.buildSiblingPath(page.previous_id) : null}
             nextHref={page.next_id ? itemPaths.buildSiblingPath(page.next_id) : null}

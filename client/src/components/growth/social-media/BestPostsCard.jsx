@@ -6,7 +6,7 @@ import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { PostPicture } from "@/components/growth/social-media/PostPicture";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
 import { sortPosts } from "@/utils/growth/social-media/postsList";
 
@@ -14,7 +14,7 @@ const SHOWN_POSTS = 5;
 
 // One post with the number that decides. Facebook gives us no pictures and no page of a post
 function BestPost({ post, sortBy, isFacebook }) {
-  const { buildPostDetailPath } = useGrowthPaths();
+  const { buildPostDetailPath } = useResultsPaths();
   const { search } = useLocation();
 
   return (
@@ -47,7 +47,7 @@ function BestPost({ post, sortBy, isFacebook }) {
 
 // The best posts of the period. sortBy: the number that decides, such as { value: "reach", unit: "reached" }
 export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
-  const { postsPath } = useGrowthPaths();
+  const { postsPath } = useResultsPaths();
   const { search } = useLocation();
   const params = new URLSearchParams(search);
   params.set("sort", sortBy.value);

@@ -25,7 +25,7 @@ const AXIS_PROPS = { tickLine: false, axisLine: false, tickMargin: 8, className:
 
 // What was spent and the conversions it brought, per day, or per month for a long period.
 // days: the stored days, of one or of many campaigns
-export function GrowthSpendChart({ days, currencyCode }) {
+export function SpendChart({ days, currencyCode }) {
   const { ref, width } = useChartContainerWidth();
   const { points, granularity } = useMemo(() => buildSpendTrend(days), [days]);
   const dates = pickChartAxisTicks(

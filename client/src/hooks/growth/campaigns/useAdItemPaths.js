@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 
 // The open campaign, ad set or ad, read from the address: its level, its id, what it is called, and the addresses around it.
@@ -8,7 +8,7 @@ import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount
 export function useAdItemPaths() {
   const { campaignId, adsetId, adId } = useParams();
   const { accountId, activeAccount } = useSelectedAdAccount();
-  const paths = useGrowthPaths();
+  const paths = useResultsPaths();
   const adsetLabel = activeAccount?.platform === "google_ads" ? "ad group" : "ad set";
 
   const campaignPath = paths.buildCampaignDetailPath(campaignId, accountId);

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { AD_PLATFORM_ORDER, ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
+import { AD_PLATFORM_ORDER, ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/platforms";
 
 test("labels come from the config", () => {
   expect(PLATFORM_LABEL.instagram).toBe("Instagram");

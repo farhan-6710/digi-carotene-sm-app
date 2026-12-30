@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 const axios = vi.hoisted(() => vi.fn());
 vi.mock("axios", () => ({ default: axios }));
 
-import { connectAdAccount, syncAdAccount } from "@/services/growth/growthSyncService";
+import { connectAdAccount, syncAdAccount } from "@/services/growth/updateNumbersService";
 import { isAbortError } from "@/utils/growth/shared/syncSteps";
 
 const STEP = '{"completed":1,"total":2,"label":"Loading"}\n';

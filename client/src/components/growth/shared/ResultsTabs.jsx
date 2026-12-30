@@ -9,7 +9,7 @@ import { useSelectedSocialAccount } from "@/hooks/growth/shared/useSelectedSocia
 import { getClientGrowthTabs } from "@/utils/client-portal/clientGrowthTabs";
 
 // The tabs above the social media pages. In the client portal the ads are a tab here too, for the team a page of their own
-export function GrowthTabs({ activeId }) {
+export function ResultsTabs({ activeId }) {
   const { isClient } = useAuth();
   const portal = useResultsPortal();
   const hasOrganic = useSelectedSocialAccount().hasAccounts;

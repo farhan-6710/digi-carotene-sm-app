@@ -7,12 +7,12 @@ import { FormSheet } from "@/components/shared/FormSheet";
 import { emptyAdForm } from "@/constants/growth/accounts/accounts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
-import { updateAdAccount } from "@/services/growth/growthAccountsService";
-import { connectAdAccount } from "@/services/growth/growthSyncService";
+import { updateAdAccount } from "@/services/growth/connectedAccountsService";
+import { connectAdAccount } from "@/services/growth/updateNumbersService";
 import { canSaveAdAccount, toAdAccountForm } from "@/utils/growth/accounts/accountForm";
 import { isAccountInList } from "@/utils/growth/accounts/accountRows";
 import { showConnectError } from "@/utils/growth/accounts/showConnectError";
-import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { refreshResults } from "@/utils/growth/refreshResults";
 import { showToast } from "@/utils/shared/showToast";
 
 // Connects a Meta or Google ad account (account: null), or changes a saved one
@@ -28,7 +28,7 @@ export function AdAccountFormSheet({ account, onClose }) {
     mutationFn: () => updateAdAccount(account.id, form),
     onSuccess: () => {
       showToast("success", "Ad account saved.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
       onClose();
     },
     onError: (error) => showToast("error", error.message),
@@ -39,13 +39,13 @@ export function AdAccountFormSheet({ account, onClose }) {
     mutationFn: () => connectAdAccount(form, progress.start()),
     onSuccess: () => {
       showToast("success", "Ad account connected.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
       onClose();
     },
     onError: async (error) => {
       showConnectError(error);
       // The account can be saved although its numbers failed. Then it is in the list, else the form comes back
-      await refreshGrowth(queryClient);
+      await refreshResults(queryClient);
       if (isAccountInList(queryClient.getQueryData(QUERY_KEYS.AD_ACCOUNTS()) ?? [], form.ad_account_id)) onClose();
     },
     onSettled: progress.close,

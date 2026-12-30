@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 // The arrows to the campaign, ad set, ad or post before and after this one. At the end of the list an arrow is grey,
 // so the other one never moves
-export function GrowthDetailPager({ entity, previousHref, nextHref }) {
+export function PreviousNextButtons({ entity, previousHref, nextHref }) {
   const arrows = [
     { label: `Previous ${entity}`, href: previousHref, Icon: ChevronLeft },
     { label: `Next ${entity}`, href: nextHref, Icon: ChevronRight },

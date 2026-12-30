@@ -6,7 +6,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchOrganicAccounts } from "@/services/growth/connectedAccountsService";
 import { fetchInstagramProfiles } from "@/services/growth/instagramService";
 import { findSelectedAccount, rememberAccount } from "@/utils/growth/accounts/selectedSocialAccount";
 

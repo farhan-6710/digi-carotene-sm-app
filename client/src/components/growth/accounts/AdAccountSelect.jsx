@@ -4,10 +4,10 @@ import { useSearchParams } from "react-router";
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
-import { AD_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/growthPlatforms";
+import { AD_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/platforms";
 
 // Chooses the ad account of the page. The choice is in the address, so a link shows the same account
-export function GrowthAdAccountSelect() {
+export function AdAccountSelect() {
   const {
     accounts,
     accountId,

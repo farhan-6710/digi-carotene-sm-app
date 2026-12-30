@@ -1,11 +1,11 @@
 import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
 import { MetricsTable } from "@/components/growth/tables/MetricsTable";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { formatAdMetric } from "@/utils/growth/campaigns/metricsTable";
 
 // The ad sets of one campaign. A click opens one. itemLabel: what Meta or Google calls them, { singular, plural }
 export function AdsetsTable({ view, adAccountId, columnChoice, itemLabel }) {
-  const { buildAdsetDetailPath } = useGrowthPaths();
+  const { buildAdsetDetailPath } = useResultsPaths();
 
   return (
     <MetricsTable

@@ -1,9 +1,9 @@
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
-import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
-import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
-import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
-import { GrowthTabs } from "@/components/growth/shared/GrowthTabs";
+import { NoAccountsYet } from "@/components/growth/accounts/NoAccountsYet";
+import { UpdateNumbersButton } from "@/components/growth/shared/UpdateNumbersButton";
+import { UpdateNumbersModal } from "@/components/growth/shared/UpdateNumbersModal";
+import { NumbersAgeNotice } from "@/components/growth/shared/NumbersAgeNotice";
+import { ResultsTabs } from "@/components/growth/shared/ResultsTabs";
 import { SocialMediaControls } from "@/components/growth/social-media/SocialMediaControls";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
@@ -31,24 +31,24 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
     <PageLayout
       heading={headings.social}
       description={descriptions.social}
-      tabs={<GrowthTabs activeId={activeTab} />}
+      tabs={<ResultsTabs activeId={activeTab} />}
       actions={
         <>
           <AskPulseButton />
           {isInstagram ? (
-            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
+            <UpdateNumbersButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
           ) : null}
         </>
       }
       error={accounts.error}
       onRetry={accounts.retry}
-      dialog={<GrowthRefetchModal {...modalProps} footnote={FOLLOWER_DAYS_NOTE} />}
+      dialog={<UpdateNumbersModal {...modalProps} footnote={FOLLOWER_DAYS_NOTE} />}
       controls={
         hasAccounts ? (
           <div className="space-y-3">
             <SocialMediaControls periodProps={periodProps} />
             {isInstagram ? (
-              <GrowthStaleDataBanner
+              <NumbersAgeNotice
                 lastSyncedAt={activeAccount.last_synced_at}
                 isStale={isSyncStale(activeAccount.last_synced_at)}
               />
@@ -68,7 +68,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
             <ChartSkeleton count={2} />
           </>
         ) : null}
-        {isLoaded && !hasAccounts ? <GrowthNoAccountsEmpty kind="social" /> : null}
+        {isLoaded && !hasAccounts ? <NoAccountsYet kind="social" /> : null}
         {isLoaded && isInstagram ? renderInstagram({ account: activeAccount, profile: activeInstagramProfile, range }) : null}
         {isLoaded && hasAccounts && !isInstagram ? renderFacebook({ account: activeAccount, range }) : null}
       </div>

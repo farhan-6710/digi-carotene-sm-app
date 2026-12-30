@@ -6,7 +6,7 @@ import { useResultsPortal } from "@/hooks/growth/shared/useResultsPortal";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // The addresses of the social media and ads pages in this portal: team or client
-export function useGrowthPaths() {
+export function useResultsPaths() {
   const portal = useResultsPortal();
   const { paths } = portal;
   // Only in the team portal, and only with a role that connects accounts

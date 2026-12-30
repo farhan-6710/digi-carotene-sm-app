@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { buttonVariants } from "@/utils/shared/shadcn";
 
 const TEXTS = {
@@ -17,8 +17,8 @@ const TEXTS = {
 };
 
 // Shown when no account is connected yet, with a link to connect one for who may do that. kind: "social" or "ads"
-export function GrowthNoAccountsEmpty({ kind }) {
-  const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
+export function NoAccountsYet({ kind }) {
+  const { canManageAccounts, connectedAccountsPath } = useResultsPaths();
   const { title, description } = TEXTS[kind];
 
   return (

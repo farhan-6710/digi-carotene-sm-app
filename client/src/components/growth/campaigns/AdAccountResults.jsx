@@ -1,6 +1,6 @@
 import { Fragment, useMemo } from "react";
 
-import { GrowthSpendChart } from "@/components/growth/charts/GrowthSpendChart";
+import { SpendChart } from "@/components/growth/charts/SpendChart";
 import { CampaignsTable } from "@/components/growth/tables/CampaignsTable";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -30,7 +30,7 @@ export function AdAccountResults({ days, benchmarks, adAccountId, platform, curr
           isLoading={isLoading}
         />
 
-        {isLoading ? <ChartSkeleton chartClassName="h-60" /> : <GrowthSpendChart days={days} currencyCode={currencyCode} />}
+        {isLoading ? <ChartSkeleton chartClassName="h-60" /> : <SpendChart days={days} currencyCode={currencyCode} />}
       </Fragment>
 
       <CampaignsTable

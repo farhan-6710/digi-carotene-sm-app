@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { AdItemHeader } from "@/components/growth/detail/AdItemHeader";
-import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
+import { ItemNotLoaded } from "@/components/growth/detail/ItemNotLoaded";
 import { LearningResults } from "@/components/growth/learning/LearningResults";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
@@ -40,7 +40,7 @@ export function AdItemLearningPage() {
   if (accounts.isLoading || (accountId && query.isPending)) return <DetailPageSkeleton back={back} />;
   if (!view) {
     return (
-      <GrowthDetailError
+      <ItemNotLoaded
         back={back}
         entity="Learning"
         message={error ?? `There are no numbers for this ${label} yet.`}

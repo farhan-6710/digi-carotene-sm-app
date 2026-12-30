@@ -2,12 +2,12 @@ import { Link } from "react-router";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { REPORT_PLATFORM_LABEL, REPORT_PLATFORMS } from "@/constants/analytics-reports/client-report/clientReport";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { NO_CLIENT_GROUP } from "@/utils/analytics-reports/client-report/reportClients";
 
 // The accounts of the chosen client, each with a tick to put it in the report, and which platforms are not connected
 export function ReportAccounts({ client, leftOutIds, onLeftOutChange }) {
-  const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
+  const { canManageAccounts, connectedAccountsPath } = useResultsPaths();
   const { accounts } = client;
   const missing = REPORT_PLATFORMS.filter((platform) => !accounts.some((account) => account.platform === platform));
 

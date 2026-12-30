@@ -2,7 +2,7 @@ import { AccountClientField } from "@/components/growth/accounts/AccountClientFi
 import { AccountTextField } from "@/components/growth/accounts/AccountTextField";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { ORGANIC_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
-import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
+import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/platforms";
 
 // The fields of an Instagram account or Facebook Page
 export function OrganicAccountFields({ values, clientName, disabled, onFieldChange }) {

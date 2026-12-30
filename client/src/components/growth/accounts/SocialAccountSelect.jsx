@@ -3,11 +3,11 @@ import { useSearchParams } from "react-router";
 
 import { ComboBox } from "@/components/shared/ComboBox";
 import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
+import { PLATFORM_LABEL } from "@/constants/growth/shared/platforms";
 import { useSelectedSocialAccount } from "@/hooks/growth/shared/useSelectedSocialAccount";
 
 // Chooses the account of the page, from those on the same platform. SocialMediaControls chooses the platform
-export function GrowthOrganicAccountSelect() {
+export function SocialAccountSelect() {
   const { accounts, activeAccount, accountId, setAccountId } = useSelectedSocialAccount();
   const [searchParams] = useSearchParams();
   const { platform } = activeAccount;

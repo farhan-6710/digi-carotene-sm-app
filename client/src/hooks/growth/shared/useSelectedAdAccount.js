@@ -5,7 +5,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { fetchAdAccounts } from "@/services/growth/growthAccountsService";
+import { fetchAdAccounts } from "@/services/growth/connectedAccountsService";
 
 const NO_ACCOUNTS = [];
 

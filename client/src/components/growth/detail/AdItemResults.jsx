@@ -1,5 +1,5 @@
 import { DetailsCard } from "@/components/shared/DetailsCard";
-import { GrowthSpendChart } from "@/components/growth/charts/GrowthSpendChart";
+import { SpendChart } from "@/components/growth/charts/SpendChart";
 import { AdCreativeCard } from "@/components/growth/detail/AdCreativeCard";
 import { AdsetAudienceCard } from "@/components/growth/detail/AdsetAudienceCard";
 import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
@@ -24,7 +24,7 @@ export function AdItemResults({ level, itemId, view, range, adAccountId, isGoogl
   return (
     <>
       <RecordColumns side={<DetailsCard details={buildAdItemDetails(level, view, isGoogle)} />}>
-        <GrowthSpendChart days={view.dailyRows} currencyCode={view.currency_code} />
+        <SpendChart days={view.dailyRows} currencyCode={view.currency_code} />
         {level === "adset" && !isGoogle ? <AdsetAudienceCard adset={view} /> : null}
         {level === "ad" && !isGoogle ? <AdCreativeCard ad={view} /> : null}
       </RecordColumns>
