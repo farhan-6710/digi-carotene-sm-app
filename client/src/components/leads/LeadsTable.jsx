@@ -1,3 +1,4 @@
+import { LeadsBulkBar } from "@/components/leads/LeadsBulkBar";
 import { LeadsTableRow } from "@/components/leads/LeadsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
@@ -10,8 +11,9 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { leadGridStyle } from "@/utils/leads/leadsTableColumns";
 import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 
-// The leads that match the filters, one page at a time. renderTools: the search, or what to do with the selected leads
-export function LeadsTable({ matchingLeads, list, columns, isLoading, showDeleted, renderTools, onAdd, onEdit }) {
+// The leads that match the filters, one page at a time. tools: the search and the filters.
+// While leads are selected, what to do with them stands in their place
+export function LeadsTable({ matchingLeads, list, columns, isLoading, showDeleted, tools, onAdd, onEdit }) {
   const { can } = usePermission();
 
   // An old link can ask for a page that is not there any more
@@ -25,6 +27,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
     hasListAction || can("leads.delete", lead) || (!showDeleted && can("leads.update", lead));
   const selectableOnPage = pageLeads.filter(canSelect);
   const selection = useLeadSelection(matchingLeads.filter(canSelect), selectableOnPage);
+  const hasSelection = selection.selectedLeads.length > 0;
   const gridStyle = leadGridStyle(columns);
   const hasFilters = countActiveLeadFilters(list.filters) > 0 || Boolean(list.filters.q);
   const canCreate = can("leads.create");
@@ -64,7 +67,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
     <DataTable
       title={showDeleted ? "Deleted leads" : "Leads"}
       count={isLoading ? undefined : matchingLeads.length}
-      actions={renderTools(selection)}
+      actions={hasSelection ? <LeadsBulkBar selection={selection} showDeleted={showDeleted} /> : tools}
       gridStyle={gridStyle}
       columns={headers}
       isLoading={isLoading}

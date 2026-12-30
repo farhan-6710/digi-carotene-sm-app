@@ -11,6 +11,13 @@ import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+// What happens to a row: what is wrong with it, that it is a duplicate, or that it is new
+function resultText(row) {
+  if (row.errors.length > 0) return row.errors.join("; ");
+  if (row.duplicateOf === "file") return "Twice in the file";
+  return row.duplicateOf ? "Already here" : "New";
+}
+
 // Per-row validation and the duplicate mode, before anything is written
 export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChange }) {
   const { picklistLabel } = useCrmConfig();
@@ -31,7 +38,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
 
       <label className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         Duplicate leads
-        <Select value={duplicateMode} onValueChange={(value) => onDuplicateModeChange(value)}>
+        <Select value={duplicateMode} onValueChange={onDuplicateModeChange}>
           <SelectTrigger className="w-full sm:w-64">
             <SelectValue />
           </SelectTrigger>
@@ -62,7 +69,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
                 <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
                 <td className="px-3 py-2">{row.columns.name || "—"}</td>
                 <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
-                  {row.errors.length > 0 ? row.errors.join("; ") : row.duplicateOf ? (row.duplicateOf === "file" ? "Twice in the file" : "Already here") : "New"}
+                  {resultText(row)}
                 </td>
                 <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? "—"}</td>
                 <td className="px-3 py-2">{row.columns.email ?? "—"}</td>

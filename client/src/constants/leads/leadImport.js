@@ -54,6 +54,3 @@ export const LEAD_IMPORT_DUPLICATE_LABELS = {
 export const LEAD_IMPORT_PREVIEW_HEADERS = ["Row", "Name", "Result", "Phone", "Email", "Source"];
 // Select value for "this field is not in the file"
 export const LEAD_IMPORT_NOT_MAPPED = "none";
-
-// The name of a running import, so the dialog around the steps knows that it is busy
-export const IMPORT_LEADS = ["import-leads"];

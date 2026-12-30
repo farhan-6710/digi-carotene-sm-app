@@ -34,7 +34,7 @@ const ORDERS = FOLLOW_UPS_ORDER_OPTIONS.map((option) => option.value);
 // The work of the day: how much there is, then who to contact, the most urgent first.
 // leads: those of the chosen person, undefined until they are loaded. ownerId: null for everyone.
 export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
-  const { memberName } = useCrmMembers();
+  const members = useCrmMembers();
   const [show] = useUrlParam(FOLLOW_UPS_SHOW_PARAM, "", FOLLOW_UP_KINDS);
   const [order, setOrder] = useUrlParam(FOLLOW_UPS_ORDER_PARAM, "urgent", ORDERS);
   const [dayParam, setDay] = useUrlParam(FOLLOW_UPS_DAY_PARAM, "");
@@ -50,6 +50,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
   });
 
   const showsOwner = scope === SCOPE_ALL;
+  const isLoading = dayQuery.isPending || (showsOwner && members.isLoading);
   const gridClass = showsOwner ? FOLLOW_UPS_OWNER_GRID_CLASS : FOLLOW_UPS_GRID_CLASS;
   const leadsById = new Map((leads ?? []).map((lead) => [lead.id, lead]));
   const rows = dayQuery.data ? buildFollowUpRows(dayQuery.data) : [];
@@ -72,7 +73,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
           <div>
             <DataTable
               title={show && !day ? FOLLOW_UPS_TITLES[show] : `To do ${dayText}`}
-              count={dayQuery.isPending ? undefined : shownRows.length}
+              count={isLoading ? undefined : shownRows.length}
               actions={
                 <FollowUpsFilters
                   search={search}
@@ -91,7 +92,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
                 ...(showsOwner ? [{ label: "Owner" }] : []),
                 { label: "Actions", align: "right" },
               ]}
-              isLoading={dayQuery.isPending}
+              isLoading={isLoading}
               isEmpty={shownRows.length === 0}
               emptyPicture={search || show ? "nothing-found" : "all-caught-up"}
               emptyMessage={
@@ -102,7 +103,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
                 <FollowUpsTableRow
                   key={row.id}
                   row={row}
-                  ownerName={showsOwner ? memberName(row.ownerId) : null}
+                  ownerName={showsOwner ? members.memberName(row.ownerId) : null}
                   gridClass={gridClass}
                   onOpen={setOpened}
                 />

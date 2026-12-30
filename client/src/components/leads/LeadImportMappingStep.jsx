@@ -5,6 +5,28 @@ import {
 } from "@/constants/leads/leadImport";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+// The columns of the file, to pick the one for a field. column: its place in the file, or null for none
+function FileColumnSelect({ headers, column, onChange }) {
+  return (
+    <Select
+      value={column === null ? NOT_MAPPED : String(column)}
+      onValueChange={(value) => onChange(value === NOT_MAPPED ? null : Number(value))}
+    >
+      <SelectTrigger className="mt-1.5 w-full">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={NOT_MAPPED}>Not in the file</SelectItem>
+        {headers.map((header, index) => (
+          <SelectItem key={`${header}-${index}`} value={String(index)}>
+            {header || `Column ${index + 1}`}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
 // Pick which file column feeds each lead field (auto-matched first)
 export function LeadImportMappingStep({ headers, mapping, onChange }) {
   return (
@@ -16,22 +38,11 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
         {LEAD_IMPORT_FIELDS.map((field) => (
           <label key={field} className="block text-xs font-semibold text-muted-foreground">
             {LEAD_IMPORT_FIELD_LABELS[field]}
-            <Select
-              value={mapping[field] === null ? NOT_MAPPED : String(mapping[field])}
-              onValueChange={(value) => onChange(field, value === NOT_MAPPED ? null : Number(value))}
-            >
-              <SelectTrigger className="mt-1.5 w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NOT_MAPPED}>Not in the file</SelectItem>
-                {headers.map((header, index) => (
-                  <SelectItem key={`${header}-${index}`} value={String(index)}>
-                    {header || `Column ${index + 1}`}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <FileColumnSelect
+              headers={headers}
+              column={mapping[field]}
+              onChange={(column) => onChange(field, column)}
+            />
           </label>
         ))}
       </div>

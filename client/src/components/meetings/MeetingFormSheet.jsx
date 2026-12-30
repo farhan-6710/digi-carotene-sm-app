@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadSelectField } from "@/components/leads/LeadSelectField";
+import { MeetingLeadField } from "@/components/meetings/MeetingLeadField";
 import { PostDateTimePicker } from "@/components/posts/PostDateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { MultiSelect } from "@/components/shared/MultiSelect";
@@ -10,9 +11,7 @@ import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
-import { usePermission } from "@/hooks/shared/usePermission";
 import { createLeadMeeting, updateLeadMeeting } from "@/services/meetings/leadMeetingsService";
-import { fetchLeads } from "@/services/crm/leadsService";
 import { toMeetingFormValues, toMeetingData, showMeetingSaved } from "@/utils/meetings/meetingForm";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -20,23 +19,15 @@ import { showToast } from "@/utils/shared/showToast";
 export function MeetingFormSheet({ lead, meeting, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
-  const { can } = usePermission();
   const { ownerOptions, memberOptions } = useCrmMembers();
   const [savedValues] = useState(() => toMeetingFormValues({ lead, meeting, teamMemberId }));
   const [values, setValues] = useState(savedValues);
   const changeField = (field, value) => setValues((current) => ({ ...current, [field]: value }));
   const { leadId, title, from, to, venue, link, attendeeIds, ownerId } = values;
 
-  // Fetch the leads to pick from
-  const leadsQuery = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads, enabled: !lead });
-  const leads = (leadsQuery.data ?? []).filter((item) => !item.converted_client_id && can("leads.update", item));
-  const leadOptions = leads.map((item) => ({ value: item.id, label: [item.name, item.company].filter(Boolean).join(", ") }));
-
   // The owner of the picked lead leads the meeting, unless somebody else is chosen after that
-  const pickLead = (id) => {
-    const owner = leads.find((item) => item.id === id)?.owner_id;
-    setValues((current) => ({ ...current, leadId: id, ownerId: owner ?? current.ownerId }));
-  };
+  const pickLead = (picked) =>
+    setValues((current) => ({ ...current, leadId: picked.id, ownerId: picked.owner_id ?? current.ownerId }));
 
   // Save the meeting using the leads API or the lead meetings API. The server then emails the attendees
   const meetingMutation = useMutation({
@@ -62,16 +53,7 @@ export function MeetingFormSheet({ lead, meeting, onClose }) {
       onSave={() => meetingMutation.mutate()}
       onClose={onClose}
     >
-      {lead ? null : (
-        <LeadSelectField
-          label="Lead *"
-          value={leadId}
-          onChange={(next) => next && pickLead(next)}
-          options={leadOptions}
-          placeholder={leadsQuery.isError ? "The leads did not load" : undefined}
-          disabled={isSaving}
-        />
-      )}
+      {lead ? null : <MeetingLeadField leadId={leadId} onPick={pickLead} disabled={isSaving} />}
       <label className={LEAD_FIELD_LABEL_CLASS}>
         Title *
         <input value={title} onChange={(event) => changeField("title", event.target.value)} disabled={isSaving} className={formFieldClassName} />

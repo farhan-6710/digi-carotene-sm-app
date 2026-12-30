@@ -9,7 +9,7 @@ import { formatDealValue } from "@/utils/leads/leadFormats";
 import { daysInStage } from "@/utils/leads/leadStageRules";
 
 // One lead on the board. It opens its page, and moves by dragging or with its Move button
-export function LeadsBoardCard({ lead, canMove, onMove, onDragStart, onDragEnd }) {
+export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
   const navigate = useNavigate();
   const open = () => navigate(buildLeadDetailPath(lead.id));
   const days = daysInStage(lead.stage_changed_at);
@@ -23,9 +23,9 @@ export function LeadsBoardCard({ lead, canMove, onMove, onDragStart, onDragEnd }
       onDragStart={(event) => {
         event.dataTransfer.setData("text/plain", lead.id);
         event.dataTransfer.effectAllowed = "move";
-        onDragStart(lead.id);
+        onDraggingChange(true);
       }}
-      onDragEnd={onDragEnd}
+      onDragEnd={() => onDraggingChange(false)}
       onClick={open}
       onKeyDown={(event) => event.key === "Enter" && event.target === event.currentTarget && open()}
       className={cn(

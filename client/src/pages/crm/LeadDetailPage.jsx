@@ -8,6 +8,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useCrmConfig } from "@/hooks/crm/useCrmConfig";
 import { useCrmMembers } from "@/hooks/crm/useCrmMembers";
 import { fetchLead } from "@/services/crm/leadsService";
 import { goBack } from "@/utils/shared/goBack";
@@ -17,6 +18,7 @@ export function LeadDetailPage() {
   const { leadId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const config = useCrmConfig();
   const members = useCrmMembers();
 
   // Back to where the user came from, such as page 2 of a filtered list or Follow-ups
@@ -32,21 +34,27 @@ export function LeadDetailPage() {
   // Fetch the lead, and everything on its timeline, using the leads API
   const leadQuery = useQuery({ queryKey: QUERY_KEYS.LEAD(leadId), queryFn: () => fetchLead(leadId) });
 
-  if (leadQuery.isPending || members.isLoading) return <DetailPageSkeleton back={back} hasPicture />;
+  function loadAgain() {
+    void leadQuery.refetch();
+    void members.reload();
+    void config.reload();
+  }
 
-  const error = leadQuery.isError ? (
-    <ErrorBanner message={leadQuery.error.message} onRetry={() => void leadQuery.refetch()} />
-  ) : null;
+  if (leadQuery.isPending || members.isLoading || config.isLoading) return <DetailPageSkeleton back={back} hasPicture />;
+
+  // Without the members or the settings the page still works, but names and labels can be wrong
+  const error = leadQuery.error?.message ?? members.error ?? config.error;
+  const errorBanner = error ? <ErrorBanner message={error} onRetry={loadAgain} /> : null;
 
   if (!leadQuery.data) {
     return (
       <PageContent>
         <PageHeader
           heading="Lead"
-          description={error ? "" : "This lead is not here. It may be deleted, or you may not see it."}
+          description={leadQuery.isError ? "" : "This lead is not here. It may be deleted, or you may not see it."}
           back={back}
         />
-        {error}
+        {errorBanner}
       </PageContent>
     );
   }
@@ -54,7 +62,7 @@ export function LeadDetailPage() {
   return (
     <PageContent className="space-y-5">
       {/* key: what was typed for one lead never shows on another */}
-      <LeadPageContent key={leadId} data={leadQuery.data} back={back} errorBanner={error} />
+      <LeadPageContent key={leadId} data={leadQuery.data} back={back} errorBanner={errorBanner} />
     </PageContent>
   );
 }

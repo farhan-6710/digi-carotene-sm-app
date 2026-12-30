@@ -12,19 +12,14 @@ const NO_LEADS = [];
 // The leads by stage: all columns next to each other, on a phone one at a time. list: what useLeadListFilters gives
 export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
   const { stages } = useCrmConfig();
-  const [draggingId, setDraggingId] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const columns = boardStages(stages, list.showClosed);
   const leadsByStage = useMemo(() => groupLeadsByStage(leads), [leads]);
   const leadsIn = (stage) => leadsByStage.get(stage.key) ?? NO_LEADS;
   // The one column of a phone is in the address, so Back returns to it
   const phoneColumn = columns.find((stage) => stage.key === list.boardStage) ?? columns[0];
 
-  const columnProps = {
-    draggingId,
-    canMove,
-    onDropLead: onMove,
-    cardProps: { onMove, onDragStart: setDraggingId, onDragEnd: () => setDraggingId(null) },
-  };
+  const moving = { isDragging, onDraggingChange: setIsDragging, canMove, onMove };
 
   if (isLoading) return <BoardSkeleton />;
 
@@ -32,7 +27,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
     <>
       <FadeIn className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {columns.map((stage) => (
-          <LeadsBoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...columnProps} />
+          <LeadsBoardColumn key={stage.key} stage={stage} leads={leadsIn(stage)} {...moving} />
         ))}
       </FadeIn>
       {phoneColumn ? (
@@ -49,7 +44,7 @@ export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
               ))}
             </SelectContent>
           </Select>
-          <LeadsBoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...columnProps} />
+          <LeadsBoardColumn key={phoneColumn.key} stage={phoneColumn} leads={leadsIn(phoneColumn)} isFullWidth {...moving} />
         </FadeIn>
       ) : null}
     </>

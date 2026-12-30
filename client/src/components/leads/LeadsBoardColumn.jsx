@@ -11,15 +11,15 @@ import { formatDealTotals } from "@/utils/leads/leadFormats";
 // Stays the same function, so VirtualizedList does not measure every card again
 const getLeadKey = (lead) => lead.id;
 
-// One stage of the board with its leads. A lead can be dropped on it. cardProps: what every LeadsBoardCard gets
-export function LeadsBoardColumn({ stage, leads, isFullWidth, draggingId, canMove, onDropLead, cardProps }) {
+// One stage of the board with its leads. A lead can be dropped on it
+export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDraggingChange, canMove, onMove }) {
   const [isOver, setIsOver] = useState(false);
 
   return (
     <section
       aria-label={stage.label}
       onDragOver={(event) => {
-        if (!draggingId) return;
+        if (!isDragging) return;
         event.preventDefault();
         setIsOver(true);
       }}
@@ -28,7 +28,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, draggingId, canMov
         event.preventDefault();
         setIsOver(false);
         const leadId = event.dataTransfer.getData("text/plain");
-        if (leadId) onDropLead(leadId, stage.key);
+        if (leadId) onMove(leadId, stage.key);
       }}
       className={cn(
         "flex shrink-0 flex-col raised-card",
@@ -53,7 +53,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, draggingId, canMov
       >
         {(lead) => (
           <div className="pb-2">
-            <LeadsBoardCard lead={lead} canMove={canMove(lead)} {...cardProps} />
+            <LeadsBoardCard lead={lead} canMove={canMove(lead)} onMove={onMove} onDraggingChange={onDraggingChange} />
           </div>
         )}
       </VirtualizedList>

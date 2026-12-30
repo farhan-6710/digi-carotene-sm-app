@@ -16,9 +16,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
   const nextItem = isOpen ? openItems[0] : null;
   const hasFollowUp = openItems.some((item) => item.kind === "follow_up");
   const openText = canEdit ? "Nothing planned yet. Call them, then log the call and the next follow-up." : "Nothing planned yet.";
-  const text = isOpen
-    ? openText
-    : getClosedLeadText(lead, picklistLabel);
+  const text = isOpen ? openText : getClosedLeadText(lead, picklistLabel);
 
   return (
     <section aria-label="Next step" className="space-y-1.5">

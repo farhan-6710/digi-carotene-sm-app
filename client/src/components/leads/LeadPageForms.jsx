@@ -1,6 +1,5 @@
 import { AnimatePresence } from "framer-motion";
 
-import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { DeleteLeadDialog } from "@/components/leads/DeleteLeadDialog";
 import { LeadConvertSheet } from "@/components/leads/LeadConvertSheet";
 import { LeadFormSheet } from "@/components/leads/LeadFormSheet";
@@ -13,9 +12,8 @@ import { LogCallSheet } from "@/components/leads/LogCallSheet";
 import { updateNextFollowUp } from "@/services/leads/leadActivitiesService";
 import { nextFollowUpDraft } from "@/utils/leads/leadFollowUpDates";
 
-// The forms and questions of the lead page. openPart: the name of the one that is open, or null.
-// closingItem: the open item that is about to be marked as done, or null
-export function LeadPageForms({ data, openPart, onClose, closingItem, onCloseItemEnd }) {
+// The forms and questions of the lead page. openPart: the name of the one that is open, or null
+export function LeadPageForms({ data, openPart, onClose }) {
   const { lead } = data;
 
   return (
@@ -40,7 +38,6 @@ export function LeadPageForms({ data, openPart, onClose, closingItem, onCloseIte
         {openPart === "history" ? <LeadHistorySheet key="history" entries={data.audit} onClose={onClose} /> : null}
       </AnimatePresence>
       <DeleteLeadDialog lead={lead} open={openPart === "delete"} onClose={onClose} />
-      <CloseActivityDialog activity={closingItem} onClose={onCloseItemEnd} />
     </>
   );
 }

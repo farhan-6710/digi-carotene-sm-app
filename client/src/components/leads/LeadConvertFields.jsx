@@ -1,8 +1,8 @@
 import { LeadConvertMemberSelect } from "@/components/leads/LeadConvertMemberSelect";
-import { LeadConvertProjectFields } from "@/components/leads/LeadConvertProjectFields";
-import { CONVERT_TEXT_FIELDS } from "@/constants/leads/leadConvert";
+import { CONVERT_NO_OWNER, CONVERT_PROJECT_TYPES, CONVERT_TEXT_FIELDS } from "@/constants/leads/leadConvert";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 // The fields of LeadConvertSheet
 export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
@@ -24,7 +24,26 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
         Create first project
       </label>
       {values.makeProject ? (
-        <LeadConvertProjectFields values={values} onFieldChange={onFieldChange} memberOptions={memberOptions} />
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Select value={values.projectType} onValueChange={(value) => onFieldChange("projectType", value)}>
+            <SelectTrigger className="w-full" aria-label="Project type">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {CONVERT_PROJECT_TYPES.map((item) => (
+                <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <LeadConvertMemberSelect
+            value={values.managerId || CONVERT_NO_OWNER}
+            onChange={(id) => onFieldChange("managerId", id === CONVERT_NO_OWNER ? "" : id)}
+            ariaLabel="Project manager"
+            noneLabel="No project manager"
+            memberOptions={memberOptions}
+            className="w-full"
+          />
+        </div>
       ) : null}
       <label className="flex items-center gap-2">
         <Checkbox checked={values.invite} onCheckedChange={(checked) => onFieldChange("invite", checked === true)} />

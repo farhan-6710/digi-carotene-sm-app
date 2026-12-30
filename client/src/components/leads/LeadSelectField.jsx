@@ -1,6 +1,6 @@
 import { ComboBox } from "@/components/shared/ComboBox";
 
-// Label + searchable dropdown used across the composer forms
+// Label + searchable dropdown used across the composer forms. isLoading: its options are still on their way
 export function LeadSelectField({
   label,
   value,
@@ -8,6 +8,7 @@ export function LeadSelectField({
   options,
   placeholder = "Select",
   disabled = false,
+  isLoading = false,
 }) {
   return (
     <div className="block text-xs font-semibold text-muted-foreground">
@@ -20,6 +21,7 @@ export function LeadSelectField({
           placeholder={placeholder}
           listTitle={label}
           disabled={disabled}
+          isLoading={isLoading}
           openDownward
         />
       </div>
