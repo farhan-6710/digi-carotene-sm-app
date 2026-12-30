@@ -5,22 +5,21 @@ import { Illustration } from "@/components/shared/Illustration";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
 import { buttonVariants } from "@/utils/shared/shadcn";
 
-// Shown when no account is connected yet, with a link to connect one for who may do that
-export function GrowthNoAccountsEmpty({
-  accountKind = "organic",
-}) {
+const TEXTS = {
+  social: {
+    title: "No account connected yet",
+    description: "Connect an Instagram account or a Facebook Page to see its numbers.",
+  },
+  ads: {
+    title: "No ad account connected yet",
+    description: "Connect an ad account to see how the ads do.",
+  },
+};
+
+// Shown when no account is connected yet, with a link to connect one for who may do that. kind: "social" or "ads"
+export function GrowthNoAccountsEmpty({ kind }) {
   const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
-
-  const title =
-    accountKind === "ads"
-      ? "No ad account connected yet"
-      : "No account connected yet";
-
-  const description = canManageAccounts
-    ? accountKind === "ads"
-      ? "Connect an ad account to see how the ads do."
-      : "Connect an Instagram account or a Facebook Page to see its numbers."
-    : "Ask your agency team to connect your account.";
+  const { title, description } = TEXTS[kind];
 
   return (
     <FadeIn className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
@@ -30,7 +29,7 @@ export function GrowthNoAccountsEmpty({
           {title}
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {description}
+          {canManageAccounts ? description : "Ask your agency team to connect your account."}
         </p>
       </div>
       {canManageAccounts ? (

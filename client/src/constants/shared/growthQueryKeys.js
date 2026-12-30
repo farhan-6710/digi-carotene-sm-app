@@ -24,6 +24,9 @@ export const GROWTH_QUERY_KEYS = {
   ADSET: (adAccountId, adsetId) => ["growth", "adset", adAccountId, adsetId],
   AD: (adAccountId, adId) => ["growth", "ad", adAccountId, adId],
 
+  // One account of a client report
+  REPORT_SECTION: (accountId, from, to) => ["growth", "report-section", accountId, from, to],
+
   // `level` is "campaign", "adset" or "ad", and the item is that campaign, ad set or ad.
   // ACTIVE_BENCHMARKS holds those of all campaigns, for the campaign list
   LEARNING: (adAccountId, level, itemId) => ["growth", "learning", adAccountId, level, itemId],

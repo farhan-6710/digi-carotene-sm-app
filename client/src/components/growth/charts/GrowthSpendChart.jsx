@@ -9,7 +9,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { spendChartConfig } from "@/constants/growth/shared/spendTrend";
 import { useChartContainerWidth } from "@/hooks/growth/shared/useChartContainerWidth";
 import {
   buildSpendTrend,
@@ -18,6 +17,10 @@ import {
 } from "@/utils/growth/campaigns/campaignSpendTrend";
 import { formatCompactCurrency } from "@/utils/growth/shared/formatters";
 
+const CHART_CONFIG = {
+  spend: { label: "Spend (left)", color: "var(--chart-1)" },
+  conversions: { label: "Conversions (right)", color: "var(--chart-2)" },
+};
 const AXIS_PROPS = { tickLine: false, axisLine: false, tickMargin: 8, className: "text-muted-foreground font-medium" };
 
 // What was spent and the conversions it brought, per day, or per month for a long period.
@@ -37,7 +40,7 @@ export function GrowthSpendChart({ days, currencyCode }) {
       emptyMessage="Nothing ran in this period."
     >
       <div ref={ref} className="w-full">
-        <ChartContainer config={spendChartConfig} className="aspect-auto h-60 w-full">
+        <ChartContainer config={CHART_CONFIG} className="aspect-auto h-60 w-full">
           <ComposedChart data={points} margin={{ left: -4, right: -12, top: 8 }}>
             <defs>
               <linearGradient id="growthSpend" x1="0" y1="0" x2="0" y2="1">

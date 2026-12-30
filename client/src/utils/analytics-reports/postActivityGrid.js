@@ -1,104 +1,44 @@
-import { monthLabels } from "@/constants/analytics-reports/postActivity";
-import { countPostedByDay, getPostActivityLevel } from "@/utils/analytics-reports/postActivityLevels";
+import { eachDayOfInterval, endOfWeek, endOfYear, format, isSameYear, startOfWeek, startOfYear } from "date-fns";
 
-// Local calendar date as `YYYY-MM-DD` (month is 0-based, like `Date#getMonth`).
-function formatDateKey(year, month, day) {
-  const paddedMonth = String(month + 1).padStart(2, "0");
-  const paddedDay = String(day).padStart(2, "0");
-  return `${year}-${paddedMonth}-${paddedDay}`;
+// How dark the square of a day is, from 0 to 4
+function getActivityLevel(postCount) {
+  if (postCount <= 0) return 0;
+  if (postCount <= 2) return 1;
+  if (postCount <= 4) return 2;
+  if (postCount <= 6) return 3;
+  return 4;
 }
 
-function buildDayContribution(date, isFuture, dailyCounts) {
-  const dateKey = formatDateKey(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-  );
-  const completedCount = isFuture ? 0 : (dailyCounts[dateKey] ?? 0);
-
-  return {
-    date: dateKey,
-    completedCount,
-    level: isFuture ? 0 : getPostActivityLevel(completedCount),
-    isFuture,
-  };
-}
-
-// Week columns for `today`'s calendar year; days after `today` are marked future.
-function buildContributionWeeks(dailyCounts, today) {
-  const weeks = [];
-  const year = today.getFullYear();
-  const yearStart = new Date(year, 0, 1);
-  const yearEnd = new Date(year, 11, 31);
-
-  const gridStart = new Date(yearStart);
-  gridStart.setDate(gridStart.getDate() - gridStart.getDay());
-
-  const cursor = new Date(gridStart);
-  let weekIndex = 0;
-
-  while (cursor <= yearEnd || cursor.getDay() !== 0) {
-    const days = [];
-
-    for (let dayIndex = 0; dayIndex < 7; dayIndex += 1) {
-      const inYear =
-        cursor.getFullYear() === year &&
-        cursor >= yearStart &&
-        cursor <= yearEnd;
-
-      if (inYear) {
-        days.push(buildDayContribution(cursor, cursor > today, dailyCounts));
-      } else {
-        days.push(null);
-      }
-
-      cursor.setDate(cursor.getDate() + 1);
-    }
-
-    weeks.push({ index: weekIndex, days });
-    weekIndex += 1;
-
-    if (cursor > yearEnd && cursor.getDay() === 0) {
-      break;
-    }
-  }
-
-  return weeks;
-}
-
-function buildMonthLabels(weeks) {
-  const monthRanges = new Map();
-
-  weeks.forEach((week, columnIndex) => {
-    for (const day of week.days) {
-      if (!day) {
-        continue;
-      }
-
-      const [, month] = day.date.split("-").map(Number);
-      const existing = monthRanges.get(month);
-
-      if (!existing) {
-        monthRanges.set(month, { min: columnIndex, max: columnIndex });
-        continue;
-      }
-
-      existing.min = Math.min(existing.min, columnIndex);
-      existing.max = Math.max(existing.max, columnIndex);
-    }
-  });
-
-  return Array.from(monthRanges.entries())
-    .sort(([monthA], [monthB]) => monthA - monthB)
-    .map(([month, range]) => ({
-      label: monthLabels[month - 1],
-      startColumn: range.min,
-      endColumn: range.max,
-    }));
+// One square of the graph. The days after today have no posts yet
+function toSquare(day, today, posts) {
+  const date = format(day, "yyyy-MM-dd");
+  const isFuture = day > today;
+  const postCount = isFuture ? 0 : posts.filter((post) => post.posted_date === date).length;
+  return { date, completedCount: postCount, level: getActivityLevel(postCount), isFuture };
 }
 
 // The activity graph of this calendar year: posted posts per day, by the day they were posted.
+// Each week is a column from Sunday to Saturday. A day of another year is null
 export function buildYearActivity(posts, today = new Date()) {
-  const weeks = buildContributionWeeks(countPostedByDay(posts), today);
-  return { year: today.getFullYear(), weeks, monthLabels: buildMonthLabels(weeks) };
+  const posted = posts.filter((post) => post.status === "posted");
+  const days = eachDayOfInterval({ start: startOfWeek(startOfYear(today)), end: endOfWeek(endOfYear(today)) });
+
+  const weeks = Array.from({ length: days.length / 7 }, (_, index) => ({
+    index,
+    days: days
+      .slice(index * 7, index * 7 + 7)
+      .map((day) => (isSameYear(day, today) ? toSquare(day, today, posted) : null)),
+  }));
+
+  // Each month with its first and last column
+  const monthLabels = Array.from({ length: 12 }, (_, month) => {
+    const hasMonth = (week) => week.days.some((day) => day && Number(day.date.slice(5, 7)) === month + 1);
+    return {
+      label: format(new Date(today.getFullYear(), month, 1), "MMM"),
+      startColumn: weeks.findIndex(hasMonth),
+      endColumn: weeks.findLastIndex(hasMonth),
+    };
+  });
+
+  return { year: today.getFullYear(), weeks, monthLabels };
 }

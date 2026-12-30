@@ -87,11 +87,12 @@ export function AdsPage() {
         <ErrorBanner message={campaigns.error.message} onRetry={() => void campaigns.refetch()} />
       ) : null}
 
-      {showNoAccounts ? (
-        accounts.error ? null : (
-          <GrowthNoAccountsEmpty accountKind="ads" />
-        )
-      ) : campaigns.isLoadingError ? null : (
+      {benchmarks.isError ? (
+        <ErrorBanner message={benchmarks.error.message} onRetry={() => void benchmarks.refetch()} />
+      ) : null}
+
+      {showNoAccounts && !accounts.error ? <GrowthNoAccountsEmpty kind="ads" /> : null}
+      {showNoAccounts || campaigns.isLoadingError ? null : (
         <AdAccountResults
           days={campaigns.data ?? NO_ROWS}
           benchmarks={benchmarks.data ?? NO_ROWS}

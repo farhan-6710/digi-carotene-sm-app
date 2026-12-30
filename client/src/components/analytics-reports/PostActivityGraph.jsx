@@ -1,14 +1,11 @@
 import { useMemo } from "react";
-import { getDayOfYear } from "date-fns";
+import { format, getDayOfYear, parseISO } from "date-fns";
 
-import { weekdayLabels, POST_ACTIVITY_CELL_CLASS } from "@/constants/analytics-reports/postActivity";
-import { FadeIn } from "@/components/shared/FadeIn";
-import { buildYearActivity } from "@/utils/analytics-reports/postActivityGrid";
-import {
-  formatPostActivityDate,
-  postActivityLevelClasses,
-} from "@/utils/analytics-reports/postActivityLevels";
 import { PostActivityLegend } from "@/components/analytics-reports/PostActivityLegend";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { POST_ACTIVITY_CELL_CLASS, POST_ACTIVITY_COLORS, WEEKDAY_LABELS } from "@/constants/analytics-reports/postActivity";
+import { cn } from "@/lib/utils";
+import { buildYearActivity } from "@/utils/analytics-reports/postActivityGrid";
 
 // On a phone only a part of the year fits, so the graph starts with the weeks before today, not with January
 function showThisMonth(graph) {
@@ -16,90 +13,72 @@ function showThisMonth(graph) {
   graph.scrollLeft = (getDayOfYear(new Date()) / 365) * graph.scrollWidth - graph.clientWidth + 40;
 }
 
-function ActivityCell({ day }) {
-  if (!day) {
-    return <span className={`${POST_ACTIVITY_CELL_CLASS} rounded-[3px] bg-transparent`} />;
-  }
+// The square of one day. A day of another year is an empty place
+function DaySquare({ day }) {
+  if (!day) return <span className={`${POST_ACTIVITY_CELL_CLASS} rounded-[3px] bg-transparent`} />;
 
-  const levelClass = postActivityLevelClasses[day.level];
-  const tooltip = day.isFuture
-    ? `${formatPostActivityDate(day.date)} · Upcoming`
-    : `${formatPostActivityDate(day.date)} · ${day.completedCount} post${
-        day.completedCount === 1 ? "" : "s"
-      } published`;
-
+  const posts = `${day.completedCount} ${day.completedCount === 1 ? "post" : "posts"} published`;
+  const label = `${format(parseISO(day.date), "EEE, MMM d, yyyy")} · ${day.isFuture ? "Upcoming" : posts}`;
   return (
     <span
-      title={tooltip}
-      aria-label={tooltip}
-      className={`${POST_ACTIVITY_CELL_CLASS} block rounded-[3px] ${levelClass} transition-opacity hover:opacity-80`}
+      title={label}
+      aria-label={label}
+      className={`${POST_ACTIVITY_CELL_CLASS} block rounded-[3px] ${POST_ACTIVITY_COLORS[day.level]} transition-opacity hover:opacity-80`}
     />
   );
 }
 
-// Current-year grid of posts published per day (status `posted`, by `posted_date`).
+// The names of the months, each above its weeks
+function MonthNames({ months, weekCount }) {
+  return (
+    <div className="grid w-max gap-1" style={{ gridTemplateColumns: `2rem repeat(${weekCount}, 11px)` }}>
+      <div aria-hidden="true" />
+      {months.map((month) => (
+        <div
+          key={month.label}
+          className="flex items-end justify-center text-xs leading-none text-muted-foreground"
+          style={{ gridColumn: `${month.startColumn + 2} / ${month.endColumn + 3}`, gridRow: 1 }}
+        >
+          {month.label}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// The names of the days before the first week. Every second one shows, so they fit
+function WeekdayNames() {
+  return (
+    <div className="flex w-8 shrink-0 flex-col gap-1 text-xs leading-none text-muted-foreground">
+      {WEEKDAY_LABELS.map((label, index) => (
+        <span key={label} className={cn(POST_ACTIVITY_CELL_CLASS, "flex items-center", index % 2 === 0 && "invisible")}>
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// The posts published on each day of this year, one column for each week
 export function PostActivityGraph({ posts }) {
   const { year, weeks, monthLabels } = useMemo(() => buildYearActivity(posts), [posts]);
-  const weekCount = weeks.length;
 
   return (
     <FadeIn className="raised-card p-4 sm:p-5">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="section-title">
-            {year} posts per day
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Each square is one day. A darker teal means more posts published.
-          </p>
-        </div>
-      </div>
+      <h2 className="section-title">{year} posts per day</h2>
+      <p className="mt-1 mb-6 text-sm text-muted-foreground">
+        Each square is one day. A darker teal means more posts published.
+      </p>
 
       <div ref={showThisMonth} className="overflow-x-auto pb-2">
         <div className="inline-flex min-w-max flex-col gap-2">
-          <div
-            className="grid w-max gap-1"
-            style={{
-              gridTemplateColumns: `2rem repeat(${weekCount}, 11px)`,
-            }}
-          >
-            <div aria-hidden="true" />
-
-            {monthLabels.map((month) => (
-              <div
-                key={month.label}
-                className="flex items-end justify-center text-xs leading-none text-muted-foreground"
-                style={{
-                  gridColumn: `${month.startColumn + 2} / ${month.endColumn + 3}`,
-                  gridRow: 1,
-                }}
-              >
-                {month.label}
-              </div>
-            ))}
-          </div>
-
+          <MonthNames months={monthLabels} weekCount={weeks.length} />
           <div className="flex gap-1">
-            <div className="flex w-8 shrink-0 flex-col gap-1 text-xs leading-none text-muted-foreground">
-              {weekdayLabels.map((label, index) => (
-                <span
-                  key={label}
-                  className={`${POST_ACTIVITY_CELL_CLASS} flex items-center ${
-                    index % 2 === 0 ? "invisible" : ""
-                  }`}
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-
+            <WeekdayNames />
             {weeks.map((week) => (
               <div key={week.index} className="flex flex-col gap-1">
-                {week.days.map((day, dayIndex) => (
-                  <ActivityCell
-                    key={`${week.index}-${dayIndex}-${day?.date ?? "empty"}`}
-                    day={day}
-                  />
+                {week.days.map((day, index) => (
+                  <DaySquare key={index} day={day} />
                 ))}
               </div>
             ))}

@@ -1,8 +1,10 @@
 import { addDays, differenceInCalendarDays } from "date-fns";
 
-import { SPEND_TREND_DAILY_MAX_DAYS } from "@/constants/growth/shared/spendTrend";
 import { dayLabel, monthLabel } from "@/utils/growth/shared/formatters";
 import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/urlDateParams";
+
+// The chart shows days up to this many of them, then months
+const MAX_CHART_DAYS = 45;
 
 // The spend and conversions for the chart: per day for a short period, else per month
 export function buildSpendTrend(rows) {
@@ -23,7 +25,7 @@ export function buildSpendTrend(rows) {
   const fromDate = parseUrlDateParam(sortedDates[0]);
   const toDate = parseUrlDateParam(sortedDates[sortedDates.length - 1]);
   const spanDays = differenceInCalendarDays(toDate, fromDate) + 1;
-  const useDaily = spanDays <= SPEND_TREND_DAILY_MAX_DAYS;
+  const useDaily = spanDays <= MAX_CHART_DAYS;
 
   if (useDaily) {
     const points = [];

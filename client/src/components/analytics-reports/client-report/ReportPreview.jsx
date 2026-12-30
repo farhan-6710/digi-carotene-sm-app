@@ -30,7 +30,7 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
   // Load the numbers of each account
   const parts = useQueries({
     queries: accounts.map((account) => ({
-      queryKey: [...QUERY_KEYS.GROWTH, "report-section", account.id, from, to],
+      queryKey: QUERY_KEYS.REPORT_SECTION(account.id, from, to),
       queryFn: () => loadReportSection(account, { from, to }),
     })),
   });

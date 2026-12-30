@@ -12,10 +12,42 @@ import { sortPosts } from "@/utils/growth/social-media/postsList";
 
 const SHOWN_POSTS = 5;
 
-// The best posts of the period. sortBy: the number that decides, such as { value: "reach", unit: "reached" }.
-// Facebook gives us no pictures and no page of a post
+// One post with the number that decides. Facebook gives us no pictures and no page of a post
+function BestPost({ post, sortBy, isFacebook }) {
+  const { buildPostDetailPath } = useGrowthPaths();
+  const { search } = useLocation();
+
+  return (
+    <li className="relative flex flex-1 items-center gap-3 py-2.5">
+      {isFacebook ? null : <PostPicture src={post.postThumbnail} className="size-11" />}
+      <div className="min-w-0 flex-1">
+        {isFacebook ? (
+          <p className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
+        ) : (
+          // The whole row is the link
+          <Link
+            to={`${buildPostDetailPath(post.id)}${search}`}
+            className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-primary"
+          >
+            {post.caption}
+          </Link>
+        )}
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          {isFacebook ? null : `${post.mediaType} · `}
+          {dayLabel(post.postedAt.slice(0, 10))}
+        </p>
+      </div>
+      <p className="shrink-0 text-right">
+        <span className="block font-semibold tabular-nums">{formatCompact(post[sortBy.value])}</span>
+        <span className="text-xs text-muted-foreground">{sortBy.unit}</span>
+      </p>
+    </li>
+  );
+}
+
+// The best posts of the period. sortBy: the number that decides, such as { value: "reach", unit: "reached" }
 export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
-  const { postsPath, buildPostDetailPath } = useGrowthPaths();
+  const { postsPath } = useGrowthPaths();
   const { search } = useLocation();
   const params = new URLSearchParams(search);
   params.set("sort", sortBy.value);
@@ -30,30 +62,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
       {best.length > 0 ? (
         <ol className="flex flex-1 flex-col divide-y px-4 pb-2 sm:px-5">
           {best.map((post) => (
-            <li key={post.id} className="relative flex flex-1 items-center gap-3 py-2.5">
-              {isFacebook ? null : <PostPicture src={post.postThumbnail} className="size-11" />}
-              <div className="min-w-0 flex-1">
-                {isFacebook ? (
-                  <p className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere">{post.caption}</p>
-                ) : (
-                  // The whole row is the link
-                  <Link
-                    to={`${buildPostDetailPath(post.id)}${search}`}
-                    className="line-clamp-2 sm:line-clamp-1 font-semibold wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-md hover:text-primary focus-visible:after:ring-2 focus-visible:after:ring-primary"
-                  >
-                    {post.caption}
-                  </Link>
-                )}
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {isFacebook ? null : `${post.mediaType} · `}
-                  {dayLabel(post.postedAt.slice(0, 10))}
-                </p>
-              </div>
-              <p className="shrink-0 text-right">
-                <span className="block font-semibold tabular-nums">{formatCompact(post[sortBy.value])}</span>
-                <span className="text-xs text-muted-foreground">{sortBy.unit}</span>
-              </p>
-            </li>
+            <BestPost key={post.id} post={post} sortBy={sortBy} isFacebook={isFacebook} />
           ))}
         </ol>
       ) : (

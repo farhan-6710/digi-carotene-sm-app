@@ -24,6 +24,8 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
   const accounts = useSelectedSocialAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
   const isInstagram = activeAccount?.platform === "instagram";
+  // Nothing below the controls shows before the accounts have loaded
+  const isLoaded = !accounts.isLoading && !accounts.isLoadingError;
 
   return (
     <PageLayout
@@ -65,13 +67,10 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
             <StatsCards cards={[]} isLoading />
             <ChartSkeleton count={2} />
           </>
-        ) : accounts.isLoadingError ? null : !hasAccounts ? (
-          <GrowthNoAccountsEmpty accountKind="organic" />
-        ) : isInstagram ? (
-          renderInstagram({ account: activeAccount, profile: activeInstagramProfile, range })
-        ) : (
-          renderFacebook({ account: activeAccount, range })
-        )}
+        ) : null}
+        {isLoaded && !hasAccounts ? <GrowthNoAccountsEmpty kind="social" /> : null}
+        {isLoaded && isInstagram ? renderInstagram({ account: activeAccount, profile: activeInstagramProfile, range }) : null}
+        {isLoaded && hasAccounts && !isInstagram ? renderFacebook({ account: activeAccount, range }) : null}
       </div>
     </PageLayout>
   );

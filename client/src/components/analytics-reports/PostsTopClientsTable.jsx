@@ -1,8 +1,9 @@
 import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { DataTable } from "@/components/shared/DataTable";
-import { POSTS_TOP_CLIENTS_TABLE } from "@/constants/analytics-reports/postsTopClientsTable";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
+
+const GRID_CLASS = "grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.8fr)_minmax(0,0.6fr)]";
 
 // On a phone the three numbers share one row
 const PHONE_CELL_CLASS = "max-md:basis-[calc((100%-32px)/3)]!";
@@ -11,20 +12,22 @@ const PHONE_CELL_CLASS = "max-md:basis-[calc((100%-32px)/3)]!";
 export function PostsTopClientsTable({ clients }) {
   return (
     <DataTable
-      title={POSTS_TOP_CLIENTS_TABLE.title}
-      gridClass={POSTS_TOP_CLIENTS_TABLE.gridClass}
-      columns={POSTS_TOP_CLIENTS_TABLE.columns}
-      emptyMessage={POSTS_TOP_CLIENTS_TABLE.emptyMessage}
+      title="Clients with the most posts"
+      gridClass={GRID_CLASS}
+      columns={[
+        { label: "Client" },
+        { label: "Total posts", align: "right" },
+        { label: "Posted", align: "right" },
+        { label: "Not posted", align: "right" },
+      ]}
+      emptyMessage="No posts in this period yet."
       isEmpty={clients.length === 0}
       actions={<DashboardCardLink to={POSTS_PATH}>All posts</DashboardCardLink>}
     >
       {clients.map((client, index) => (
         <div
           key={client.name}
-          className={cn(
-            "grid items-center gap-4 px-4 py-3 sm:px-5",
-            POSTS_TOP_CLIENTS_TABLE.gridClass,
-          )}
+          className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", GRID_CLASS)}
         >
           <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap! max-md:basis-full!">
             <span

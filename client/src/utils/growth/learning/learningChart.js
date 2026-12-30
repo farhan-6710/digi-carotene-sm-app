@@ -5,73 +5,55 @@ import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
 
 // Axis / tooltip labels. Ratios stay as percent so small CTRs do not round to 0
 export function formatChartValue(key, value) {
-  if (LEARNING_RATIO_KPI_KEYS.has(key)) {
-    return `${(value * 100).toFixed(2)}%`;
-  }
-  if (key === "frequency" || key === "results_per_day" || key === "roas") {
-    return value.toFixed(2);
-  }
-  if (Math.abs(value) > 0 && Math.abs(value) < 10) {
-    return value.toFixed(2);
-  }
+  if (LEARNING_RATIO_KPI_KEYS.has(key)) return `${(value * 100).toFixed(2)}%`;
+  if (key === "frequency" || key === "results_per_day" || key === "roas") return value.toFixed(2);
+  if (Math.abs(value) > 0 && Math.abs(value) < 10) return value.toFixed(2);
   return formatCompact(value);
 }
 
-// Chart rows, benchmark line / band, auto windows, y-axis domain and the caption for the learning chart
-export function buildLearningChart({
-  points,
-  chartKpi,
-  benchmark,
-  fallbackValues = null,
-}) {
-  const data = points.map((p) => ({
-    date: p.date,
-    label: dayLabel(p.date),
-    value: p.value,
-  }));
+// The lowest and highest number of the axis, with some room around the lines
+function getAxisRange(numbers) {
+  if (numbers.length === 0) return undefined;
+  const min = Math.min(...numbers);
+  const max = Math.max(...numbers);
+  const room = (max - min) * 0.1 || Math.abs(max) * 0.1 || 1;
+  return [Math.max(0, min - room), max + room];
+}
 
-  const plottedCount = data.filter((d) => d.value !== null).length;
-  const values = benchmark?.values ?? fallbackValues;
+// The line below the title: what the dashed line or the shaded part is
+function describeTarget({ usingDefault, freqRange, windows }) {
+  if (usingDefault) return "The dashed line is a usual day.";
+  if (freqRange && freqRange.min !== freqRange.max) return "The shaded part is where it should be.";
+  if (windows.length > 0) return "The shaded days are the best periods that the benchmark comes from.";
+  return null;
+}
+
+// The learning chart: its days, the benchmark as a line or a band, and the best periods.
+// fallbackValues: the usual day, used without a benchmark
+export function buildLearningChart({ points, chartKpi, benchmark, fallbackValues = null }) {
+  const data = points.map(({ date, value }) => ({ date, label: dayLabel(date), value }));
+  const plotted = data.map((day) => day.value).filter((value) => value !== null);
+
+  const targets = benchmark?.values ?? fallbackValues;
   const usingDefault = !benchmark && fallbackValues !== null;
-  const freqRange =
-    chartKpi === "frequency" ? readFrequencyRange(values) : null;
-  const benchmarkValue =
-    chartKpi === "frequency"
-      ? frequencyRangeMid(freqRange)
-      : (values ? readKpiValue(values, chartKpi) : null);
-  const windows =
-    benchmark?.mode === "auto" ? (benchmark.best_windows) : [];
-  const showDots = plottedCount > 0 && plottedCount <= 14;
-  const yNumbers = data
-    .map((row) => row.value)
-    .filter((value) => value !== null && Number.isFinite(value));
-  if (benchmarkValue !== null) yNumbers.push(benchmarkValue);
-  if (freqRange) yNumbers.push(freqRange.min, freqRange.max);
-  const yDomain = (() => {
-    if (yNumbers.length === 0) return undefined;
-    const min = Math.min(...yNumbers);
-    const max = Math.max(...yNumbers);
-    const pad = (max - min) * 0.1 || Math.abs(max) * 0.1 || 1;
-    return [Math.max(0, min - pad), max + pad];
-  })();
-
-  const description = usingDefault
-    ? "The dashed line is a usual day."
-    : freqRange && freqRange.min !== freqRange.max
-      ? "The shaded part is where it should be."
-      : windows.length > 0
-        ? "The shaded days are the best periods that the benchmark comes from."
-        : null;
+  const freqRange = chartKpi === "frequency" ? readFrequencyRange(targets) : null;
+  const singleTarget = targets ? readKpiValue(targets, chartKpi) : null;
+  const benchmarkValue = chartKpi === "frequency" ? frequencyRangeMid(freqRange) : singleTarget;
+  const windows = benchmark?.mode === "auto" ? benchmark.best_windows : [];
 
   return {
     data,
-    plottedCount,
+    plottedCount: plotted.length,
     freqRange,
     benchmarkValue,
     windows,
-    showDots,
-    yDomain,
-    description,
+    showDots: plotted.length > 0 && plotted.length <= 14,
+    yDomain: getAxisRange([
+      ...plotted.filter(Number.isFinite),
+      ...(benchmarkValue === null ? [] : [benchmarkValue]),
+      ...(freqRange ? [freqRange.min, freqRange.max] : []),
+    ]),
+    description: describeTarget({ usingDefault, freqRange, windows }),
     usingDefault,
   };
 }

@@ -1,7 +1,7 @@
 // The chosen period in the address of the social media pages, such as ?period=last_month
 export const PERIOD_PARAM = "period";
 
-// Posts are loaded for this many days, Facebook gives as many. Before that there may be nothing to compare with
+// Posts and ads are loaded for this many days, with the day of the refetch. Facebook gives as many. Before that there may be nothing to compare with
 export const STORED_DAYS = 90;
 
 // A chart shows days up to this many of them, then weeks
