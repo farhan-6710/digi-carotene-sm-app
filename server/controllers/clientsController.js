@@ -1,5 +1,7 @@
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { linkLogin } from "../lib/login/linkLogin";
+import { can } from "../lib/permissions";
+import { getTeamMember } from "../lib/signedInUser";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
   secondary_mobile_number, website_name, is_active, account_owner_id, source_lead_id, services, retainer_monthly,
@@ -16,10 +18,14 @@ function answerSaveError(error, res) {
   res.status(409).json({ error: "This email is already in use. Use another one." });
 }
 
-// Get all clients the user may see
+// Get all clients the user may see. Without the Clients screen someone gets only what a list to pick from needs
 export async function getClients(_req, res) {
-  const { data } = await res.locals.supabase.from("dc_clients").select(COLUMNS).order("client_name").throwOnError();
-  res.json(data);
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    res.locals.supabase.from("dc_clients").select(COLUMNS).order("client_name").throwOnError(),
+  ]);
+  if (can(member, "clients.read")) return res.json(data);
+  res.json(data.map(({ id, client_name, is_active }) => ({ id, client_name, is_active })));
 }
 
 // Get one client

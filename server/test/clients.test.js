@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const CLIENTS = "/rest/v1/dc_clients";
@@ -12,6 +13,20 @@ const saved = (calls) => calls.find((call) => ["POST", "PATCH"].includes(call.me
 const linkedEmails = (calls) => calls.filter((call) => call.path === LINK_LOGIN).map((call) => call.body.lookup_email);
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
+
+test("someone without the Clients screen gets only what a list to pick from needs", async () => {
+  const bloom = { id: ID, client_name: "Bloom", is_active: true };
+  const row = { ...bloom, email: "hello@bloom.co", mobile_number: "9000000000" };
+  const open = async (team_members) => {
+    fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members }]], [CLIENTS]: [200, [row]] });
+    return (await send("GET", "/clients", { token })).json();
+  };
+  const role = (permissions) => ({ id: ID, role: { is_admin: false, permissions } });
+  expect(await open(memberWith(ID, "Admin"))).toEqual([row]);
+  expect(await open(role({ clients: { read: "own" } }))).toEqual([row]);
+  expect(await open(role({ projects: { read: "own" } }))).toEqual([bloom]);
+  expect(await open(null)).toEqual([bloom]);
+});
 
 describe("saving a client", () => {
   test("trims the text, lower-cases the email and saves empty text as null", async () => {
