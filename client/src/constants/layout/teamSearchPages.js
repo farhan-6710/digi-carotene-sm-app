@@ -2,7 +2,7 @@ import { Bell, CalendarDays, ChartColumn, Columns3, FileChartColumn, FolderKanba
 
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
 import { LEADS_BOARD_PATH } from "@/constants/routes/crmRoutes";
-import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
+import { DEV_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
@@ -29,7 +29,7 @@ export const TEAM_SEARCH_PAGES = [
   { label: "All tasks", to: ALL_TASKS_PATH, Icon: ListTodo, needs: "tasks.read" },
   { label: "My to-dos", to: TODOS_PATH, Icon: ListTodo, words: "todos" },
   { label: "Add posts", to: ADD_POSTS_PATH, Icon: CalendarDays, needs: "posts.create" },
-  { label: "Development projects", to: DEVELOPMENT_PROJECTS_PATH, Icon: FolderKanban, needs: "projects.read" },
+  { label: "Development projects", to: DEV_PROJECTS_PATH, Icon: FolderKanban, needs: "projects.read" },
   { label: "Other projects", to: OTHER_PROJECTS_PATH, Icon: FolderKanban, needs: "projects.read" },
   { label: "Promised posts", to: PROMISED_POSTS_PATH, Icon: FolderKanban, needs: "projects.read", words: "project commitments" },
   { label: "Leads board", to: LEADS_BOARD_PATH, Icon: Columns3, needs: "leads.read", words: "crm pipeline" },

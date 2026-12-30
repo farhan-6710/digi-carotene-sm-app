@@ -12,7 +12,7 @@ import { LeadsTable } from "@/components/leads/LeadsTable";
 import { LeadsTabs } from "@/components/leads/LeadsTabs";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useLeadHistoryFilter } from "@/hooks/leads/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/leads/useLeadListFilters";
 import { useMatchingLeads } from "@/hooks/leads/useMatchingLeads";
@@ -26,7 +26,7 @@ const NO_LEADS = [];
 // The list of leads. Who may delete leads can also see the deleted ones
 export function LeadsPage() {
   const { can } = usePermission();
-  const config = useCrmConfig();
+  const config = useCrmSettings();
   const list = useLeadListFilters();
   const showDeleted = list.showDeleted && can("leads.delete");
   const [form, setForm] = useState(null); // { lead } while the form is open, lead: null adds one

@@ -6,7 +6,7 @@ import {
   LEAD_IMPORT_DUPLICATE_MODES,
   LEAD_IMPORT_PREVIEW_HEADERS,
 } from "@/constants/leads/leadImport";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,7 +20,7 @@ function resultText(row) {
 
 // Per-row validation and the duplicate mode, before anything is written
 export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChange }) {
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const invalid = rows.filter((row) => row.errors.length > 0).length;
   const duplicates = rows.filter((row) => row.errors.length === 0 && row.duplicateOf).length;
   // Problem rows first so they are easy to spot.

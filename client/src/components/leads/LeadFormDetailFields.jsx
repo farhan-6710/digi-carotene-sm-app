@@ -1,10 +1,10 @@
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { TagInput } from "@/components/shared/TagInput";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 
 const TEXT_FIELDS = [
   { field: "company", label: "Company", placeholder: "Sharma Interiors" },
@@ -14,7 +14,7 @@ const TEXT_FIELDS = [
 
 // What is good to know about a lead but can wait
 export function LeadFormDetailFields({ values, onFieldChange, isEditing, disabled }) {
-  const { picklistOptions } = useCrmConfig();
+  const { picklistOptions } = useCrmSettings();
   const toOptions = (type) => picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
   return (
@@ -28,7 +28,7 @@ export function LeadFormDetailFields({ values, onFieldChange, isEditing, disable
         disabled={disabled}
       />
       {TEXT_FIELDS.map(({ field, label, ...inputProps }) => (
-        <label key={field} className={LEAD_FIELD_LABEL_CLASS}>
+        <label key={field} className={FIELD_LABEL_CLASS}>
           {label}
           <input
             {...inputProps}
@@ -39,14 +39,14 @@ export function LeadFormDetailFields({ values, onFieldChange, isEditing, disable
           />
         </label>
       ))}
-      <LeadSelectField
+      <SelectField
         label="Industry"
         value={values.industry}
         onChange={(industry) => onFieldChange("industry", industry)}
         options={toOptions("industry")}
         disabled={disabled}
       />
-      <div className={LEAD_FIELD_LABEL_CLASS}>
+      <div className={FIELD_LABEL_CLASS}>
         <span>City</span>
         <div className="mt-2">
           <ComboBox
@@ -70,7 +70,7 @@ export function LeadFormDetailFields({ values, onFieldChange, isEditing, disable
         placeholder="Type a tag and press Enter"
       />
       {isEditing ? null : (
-        <label className={LEAD_FIELD_LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           First note
           <textarea
             value={values.firstNote}

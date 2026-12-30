@@ -3,7 +3,7 @@ import { TrendingDown } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { PromisedPostsBar } from "@/components/projects/PromisedPostsBar";
 import { PROJECTS_BEHIND_LIMIT } from "@/constants/dashboard/dashboard";
 import { buildProjectDetailPath, PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";
@@ -56,11 +56,11 @@ export function ProjectsBehind() {
       icon={TrendingDown}
       title="Projects behind"
       link={
-        <DashboardCardLink to={PROMISED_POSTS_PATH}>
+        <CardLink to={PROMISED_POSTS_PATH}>
           <span>
             All<span className="max-sm:sr-only"> promised posts</span>
           </span>
-        </DashboardCardLink>
+        </CardLink>
       }
       parts={[
         { name: "projects", query: projects },

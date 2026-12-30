@@ -7,7 +7,7 @@ import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { TeamMemberDetailsCard } from "@/components/team/TeamMemberDetailsCard";
 import { TeamMemberFormSheet } from "@/components/team/TeamMemberFormSheet";
 import { TeamMemberHero } from "@/components/team/TeamMemberHero";
@@ -93,7 +93,7 @@ export function TeamMemberDetailPage() {
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <RecordColumns side={<TeamMemberDetailsCard member={member} />}>
+      <DetailColumns side={<TeamMemberDetailsCard member={member} />}>
         <TeamMemberTasks memberId={memberId} tasksQuery={tasksQuery} />
         <TeamMemberWork
           member={member}
@@ -104,7 +104,7 @@ export function TeamMemberDetailPage() {
           onOpenSheet={setOpenSheet}
         />
         <TeamMemberProjectHistory assignments={assignments} />
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <TeamMemberFormSheet member={member} onClose={() => setIsFormOpen(false)} /> : null}

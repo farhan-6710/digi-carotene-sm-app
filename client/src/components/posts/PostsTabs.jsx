@@ -5,11 +5,11 @@ import { PageTabs } from "@/components/shared/PageTabs";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
-import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
+import { getWaitingPosts } from "@/utils/posts/waitingPosts";
 import { filterPostsByScope } from "@/utils/posts/filterPosts";
 import { POSTS_SHOW_PARAM, setPostsStatusParam } from "@/utils/posts/postsUrlParams";
 import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The parts of Posts: the schedule, the late posts and the changes to make, the last two with their number.
 // The chosen clients and projects stay, the status does not. filters: from usePostsFilterParams
@@ -17,11 +17,11 @@ export function PostsTabs({ activeId, projects, filters }) {
   const [searchParams] = useSearchParams();
 
   // Fetch the same posts as the Dashboard, so the numbers are the same
-  const day = serializeUrlDate(new Date());
+  const day = toIsoDay(new Date());
   const posts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(day), queryFn: fetchTodaysPosts });
   const scope = { clientIds: filters.clientIds, projectIds: filters.projectIds };
   const withNumber = (label, show) =>
-    posts.data && projects ? `${label} (${filterPostsByScope(getAllDatesPosts(posts.data, show), projects, scope).length})` : label;
+    posts.data && projects ? `${label} (${filterPostsByScope(getWaitingPosts(posts.data, show), projects, scope).length})` : label;
 
   const pathTo = (show) => {
     const params = new URLSearchParams(searchParams);

@@ -5,9 +5,9 @@ import { PostsHoursView } from "@/components/posts-calendar/PostsHoursView";
 import { PostsMonthView } from "@/components/posts-calendar/PostsMonthView";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { buildWeekDays, getCalendarTitle, getMonthSummary, groupPostsByDate } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The posts by month, week or day, with the chosen day beside it, or below it on a small screen.
 // view: "month", "week" or "day"
@@ -34,9 +34,9 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
         className="flex min-h-0 min-w-0 flex-col overflow-hidden raised-card p-3 sm:h-160 sm:p-5 xl:h-auto"
       >
         <PostsCalendarToolbar view={view} onViewChange={onViewChange} selectedDate={selectedDate} onSelectDate={onSelectDate} />
-        <TabFadeIn tab={getCalendarTitle(view, selectedDate)} className="flex min-h-0 flex-1 flex-col">
+        <FadeInOnChange tab={getCalendarTitle(view, selectedDate)} className="flex min-h-0 flex-1 flex-col">
           {isLoading ? <LoadingSkeleton className="flex min-h-0 flex-1 flex-col">{postsView}</LoadingSkeleton> : postsView}
-        </TabFadeIn>
+        </FadeInOnChange>
         <PostsCalendarLegend />
         {view === "month" ? (
           <p className="mt-2 text-center text-xs text-muted-foreground">
@@ -44,7 +44,7 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
           </p>
         ) : null}
       </FadeIn>
-      <PostsDayPanel day={selectedDate} posts={postsByDate[serializeUrlDate(selectedDate)] ?? []} isLoading={isLoading} />
+      <PostsDayPanel day={selectedDate} posts={postsByDate[toIsoDay(selectedDate)] ?? []} isLoading={isLoading} />
     </div>
   );
 }

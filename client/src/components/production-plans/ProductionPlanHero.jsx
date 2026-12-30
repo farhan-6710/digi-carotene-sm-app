@@ -1,9 +1,9 @@
 import { Camera, Clapperboard } from "lucide-react";
 
 import { ProductionPlanNextStep } from "@/components/production-plans/ProductionPlanNextStep";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordPicture } from "@/components/shared/DetailPicture";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailPicture } from "@/components/shared/DetailPicture";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { cn } from "@/lib/utils";
 import { isOpenContent } from "@/utils/production-plans/planContentStatus";
@@ -18,13 +18,13 @@ export function ProductionPlanHero({ plan, contents, access, back, eyebrow, acti
   const isLate = isPastShoot(plan) && contents.some(isOpenContent);
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
-      picture={<RecordPicture icon={Clapperboard} />}
+      picture={<DetailPicture icon={Clapperboard} />}
       eyebrow={eyebrow}
       title={plan.plan_name}
       facts={
-        <RecordFact icon={Camera} label="Shoot date">
+        <DetailFact icon={Camera} label="Shoot date">
           {plan.shoot_date ? (
             <span>
               <span className="font-semibold">{formatShootDay(plan.shoot_date)}</span>
@@ -33,7 +33,7 @@ export function ProductionPlanHero({ plan, contents, access, back, eyebrow, acti
           ) : (
             <span className="text-muted-foreground">No shoot date yet</span>
           )}
-        </RecordFact>
+        </DetailFact>
       }
       actions={actions}
       needsYou={step.action === "approve" || step.action === "change"}
@@ -47,6 +47,6 @@ export function ProductionPlanHero({ plan, contents, access, back, eyebrow, acti
           needsYou={progress.needsYou}
         />
       ) : null}
-    </RecordHero>
+    </DetailHero>
   );
 }

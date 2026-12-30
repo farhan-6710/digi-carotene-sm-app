@@ -1,6 +1,6 @@
 import { daysFromToday, lateText } from "@/utils/shared/dayText";
 import { isPostLate } from "@/utils/posts/isPostLate";
-import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { parsePostTime } from "@/utils/posts/parsePostTime";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 // How late a post is that should be out: "Late since 10:00 AM" today, else "3 days late". Null when it is not late
@@ -14,7 +14,7 @@ export function getLateNote(post, now = new Date()) {
 // True for a posted post that went out after its planned time
 export function wasPostedLate(post) {
   if (post.status !== "posted" || !post.posted_date || !post.posted_time) return false;
-  const planned = parseDateTime(post.to_be_posted_date, post.to_be_posted_time ?? "");
-  const posted = parseDateTime(post.posted_date, post.posted_time);
+  const planned = parsePostTime(post.to_be_posted_date, post.to_be_posted_time ?? "");
+  const posted = parsePostTime(post.posted_date, post.posted_time);
   return Boolean(planned && posted) && posted > planned;
 }

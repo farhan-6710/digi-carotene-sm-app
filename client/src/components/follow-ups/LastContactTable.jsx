@@ -10,7 +10,7 @@ import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { FOLLOW_UPS_SHOW_PARAM, LAST_CONTACT_SHOW_OPTIONS, LAST_CONTACT_TABLE } from "@/constants/follow-ups/followUps";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { cn } from "@/lib/utils";
 import { byLastContact, goingCold } from "@/utils/follow-ups/followUps";
@@ -28,7 +28,7 @@ const EMPTY_TEXTS = {
 // The leads by when something was last logged: the latest first, or only those that go cold.
 // leads: those of the chosen person, undefined until they are loaded
 export function LastContactTable({ leads }) {
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
   const [show, setShow] = useUrlParam(FOLLOW_UPS_SHOW_PARAM, "latest", SHOW_VALUES);
   const [search, setSearch] = useState("");
   const { gridClass, columns } = LAST_CONTACT_TABLE;

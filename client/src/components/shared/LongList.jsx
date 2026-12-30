@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 // A long list that only draws the rows near the scroll position. Rows may have any height. For tables, use the pages of
 // DataTable
-export function VirtualizedList({ items, estimateSize, getItemKey, children, className, empty, onWheel }) {
+export function LongList({ items, estimateSize, getItemKey, children, className, empty, onWheel }) {
   const keys = useMemo(() => items.map(getItemKey), [items, getItemKey]);
   const { scrollRef, measureRow, onScroll, offsets, start, end, totalHeight } =
     useVisibleRows({ keys, estimateSize });

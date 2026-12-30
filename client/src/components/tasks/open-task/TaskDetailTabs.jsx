@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { FadeInOnce } from "@/components/shared/FadeInOnce";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskActivityList } from "@/components/tasks/open-task/TaskActivityList";
 import { TaskComments } from "@/components/tasks/comments/TaskComments";
@@ -46,13 +46,13 @@ export function TaskDetailTabs({ task, isDrawer = false, details }) {
       </FadeIn>
       {/* The details are cards that come in on their own */}
       <FadeIn isStill={Boolean(details)}>
-        <TabFadeIn tab={isDrawer ? "" : tab} className="space-y-3">
+        <FadeInOnChange tab={isDrawer ? "" : tab} className="space-y-3">
           <FadeInOnce isShown={tab === "details"}>{tab === "details" ? details : null}</FadeInOnce>
           {tab === "comments" ? (
             <TaskComments task={task} note={task.client_visible ? "The client can read these too." : "Only the team can read these."} />
           ) : null}
           {tab === "activity" ? <TaskActivityList taskId={task.id} version={task.version} /> : null}
-        </TabFadeIn>
+        </FadeInOnChange>
       </FadeIn>
     </div>
   );

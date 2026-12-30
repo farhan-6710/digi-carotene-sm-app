@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
+import { ProductionPlanDetail } from "@/components/production-plans/ProductionPlanDetail";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -41,7 +41,7 @@ export function ClientProductionPlanDetailPage() {
 
   return (
     <PageContent className="space-y-5">
-      <PlanView
+      <ProductionPlanDetail
         plan={plan}
         contents={plan.contents}
         access={CLIENT_PLAN_ACCESS}

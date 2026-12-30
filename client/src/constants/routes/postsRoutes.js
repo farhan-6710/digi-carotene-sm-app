@@ -2,8 +2,8 @@ import { DEFAULT_POST_TIME, POST_AVAILABLE_TIMES } from "@/constants/posts/postS
 import { TEAM_PORTAL_BASE_PATH } from "@/constants/routes/portalRoutes";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import {
-  parseUrlDateParam,
-  serializeUrlDate,
+  parseIsoDay,
+  toIsoDay,
 } from "@/utils/shared/isoDay";
 import {
   POSTS_DATE_PARAM,
@@ -30,7 +30,7 @@ export function buildPostDetailPath(postId) {
 }
 
 export function buildPostsDayPath(date, searchParams) {
-  const base = `${POSTS_DAY_PATH}/${serializeUrlDate(date)}`;
+  const base = `${POSTS_DAY_PATH}/${toIsoDay(date)}`;
   const query = searchParams?.toString();
   return query ? `${base}?${query}` : base;
 }
@@ -39,7 +39,7 @@ export function buildPostsPath(date, searchParams) {
   const params = new URLSearchParams(searchParams);
 
   if (date) {
-    params.set(POSTS_DATE_PARAM, serializeUrlDate(date));
+    params.set(POSTS_DATE_PARAM, toIsoDay(date));
   }
 
   const query = params.toString();
@@ -52,7 +52,7 @@ export function buildAddPostsPath(options) {
   const params = new URLSearchParams();
 
   if (options?.date) {
-    params.set(POSTS_DATE_PARAM, serializeUrlDate(options.date));
+    params.set(POSTS_DATE_PARAM, toIsoDay(options.date));
   }
 
   if (options?.time) {
@@ -78,12 +78,12 @@ export function buildAddPostsPath(options) {
 }
 
 export function parsePostsDayDateParam(dateParam) {
-  return parseUrlDateParam(dateParam ?? null) ?? null;
+  return parseIsoDay(dateParam ?? null) ?? null;
 }
 
 // What the address of the Add Posts page says: the day, time and project to start with, and where "Back" goes
 export function readAddPostsAddress(searchParams) {
-  const date = parseUrlDateParam(searchParams.get(POSTS_DATE_PARAM)) ?? null;
+  const date = parseIsoDay(searchParams.get(POSTS_DATE_PARAM)) ?? null;
   const askedTime = searchParams.get(POSTS_TIME_PARAM);
   const time = POST_AVAILABLE_TIMES.includes(askedTime) ? askedTime : DEFAULT_POST_TIME;
   const openedFrom = searchParams.get(POSTS_FROM_PARAM);

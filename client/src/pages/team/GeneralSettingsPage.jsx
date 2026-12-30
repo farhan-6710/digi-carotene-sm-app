@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { SettingSwitch } from "@/components/settings/SettingSwitch";
@@ -25,7 +25,7 @@ export function GeneralSettingsPage() {
       tabs={<SettingsTabs activeId="general" />}
     >
       <FadeIn className="max-w-2xl">
-        <CrmSettingsCard title="Appearance" description="This only changes the portal for you, on this device.">
+        <SettingsCard title="Appearance" description="This only changes the portal for you, on this device.">
           <div className="-my-3 divide-y">
             <SettingSwitch
               label="Dark mode"
@@ -40,7 +40,7 @@ export function GeneralSettingsPage() {
               onCheckedChange={changeSidebar}
             />
           </div>
-        </CrmSettingsCard>
+        </SettingsCard>
       </FadeIn>
     </PageLayout>
   );

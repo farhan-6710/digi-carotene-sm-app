@@ -8,7 +8,7 @@ import { DRAGGED_ROW_SELECTOR } from "@/constants/shared/sortableList";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { StandStillContext } from "@/lib/noFadeInContext";
+import { NoFadeInContext } from "@/lib/noFadeInContext";
 
 // The panel on the right with the task of ?task= in the address. A form takes its place, and closing the form brings the
 // task back. keys: the tasks of the list behind it, for J and K
@@ -55,14 +55,14 @@ export function TaskDrawer({ keys }) {
             <TaskDrawerBar openKey={openKey} keys={keys} onOpen={setOpenKey} />
             {/* key: another task starts at its top */}
             <div key={openKey} className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
-              <StandStillContext.Provider value={true}>
+              <NoFadeInContext.Provider value={true}>
                 <OpenTask
                   idOrKey={openKey}
                   isDrawer
                   onOpenForm={setForm}
                   onDeleted={(task) => setOpenKey(task.parent?.key ?? "")}
                 />
-              </StandStillContext.Provider>
+              </NoFadeInContext.Provider>
             </div>
           </>
         ) : null}

@@ -1,4 +1,4 @@
-export function getTeamMemberInitials(memberName) {
+export function getInitials(memberName) {
   const parts = memberName.trim().split(/\s+/).filter(Boolean);
 
   if (parts.length >= 2) {

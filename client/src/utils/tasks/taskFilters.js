@@ -1,5 +1,5 @@
 import { ME_FILTER_VALUE, NO_REVIEWER_VALUE } from "@/constants/tasks/taskFilters";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { addDays, getToday, isTaskOverdue, weekStart } from "@/utils/tasks/taskDue";
 
 export const splitList = (value) => value.split(",").map((item) => item.trim()).filter(Boolean);
@@ -24,8 +24,8 @@ function matchesDue(task, due, now) {
 // Tasks due inside the page's period. Null range = all; a task with no due date shows in every period
 export function filterTasksByPeriod(tasks, range) {
   if (!range) return tasks;
-  const from = serializeUrlDate(range.from);
-  const to = serializeUrlDate(range.to);
+  const from = toIsoDay(range.from);
+  const to = toIsoDay(range.to);
   return tasks.filter((task) => !task.eta_date || (task.eta_date >= from && task.eta_date <= to));
 }
 

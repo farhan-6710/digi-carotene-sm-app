@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/shared/SelectField";
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { SelectField } from "@/components/shared/SelectField";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { LEAD_FIELD_LABEL_CLASS, PRIORITY_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS, PRIORITY_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -54,7 +54,7 @@ export function LeadTaskFormSheet({ lead, onClose }) {
       onSave={() => taskMutation.mutate()}
       onClose={onClose}
     >
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Task name *
         <input
           value={title}
@@ -64,15 +64,15 @@ export function LeadTaskFormSheet({ lead, onClose }) {
           className={formFieldClassName}
         />
       </label>
-      <PostDateTimePicker label="Due date (IST)" value={due} onChange={(next) => changeField("due", next)} required disabled={isSaving} />
-      <LeadSelectField
+      <DateTimePicker label="Due date (IST)" value={due} onChange={(next) => changeField("due", next)} required disabled={isSaving} />
+      <SelectField
         label="Priority"
         value={priority}
         onChange={(next) => next && changeField("priority", next)}
         options={PRIORITY_SELECT_OPTIONS}
         disabled={isSaving}
       />
-      <LeadSelectField
+      <SelectField
         label="Assign to"
         value={ownerId}
         onChange={(next) => changeField("ownerId", next)}

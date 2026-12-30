@@ -10,7 +10,7 @@ import { FOLLOW_UPS_TAB_PARAM, FOLLOW_UPS_TABS, SCOPE_ALL, SCOPE_ME } from "@/co
 import { FOLLOW_UPS_OWNER_PARAM } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
@@ -21,7 +21,7 @@ const TAB_IDS = FOLLOW_UPS_TABS.map((item) => item.id);
 // The first page of the CRM: who to contact today, and which leads go quiet
 export function FollowUpsPage() {
   const { teamMemberId } = useAuth();
-  const config = useCrmConfig();
+  const config = useCrmSettings();
   const members = useCrmMembers();
   const canViewAll = usePermission().getScope("leads.read") === "all";
   const [tab] = useUrlParam(FOLLOW_UPS_TAB_PARAM, "todo", TAB_IDS);

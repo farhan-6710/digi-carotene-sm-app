@@ -1,4 +1,4 @@
-import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS, LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { LEAD_DEAL_AMOUNT_LABEL, LEAD_DEAL_TYPE_OPTIONS, FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -6,7 +6,7 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 // Retainer or one-time project, then the matching amount (monthly fee or project total)
 export function LeadDealValueField({ dealType, amount, required, disabled, onDealTypeChange, onAmountChange }) {
   return (
-    <div className={cn(LEAD_FIELD_LABEL_CLASS, "space-y-2")}>
+    <div className={cn(FIELD_LABEL_CLASS, "space-y-2")}>
       <span className="block">Deal value{required ? " *" : ""}</span>
       <ViewSwitch label="Deal type" items={LEAD_DEAL_TYPE_OPTIONS} value={dealType} onChange={onDealTypeChange} />
       <label className="block">

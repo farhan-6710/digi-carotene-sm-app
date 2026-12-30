@@ -10,7 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // A button that shows the chosen day and opens a calendar
 export function DatePicker({
@@ -23,7 +23,7 @@ export function DatePicker({
   onClear,
 }) {
   const [open, setOpen] = useState(false);
-  const selectedDate = parseUrlDateParam(value || null);
+  const selectedDate = parseIsoDay(value || null);
 
   const displayValue = selectedDate
     ? format(selectedDate, "MMMM do yyyy")
@@ -58,7 +58,7 @@ export function DatePicker({
               return;
             }
 
-            onChange(serializeUrlDate(date));
+            onChange(toIsoDay(date));
             setOpen(false);
           }}
           className="rounded-md border-none"

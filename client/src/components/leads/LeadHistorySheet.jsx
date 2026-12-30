@@ -1,6 +1,6 @@
-import { AuditLogRow } from "@/components/settings/HistoryRow";
+import { HistoryRow } from "@/components/settings/HistoryRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { PagedList } from "@/components/shared/PagedList";
 import {
   Sheet,
@@ -23,11 +23,11 @@ export function LeadHistorySheet({ entries, onClose }) {
         </SheetHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-5">
           {entries.length === 0 ? (
-            <DataTableEmpty picture="no-history" message="No changes yet." />
+            <EmptyState picture="no-history" message="No changes yet." />
           ) : (
             <PagedList
               rows={entries}
-              renderRow={(entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />}
+              renderRow={(entry) => <HistoryRow key={entry.id} entry={entry} lookups={lookups} />}
             />
           )}
         </div>

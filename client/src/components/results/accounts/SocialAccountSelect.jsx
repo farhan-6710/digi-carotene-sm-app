@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { ComboBox } from "@/components/shared/ComboBox";
-import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { SOCIAL_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { PLATFORM_LABEL } from "@/constants/results/shared/platforms";
 import { useSelectedSocialAccount } from "@/hooks/results/shared/useSelectedSocialAccount";
 
@@ -23,7 +23,7 @@ export function SocialAccountSelect() {
 
   // The sidebar links have no ?account=. Put the remembered one back, so the address can be shared
   useEffect(() => {
-    if (searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM) !== accountId) setAccountId(accountId);
+    if (searchParams.get(SOCIAL_ACCOUNT_PARAM) !== accountId) setAccountId(accountId);
   }, [accountId, searchParams, setAccountId]);
 
   return (

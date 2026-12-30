@@ -2,7 +2,7 @@ import { NEEDS_YOU_AREAS } from "@/constants/dashboard/dashboard";
 import { ALL_FOLLOW_UPS_PATH, buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { dayText, lateText } from "@/utils/shared/dayText";
 import { groupRows } from "@/utils/dashboard/groupRows";
 import { isPostLate } from "@/utils/posts/isPostLate";
@@ -46,7 +46,7 @@ const toChangesRow = (post, now) => ({
 });
 
 function toFollowUpRow(followUp, now) {
-  const day = serializeUrlDate(new Date(followUp.due_at));
+  const day = toIsoDay(new Date(followUp.due_at));
   return {
     id: followUp.id,
     kind: "followUp",

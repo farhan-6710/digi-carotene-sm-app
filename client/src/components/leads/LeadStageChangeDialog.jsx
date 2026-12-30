@@ -1,11 +1,11 @@
 import { LeadStageChangeForm } from "@/components/leads/LeadStageChangeForm";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 
 // Asks for the lost reason or the deal value that a stage needs. Cancel leaves the lead where it was.
 // onConfirm gets the answers as the server wants them
 export function LeadStageChangeDialog({ open, stage, count, onCancel, ...formProps }) {
-  const { stageLabel } = useCrmConfig();
+  const { stageLabel } = useCrmSettings();
   const target = stage ? stageLabel(stage) : "";
 
   return (

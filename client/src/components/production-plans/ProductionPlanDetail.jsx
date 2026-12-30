@@ -5,12 +5,12 @@ import { ProductionPlanHero } from "@/components/production-plans/ProductionPlan
 import { PlanContentsList } from "@/components/production-plans/PlanContentsList";
 import { ProductionPlanDetailsCard } from "@/components/production-plans/ProductionPlanDetailsCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 
 // The page of a production plan, for the team, the client and a guest: the top card, the contents and the details.
 // access: from utils/production-plans/planAccess. eyebrow: the small line above the name. actions: Edit, Share and More.
 // error, onRetry: the data did not load again. onAddContent: adds a content, for the team
-export function PlanView({ plan, contents, access, back, eyebrow, actions, onAddContent, error, onRetry }) {
+export function ProductionPlanDetail({ plan, contents, access, back, eyebrow, actions, onAddContent, error, onRetry }) {
   // The open content, and the ids that were in the list then: a content that is approved stays open
   const [opened, setOpened] = useState(null);
   const open = (content, rows) => setOpened({ id: content.id, ids: rows.map(({ id }) => id) });
@@ -28,7 +28,7 @@ export function PlanView({ plan, contents, access, back, eyebrow, actions, onAdd
         onOpenContents={(rows) => open(rows[0], rows)}
       />
       {error ? <ErrorBanner message={error} onRetry={onRetry} /> : null}
-      <RecordColumns side={<ProductionPlanDetailsCard plan={plan} />}>
+      <DetailColumns side={<ProductionPlanDetailsCard plan={plan} />}>
         <PlanContentsList
           plan={plan}
           contents={contents}
@@ -36,7 +36,7 @@ export function PlanView({ plan, contents, access, back, eyebrow, actions, onAdd
           onAddContent={onAddContent}
           onOpen={open}
         />
-      </RecordColumns>
+      </DetailColumns>
       <OpenedPlanContent plan={plan} contents={contents} access={access} opened={opened} onOpenedChange={setOpened} />
     </>
   );

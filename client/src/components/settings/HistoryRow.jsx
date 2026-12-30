@@ -3,7 +3,7 @@ import { auditActionLabel, formatAuditTime } from "@/utils/settings/auditLogText
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 
 // One change in the history of a lead or client: who made it, what changed and when
-export function AuditLogRow({ entry, lookups }) {
+export function HistoryRow({ entry, lookups }) {
   const actorName = entry.actor?.member_name ?? "System";
 
   return (

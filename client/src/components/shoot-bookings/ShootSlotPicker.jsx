@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ShootTimeGrid } from "@/components/shoot-bookings/ShootTimeGrid";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Calendar } from "@/components/ui/calendar";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchShootBusySlots } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 import {
   busyWithout,
   getBookableRange,
@@ -34,11 +34,11 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
       <div className="flex justify-center rounded-xl border border-border/60">
         <Calendar
           mode="single"
-          selected={parseUrlDateParam(form.date)}
-          onSelect={(date) => date && onFieldChange("date", serializeUrlDate(date))}
-          startMonth={parseUrlDateParam(first)}
-          endMonth={parseUrlDateParam(last)}
-          disabled={(date) => disabled || isLoading || !isDateBookable(serializeUrlDate(date), busy)}
+          selected={parseIsoDay(form.date)}
+          onSelect={(date) => date && onFieldChange("date", toIsoDay(date))}
+          startMonth={parseIsoDay(first)}
+          endMonth={parseIsoDay(last)}
+          disabled={(date) => disabled || isLoading || !isDateBookable(toIsoDay(date), busy)}
         />
       </div>
 
@@ -49,7 +49,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
       ) : null}
 
       {!isLoading && form.date ? (
-        <TabFadeIn tab={form.date} className="space-y-4">
+        <FadeInOnChange tab={form.date} className="space-y-4">
           <p className="text-sm font-semibold text-foreground">{formatShootDay(form.date)}</p>
           <ShootTimeGrid
             label="Start time *"
@@ -69,7 +69,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
               disabled={disabled}
             />
           ) : null}
-        </TabFadeIn>
+        </FadeInOnChange>
       ) : null}
     </>
   );

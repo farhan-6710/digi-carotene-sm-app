@@ -11,14 +11,14 @@ import {
 } from "@/utils/posts/postsCalendar";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
 import { toListRange } from "@/utils/posts/listPeriod";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // A Wednesday
 const NOW = new Date(2026, 11, 23, 14, 0);
 const post = (values) => ({ status: "scheduled", to_be_posted_date: "2026-12-23", to_be_posted_time: "10:00 AM", ...values });
 
 test("a month is always six weeks, Monday first, with the days of the months around it", () => {
-  const days = buildMonthDays(NOW).map(serializeUrlDate);
+  const days = buildMonthDays(NOW).map(toIsoDay);
   expect(days).toHaveLength(42);
   expect(days[0]).toBe("2026-11-30");
   expect(days[41]).toBe("2027-01-10");
@@ -33,10 +33,10 @@ test("the title says the month, the week or the day", () => {
 });
 
 test("the arrows move by a month, a week or a day", () => {
-  expect(serializeUrlDate(moveCalendar("month", NOW, 1, NOW))).toBe("2027-01-01");
-  expect(serializeUrlDate(moveCalendar("month", new Date(2027, 0, 9), -1, NOW))).toBe("2026-12-23");
-  expect(serializeUrlDate(moveCalendar("week", NOW, 1, NOW))).toBe("2026-12-30");
-  expect(serializeUrlDate(moveCalendar("day", NOW, -1, NOW))).toBe("2026-12-22");
+  expect(toIsoDay(moveCalendar("month", NOW, 1, NOW))).toBe("2027-01-01");
+  expect(toIsoDay(moveCalendar("month", new Date(2027, 0, 9), -1, NOW))).toBe("2026-12-23");
+  expect(toIsoDay(moveCalendar("week", NOW, 1, NOW))).toBe("2026-12-30");
+  expect(toIsoDay(moveCalendar("day", NOW, -1, NOW))).toBe("2026-12-22");
 });
 
 test("a Sunday belongs to the week that began on Monday", () => {
@@ -63,14 +63,14 @@ describe("getMonthSummary", () => {
 });
 
 test("this week and next week go from Monday to Sunday", () => {
-  const days = (period) => Object.values(toListRange({ mode: "period", period }, NOW)).map(serializeUrlDate);
+  const days = (period) => Object.values(toListRange({ mode: "period", period }, NOW)).map(toIsoDay);
   expect(days("this_week")).toEqual(["2026-12-21", "2026-12-27"]);
   expect(days("next_week")).toEqual(["2026-12-28", "2027-01-03"]);
 });
 
 test("a month opens on today, or on its first day", () => {
   expect(toMonthDay(2026, 12, NOW)).toBe(NOW);
-  expect(serializeUrlDate(toMonthDay(2027, 1, NOW))).toBe("2027-01-01");
+  expect(toIsoDay(toMonthDay(2027, 1, NOW))).toBe("2027-01-01");
 });
 
 test("says how late a post is, and which one went out too late", () => {

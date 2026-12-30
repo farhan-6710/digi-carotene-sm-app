@@ -6,7 +6,7 @@ import { AdsetsTable } from "@/components/results/tables/AdsetsTable";
 import { AdsTable } from "@/components/results/tables/AdsTable";
 import { DailyMetricsTable } from "@/components/results/tables/DailyMetricsTable";
 import { GoogleDailyMetricsTable } from "@/components/results/tables/GoogleDailyMetricsTable";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { useAdColumns } from "@/hooks/results/campaigns/useAdColumns";
 import { buildAdItemDetails } from "@/utils/results/campaigns/adItemDetails";
 import { getGoogleAdsetLabel, getGoogleCampaignType } from "@/utils/results/campaigns/googleCampaigns";
@@ -23,11 +23,11 @@ export function AdItemResults({ level, itemId, view, range, adAccountId, isGoogl
 
   return (
     <>
-      <RecordColumns side={<DetailsCard details={buildAdItemDetails(level, view, isGoogle)} />}>
+      <DetailColumns side={<DetailsCard details={buildAdItemDetails(level, view, isGoogle)} />}>
         <SpendChart days={view.dailyRows} currencyCode={view.currency_code} />
         {level === "adset" && !isGoogle ? <AdsetAudienceCard adset={view} /> : null}
         {level === "ad" && !isGoogle ? <AdCreativeCard ad={view} /> : null}
-      </RecordColumns>
+      </DetailColumns>
 
       {level === "campaign" ? (
         <AdsetsTable view={view} adAccountId={adAccountId} columnChoice={columnChoice} itemLabel={adsetLabel} />

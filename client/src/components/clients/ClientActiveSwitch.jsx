@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 
 // The switch in a form that makes a client or a project active or inactive
-export function ActiveStatusSwitchField({
+export function ClientActiveSwitch({
   entityLabel,
   checked,
   onCheckedChange,

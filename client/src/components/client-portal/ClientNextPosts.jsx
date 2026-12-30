@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { ClientPostStatus } from "@/components/client-portal/ClientPostStatus";
 import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { groupClientPosts } from "@/utils/client-portal/clientPosts";
@@ -28,7 +28,7 @@ export function ClientNextPosts({ posts }) {
     <DashboardCard
       icon={CalendarDays}
       title="Next posts"
-      link={<DashboardCardLink to={CLIENT_POSTS_PATH}>All posts</DashboardCardLink>}
+      link={<CardLink to={CLIENT_POSTS_PATH}>All posts</CardLink>}
       parts={[{ name: "posts", query: posts }]}
       rows={groupClientPosts(posts.data ?? []).coming}
       renderRow={renderPost}

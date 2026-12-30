@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 
 import { AssignmentRuleFormSheet } from "@/components/crm-settings/AssignmentRuleFormSheet";
 import { AssignmentRuleRow } from "@/components/crm-settings/AssignmentRuleRow";
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm-settings/DeleteAssignmentRuleDialog";
 import { FallbackOwnerField } from "@/components/crm-settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -45,7 +45,7 @@ export function AssignmentRulesCard({ readOnly }) {
   };
 
   return (
-    <CrmSettingsCard
+    <SettingsCard
       title="Assignment rules"
       description="Choose who gets a new lead without an owner, for example from an import. The first rule that fits counts, so put the most important one on top."
       actions={
@@ -94,6 +94,6 @@ export function AssignmentRulesCard({ readOnly }) {
         ) : null}
       </AnimatePresence>
       <DeleteAssignmentRuleDialog rule={deletingRule} onClose={() => setDeletingRule(null)} />
-    </CrmSettingsCard>
+    </SettingsCard>
   );
 }

@@ -1,5 +1,5 @@
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskBlockers } from "@/components/tasks/blockers/TaskBlockers";
 import { TaskChecklist } from "@/components/tasks/checklist/TaskChecklist";
@@ -53,10 +53,10 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
         onDeleted={onDeleted}
       />
       {isWide ? (
-        <RecordColumns side={facts}>
+        <DetailColumns side={facts}>
           {work}
           <TaskDetailTabs task={task} />
-        </RecordColumns>
+        </DetailColumns>
       ) : (
         <TaskDetailTabs
           task={task}

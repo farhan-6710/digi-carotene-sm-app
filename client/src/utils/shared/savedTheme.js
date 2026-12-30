@@ -8,7 +8,7 @@ function getStoredThemePreference() {
   return null;
 }
 
-export function setStoredThemePreference(theme) {
+export function saveTheme(theme) {
   localStorage.setItem(THEME_STORAGE_KEY, theme);
 }
 
@@ -17,14 +17,14 @@ export function isDarkTheme(theme) {
 }
 
 // The theme the user chose, or else the one the page started with
-export function resolveInitialThemePreference() {
+export function getFirstTheme() {
   const stored = getStoredThemePreference();
   if (stored) return stored;
   return document.body.classList.contains("dark") ? "dark" : "light";
 }
 
 // Sets the theme before the first screen shows, so it does not flash
-export function applyStoredThemeClassToDocument() {
+export function showSavedTheme() {
   const stored = getStoredThemePreference();
   document.body.classList.toggle("dark", stored === "dark");
 }

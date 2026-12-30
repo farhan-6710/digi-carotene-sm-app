@@ -3,14 +3,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { PostApprovalRejectDialog } from "@/components/posts/PostApprovalRejectDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { NeedsYouRow } from "@/components/dashboard/NeedsAttentionRow";
+import { NeedsAttentionRow } from "@/components/dashboard/NeedsAttentionRow";
 import { Button } from "@/components/ui/button";
 import { reviewPostApproval } from "@/services/posts/postApprovalsService";
 import { formatApprovalPostingTimeLabel, formatApprovalProjectLabel } from "@/utils/posts/postApprovalText";
 import { refreshPosts } from "@/utils/posts/refreshPosts";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { dayText } from "@/utils/shared/dayText";
 
 // A post for a past day that waits for this person's approval, with Approve and Reject. On the Dashboard and Notifications
@@ -35,13 +35,13 @@ export function PostApprovalRow({ request }) {
   const isApproving = review.isPending && review.variables.status === "approved";
 
   return (
-    <NeedsYouRow
+    <NeedsAttentionRow
       kind="approval"
       title={`Approve: ${title}`}
       detail={keepTimeTogether(
         `${formatApprovalProjectLabel(request)} · planned for ${formatApprovalPostingTimeLabel(request)}`,
       )}
-      since={`${request.requested_by_name ?? "A teammate"} asked ${dayText(serializeUrlDate(new Date(request.created_at)))}`}
+      since={`${request.requested_by_name ?? "A teammate"} asked ${dayText(toIsoDay(new Date(request.created_at)))}`}
     >
       <Button
         size="sm"
@@ -68,6 +68,6 @@ export function PostApprovalRow({ request }) {
         isSubmitting={review.isPending}
         onConfirm={(reason) => review.mutate({ status: "rejected", rejection_reason: reason })}
       />
-    </NeedsYouRow>
+    </NeedsAttentionRow>
   );
 }

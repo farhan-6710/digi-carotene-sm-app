@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { CONNECTED_ACCOUNTS_PATH } from "@/constants/routes/settingsRoutes";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -15,7 +15,7 @@ export function useResultsPaths() {
   return useMemo(() => {
     const { postsPath, adsPath } = paths;
     const withAdAccount = (path, adAccountId) =>
-      adAccountId ? `${path}?${GROWTH_AD_ACCOUNT_PARAM}=${adAccountId}` : path;
+      adAccountId ? `${path}?${AD_ACCOUNT_PARAM}=${adAccountId}` : path;
 
     const campaignPath = (campaignId) => `${adsPath}/${campaignId}`;
     const adsetPath = (campaignId, adsetId) => `${campaignPath(campaignId)}/adsets/${adsetId}`;

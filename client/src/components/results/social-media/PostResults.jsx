@@ -4,7 +4,7 @@ import { PostResultsHero } from "@/components/results/social-media/PostResultsHe
 import { PostNumbersCard } from "@/components/results/social-media/PostNumbersCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchInstagramPosts } from "@/services/results/instagramService";
@@ -30,7 +30,7 @@ export function PostResults({ post: storedPost, username, back, actions, errorBa
       {postsQuery.isError ? (
         <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
       ) : null}
-      <RecordColumns
+      <DetailColumns
         side={
           <FadeIn>
             <SectionCard title="Caption">
@@ -43,7 +43,7 @@ export function PostResults({ post: storedPost, username, back, actions, errorBa
         <FadeIn>
           <PostNumbersCard post={post} usual={usual} />
         </FadeIn>
-      </RecordColumns>
+      </DetailColumns>
     </>
   );
 }

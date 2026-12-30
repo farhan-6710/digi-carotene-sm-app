@@ -14,7 +14,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { Switch } from "@/components/ui/switch";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useLeadBoardMove } from "@/hooks/leads/useLeadBoardMove";
 import { useLeadHistoryFilter } from "@/hooks/leads/useLeadHistoryFilter";
 import { useLeadListFilters } from "@/hooks/leads/useLeadListFilters";
@@ -28,7 +28,7 @@ const NO_LEADS = [];
 // The leads as cards, one column for each stage
 export function LeadsBoardPage() {
   const { can } = usePermission();
-  const config = useCrmConfig();
+  const config = useCrmSettings();
   const list = useLeadListFilters();
   const [isAddOpen, setIsAddOpen] = useState(false);
 

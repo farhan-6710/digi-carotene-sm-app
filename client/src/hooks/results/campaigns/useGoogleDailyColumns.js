@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { DEFAULT_COLUMN_IDS, GOOGLE_COLUMNS_STORAGE_KEY } from "@/constants/results/campaigns/dailyMetricsColumns";
 import { GOOGLE_KPIS } from "@/constants/results/campaigns/googleKpis";
-import { usePersistedColumnIds } from "@/hooks/shared/useSavedColumns";
+import { useSavedColumns } from "@/hooks/shared/useSavedColumns";
 import { googleKpisOfType } from "@/utils/results/campaigns/googleCampaigns";
 
 // The columns the user chose for the days of a Google campaign, kept in this browser
@@ -11,7 +11,7 @@ export function useGoogleDailyColumns(typeId) {
   const allowedIds = useMemo(() => new Set(kpis.map((kpi) => kpi.id)), [kpis]);
 
   // Only columns that this campaign type has
-  const { columnIds, setColumnIds, moveColumn } = usePersistedColumnIds(
+  const { columnIds, setColumnIds, moveColumn } = useSavedColumns(
     GOOGLE_COLUMNS_STORAGE_KEY,
     DEFAULT_COLUMN_IDS,
     allowedIds,

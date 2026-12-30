@@ -1,19 +1,19 @@
 import { LeadDealValueField } from "@/components/leads/LeadDealValueField";
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { lostReasonOptions, needsExpectedValue, needsLostReason } from "@/utils/leads/leadStageRules";
 
 // The stage, right below it what that stage asks for (why the lead is lost), and the deal value
 export function LeadFormStageFields({ values, onFieldChange, disabled }) {
-  const { stages, picklistOptions } = useCrmConfig();
+  const { stages, picklistOptions } = useCrmSettings();
   const isLost = needsLostReason(values.stage);
 
   return (
     <>
-      <LeadSelectField
+      <SelectField
         label="Stage *"
         value={values.stage}
         onChange={(stage) => stage && onFieldChange("stage", stage)}
@@ -21,7 +21,7 @@ export function LeadFormStageFields({ values, onFieldChange, disabled }) {
         disabled={disabled}
       />
       {isLost ? (
-        <LeadSelectField
+        <SelectField
           label="Lost reason *"
           value={values.lostReason}
           onChange={(reason) => onFieldChange("lostReason", reason)}
@@ -30,7 +30,7 @@ export function LeadFormStageFields({ values, onFieldChange, disabled }) {
         />
       ) : null}
       {isLost && values.lostReason === OTHER_LOST_REASON ? (
-        <label className={LEAD_FIELD_LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Lost note
           <input
             value={values.lostNote}

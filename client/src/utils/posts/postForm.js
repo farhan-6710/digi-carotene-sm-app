@@ -2,7 +2,7 @@ import { format } from "date-fns";
 
 import { DEFAULT_POST_TIME } from "@/constants/posts/postSchedule";
 import { DEFAULT_POST_STATUS, DEFAULT_POST_TYPE } from "@/constants/posts/postChoices";
-import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { parsePostTime } from "@/utils/posts/parsePostTime";
 import { toPostDateTimeValue, toDateAndTime } from "@/utils/posts/postDateTime";
 import { normalizePostTime } from "@/utils/posts/postTimes";
 
@@ -48,7 +48,7 @@ export function toStatusValues(form, status, now = new Date()) {
 // True when the planned time of the form is over
 export function isPlannedInPast({ toBePostedOn }, now = new Date()) {
   const planned = toDateAndTime(toBePostedOn);
-  return planned !== null && parseDateTime(planned.date, planned.time) < now;
+  return planned !== null && parsePostTime(planned.date, planned.time) < now;
 }
 
 const toDayAndTime = (date, time) => ({

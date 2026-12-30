@@ -8,7 +8,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteDevProjectsByIds, fetchDevProjects } from "@/services/projects/devProjectsService";
 
 // The list of development projects
-export function DevelopmentProjectsPage() {
+export function DevProjectsPage() {
   // Fetch the projects using the projects API
   const projects = useQuery({ queryKey: QUERY_KEYS.DEV_PROJECTS, queryFn: fetchDevProjects });
 

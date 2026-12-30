@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ClientTasksTable } from "@/components/client-portal/ClientTasksTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TaskSortSelect } from "@/components/tasks/filters/TaskSortSelect";
@@ -58,7 +58,7 @@ export function ClientTasksPage() {
       controls={tasksQuery.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {tasksQuery.isLoadingError ? null : (
-        <TabFadeIn tab={show}>
+        <FadeInOnChange tab={show}>
           <ClientTasksTable
             title="Tasks"
             tasks={groups[show]}
@@ -71,7 +71,7 @@ export function ClientTasksPage() {
               </TableFilters>
             }
           />
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

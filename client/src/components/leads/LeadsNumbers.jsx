@@ -3,7 +3,7 @@ import { CalendarClock, Trophy, Users, Wallet } from "lucide-react";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEAD_STATUS_STAGES, LIKELY_TEXT } from "@/constants/leads/leadStages";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { filterLeads } from "@/utils/leads/matchingLeads";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
 import { isLeadLate } from "@/utils/leads/leadNextStep";
@@ -16,7 +16,7 @@ const NO_CHOICE = { stages: [], followUp: "all", moved: "all" };
 // They count the leads that match the other filters. list: what useLeadListFilters gives
 export function LeadsNumbers({ leads, list, isLoading }) {
   const { teamMemberId } = useAuth();
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
   const matching = filterLeads(leads, { ...list.filters, ...NO_CHOICE }, teamMemberId);
   const open = leadsInStages(matching, LEAD_STATUS_STAGES.active);
   const openTotals = pipelineTotals(open, stages);

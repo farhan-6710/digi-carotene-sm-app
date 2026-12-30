@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
 import { formatPeriod, getPeriodRange, isSamePreset } from "@/utils/shared/periods";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const JAN_31 = new Date(2027, 0, 31, 15);
 const days = (period) => {
   const range = getPeriodRange(period, JAN_31);
-  return range && [serializeUrlDate(range.from), serializeUrlDate(range.to)];
+  return range && [toIsoDay(range.from), toIsoDay(range.to)];
 };
 
 describe("the days of a period", () => {

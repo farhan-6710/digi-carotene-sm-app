@@ -1,4 +1,4 @@
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
@@ -8,7 +8,7 @@ export function AssignmentRuleConditionFields({
   onFieldChange,
   disabled,
 }) {
-  const { picklistOptions } = useCrmConfig();
+  const { picklistOptions } = useCrmSettings();
   const optionsFor = (type) =>
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 

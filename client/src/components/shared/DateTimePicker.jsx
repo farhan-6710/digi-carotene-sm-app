@@ -1,19 +1,19 @@
 import { X } from "lucide-react";
 
-import { PostTimeSelect } from "@/components/shared/TimeSelect";
+import { TimeSelect } from "@/components/shared/TimeSelect";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Button } from "@/components/ui/button";
 import { formatPostScheduleLabel } from "@/utils/posts/postDateTime";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // Picks a day and a time, for a post, a task, a to-do or a meeting. Without `required`, it can be cleared.
 // value: { year, month, day, time }, or null
-export function PostDateTimePicker({ label, value, onChange, required = false, disabled = false }) {
+export function DateTimePicker({ label, value, onChange, required = false, disabled = false }) {
   const canClear = !required && Boolean(value);
 
   // Another day keeps the time
   const changeDate = (nextDate) => {
-    const date = parseUrlDateParam(nextDate);
+    const date = parseIsoDay(nextDate);
     if (!date) return;
     onChange({
       year: date.getFullYear(),
@@ -47,11 +47,11 @@ export function PostDateTimePicker({ label, value, onChange, required = false, d
       {/* Next to each other when the form is wide enough for both, whatever the size of the window */}
       <div className="grid grid-cols-1 items-center gap-2 @sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <DatePicker
-          value={value ? serializeUrlDate(new Date(value.year, value.month - 1, value.day)) : ""}
+          value={value ? toIsoDay(new Date(value.year, value.month - 1, value.day)) : ""}
           onChange={changeDate}
           disabled={disabled}
         />
-        <PostTimeSelect
+        <TimeSelect
           selectedTime={value?.time ?? ""}
           summaryLabel={value ? formatPostScheduleLabel(value.year, value.month, value.day, value.time) : "Not set"}
           disabled={disabled || !value}

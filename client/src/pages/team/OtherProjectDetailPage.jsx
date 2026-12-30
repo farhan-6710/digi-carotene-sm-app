@@ -11,7 +11,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectTasksHero } from "@/components/projects/ProjectTasksHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/otherProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -75,9 +75,9 @@ export function OtherProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
+      <DetailColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
         {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="other" /> : null}
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <OtherProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

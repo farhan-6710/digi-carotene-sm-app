@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { OrganisationKeyRow } from "@/components/organisation/OrganisationKeyRow";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -13,7 +13,7 @@ export function OrganisationKeysCard() {
   const keysQuery = useQuery({ queryKey: QUERY_KEYS.ORGANISATION_KEYS, queryFn: fetchOrganisationKeys });
 
   return (
-    <CrmSettingsCard
+    <SettingsCard
       title="Keys"
       description="Connect Meta and Google Ads to see results for your clients."
     >
@@ -35,6 +35,6 @@ export function OrganisationKeysCard() {
           />
         </div>
       ) : null}
-    </CrmSettingsCard>
+    </SettingsCard>
   );
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { SOCIAL_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -18,7 +18,7 @@ export function useSelectedSocialAccount() {
   const auth = useAuth();
   const clientId = auth.isClient ? auth.clientId : null;
   const canSeeResults = usePermission().can("results.read") || auth.isClient;
-  const [accountParam, setAccountParam] = useUrlParam(GROWTH_ORGANIC_ACCOUNT_PARAM, "");
+  const [accountParam, setAccountParam] = useUrlParam(SOCIAL_ACCOUNT_PARAM, "");
 
   // Fetch the accounts: all of them for the team, or those of the signed-in client.
   // Several components use this hook, so the loaded lists stay fresh until something changes them

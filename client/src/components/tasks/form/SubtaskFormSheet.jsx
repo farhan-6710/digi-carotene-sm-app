@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { SubtaskAssignees } from "@/components/tasks/form/SubtaskAssignees";
 import { TaskPrioritySelect } from "@/components/tasks/form/TaskPrioritySelect";
@@ -73,7 +73,7 @@ export function SubtaskFormSheet({ subtask, parentTask, onClose }) {
         onChange={(ids) => change("assigneeIds", ids)}
         disabled={isSaving}
       />
-      <PostDateTimePicker label="Due date *" value={values.eta} onChange={(due) => change("eta", due)} required disabled={isSaving} />
+      <DateTimePicker label="Due date *" value={values.eta} onChange={(due) => change("eta", due)} required disabled={isSaving} />
       <div className="space-y-2">
         <p className={TASK_FIELD_LABEL_CLASS}>Priority</p>
         <TaskPrioritySelect value={values.priority} onChange={(priority) => change("priority", priority)} disabled={isSaving} />

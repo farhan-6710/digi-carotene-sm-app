@@ -1,8 +1,8 @@
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useGrowthAccountsByClientId } from "@/hooks/results/shared/useAccountsOfClient";
+import { useAccountsOfClient } from "@/hooks/results/shared/useAccountsOfClient";
 
 // Client portal: read-only view of the accounts the team linked to this client.
-export function useClientGrowthAccounts() {
+export function useClientResultsAccounts() {
   const { clientId } = useAuth();
-  return useGrowthAccountsByClientId(clientId);
+  return useAccountsOfClient(clientId);
 }

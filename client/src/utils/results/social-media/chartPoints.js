@@ -2,9 +2,9 @@ import { addDays, differenceInCalendarDays, startOfWeek } from "date-fns";
 
 import { MAX_CHART_DAYS } from "@/constants/results/social-media/socialMedia";
 import { dayLabel } from "@/utils/results/shared/formatters";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
-const toMonday = (day) => serializeUrlDate(startOfWeek(parseUrlDateParam(day), { weekStartsOn: 1 }));
+const toMonday = (day) => toIsoDay(startOfWeek(parseIsoDay(day), { weekStartsOn: 1 }));
 
 // One number per day, or per week in a long period: { isWeekly, points: { label, value } }.
 // rows: { date, [name]: number }, several for one day are added up. A day without a row is 0 for posts, because nothing
@@ -18,7 +18,7 @@ export function buildChartPoints(rows, name, { from, to }, lastDay) {
   const last = to && to < lastDay ? to : lastDay;
   if (last < first) return { isWeekly: false, points: [] };
 
-  const dayCount = differenceInCalendarDays(parseUrlDateParam(last), parseUrlDateParam(first)) + 1;
+  const dayCount = differenceInCalendarDays(parseIsoDay(last), parseIsoDay(first)) + 1;
   const isWeekly = dayCount > MAX_CHART_DAYS;
   const toStart = isWeekly ? toMonday : (day) => day;
 
@@ -30,7 +30,7 @@ export function buildChartPoints(rows, name, { from, to }, lastDay) {
 
   const empty = name === "newFollowers" ? null : 0;
   const days = Array.from({ length: dayCount }, (_, index) =>
-    serializeUrlDate(addDays(parseUrlDateParam(first), index)),
+    toIsoDay(addDays(parseIsoDay(first), index)),
   );
   const points = [...new Set(days.map(toStart))].map((start) => ({
     label: dayLabel(start),

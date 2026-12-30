@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
-import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { useSelectedAdAccount } from "@/hooks/results/shared/useSelectedAdAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { AD_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/results/shared/platforms";
@@ -42,7 +42,7 @@ export function AdAccountSelect() {
 
   useEffect(() => {
     if (!accountId) return;
-    if (searchParams.get(GROWTH_AD_ACCOUNT_PARAM) === accountId) return;
+    if (searchParams.get(AD_ACCOUNT_PARAM) === accountId) return;
     setAccountId(accountId);
   }, [accountId, searchParams, setAccountId]);
 

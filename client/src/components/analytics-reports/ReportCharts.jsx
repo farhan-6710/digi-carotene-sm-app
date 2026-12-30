@@ -6,7 +6,7 @@ import { TeamReportCharts } from "@/components/analytics-reports/TeamReportChart
 import { PostsReportCharts } from "@/components/analytics-reports/PostsReportCharts";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchClients } from "@/services/clients/clientsService";
 import { fetchAllPosts } from "@/services/posts/postsService";
@@ -60,9 +60,9 @@ export function ReportCharts({ report, period, periodLabel }) {
   return (
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
-      <TabFadeIn tab={periodLabel} className="space-y-6 empty:hidden">
+      <FadeInOnChange tab={periodLabel} className="space-y-6 empty:hidden">
         {renderPanel()}
-      </TabFadeIn>
+      </FadeInOnChange>
     </>
   );
 }

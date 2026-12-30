@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { FOLLOW_UP_DEFAULT_FIELDS } from "@/constants/crm-settings/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
 import { toFollowUpDefaults } from "@/utils/crm-settings/followUpDefaults";
 import { showToast } from "@/utils/shared/showToast";
@@ -14,7 +14,7 @@ import { showToast } from "@/utils/shared/showToast";
 // draft: only the changed fields, as they were typed
 export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onChange }) {
   const queryClient = useQueryClient();
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
 
   // Save the numbers using the CRM settings API
   const saveMutation = useMutation({
@@ -30,7 +30,7 @@ export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onCha
   });
 
   return (
-    <CrmSettingsCard
+    <SettingsCard
       title="Follow-up defaults"
       description="Choose when your team contacts a lead again, and when a lead counts as cold."
       actions={
@@ -73,6 +73,6 @@ export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onCha
           </label>
         ))}
       </div>
-    </CrmSettingsCard>
+    </SettingsCard>
   );
 }

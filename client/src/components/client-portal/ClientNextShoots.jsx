@@ -2,7 +2,7 @@ import { Camera } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { buildClientProductionPlanDetailPath, CLIENT_SHOOTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
@@ -35,7 +35,7 @@ export function ClientNextShoots({ bookings }) {
     <DashboardCard
       icon={Camera}
       title="Next shoots"
-      link={<DashboardCardLink to={CLIENT_SHOOTS_PATH}>All shoots</DashboardCardLink>}
+      link={<CardLink to={CLIENT_SHOOTS_PATH}>All shoots</CardLink>}
       parts={[{ name: "shoots", query: bookings }]}
       rows={groupShootBookings(bookings.data ?? []).booked}
       renderRow={renderShoot}

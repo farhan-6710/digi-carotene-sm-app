@@ -2,7 +2,7 @@ import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
 import { SignupForm } from "@/components/auth/SignupForm";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 
 const FORMS = {
@@ -18,9 +18,9 @@ export function AuthFormCard({ view }) {
 
   return (
     <div className="raised-card p-5 sm:p-7">
-      <TabFadeIn tab={view} className="space-y-6">
+      <FadeInOnChange tab={view} className="space-y-6">
         <Form />
-      </TabFadeIn>
+      </FadeInOnChange>
     </div>
   );
 }

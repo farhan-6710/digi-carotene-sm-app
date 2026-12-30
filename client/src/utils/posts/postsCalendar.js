@@ -12,9 +12,9 @@ import {
   startOfWeek,
 } from "date-fns";
 
-import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { parsePostTime } from "@/utils/posts/parsePostTime";
 import { comparePostTimes } from "@/utils/posts/postTimes";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const MONDAY_FIRST = { weekStartsOn: 1 };
 const DAYS_SHOWN = 42;
@@ -79,16 +79,16 @@ export function groupPostsByDate(posts) {
 
 // The posts of a day that are planned in this hour, 0 to 23. hour null: the posts without a time
 export const getPostsOfHour = (posts, hour) =>
-  posts.filter((post) => (parseDateTime(post.to_be_posted_date, post.to_be_posted_time ?? "")?.getHours() ?? null) === hour);
+  posts.filter((post) => (parsePostTime(post.to_be_posted_date, post.to_be_posted_time ?? "")?.getHours() ?? null) === hour);
 
 // A month of posts in one line: "62 posts · 40 posted · 5 days ahead without a post".
 // Days ahead are today and later
 export function getMonthSummary(year, month, postsByDate, now = new Date()) {
   const firstDay = new Date(year, month - 1, 1);
-  const days = eachDayOfInterval({ start: firstDay, end: endOfMonth(firstDay) }).map(serializeUrlDate);
+  const days = eachDayOfInterval({ start: firstDay, end: endOfMonth(firstDay) }).map(toIsoDay);
   const posts = days.flatMap((day) => postsByDate[day] ?? []);
   const postedCount = posts.filter((post) => post.status === "posted").length;
-  const emptyCount = days.filter((day) => day >= serializeUrlDate(now) && !postsByDate[day]).length;
+  const emptyCount = days.filter((day) => day >= toIsoDay(now) && !postsByDate[day]).length;
 
   const parts = [posts.length === 1 ? "1 post" : `${posts.length} posts`, `${postedCount} posted`];
   if (emptyCount > 0) parts.push(`${emptyCount} ${emptyCount === 1 ? "day" : "days"} ahead without a post`);

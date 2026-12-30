@@ -2,7 +2,7 @@ import { endOfDay, format, isThisYear, isValid, parseISO } from "date-fns";
 
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
 import { addDaysToDate, istDateString, weekdayOfDate } from "@/utils/leads/istDate";
-import { formatDays } from "@/utils/shared/periods";
+import { formatDateRange } from "@/utils/shared/periods";
 
 const DAY_MS = 86_400_000;
 
@@ -23,7 +23,7 @@ export function readLeadDateRange(value) {
 export function formatLeadDateFilter(value) {
   const range = readLeadDateRange(value);
   if (!range) return LEAD_DATE_PRESET_LABELS[value];
-  if (!isThisYear(range.from) || !isThisYear(range.to)) return formatDays(range);
+  if (!isThisYear(range.from) || !isThisYear(range.to)) return formatDateRange(range);
   return `${format(range.from, "MMM d")} – ${format(range.to, "MMM d")}`;
 }
 

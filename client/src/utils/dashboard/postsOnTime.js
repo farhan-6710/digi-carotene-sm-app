@@ -1,6 +1,6 @@
 import { format, getDaysInMonth, isSameMonth, startOfMonth, subMonths } from "date-fns";
 
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // A month as PeriodPicker gives it, with January as 1
 const toMonth = (date) => ({ mode: "month", year: date.getFullYear(), month: date.getMonth() + 1 });
@@ -19,7 +19,7 @@ const countPostedUntil = (posts, day) =>
 // The part of the posts that went out on the planned day or before, in percent. Counted are the posts that are posted
 // and those that should be. Null when there are none yet
 export function getOnTimePercent(posts, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const due = posts.filter((post) => post.status === "posted" || post.to_be_posted_date < today);
   const onTime = due.filter(
     (post) => post.status === "posted" && !(post.posted_date > post.to_be_posted_date),

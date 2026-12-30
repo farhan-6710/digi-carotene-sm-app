@@ -2,12 +2,12 @@ import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
 
 // The filters that only a link or a view sets, such as a number of the sales report. A click takes one away
 export function LeadLinkFilters({ filters, onChange }) {
-  const { stageLabel } = useCrmConfig();
+  const { stageLabel } = useCrmSettings();
   const becameText = `Became ${filters.became.map(stageLabel).join(" or ")}`;
 
   const chips = [

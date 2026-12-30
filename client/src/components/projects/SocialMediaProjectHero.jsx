@@ -6,8 +6,8 @@ import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectMonth } from "@/components/projects/ProjectMonth";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
 import { SocialMediaProjectActions } from "@/components/projects/SocialMediaProjectActions";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordPicture } from "@/components/shared/DetailPicture";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailPicture } from "@/components/shared/DetailPicture";
 import { getMonthNextStep, getMonthProgress } from "@/utils/projects/monthProgress";
 
 // The top card of a social media project: whose it is, how the month goes, and what to add next.
@@ -17,9 +17,9 @@ export function SocialMediaProjectHero({ project, posts, back, onEdit, onDelete 
   const progress = posts ? getMonthProgress(project, posts, today) : null;
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
-      picture={<RecordPicture icon={FolderKanban} />}
+      picture={<DetailPicture icon={FolderKanban} />}
       eyebrow={<ClientNameLink clientId={project.client_id} name={project.clients?.client_name} />}
       title={project.project_name}
       facts={<ProjectFacts project={project} hasDueDate />}
@@ -33,6 +33,6 @@ export function SocialMediaProjectHero({ project, posts, back, onEdit, onDelete 
       }
     >
       {progress ? <ProjectMonth project={project} progress={progress} today={today} /> : null}
-    </RecordHero>
+    </DetailHero>
   );
 }

@@ -7,7 +7,7 @@ import { MeetingsTableRow } from "@/components/meetings/MeetingsTableRow";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterSelect } from "@/components/shared/FilterSelect";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -84,7 +84,7 @@ export function MeetingsPage() {
       controls={meetingsQuery.isLoadingError ? null : <ViewSwitch label="Meeting status" items={views} value={when} onChange={setWhen} />}
     >
       {meetingsQuery.isLoadingError ? null : (
-        <TabFadeIn tab={when}>
+        <FadeInOnChange tab={when}>
           <DataTable
             title={MEETINGS_TEXTS[when].title}
             count={isLoading ? undefined : meetings.length}
@@ -113,7 +113,7 @@ export function MeetingsPage() {
               />
             ))}
           </DataTable>
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

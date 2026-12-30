@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { saveImportLog } from "@/services/leads/leadFilesService";
 import { importInGroups } from "@/utils/leads/importInGroups";
 import { autoMapHeaders } from "@/utils/leads/leadImportFile";
@@ -23,7 +23,7 @@ const NO_ROWS = [];
 // Show it only while it is open, so it starts again each time
 export function LeadImportSheet({ existingLeads, onClose }) {
   const queryClient = useQueryClient();
-  const { picklists } = useCrmConfig();
+  const { picklists } = useCrmSettings();
   const [openStep, setOpenStep] = useState("file"); // file, map or preview
   const [file, setFile] = useState(null); // { name, headers, rows }
   const [mapping, setMapping] = useState(null); // which column fills which field

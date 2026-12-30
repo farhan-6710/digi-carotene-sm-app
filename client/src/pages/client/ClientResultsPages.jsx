@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from "react-router";
 
-import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientResultsAccounts";
+import { useClientResultsAccounts } from "@/hooks/client-portal/useClientResultsAccounts";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageContent } from "@/components/layout/PageContent";
@@ -12,9 +12,9 @@ import {
 import { PagesWithPulse } from "@/pages/results/PagesWithPulse";
 
 // The Results pages of the client portal. Sends the client to the overview when a page needs an account they do not have
-export function ClientResultsOutlet() {
+export function ClientResultsPages() {
   const { pathname } = useLocation();
-  const { hasOrganic, hasAds, isLoading, error, retry } = useClientGrowthAccounts();
+  const { hasOrganic, hasAds, isLoading, error, retry } = useClientResultsAccounts();
 
   if (isLoading) {
     return <DetailPageSkeleton />;

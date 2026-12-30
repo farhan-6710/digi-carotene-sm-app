@@ -3,8 +3,8 @@ import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { parseDateTime } from "@/utils/posts/parsePostTime";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { parsePostTime } from "@/utils/posts/parsePostTime";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { isPostLate } from "@/utils/posts/isPostLate";
 import { getTaskPath, isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { isTaskOverdue } from "@/utils/tasks/taskDue";
@@ -59,7 +59,7 @@ const toTaskRow = (task) => ({
 
 // The rows of "Today" by time, those without a time last. What stands in "Needs attention" is not here again
 export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks = [] }, person, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const isInNeedsYou = (post) =>
     (person.canUpdatePost(post) && isPostLate(post, now)) || (!person.canApprovePosts && post.status === "changes_suggested");
   const isMyTaskToday = (task) =>
@@ -67,7 +67,7 @@ export function buildTodaysRows({ posts = [], shoots = [], meetings = [], tasks 
     isAssigned(task, person.memberId) &&
     !isReviewer(task, person.memberId) &&
     (!isTaskOverdue(task, now) || task.status === "in_review");
-  const startOf = (row) => parseDateTime(today, row.time ?? "")?.getTime() ?? Number.MAX_SAFE_INTEGER;
+  const startOf = (row) => parsePostTime(today, row.time ?? "")?.getTime() ?? Number.MAX_SAFE_INTEGER;
 
   return [
     ...shoots.map((shoot) => toShootRow(shoot, person)),

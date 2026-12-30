@@ -4,10 +4,10 @@ import { LeadStageField } from "@/components/leads/LeadStageField";
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
-import { RecordHero } from "@/components/shared/DetailHero";
+import { DetailHero } from "@/components/shared/DetailHero";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { isLeadWaitingForMe } from "@/utils/leads/leadNextStep";
 import { daysInStage } from "@/utils/leads/leadStageRules";
@@ -16,7 +16,7 @@ import { daysInStage } from "@/utils/leads/leadStageRules";
 // canEdit: may change this lead. nextStep: the last row. onOpen gets the name of the form to open
 export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
   const { teamMemberId } = useAuth();
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const { can } = usePermission();
   const days = daysInStage(lead.stage_changed_at);
 
@@ -31,7 +31,7 @@ export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
   ];
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
       picture={<PersonAvatar name={lead.name} className="size-13 text-base" />}
       eyebrow={[lead.company, picklistLabel("city", lead.city)].filter(Boolean).join(" · ")}
@@ -61,6 +61,6 @@ export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
           <LeadStageField lead={lead} canEdit={canEdit} />
         </div>
       </div>
-    </RecordHero>
+    </DetailHero>
   );
 }

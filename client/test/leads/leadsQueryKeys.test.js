@@ -11,13 +11,13 @@ describe("the names of the leads and their numbers", () => {
       QUERY_KEYS.DELETED_LEADS,
       QUERY_KEYS.LEADS_COUNTS(null),
       QUERY_KEYS.OVERDUE_FOLLOW_UPS,
-      QUERY_KEYS.SALES_OVERVIEW("2026-01-01T00:00:00.000Z", "2026-01-31T00:00:00.000Z"),
-      QUERY_KEYS.SALES_OVERVIEW(undefined, undefined),
+      QUERY_KEYS.SALES_REPORT("2026-01-01T00:00:00.000Z", "2026-01-31T00:00:00.000Z"),
+      QUERY_KEYS.SALES_REPORT(undefined, undefined),
       QUERY_KEYS.LEAD("l1"),
       QUERY_KEYS.LEAD_MATCHING_CLIENTS("l1"),
       QUERY_KEYS.LEAD_ACTIVITIES,
       QUERY_KEYS.LEAD_MEETINGS,
-      QUERY_KEYS.TODAY("m1", null),
+      QUERY_KEYS.FOLLOW_UPS("m1", null),
       QUERY_KEYS.CLIENT_SALES_HISTORY("l1"),
     ];
     [...leadKeys, QUERY_KEYS.CRM_SETTINGS].forEach((key) => queryClient.setQueryData(key, {}));

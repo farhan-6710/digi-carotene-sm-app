@@ -2,7 +2,7 @@ import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
 
 // Addresses for Growth: the connected accounts, the Instagram numbers, the stored numbers of campaigns, ad sets and ads,
 // and what those are judged by. Every address with ad numbers needs ?ad_account_id=
-export const GROWTH_API = {
+export const RESULTS_API = {
   // Accounts. SYNC is the Refetch button, below the address of one account
   GET_ORGANIC_ACCOUNTS: { url: `${BASE}/growth/organic-accounts`, type: REQUEST_TYPE.GET },
   CONNECT_ORGANIC_ACCOUNT: { url: `${BASE}/growth/organic-accounts`, type: REQUEST_TYPE.POST },

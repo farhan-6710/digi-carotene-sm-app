@@ -10,7 +10,7 @@ import { MoreDetails } from "@/components/shared/MoreDetails";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { createLead, findLeadDuplicates, updateLead } from "@/services/leads/leadsService";
 import { emptyLeadFormValues, leadToFormValues, toLeadData } from "@/utils/leads/leadForm";
 import { showToast } from "@/utils/shared/showToast";
@@ -20,7 +20,7 @@ import { showToast } from "@/utils/shared/showToast";
 export function LeadFormSheet({ lead, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
   const [savedValues] = useState(() =>
     lead ? leadToFormValues(lead) : emptyLeadFormValues(teamMemberId ?? "", settings.follow_up_offset_days),
   );

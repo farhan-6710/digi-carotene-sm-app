@@ -7,7 +7,7 @@ import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 
 // Picks a time from a list. summaryLabel: the chosen day and time in words, above the list
-export function PostTimeSelect({ selectedTime, summaryLabel, onTimeChange, disabled = false }) {
+export function TimeSelect({ selectedTime, summaryLabel, onTimeChange, disabled = false }) {
   const [open, setOpen] = useState(false);
 
   const chooseTime = (time) => {

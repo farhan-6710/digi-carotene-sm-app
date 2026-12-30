@@ -1,10 +1,10 @@
 import { DetailsCard } from "@/components/shared/DetailsCard";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { buildLeadDetails, missingLeadFields } from "@/utils/leads/leadDetails";
 
 // What else is known about a lead. The empty fields stand together in one row, so the team knows what to ask
 export function LeadDetailsCard({ lead }) {
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const missing = missingLeadFields(lead, picklistLabel);
   const details = [
     ...buildLeadDetails(lead, picklistLabel),

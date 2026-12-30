@@ -1,8 +1,8 @@
 import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import { statusOptions } from "@/constants/posts/postChoices";
 import {
-  parseUrlDateParam,
-  serializeUrlDate,
+  parseIsoDay,
+  toIsoDay,
 } from "@/utils/shared/isoDay";
 
 export const POSTS_SHOW_PARAM = "show";
@@ -21,12 +21,12 @@ const POSTS_LIST_FROM_PARAM = "listFrom";
 const POSTS_LIST_TO_PARAM = "listTo";
 
 export function parsePostsDateFromSearchParams(searchParams) {
-  return parseUrlDateParam(searchParams.get(POSTS_DATE_PARAM));
+  return parseIsoDay(searchParams.get(POSTS_DATE_PARAM));
 }
 
 export function buildPostsDateSearchParams(date, existing) {
   const params = new URLSearchParams(existing);
-  params.set(POSTS_DATE_PARAM, serializeUrlDate(date));
+  params.set(POSTS_DATE_PARAM, toIsoDay(date));
   return params;
 }
 
@@ -63,10 +63,10 @@ export function setPostsStatusParam(params, status) {
 }
 
 export function parsePostsListDateRange(searchParams) {
-  const from = parseUrlDateParam(searchParams.get(POSTS_LIST_FROM_PARAM));
+  const from = parseIsoDay(searchParams.get(POSTS_LIST_FROM_PARAM));
   if (!from) return undefined;
   const to =
-    parseUrlDateParam(searchParams.get(POSTS_LIST_TO_PARAM)) ?? from;
+    parseIsoDay(searchParams.get(POSTS_LIST_TO_PARAM)) ?? from;
   return { from, to };
 }
 
@@ -76,6 +76,6 @@ export function setPostsListDateRange(params, range) {
     params.delete(POSTS_LIST_TO_PARAM);
     return;
   }
-  params.set(POSTS_LIST_FROM_PARAM, serializeUrlDate(range.from));
-  params.set(POSTS_LIST_TO_PARAM, serializeUrlDate(range.to));
+  params.set(POSTS_LIST_FROM_PARAM, toIsoDay(range.from));
+  params.set(POSTS_LIST_TO_PARAM, toIsoDay(range.to));
 }

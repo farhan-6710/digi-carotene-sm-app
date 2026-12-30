@@ -1,5 +1,5 @@
 // The choices of the Status filter above the clients
-export const ACTIVE_STATUS_FILTER_OPTIONS = [
+export const CLIENT_STATUS_FILTER_OPTIONS = [
   { value: "all", label: "All clients" },
   { value: "active", label: "Active" },
   { value: "inactive", label: "Inactive" },

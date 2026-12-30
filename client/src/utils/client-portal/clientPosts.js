@@ -1,7 +1,7 @@
 import { isSameMonth } from "date-fns";
 
 import { comparePostTimes } from "@/utils/posts/postTimes";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // The day a post went out, or the day it is planned for
 export const getPostDay = (post) => (post.status === "posted" && post.posted_date) || post.to_be_posted_date;
@@ -16,7 +16,7 @@ const byDay = (a, b) =>
 // The posts for each choice above the list. coming: from today by the clock of the user, the next one first.
 // The others start with the newest
 export function groupClientPosts(posts, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const newestFirst = posts.toSorted((a, b) => byDay(b, a));
   return {
     coming: posts.filter((post) => post.status !== "posted" && post.to_be_posted_date >= today).toSorted(byDay),
@@ -26,4 +26,4 @@ export function groupClientPosts(posts, now = new Date()) {
 }
 
 export const countPostedThisMonth = (posts, now = new Date()) =>
-  posts.filter((post) => post.status === "posted" && isSameMonth(parseUrlDateParam(getPostDay(post)), now)).length;
+  posts.filter((post) => post.status === "posted" && isSameMonth(parseIsoDay(getPostDay(post)), now)).length;

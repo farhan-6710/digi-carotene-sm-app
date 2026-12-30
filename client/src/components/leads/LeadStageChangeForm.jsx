@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
 import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { cn } from "@/lib/utils";
 import { lostReasonOptions } from "@/utils/leads/leadStageRules";
 
 // The fields and buttons inside LeadStageChangeDialog. They start empty each time it opens
 export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, isSaving, onCancel, onConfirm }) {
-  const { picklistOptions } = useCrmConfig();
+  const { picklistOptions } = useCrmSettings();
   const [lostReason, setLostReason] = useState("");
   const [lostNote, setLostNote] = useState("");
   const [amount, setAmount] = useState("");

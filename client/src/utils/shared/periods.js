@@ -22,14 +22,14 @@ export function isSamePreset(preset, period) {
 }
 
 // "Dec 1, 2026 – Dec 7, 2026", or one day
-export function formatDays({ from, to }) {
+export function formatDateRange({ from, to }) {
   const first = format(from, "MMM d, yyyy");
   return isSameDay(from, to) ? first : `${first} – ${format(to, "MMM d, yyyy")}`;
 }
 
 // The period in words: "Last month", "December 2026", "Dec 1, 2026 – Dec 7, 2026"
 export function formatPeriod(period, presets = PERIOD_PRESETS) {
-  if (period.mode === "range") return formatDays(period);
+  if (period.mode === "range") return formatDateRange(period);
   if (period.mode === "month") return format(new Date(period.year, period.month - 1, 1), "MMMM yyyy");
   return presets.find((preset) => isSamePreset(preset.value, period))?.label;
 }

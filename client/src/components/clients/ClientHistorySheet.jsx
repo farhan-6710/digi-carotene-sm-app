@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { AuditLogRow } from "@/components/settings/HistoryRow";
+import { HistoryRow } from "@/components/settings/HistoryRow";
 import { useAuditValueLookups } from "@/hooks/settings/useAuditValueLookups";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
@@ -49,7 +49,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
           {history.data?.length > 0 ? (
             <PagedList
               rows={history.data}
-              renderRow={(entry) => <AuditLogRow key={entry.id} entry={entry} lookups={lookups} />}
+              renderRow={(entry) => <HistoryRow key={entry.id} entry={entry} lookups={lookups} />}
             />
           ) : null}
         </div>

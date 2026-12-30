@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import "@aejkatappaja/phantom-ui";
 
-import { StandStillContext } from "@/lib/noFadeInContext";
+import { NoFadeInContext } from "@/lib/noFadeInContext";
 
 // The grey shimmer while something loads. phantom-ui measures the layout inside and draws over it. It also handles
 // `inert`, `aria-busy` and reduced motion. Show it only while loading: it cuts off what is larger than its box
@@ -25,7 +25,7 @@ export function LoadingSkeleton({ className = "block w-full min-w-0", children }
       shimmer-color="color-mix(in oklab, var(--card) 70%, transparent)"
       fallback-radius={6}
     >
-      <StandStillContext.Provider value={true}>{children}</StandStillContext.Provider>
+      <NoFadeInContext.Provider value={true}>{children}</NoFadeInContext.Provider>
     </phantom-ui>
   );
 }

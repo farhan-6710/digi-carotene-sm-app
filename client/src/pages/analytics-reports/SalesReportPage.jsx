@@ -6,13 +6,13 @@ import { SalesNumbers } from "@/components/analytics-reports/sales-report/SalesN
 import { PageLayout } from "@/components/layout/PageLayout";
 import { AnalyticsReportsTabs } from "@/components/analytics-reports/AnalyticsReportsTabs";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useSalesReportFilters } from "@/hooks/analytics-reports/sales-report/useSalesReportFilters";
 import { usePeriod } from "@/hooks/shared/usePeriod";
@@ -26,14 +26,14 @@ export function SalesReportPage() {
   // The range is null for "All"
   const { range, periodLabel, periodProps } = usePeriod();
   const { filters, canViewTeam } = useSalesReportFilters();
-  const config = useCrmConfig();
+  const config = useCrmSettings();
   const members = useCrmMembers();
   const from = range?.from.toISOString();
   const to = range?.to.toISOString();
 
   // Fetch the leads, stage changes and activities of the period using the sales report API
   const reportQuery = useQuery({
-    queryKey: QUERY_KEYS.SALES_OVERVIEW(from, to),
+    queryKey: QUERY_KEYS.SALES_REPORT(from, to),
     queryFn: () => fetchSalesReport({ from, to }),
     // The leads change on other pages, so never show older numbers first
     gcTime: 0,
@@ -74,7 +74,7 @@ export function SalesReportPage() {
         </>
       ) : reportQuery.data.leads.length === 0 ? (
         <FadeIn as="section" className="raised-card">
-          <DataTableEmpty
+          <EmptyState
             picture="no-leads"
             message={`No leads yet.${canAddLead ? " Add the first one to see sales numbers here." : ""}`}
             action={canAddLead ? { label: "Add lead", onClick: () => navigate(LEADS_PATH) } : undefined}

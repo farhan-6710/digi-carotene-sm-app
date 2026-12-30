@@ -13,12 +13,12 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { RecordColumns } from "@/components/shared/DetailColumns";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { DetailColumns } from "@/components/shared/DetailColumns";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { CLIENT_PROJECTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useGrowthAccountsByClientId } from "@/hooks/results/shared/useAccountsOfClient";
+import { useAccountsOfClient } from "@/hooks/results/shared/useAccountsOfClient";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { fetchClientTasks } from "@/services/tasks/taskPageService";
@@ -34,7 +34,7 @@ const NO_TASKS = [];
 const back = { to: CLIENT_PROJECTS_PATH, label: "Back to projects" };
 
 // One social media project of the client: how this month goes and what is next, its posts and tasks, and its details
-export function ClientProjectDetailPage() {
+export function ClientSocialMediaProjectDetailPage() {
   const { projectId } = useParams();
   const { clientId } = useAuth();
 
@@ -50,7 +50,7 @@ export function ClientProjectDetailPage() {
   const error = detail.error?.message;
 
   const { organic, ads, hasOrganic, hasAds } =
-    useGrowthAccountsByClientId(clientId);
+    useAccountsOfClient(clientId);
   const socialMediaHref = hasOrganic
     ? buildProjectSocialMediaPath("client", organic[0].id)
     : undefined;
@@ -88,17 +88,17 @@ export function ClientProjectDetailPage() {
         nextStep={<NextPost posts={posts} />}
       />
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
-      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={teamMembers} />}>
+      <DetailColumns side={<ProjectDetailsCard project={project} teamMembers={teamMembers} />}>
         <ProjectTabs
           posts={
-            <TabFadeIn tab={periodLabel}>
+            <FadeInOnChange tab={periodLabel}>
               <ClientPostsTable posts={nextPostsFirst(shownPosts)} emptyMessage="No posts in this period." />
-            </TabFadeIn>
+            </FadeInOnChange>
           }
           tasks={<ClientProjectTasksSection projectId={project.id} />}
           postsPeriod={<PeriodPicker {...periodProps} size="default" />}
         />
-      </RecordColumns>
+      </DetailColumns>
     </PageContent>
   );
 }

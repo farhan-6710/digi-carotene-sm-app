@@ -14,7 +14,7 @@ import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaPr
 import { SocialMediaProjectHero } from "@/components/projects/SocialMediaProjectHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -27,7 +27,7 @@ import { goBack } from "@/utils/shared/goBack";
 const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
 
 // One social media project: how the month goes, its posts and tasks, and its details
-export function ProjectDetailPage() {
+export function SocialMediaProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -77,12 +77,12 @@ export function ProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={() => void detail.refetch()} /> : null}
 
-      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={detail.data.teamMembers} />}>
+      <DetailColumns side={<ProjectDetailsCard project={project} teamMembers={detail.data.teamMembers} />}>
         <ProjectTabs
           posts={canSeePosts ? <ProjectPostsSection posts={posts} /> : null}
           tasks={can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="sm" /> : null}
         />
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <EditSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}

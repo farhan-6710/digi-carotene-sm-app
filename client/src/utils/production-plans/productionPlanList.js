@@ -1,10 +1,10 @@
 import { getWaitingPlans } from "@/utils/dashboard/waitingPlans";
 import { isOpenContent } from "@/utils/production-plans/planContentStatus";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The next shoot first, then the past ones, the newest first
 export function sortPlansByShoot(plans, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const isComing = (plan) => (plan.shoot_date ?? "") >= today;
   const byDate = (a, b) => (a.shoot_date ?? "").localeCompare(b.shoot_date ?? "");
   return [

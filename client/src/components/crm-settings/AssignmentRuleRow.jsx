@@ -13,7 +13,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { ASSIGNMENT_STRATEGY_LABELS } from "@/constants/crm-settings/assignmentRules";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateAssignmentRuleStatus } from "@/services/crm-settings/assignmentRulesService";
 import { describeRuleConditions } from "@/utils/crm-settings/assignmentRules";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,7 +21,7 @@ import { showToast } from "@/utils/shared/showToast";
 // One assignment rule: its place, conditions, members and the on/off switch. number: 1 is checked first
 export function AssignmentRuleRow({ rule, number, readOnly, members, onEdit, onDelete }) {
   const queryClient = useQueryClient();
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const memberNames = rule.member_ids.map(
     (id) => members.find((member) => member.id === id)?.member_name ?? "Removed member",
   );

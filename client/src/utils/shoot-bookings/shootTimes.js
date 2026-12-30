@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 export function toMinutes(clock) {
   const [hours, minutes] = clock.split(":").map(Number);
@@ -14,7 +14,7 @@ export function toClock(minutes) {
 }
 
 export function hasShootStarted(date, start, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   if (date !== today) return date < today;
   return toMinutes(start) <= now.getHours() * 60 + now.getMinutes();
 }

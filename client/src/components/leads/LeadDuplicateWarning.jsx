@@ -2,14 +2,14 @@ import { AlertTriangle } from "lucide-react";
 
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab. A client is only a name for who
 // may not open clients
 export function LeadDuplicateWarning({ duplicates }) {
   const { can } = usePermission();
-  const { stageLabel } = useCrmConfig();
+  const { stageLabel } = useCrmSettings();
   if (duplicates.length === 0) return null;
 
   return (

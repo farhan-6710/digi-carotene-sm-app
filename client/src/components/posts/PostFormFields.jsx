@@ -1,4 +1,4 @@
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { PostLinkFields } from "@/components/posts/PostLinkFields";
 import { PostStatusField } from "@/components/posts/PostStatusField";
 import { PostTypeSelect } from "@/components/posts/PostTypeSelect";
@@ -54,7 +54,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
         <SocialsSelect value={form.socials} onChange={(socials) => change({ socials })} disabled={disabled} />
       </div>
 
-      <PostDateTimePicker
+      <DateTimePicker
         label="Planned date *"
         value={form.toBePostedOn}
         onChange={(toBePostedOn) => change({ toBePostedOn })}
@@ -69,7 +69,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
       />
 
       {form.status === "posted" ? (
-        <PostDateTimePicker
+        <DateTimePicker
           label="Posted on"
           value={form.postedOn}
           onChange={(postedOn) => change({ postedOn })}

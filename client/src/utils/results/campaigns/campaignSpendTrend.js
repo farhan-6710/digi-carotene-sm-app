@@ -1,7 +1,7 @@
 import { addDays, differenceInCalendarDays } from "date-fns";
 
 import { dayLabel, monthLabel } from "@/utils/results/shared/formatters";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // The chart shows days up to this many of them, then months
 const MAX_CHART_DAYS = 45;
@@ -22,8 +22,8 @@ export function buildSpendTrend(rows) {
     return { points: [], granularity: "day" };
   }
 
-  const fromDate = parseUrlDateParam(sortedDates[0]);
-  const toDate = parseUrlDateParam(sortedDates[sortedDates.length - 1]);
+  const fromDate = parseIsoDay(sortedDates[0]);
+  const toDate = parseIsoDay(sortedDates[sortedDates.length - 1]);
   const spanDays = differenceInCalendarDays(toDate, fromDate) + 1;
   const useDaily = spanDays <= MAX_CHART_DAYS;
 
@@ -32,7 +32,7 @@ export function buildSpendTrend(rows) {
     let current = fromDate;
 
     while (current <= toDate) {
-      const date = serializeUrlDate(current);
+      const date = toIsoDay(current);
       const totals = byDate.get(date) ?? { spend: 0, conversions: 0 };
       points.push({
         date,

@@ -18,7 +18,7 @@ import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/results/connec
 import { fetchOrganisation } from "@/services/organisation/organisationService";
 import { buildReportClients } from "@/utils/analytics-reports/client-report/reportClients";
 import { findPeriodProblem } from "@/utils/analytics-reports/client-report/reportPeriod";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // Analytics & Reports → Client report: choose a client, see what is in the report, then download it as a PDF or send it by email.
 // The address holds the client
@@ -26,8 +26,8 @@ export function ClientReportPdfPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [leftOutIds, setLeftOutIds] = useState([]);
   const { range, periodProps } = usePeriod(REPORT_START_PERIOD);
-  const from = serializeUrlDate(range.from);
-  const to = serializeUrlDate(range.to);
+  const from = toIsoDay(range.from);
+  const to = toIsoDay(range.to);
 
   // Fetch the clients, all connected accounts and the organisation, whose name and email are in the PDF
   const clientsQuery = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });

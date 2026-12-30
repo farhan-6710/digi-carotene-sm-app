@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { TaskRow } from "@/components/tasks/list/TaskRow";
 import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
@@ -58,11 +58,11 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         ) : null}
       </button>
       {isOpen ? (
-        <TabFadeIn tab={page} className="divide-y divide-border/60">
+        <FadeInOnChange tab={page} className="divide-y divide-border/60">
           {tasks.slice(start, end).map((task) => (
             <TaskRow key={task.id} {...rowProps(task)} />
           ))}
-        </TabFadeIn>
+        </FadeInOnChange>
       ) : null}
       {isOpen && pageCount > 1 ? (
         // On the left, where it stays in sight when the table scrolls sideways

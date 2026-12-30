@@ -1,4 +1,4 @@
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { DataTable } from "@/components/shared/DataTable";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ export function PostsTopClientsTable({ clients }) {
       ]}
       emptyMessage="No posts in this period yet."
       isEmpty={clients.length === 0}
-      actions={<DashboardCardLink to={POSTS_PATH}>All posts</DashboardCardLink>}
+      actions={<CardLink to={POSTS_PATH}>All posts</CardLink>}
     >
       {clients.map((client, index) => (
         <div

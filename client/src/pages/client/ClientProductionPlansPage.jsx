@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ClientProductionPlansTable } from "@/components/client-portal/ClientProductionPlansTable";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CLIENT_LIST_PARAM, CLIENT_PLANS_CHOICES } from "@/constants/client-portal/listChoices";
@@ -64,7 +64,7 @@ export function ClientProductionPlansPage() {
       controls={hasNoList ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {hasNoList ? null : (
-        <TabFadeIn tab={show}>
+        <FadeInOnChange tab={show}>
           <ClientProductionPlansTable
             plans={groups[show]}
             isLoading={plans.isPending}
@@ -72,7 +72,7 @@ export function ClientProductionPlansPage() {
             emptyMessage={empty.message}
             filters={<TableFilters search={search} />}
           />
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

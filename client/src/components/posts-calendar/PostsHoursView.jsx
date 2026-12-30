@@ -5,7 +5,7 @@ import { PostsWeekDays } from "@/components/posts-calendar/PostsWeekDays";
 import { formatHourLabel } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 import { getPostsOfHour } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const WORK_STARTS = 9;
@@ -18,12 +18,12 @@ export function PostsHoursView({ days, selectedDate, onSelectDate, postsByDate }
   const scrollerRef = useRef(null);
   const isWeek = days.length > 1;
   const columns = isWeek ? WEEK_COLUMNS : DAY_COLUMNS;
-  const getPosts = (day) => postsByDate[serializeUrlDate(day)] ?? [];
+  const getPosts = (day) => postsByDate[toIsoDay(day)] ?? [];
   const hasPostsWithoutTime = days.some((day) => getPostsOfHour(getPosts(day), null).length > 0);
 
   // Start at the first post, or at the working hours when there is none
   const firstHour = HOURS.find((hour) => days.some((day) => getPostsOfHour(getPosts(day), hour).length > 0)) ?? WORK_STARTS;
-  const firstDay = serializeUrlDate(days[0]);
+  const firstDay = toIsoDay(days[0]);
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
     const row = scroller.querySelector(`[data-hour="${firstHour}"]`);

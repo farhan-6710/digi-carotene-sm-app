@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { PipelineStageRow } from "@/components/crm-settings/PipelineStageRow";
 import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { SortableList } from "@/components/shared/SortableList";
@@ -30,7 +30,7 @@ export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onCh
     onChange(stages.map((stage) => (stage.key === key ? { ...stage, ...change } : stage)));
 
   return (
-    <CrmSettingsCard
+    <SettingsCard
       title="Pipeline stages"
       description="Set the win chance of each stage to see what your open leads are likely worth. Turn off “Show on Leads board” to hide a stage there; its leads stay in the Leads list."
       actions={
@@ -60,6 +60,6 @@ export function PipelineSettingsCard({ readOnly, stages, hasUnsavedChanges, onCh
           />
         )}
       />
-    </CrmSettingsCard>
+    </SettingsCard>
   );
 }

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { AD_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -14,7 +14,7 @@ export function useSelectedAdAccount() {
   const auth = useAuth();
   const clientId = auth.isClient ? auth.clientId : null;
   const canSeeResults = usePermission().can("results.read") || auth.isClient;
-  const [accountParam, setAccountId] = useUrlParam(GROWTH_AD_ACCOUNT_PARAM, "");
+  const [accountParam, setAccountId] = useUrlParam(AD_ACCOUNT_PARAM, "");
 
   // Fetch the ad accounts: all of them for the team, or those of the signed-in client.
   // Many components use this hook, so the loaded list stays fresh until something changes it

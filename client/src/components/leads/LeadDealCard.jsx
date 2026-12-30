@@ -2,13 +2,13 @@ import { LeadOwnerField } from "@/components/leads/LeadOwnerField";
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { formatDealValue } from "@/utils/leads/leadFormats";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // Chance of winning the lead, taken from its stage's win % (CRM settings → Pipeline)
 function WinChance({ stage }) {
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
   const percent = stages.find((item) => item.key === stage)?.probability ?? 0;
 
   return (

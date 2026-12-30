@@ -4,7 +4,7 @@ import { useLocation, useParams, useSearchParams } from "react-router";
 
 import { AssistantLogo } from "@/components/assistant/AssistantLogo";
 import { READY_TOAST, WAITING_TOAST } from "@/constants/assistant/assistantChat";
-import { GROWTH_AD_ACCOUNT_PARAM, GROWTH_ORGANIC_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
+import { AD_ACCOUNT_PARAM, SOCIAL_ACCOUNT_PARAM } from "@/constants/results/shared/accountUrlParams";
 import { useAssistantChat } from "@/hooks/assistant/useAssistantChat";
 import { askAssistant } from "@/services/assistant/assistantService";
 import {
@@ -70,8 +70,8 @@ export function useAssistant(isOpen) {
 
     const page = {
       current_path: pathname,
-      ad_account_id: searchParams.get(GROWTH_AD_ACCOUNT_PARAM) ?? "",
-      organic_account_id: searchParams.get(GROWTH_ORGANIC_ACCOUNT_PARAM) ?? "",
+      ad_account_id: searchParams.get(AD_ACCOUNT_PARAM) ?? "",
+      organic_account_id: searchParams.get(SOCIAL_ACCOUNT_PARAM) ?? "",
       campaign_id: campaignId,
       adset_id: adsetId,
       ad_id: adId,

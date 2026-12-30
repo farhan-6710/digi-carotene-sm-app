@@ -1,14 +1,14 @@
 import { statusOptions } from "@/constants/posts/postChoices";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // The address of a report holds its days and statuses: ?from=2026-12-01&to=2026-12-31&status=posted,scheduled
 
 // The days of the report, or null without a start date. No end date, a wrong one or one before the start: one day
 export function readReportRange(searchParams) {
-  const from = parseUrlDateParam(searchParams.get("from"));
+  const from = parseIsoDay(searchParams.get("from"));
   if (!from) return null;
 
-  const to = parseUrlDateParam(searchParams.get("to"));
+  const to = parseIsoDay(searchParams.get("to"));
   return { from, to: to && to >= from ? to : from };
 }
 
@@ -20,8 +20,8 @@ export function readReportStatuses(searchParams) {
 
 export function withReportRange(searchParams, { from, to }) {
   const next = new URLSearchParams(searchParams);
-  next.set("from", serializeUrlDate(from));
-  next.set("to", serializeUrlDate(to));
+  next.set("from", toIsoDay(from));
+  next.set("to", toIsoDay(to));
   return next;
 }
 

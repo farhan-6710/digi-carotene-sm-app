@@ -9,7 +9,7 @@ const TIMING = { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
 // Around what a choice shows, never around the choice itself: it comes in softly each time `tab` changes. `tab` is the
 // choice: a tab, a day, a period or a page of a list. Nothing inside is built again, so what was typed stays.
 // as: the element it becomes, such as "ul"
-export function TabFadeIn({ tab, as: Tag = "div", ...props }) {
+export function FadeInOnChange({ tab, as: Tag = "div", ...props }) {
   const ref = useRef(null);
   const lastTab = useRef(tab);
   const reducedMotion = useReducedMotion();

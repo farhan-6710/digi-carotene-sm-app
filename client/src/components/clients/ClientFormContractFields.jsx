@@ -4,7 +4,7 @@ import { MultiSelect } from "@/components/shared/MultiSelect";
 import { Input } from "@/components/ui/input";
 import { CLIENT_LIFECYCLE_OPTIONS } from "@/constants/clients/clientAccount";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
 
@@ -12,7 +12,7 @@ const LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 
 // The contract part of the client form: owner, lifecycle, services, retainer and dates
 export function ClientFormContractFields({ values, onFieldChange, disabled }) {
-  const { picklistOptions } = useCrmConfig();
+  const { picklistOptions } = useCrmSettings();
 
   // Fetch the team members, who can be the account owner
   const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);

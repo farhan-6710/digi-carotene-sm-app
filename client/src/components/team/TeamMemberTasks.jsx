@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
@@ -24,7 +24,7 @@ export function TeamMemberTasks({ memberId, tasksQuery }) {
         title="Open tasks"
         count={tasks.length > 0 ? tasks.length : null}
         aside={
-          <DashboardCardLink to={buildMemberTasksPath(memberId)}>All tasks</DashboardCardLink>
+          <CardLink to={buildMemberTasksPath(memberId)}>All tasks</CardLink>
         }
       >
         {tasksQuery.isError ? (

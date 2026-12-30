@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { getNeedsAttentionRows, countByArea } from "@/utils/dashboard/needsAttention";
-import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
+import { getWaitingPosts } from "@/utils/posts/waitingPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const MANAGER = { memberId: "me", isApprover: true, canEditContents: true, canApprovePosts: true, canUpdatePost: () => true };
@@ -80,7 +80,7 @@ describe("Needs attention", () => {
     const posts = [0, 1, 2, 3].map((i) => post(`p${i}`, { status: i ? "scheduled" : "changes_suggested" }));
     const rows = getNeedsAttentionRows({ posts }, EXECUTIVE, NOW);
     expect(rows.map((row) => row.id)).toEqual(["p0", "late-posts"]);
-    expect(rows[1].title).toBe(`${getAllDatesPosts(posts, "late", NOW).length} late posts`);
+    expect(rows[1].title).toBe(`${getWaitingPosts(posts, "late", NOW).length} late posts`);
     // One by one, a post stands here only once
     expect(ids({ posts: posts.slice(0, 3) }, EXECUTIVE)).toEqual(["p0", "p1", "p2"]);
   });

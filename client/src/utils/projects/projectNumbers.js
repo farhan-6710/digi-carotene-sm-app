@@ -37,7 +37,7 @@ function getDueNumber(project, now) {
   return { label: "Due", value, hint: getDueHint(days), isBad: days < 0 };
 }
 
-// The numbers of a development or other project for RecordNumbers. Tasks that did not load are "—", never 0
+// The numbers of a development or other project for DetailNumbers. Tasks that did not load are "—", never 0
 export function buildTaskNumbers(project, tasks, now) {
   const late = tasks?.filter((task) => isTaskOverdue(task, now)).length ?? 0;
   return [

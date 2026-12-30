@@ -1,4 +1,4 @@
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { TaskPeopleSelect } from "@/components/tasks/form/TaskPeopleSelect";
 import { TaskPrioritySelect } from "@/components/tasks/form/TaskPrioritySelect";
 import { TaskProjectSelect } from "@/components/tasks/form/TaskProjectSelect";
@@ -64,7 +64,7 @@ export function TaskFormFields({ values, projectMemberIds, onFieldChange, disabl
           </Button>
         ) : null}
       </div>
-      <PostDateTimePicker
+      <DateTimePicker
         label="Due date *"
         value={values.eta}
         onChange={(due) => onFieldChange("eta", due)}

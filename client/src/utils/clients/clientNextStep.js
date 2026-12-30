@@ -5,7 +5,7 @@ import { formatClientDate, getRenewal } from "@/utils/clients/clientStatus";
 import { getComingUp } from "@/utils/clients/clientComingUp";
 import { buildLatePostsPath, countLatePosts } from "@/utils/clients/clientNumbers";
 import { daysAwayText } from "@/utils/production-plans/shootDay";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // What to do next for a client, the most urgent first: { text, action, to }. Without `to` the action opens the form of
 // the client. permission: what the action needs. Null when there is nothing to do. smProject: the social media project that new posts belong to
@@ -32,7 +32,7 @@ export function getClientNextStep({ client, posts, plans, hasProjects, smProject
   if (!hasProjects) return { text: "Add their first project.", action: "Go to projects", to: PROJECTS_PATH, permission: "projects.create" };
   if (!posts) return null;
 
-  const [next] = getComingUp(posts, plans, serializeUrlDate(now));
+  const [next] = getComingUp(posts, plans, toIsoDay(now));
   if (next?.kind === "shoot") {
     return {
       text: `Shoot of ${next.plan.plan_name}, ${daysAwayText(next.date, now).toLowerCase()}.`,

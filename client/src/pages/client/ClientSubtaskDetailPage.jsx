@@ -8,7 +8,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { Button } from "@/components/ui/button";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
@@ -61,11 +61,11 @@ export function ClientSubtaskDetailPage() {
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
       {subtask.description ? (
-        <RecordColumns side={facts}>
+        <DetailColumns side={facts}>
           <FadeIn>
             <TaskDescription description={subtask.description} />
           </FadeIn>
-        </RecordColumns>
+        </DetailColumns>
       ) : (
         facts
       )}

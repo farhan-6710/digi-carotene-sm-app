@@ -5,7 +5,7 @@ import { TaskBoardCard } from "@/components/tasks/board/TaskBoardCard";
 import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
 import { TASK_STEPS } from "@/constants/tasks/taskSteps";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
-import { VirtualizedList } from "@/components/shared/LongList";
+import { LongList } from "@/components/shared/LongList";
 import { cn } from "@/lib/utils";
 
 const CARD_HEIGHT_PX = 120; // about, until a card is measured
@@ -40,7 +40,7 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDropTask, isFullW
         <StatusLabel label={TASK_STATUS_LABELS[status]} {...TASK_STEPS[status]} />
         <span className="tabular-nums">{tasks.length}</span>
       </h2>
-      <VirtualizedList
+      <LongList
         items={tasks}
         estimateSize={CARD_HEIGHT_PX}
         getItemKey={getTaskKey}
@@ -53,7 +53,7 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDropTask, isFullW
             <TaskBoardCard task={task} isDraggable={!isFullWidth} {...cardProps} />
           </div>
         )}
-      </VirtualizedList>
+      </LongList>
     </section>
   );
 }

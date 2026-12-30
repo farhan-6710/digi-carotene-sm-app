@@ -18,7 +18,7 @@ export function useLeadHistoryFilter(leads, filters) {
 
   // Fetch the stage changes using the sales report API, the same as the report counts
   const historyQuery = useQuery({
-    queryKey: QUERY_KEYS.SALES_OVERVIEW(from, to),
+    queryKey: QUERY_KEYS.SALES_REPORT(from, to),
     queryFn: () => fetchSalesReport({ from, to }),
     enabled: isNeeded,
     gcTime: 0,

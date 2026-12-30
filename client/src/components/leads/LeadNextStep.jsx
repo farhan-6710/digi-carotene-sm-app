@@ -3,14 +3,14 @@ import { CalendarClock, CheckSquare, Ellipsis, Users } from "lucide-react";
 import { LeadOpenItem } from "@/components/leads/LeadOpenItem";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { getClosedLeadText } from "@/utils/leads/leadNextStep";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 
 // What to do next with a lead, with one main button. It is the last row of the top card.
 // Without canEdit there are no buttons
 export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) {
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const isOpen = isOpenStage(lead.stage);
   const isWon = lead.stage === "won";
   const nextItem = isOpen ? openItems[0] : null;

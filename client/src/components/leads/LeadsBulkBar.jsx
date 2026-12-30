@@ -8,7 +8,7 @@ import { LeadsSelectedCount } from "@/components/leads/LeadsSelectedCount";
 import { Button } from "@/components/ui/button";
 import { BULK_ACTION_VERBS } from "@/constants/leads/leadList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useExportLeads } from "@/hooks/leads/useExportLeads";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -21,7 +21,7 @@ import { showToast } from "@/utils/shared/showToast";
 export function LeadsBulkBar({ selection, showDeleted }) {
   const queryClient = useQueryClient();
   const { can } = usePermission();
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
   const { ownerOptions } = useCrmMembers();
   const exportMutation = useExportLeads();
   // The action that asks something first: { action, value }

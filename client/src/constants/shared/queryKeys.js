@@ -1,4 +1,4 @@
-import { GROWTH_QUERY_KEYS } from "@/constants/shared/resultsQueryKeys";
+import { RESULTS_QUERY_KEYS } from "@/constants/shared/resultsQueryKeys";
 import { TASK_QUERY_KEYS } from "@/constants/shared/taskQueryKeys";
 
 // The name of each thing loaded from the server. The first word says what it holds, so after a change,
@@ -92,7 +92,7 @@ export const QUERY_KEYS = {
   AUDIT_LOG: (filters, page) => ["audit-log", filters, page],
 
   // LEAD_DUPLICATES holds the leads and clients with the same phone or email as in the lead form
-  CRM_SAVED_VIEWS: ["crm-saved-views"],
+  LEAD_SAVED_VIEWS: ["crm-saved-views"],
   LEAD_DUPLICATES: (contact, leadId) => ["lead-duplicates", contact, leadId],
 
   // LEADS is every list, page and number that is made from leads and their activities. LEAD also holds the timeline,
@@ -108,11 +108,11 @@ export const QUERY_KEYS = {
   DELETED_LEADS: ["leads", "deleted"],
   LEADS_COUNTS: (range) => ["leads", "counts", range],
   OVERDUE_FOLLOW_UPS: ["leads", "overdue-follow-ups"],
-  SALES_OVERVIEW: (from, to) => ["leads", "overview", from, to],
+  SALES_REPORT: (from, to) => ["leads", "overview", from, to],
 
   // One chat with Pulse for each campaign, ad set, ad, post or account
   ASSISTANT_CHAT: (chatScope) => ["assistant-chat", chatScope],
 
   ...TASK_QUERY_KEYS,
-  ...GROWTH_QUERY_KEYS,
+  ...RESULTS_QUERY_KEYS,
 };

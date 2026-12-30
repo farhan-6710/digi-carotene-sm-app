@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // One thing that waits for the person looking: what, for whom and since when. Since when is red when it is late.
 // action: where the row leads, with an arrow. The whole row is the link, and a phone shows only the arrow.
 // children: buttons that solve it right here
-export function NeedsYouRow({ kind, title, detail, since, isLate, to, action, children }) {
+export function NeedsAttentionRow({ kind, title, detail, since, isLate, to, action, children }) {
   const Icon = DASHBOARD_ICONS[kind];
 
   return (

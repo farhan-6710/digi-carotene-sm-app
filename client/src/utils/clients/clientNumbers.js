@@ -6,7 +6,7 @@ import { getRenewal } from "@/utils/clients/clientStatus";
 import { isPostLate } from "@/utils/posts/isPostLate";
 import { POSTS_CLIENTS_PARAM, POSTS_SHOW_PARAM } from "@/utils/posts/postsUrlParams";
 import { daysAwayText } from "@/utils/production-plans/shootDay";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const shortDay = (day) => format(parseISO(day), "MMM d");
 
@@ -21,7 +21,7 @@ export const countLatePosts = (posts, now) =>
 // What does not exist is left out. Posts that did not load are "—",
 // and null, for a person who may not see them, leaves them out. href: the page the number opens
 export function buildClientNumbers(client, posts, plans, now = new Date()) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const monthPosts = posts?.filter((post) => post.to_be_posted_date?.startsWith(today.slice(0, 7))) ?? [];
   const open = monthPosts.filter((post) => post.status !== "posted").length;
   const late = countLatePosts(posts, now);

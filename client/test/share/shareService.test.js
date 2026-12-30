@@ -5,7 +5,7 @@ import "@/lib/axios";
 import { saveSession } from "@/lib/session";
 import { refreshSession } from "@/services/auth/authService";
 import { createProjectShareLink, fetchSharedPlan, fetchSharedProject } from "@/services/share/shareService";
-import { canGenerateShareLink } from "@/utils/share/shareAccess";
+import { canCreateShareLink } from "@/utils/share/shareAccess";
 
 import { fakeBrowser, makeSession } from "../auth/fakeBrowser";
 
@@ -58,8 +58,8 @@ describe("opening a share link", () => {
 });
 
 test("only an admin or the manager of it sees the copy button", () => {
-  expect(canGenerateShareLink(true, "m1", "m2")).toBe(true);
-  expect(canGenerateShareLink(false, "m1", "m1")).toBe(true);
-  expect(canGenerateShareLink(false, "m1", "m2")).toBe(false);
-  expect(canGenerateShareLink(false, null, null)).toBe(false);
+  expect(canCreateShareLink(true, "m1", "m2")).toBe(true);
+  expect(canCreateShareLink(false, "m1", "m1")).toBe(true);
+  expect(canCreateShareLink(false, "m1", "m2")).toBe(false);
+  expect(canCreateShareLink(false, null, null)).toBe(false);
 });

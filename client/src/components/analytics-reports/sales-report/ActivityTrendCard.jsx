@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   ACTIVITY_BUCKET_COUNT,
@@ -57,7 +57,7 @@ export function ActivityTrendCard({ filters }) {
 
   // Fetch the work since that day using the sales report API
   const reportQuery = useQuery({
-    queryKey: QUERY_KEYS.SALES_OVERVIEW(from),
+    queryKey: QUERY_KEYS.SALES_REPORT(from),
     queryFn: () => fetchSalesReport({ from }),
     gcTime: 0,
   });
@@ -76,13 +76,13 @@ export function ActivityTrendCard({ filters }) {
         <ErrorBanner message={reportQuery.error.message} onRetry={() => void reportQuery.refetch()} />
       ) : null}
 
-      <TabFadeIn tab={grain}>
+      <FadeInOnChange tab={grain}>
         {reportQuery.isLoadingError ? null : reportQuery.isPending ? (
           <RowsSkeleton rows={4} />
         ) : (
           <TrendTable rows={scopedActivityTrend(reportQuery.data, filters, grain, ACTIVITY_BUCKET_COUNT)} grain={grain} />
         )}
-      </TabFadeIn>
+      </FadeInOnChange>
     </FadeIn>
   );
 }

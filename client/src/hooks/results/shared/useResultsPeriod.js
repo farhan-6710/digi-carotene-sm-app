@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 
 import { usePeriod } from "@/hooks/shared/usePeriod";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The chosen period with `range` as two days in text, { from, to }, or {} for "All"
 export function useResultsPeriod() {
   const { range: days, periodProps, periodLabel } = usePeriod();
   const range = useMemo(
-    () => (days ? { from: serializeUrlDate(days.from), to: serializeUrlDate(days.to) } : {}),
+    () => (days ? { from: toIsoDay(days.from), to: toIsoDay(days.to) } : {}),
     [days],
   );
 

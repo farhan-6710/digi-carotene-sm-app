@@ -3,9 +3,9 @@ import { Link } from "react-router";
 
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordNumbers } from "@/components/shared/DetailNumbers";
-import { RecordPicture } from "@/components/shared/DetailPicture";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNumbers } from "@/components/shared/DetailNumbers";
+import { DetailPicture } from "@/components/shared/DetailPicture";
 import { Button } from "@/components/ui/button";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalTaskRoutes";
 import { isWaitingForClient } from "@/utils/client-portal/clientTasks";
@@ -17,9 +17,9 @@ export function ClientProjectHero({ project, eyebrow, back, actions, hasDueDate,
   const [firstTask] = waiting;
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
-      picture={<RecordPicture icon={FolderKanban} />}
+      picture={<DetailPicture icon={FolderKanban} />}
       eyebrow={eyebrow}
       title={project.project_name}
       facts={<ProjectFacts project={project} hasDueDate={hasDueDate} />}
@@ -42,7 +42,7 @@ export function ClientProjectHero({ project, eyebrow, back, actions, hasDueDate,
         )
       }
     >
-      <RecordNumbers numbers={numbers} />
-    </RecordHero>
+      <DetailNumbers numbers={numbers} />
+    </DetailHero>
   );
 }

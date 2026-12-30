@@ -14,7 +14,7 @@ import { ClientProjectsSection } from "@/components/projects/ClientProjectsSecti
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useClientWork } from "@/hooks/clients/useClientWork";
@@ -82,14 +82,14 @@ export function ClientDetailPage() {
 
       {error ? <ErrorBanner message={error.message} onRetry={reload} /> : null}
 
-      <RecordColumns side={<ClientDetailsCard client={client} canEdit={can("clients.update", client)} onEdit={openForm} />}>
+      <DetailColumns side={<ClientDetailsCard client={client} canEdit={can("clients.update", client)} onEdit={openForm} />}>
         <ClientComingUp clientId={client.id} postsQuery={posts} plans={shownPlans} />
         {can("projects.read") ? (
           <ClientProjectsSection projects={projects.data} devProjects={devProjects.data} otherProjects={otherProjects.data} />
         ) : null}
         {can("productionPlans.read") ? <ClientProductionPlansSection plans={plans.data} /> : null}
         {client.source_lead && can("leads.read") ? <ClientSalesHistory lead={client.source_lead} /> : null}
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <ClientFormSheet client={client} onClose={() => setIsFormOpen(false)} /> : null}

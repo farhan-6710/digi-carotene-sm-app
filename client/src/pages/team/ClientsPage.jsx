@@ -14,7 +14,7 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientStatus";
-import { filterByActiveStatus } from "@/utils/clients/filterClientsByStatus";
+import { filterClientsByStatus } from "@/utils/clients/filterClientsByStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 // True when the renewal is late or in the next 30 days
@@ -37,7 +37,7 @@ export function ClientsPage() {
   // Fetch the clients using the clients API
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
 
-  const shownClients = filterByActiveStatus(clients.data ?? [], statusFilter).filter(
+  const shownClients = filterClientsByStatus(clients.data ?? [], statusFilter).filter(
     (client) =>
       (!renewalOnly || isRenewalDue(client)) &&
       matchesTableSearch(searchQuery, [

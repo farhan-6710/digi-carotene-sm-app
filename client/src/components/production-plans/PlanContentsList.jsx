@@ -2,11 +2,11 @@ import { Plus } from "lucide-react";
 
 import { PlanContentRow } from "@/components/production-plans/PlanContentRow";
 import { PlanContentsFilter } from "@/components/production-plans/PlanContentsFilter";
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SortableList } from "@/components/shared/SortableList";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { Button } from "@/components/ui/button";
 import { CONTENTS_SHOW_PARAM, CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -43,9 +43,9 @@ export function PlanContentsList({ plan, contents, access, onAddContent, onOpen 
         }
       />
       <PlanContentsFilter contents={contents} access={access} show={show} onShowChange={setShow} />
-      <TabFadeIn tab={show}>
+      <FadeInOnChange tab={show}>
         {shown.length === 0 ? (
-          <DataTableEmpty
+          <EmptyState
             picture={contents.length ? "nothing-found" : "no-plans"}
             message={contents.length ? "No contents here now." : "No contents in this plan yet."}
             action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
@@ -71,7 +71,7 @@ export function PlanContentsList({ plan, contents, access, onAddContent, onOpen 
             )}
           />
         )}
-      </TabFadeIn>
+      </FadeInOnChange>
     </FadeIn>
   );
 }

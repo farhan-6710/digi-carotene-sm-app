@@ -27,7 +27,7 @@ import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
 import { buildFollowUpRows, orderFollowUpRows } from "@/utils/follow-ups/followUps";
 import { formatIstDate } from "@/utils/leads/leadFormats";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { parseUrlDateParam } from "@/utils/shared/isoDay";
+import { parseIsoDay } from "@/utils/shared/isoDay";
 
 const ORDERS = FOLLOW_UPS_ORDER_OPTIONS.map((option) => option.value);
 
@@ -40,11 +40,11 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
   const [dayParam, setDay] = useUrlParam(FOLLOW_UPS_DAY_PARAM, "");
   const [search, setSearch] = useState("");
   const [opened, setOpened] = useState(null);
-  const day = parseUrlDateParam(dayParam) ? dayParam : null; // null is today
+  const day = parseIsoDay(dayParam) ? dayParam : null; // null is today
 
   // Fetch the work of the day using the follow-ups API
   const dayQuery = useQuery({
-    queryKey: QUERY_KEYS.TODAY(ownerId, day),
+    queryKey: QUERY_KEYS.FOLLOW_UPS(ownerId, day),
     queryFn: () => fetchFollowUps(ownerId, day),
     enabled: isReady,
   });

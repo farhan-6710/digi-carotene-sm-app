@@ -8,7 +8,7 @@ import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { GENERAL_SETTINGS_PATH } from "@/constants/routes/settingsRoutes";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ const SETTINGS_SECTIONS = [
 // Settings → CRM. Who may only read them sees the same without buttons to save
 export function CrmSettingsPage() {
   const { can } = usePermission();
-  const { hasSettings, isLoading, error, reload } = useCrmConfig();
+  const { hasSettings, isLoading, error, reload } = useCrmSettings();
   const isReadOnly = can("crmSettings.read") && !can("crmSettings.update");
 
   // The address holds the open section. Without one, open the first that this role may see

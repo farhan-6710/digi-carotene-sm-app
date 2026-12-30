@@ -5,18 +5,18 @@ import { ClientNextStep } from "@/components/clients/ClientNextStep";
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { getClientStatus } from "@/utils/clients/clientStatus";
 import { buildClientNumbers } from "@/utils/clients/clientNumbers";
 
 // The top card of a client: who they are, how to reach them, how it goes this month and what to do next.
 // posts: undefined when they did not load, null for a person who may not see them. nextStep: made by getClientNextStep
 export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDeleted }) {
-  const { picklistLabel } = useCrmConfig();
+  const { picklistLabel } = useCrmSettings();
   const services = client.services.map((key) => picklistLabel("service", key)).join(", ");
   const owner = client.account_owner?.member_name;
 
@@ -33,21 +33,21 @@ export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDel
   }));
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
       picture={<PersonAvatar name={client.client_name} className="size-13 text-base" />}
       eyebrow={services || "Client"}
       title={client.client_name}
       facts={
         <>
-          <RecordFact label="Status">
+          <DetailFact label="Status">
             <StatusLabel {...getClientStatus(client)} />
-          </RecordFact>
+          </DetailFact>
           {owner ? (
-            <RecordFact label="Account owner">
+            <DetailFact label="Account owner">
               <span className="text-muted-foreground" aria-hidden="true">Account owner</span>
               <PersonName name={owner} />
-            </RecordFact>
+            </DetailFact>
           ) : null}
         </>
       }
@@ -55,7 +55,7 @@ export function ClientHero({ client, posts, plans, nextStep, back, onEdit, onDel
       nextStep={nextStep ? <ClientNextStep client={client} step={nextStep} onEdit={onEdit} /> : null}
     >
       <ContactButtons phone={client.mobile_number} email={client.email} website={client.website_name?.trim()} />
-      {numbers.length > 0 ? <RecordNumbers numbers={numbers} /> : null}
-    </RecordHero>
+      {numbers.length > 0 ? <DetailNumbers numbers={numbers} /> : null}
+    </DetailHero>
   );
 }

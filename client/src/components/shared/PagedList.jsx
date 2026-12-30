@@ -1,6 +1,6 @@
 import { AnimatePresence } from "framer-motion";
 
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 
@@ -12,11 +12,11 @@ export function PagedList({ rows, renderRow, resetKey, pageSize, className = "di
 
   return (
     <>
-      <TabFadeIn as="ul" tab={page} className={className}>
+      <FadeInOnChange as="ul" tab={page} className={className}>
         <AnimatePresence key={`${resetKey}-${page}`} initial={false}>
           {rows.slice(start, end).map(renderRow)}
         </AnimatePresence>
-      </TabFadeIn>
+      </FadeInOnChange>
       {pageCount > 1 ? (
         <div className="border-t px-4 py-2.5 sm:px-5">
           <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />

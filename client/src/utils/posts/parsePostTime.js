@@ -1,5 +1,5 @@
 // The planned moment of a post as a Date. Null when the day or the time can not be read
-export function parseDateTime(dateStr, timeStr) {
+export function parsePostTime(dateStr, timeStr) {
   const [year, month, day] = dateStr.split("-").map(Number);
   if (!year || !month || !day) return null;
 

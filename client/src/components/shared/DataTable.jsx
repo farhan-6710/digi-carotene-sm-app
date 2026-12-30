@@ -1,10 +1,10 @@
 import { Children, useId } from "react";
 
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { TablePagination } from "@/components/shared/TablePagination";
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { TableRowsSkeleton } from "@/components/shared/TableRowsSkeleton";
@@ -73,15 +73,15 @@ export function DataTable({
             onColumnMove={onColumnMove}
           />
 
-          <TabFadeIn tab={`${contentOf} ${page} ${isLoading}`}>
+          <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
             {isLoading ? (
               <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
             ) : isEmpty ? (
-              <DataTableEmpty picture={emptyPicture} message={emptyMessage} action={emptyAction} />
+              <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
             ) : (
               <div className="divide-y divide-border/60">{isPaged ? rows.slice(start, end) : rows}</div>
             )}
-          </TabFadeIn>
+          </FadeInOnChange>
         </div>
       </div>
 

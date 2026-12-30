@@ -7,7 +7,7 @@ import { ProductionPlanFormSheet } from "@/components/production-plans/Productio
 import { ProductionPlansFilters } from "@/components/production-plans/ProductionPlansFilters";
 import { ProductionPlansTable } from "@/components/production-plans/ProductionPlansTable";
 import { PermissionButton } from "@/components/shared/PermissionButton";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   PLANS_ALL_CLIENTS,
@@ -78,7 +78,7 @@ export function ProductionPlansPage() {
       controls={plans.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {plans.isLoadingError ? null : (
-        <TabFadeIn tab={show}>
+        <FadeInOnChange tab={show}>
           <ProductionPlansTable
             plans={groups[show]}
             person={person}
@@ -97,7 +97,7 @@ export function ProductionPlansPage() {
               />
             }
           />
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

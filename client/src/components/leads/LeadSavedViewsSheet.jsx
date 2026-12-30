@@ -46,7 +46,7 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
   const [viewToDelete, setViewToDelete] = useState(null);
 
   // Fetch the member's own views using the saved views API
-  const viewsQuery = useQuery({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS, queryFn: fetchLeadSavedViews });
+  const viewsQuery = useQuery({ queryKey: QUERY_KEYS.LEAD_SAVED_VIEWS, queryFn: fetchLeadSavedViews });
 
   function openView(view) {
     onApply(view.query);

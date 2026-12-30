@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadActivityStatus } from "@/services/leads/leadActivitiesService";
@@ -45,7 +45,7 @@ export function CloseActivityDialog({ activity, onClose }) {
       onConfirm={() => closeMutation.mutate()}
     >
       {isMeeting ? (
-        <label className={LEAD_FIELD_LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Result
           <textarea
             value={result}

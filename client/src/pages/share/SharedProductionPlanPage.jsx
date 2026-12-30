@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
-import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
+import { ProductionPlanDetail } from "@/components/production-plans/ProductionPlanDetail";
 import { ShareLayout } from "@/components/share/ShareLayout";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePageInfo } from "@/hooks/site/usePageInfo";
@@ -24,7 +24,7 @@ export function SharedProductionPlanPage() {
     <ShareLayout shared={shared} heading="Shared production plan">
       {shared.data ? (
         <PageContent className="space-y-5">
-          <PlanView
+          <ProductionPlanDetail
             plan={shared.data.plan}
             contents={shared.data.contents}
             access={GUEST_PLAN_ACCESS}

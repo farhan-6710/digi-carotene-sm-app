@@ -3,14 +3,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { LeadFollowUpPicker } from "@/components/leads/LeadFollowUpPicker";
 import { LeadOutcomePicker } from "@/components/leads/LeadOutcomePicker";
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { MoreDetails } from "@/components/shared/MoreDetails";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { createLeadCall } from "@/services/leads/leadActivitiesService";
 import { followUpAfterCall } from "@/utils/leads/leadFollowUpDates";
@@ -22,7 +22,7 @@ import { showToast } from "@/utils/shared/showToast";
 export function LogCallSheet({ lead, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
   const { ownerOptions } = useCrmMembers();
   const [savedValues] = useState(() => ({
     outcome: null,
@@ -71,10 +71,10 @@ export function LogCallSheet({ lead, onClose }) {
       onClose={onClose}
     >
       <div className="space-y-2">
-        <span className={LEAD_FIELD_LABEL_CLASS}>Outcome *</span>
+        <span className={FIELD_LABEL_CLASS}>Outcome *</span>
         <LeadOutcomePicker value={outcome} onChange={(next) => changeField("outcome", next)} disabled={isSaving} />
       </div>
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Call notes
         <textarea
           value={note}
@@ -95,7 +95,7 @@ export function LogCallSheet({ lead, onClose }) {
         />
       ) : null}
       <MoreDetails>
-        <label className={LEAD_FIELD_LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Duration (minutes)
           <input
             type="number"
@@ -107,7 +107,7 @@ export function LogCallSheet({ lead, onClose }) {
             className={formFieldClassName}
           />
         </label>
-        <LeadSelectField
+        <SelectField
           label="Called by"
           value={ownerId}
           onChange={(next) => changeField("ownerId", next)}

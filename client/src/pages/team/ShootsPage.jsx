@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -91,7 +91,7 @@ export function ShootsPage() {
       controls={bookings.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {bookings.isLoadingError ? null : (
-        <TabFadeIn tab={show}>
+        <FadeInOnChange tab={show}>
           <ShootsTable
             title="Shoots"
             bookings={groups[show]}
@@ -103,7 +103,7 @@ export function ShootsPage() {
             renderActions={canUpdate || canDelete ? renderActions : undefined}
             filters={<TableFilters search={search} />}
           />
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

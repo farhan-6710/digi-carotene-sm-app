@@ -26,7 +26,7 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
     mutationFn: () => createLeadSavedView({ name, query }),
     onSuccess: () => {
       showToast("success", `View "${name.trim()}" saved.`);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEAD_SAVED_VIEWS });
       setName("");
       onOpenChange(false);
     },

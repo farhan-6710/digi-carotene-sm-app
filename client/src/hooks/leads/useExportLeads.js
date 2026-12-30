@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { LEAD_COLUMN_IDS } from "@/constants/leads/leadColumns";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { exportLeads } from "@/services/leads/leadFilesService";
 import { downloadCsv } from "@/utils/leads/csv";
@@ -13,7 +13,7 @@ import { showToast } from "@/utils/shared/showToast";
 // For the menu of the list and the one of the selected leads. Who may not read every lead gets the phone numbers without their middle
 export function useExportLeads() {
   const { getScope } = usePermission();
-  const labels = useCrmConfig();
+  const labels = useCrmSettings();
 
   // Fetch the stage dates using the leads API, then make the file here.
   // chosenLeads: the leads at the click, because the list may change meanwhile

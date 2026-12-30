@@ -24,15 +24,15 @@ import {
 import { formatReportRange } from "@/utils/analytics-reports/clientsReportFormat";
 import { buildReportStatCards } from "@/utils/analytics-reports/clientsReportCards";
 import { buildClientReportSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // Analytics & Reports → Clients: the posts per client for a date range, and the charts about clients below them. The address holds the range and the statuses, so a report can be shared
 export function ClientsReportPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const range = readReportRange(searchParams);
   const statuses = readReportStatuses(searchParams);
-  const from = range && serializeUrlDate(range.from);
-  const to = range && serializeUrlDate(range.to);
+  const from = range && toIsoDay(range.from);
+  const to = range && toIsoDay(range.to);
 
   // Fetch every post of these days using the posts API. Without a range there is nothing to load
   const posts = useQuery({
@@ -45,7 +45,7 @@ export function ClientsReportPage() {
     const newRange = getPeriodRange(period);
     setSearchParams((current) => withReportRange(current, newRange), { replace: true });
     // The same days again: load them once more
-    if (serializeUrlDate(newRange.from) === from && serializeUrlDate(newRange.to) === to) void posts.refetch();
+    if (toIsoDay(newRange.from) === from && toIsoDay(newRange.to) === to) void posts.refetch();
   };
   const changeStatuses = (newStatuses) =>
     setSearchParams((current) => withReportStatuses(current, newStatuses), { replace: true });

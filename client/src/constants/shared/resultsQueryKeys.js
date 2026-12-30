@@ -1,5 +1,5 @@
 // The names of the Growth data. QUERY_KEYS includes them, so use them from there
-export const GROWTH_QUERY_KEYS = {
+export const RESULTS_QUERY_KEYS = {
   // GROWTH is everything below. After an account changes, all of it loads again
   GROWTH: ["growth"],
 

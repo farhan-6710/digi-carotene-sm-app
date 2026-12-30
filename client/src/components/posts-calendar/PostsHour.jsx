@@ -7,7 +7,7 @@ import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
 import { getPostsOfHour } from "@/utils/posts/postsCalendar";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // One hour of the week or the day, with its posts. A click on the free space adds a post at that time.
 // hour null: the posts without a time. getPosts(day): the posts of a day
@@ -19,7 +19,7 @@ export function PostsHour({ hour, label, days, getPosts, selectedDate, isWeek, c
       <span className="sticky left-0 z-10 bg-card pr-2 text-right text-xs whitespace-nowrap text-muted-foreground">{label}</span>
       {days.map((day) => (
         <div
-          key={serializeUrlDate(day)}
+          key={toIsoDay(day)}
           className={cn(
             "relative flex min-w-0 flex-col gap-1 border-t border-dashed p-1",
             isWeek && "border-l [border-left-style:solid]",

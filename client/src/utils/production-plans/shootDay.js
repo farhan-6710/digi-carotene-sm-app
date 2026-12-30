@@ -1,11 +1,11 @@
 import { format, isSameYear } from "date-fns";
 
 import { daysFromToday } from "@/utils/shared/dayText";
-import { parseUrlDateParam } from "@/utils/shared/isoDay";
+import { parseIsoDay } from "@/utils/shared/isoDay";
 
 // "Sat, Dec 26", with the year when it is another one
 export function formatShootDay(day, now = new Date()) {
-  const date = parseUrlDateParam(day);
+  const date = parseIsoDay(day);
   return format(date, isSameYear(date, now) ? "EEE, MMM d" : "EEE, MMM d, yyyy");
 }
 

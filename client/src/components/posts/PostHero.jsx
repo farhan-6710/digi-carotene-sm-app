@@ -3,9 +3,9 @@ import { CalendarClock, FileText, Pencil, Share2 } from "lucide-react";
 import { PostMoreMenu } from "@/components/posts/PostMoreMenu";
 import { PostNextStep } from "@/components/posts/PostNextStep";
 import { PermissionLink } from "@/components/shared/PermissionLink";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordPicture } from "@/components/shared/DetailPicture";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailPicture } from "@/components/shared/DetailPicture";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { Button } from "@/components/ui/button";
 import { postTypeLabels, statusLabels } from "@/constants/posts/postChoices";
@@ -24,9 +24,9 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
   const { done, isWaiting } = POST_STEPS[post.status];
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
-      picture={<RecordPicture icon={FileText} />}
+      picture={<DetailPicture icon={FileText} />}
       eyebrow={
         <>
           {postTypeLabels[post.post_type]} ·{" "}
@@ -38,7 +38,7 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
       title={getPostTitle(post)}
       facts={
         <>
-          <RecordFact icon={CalendarClock} label={isPosted ? "Posted on" : "Planned date"}>
+          <DetailFact icon={CalendarClock} label={isPosted ? "Posted on" : "Planned date"}>
             <span className="flex flex-wrap gap-x-2">
               <span className="font-semibold">
                 {isPosted ? `Posted ${toDayAndTimeText(post.posted_date, post.posted_time)}` : plannedDay}
@@ -51,10 +51,10 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
                 </span>
               ) : null}
             </span>
-          </RecordFact>
-          <RecordFact icon={Share2} label="Platforms">
+          </DetailFact>
+          <DetailFact icon={Share2} label="Platforms">
             {(post.socials ?? []).join(", ") || <span className="text-muted-foreground">No platform yet</span>}
-          </RecordFact>
+          </DetailFact>
         </>
       }
       actions={
@@ -71,6 +71,6 @@ export function PostHero({ post, back, canUpdate, onEdit, onDeleted }) {
       nextStep={<PostNextStep post={post} canUpdate={canUpdate} />}
     >
       <StepsBar names={STEP_NAMES} currentName={statusLabels[post.status]} done={done} isWaiting={isWaiting} />
-    </RecordHero>
+    </DetailHero>
   );
 }

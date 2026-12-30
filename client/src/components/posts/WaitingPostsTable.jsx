@@ -6,14 +6,14 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { WAITING_POSTS_TEXTS } from "@/constants/posts/postsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
-import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
+import { getWaitingPosts } from "@/utils/posts/waitingPosts";
 import { filterPostsByScope } from "@/utils/posts/filterPosts";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The late posts, or those with changes to make, whatever their date. show: "late" or "changes"
 export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }) {
   // Fetch the same posts as the Dashboard, so the numbers are the same
-  const day = serializeUrlDate(new Date());
+  const day = toIsoDay(new Date());
   const posts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(day), queryFn: fetchTodaysPosts });
   const { emptyMessage, ...texts } = WAITING_POSTS_TEXTS[show];
 
@@ -25,7 +25,7 @@ export function WaitingPostsTable({ show, projects, isLoadingProjects, filters }
           {...texts}
           emptyPicture={filters.activeCount > 0 ? "nothing-found" : "all-caught-up"}
           emptyMessage={filters.activeCount > 0 ? "No posts match these filters." : emptyMessage}
-          posts={filterPostsByScope(getAllDatesPosts(posts.data ?? [], show), projects, filters)}
+          posts={filterPostsByScope(getWaitingPosts(posts.data ?? [], show), projects, filters)}
           isLoading={posts.isPending || isLoadingProjects}
           actions={<PostsFilters projects={projects} filters={filters} />}
         />

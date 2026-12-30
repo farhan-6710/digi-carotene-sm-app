@@ -1,6 +1,6 @@
 // The card around one section of the CRM settings. On a phone the actions stand next to the title and the text below them,
 // only a search has a row of its own
-export function CrmSettingsCard({ title, description, actions, children }) {
+export function SettingsCard({ title, description, actions, children }) {
   return (
     <section className="overflow-hidden raised-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b max-sm:gap-y-2 px-4 py-3 sm:px-5">

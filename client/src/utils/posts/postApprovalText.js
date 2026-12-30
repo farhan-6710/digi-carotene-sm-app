@@ -1,11 +1,11 @@
 import { format } from "date-fns";
 
-import { parseDateTime } from "@/utils/posts/parsePostTime";
+import { parsePostTime } from "@/utils/posts/parsePostTime";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 
 export function formatApprovalPostingTimeLabel(request) {
   const { date, time } = request.post_payload.toBePostedOn;
-  const postingAt = parseDateTime(date, time);
+  const postingAt = parsePostTime(date, time);
 
   if (!postingAt) {
     return `${date} · ${time}`;

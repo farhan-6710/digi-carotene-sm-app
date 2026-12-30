@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CrmSettingsCard } from "@/components/settings/SettingsCard";
+import { SettingsCard } from "@/components/settings/SettingsCard";
 import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { Input } from "@/components/ui/input";
@@ -43,7 +43,7 @@ export function OrganisationForm({ organisation }) {
   });
 
   return (
-    <CrmSettingsCard
+    <SettingsCard
       title="Organisation"
       description="Your clients see these details in their portal."
       actions={
@@ -69,6 +69,6 @@ export function OrganisationForm({ organisation }) {
         ))}
       </div>
       <AskBeforeLeaving hasUnsavedChanges={hasUnsavedChanges && !saveMutation.isPending} />
-    </CrmSettingsCard>
+    </SettingsCard>
   );
 }

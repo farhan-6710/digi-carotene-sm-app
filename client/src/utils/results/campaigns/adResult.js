@@ -8,7 +8,7 @@ export function getAdResultTitle({ dailyRows, spend, conversions, currency_code 
   return `${formatConversions(conversions)} ${conversions === 1 ? "conversion" : "conversions"} for ${money}`;
 }
 
-// The numbers that explain that line, for RecordNumbers
+// The numbers that explain that line, for DetailNumbers
 export function getAdResultNumbers({ spend, impressions, clicks, conversions, currency_code }) {
   return [
     {

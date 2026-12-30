@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { getTeamMemberInitials } from "@/utils/team/teamMemberNames";
+import { getInitials } from "@/utils/team/teamMemberNames";
 
 // The round picture of a person. Without one, or when it does not load, their initials
 export function PersonAvatar({ name, src, className }) {
@@ -14,7 +14,7 @@ export function PersonAvatar({ name, src, className }) {
         aria-hidden="true"
         className={cn("inline-flex items-center justify-center raised-icon [--face:var(--primary)] text-xs font-semibold text-primary-foreground", shape)}
       >
-        {getTeamMemberInitials(name)}
+        {getInitials(name)}
       </span>
     );
   }

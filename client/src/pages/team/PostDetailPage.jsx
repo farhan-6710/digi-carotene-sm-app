@@ -12,7 +12,7 @@ import { PostLinksList } from "@/components/posts/PostLinksList";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -68,9 +68,9 @@ export function PostDetailPage() {
     <PageContent className="space-y-5">
       <PostHero post={post} back={back} canUpdate={can("posts.update", post)} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
-      <RecordColumns side={<DetailsCard details={details} />}>
+      <DetailColumns side={<DetailsCard details={details} />}>
         <PostContent post={post} />
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <PostFormSheet post={post} onClose={() => setIsFormOpen(false)} /> : null}

@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
-// The few numbers that say how a record is doing, side by side inside RecordHero.
+// The few numbers that say how a record is doing, side by side inside DetailHero.
 // numbers: { label, value, hint, isBad }. isBad: red, for what is late
-export function RecordNumbers({ numbers }) {
+export function DetailNumbers({ numbers }) {
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-4 @2xl:auto-cols-fr @2xl:grid-flow-col @2xl:grid-cols-none">
       {numbers.map(({ label, value, hint, isBad }) => (

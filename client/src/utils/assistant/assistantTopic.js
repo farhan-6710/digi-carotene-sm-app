@@ -1,5 +1,5 @@
 import { ASSISTANT_TOPICS } from "@/constants/assistant/assistantTopics";
-import { CLIENT_GROWTH_PATHS, TEAM_GROWTH_PATHS } from "@/constants/routes/socialMediaRoutes";
+import { CLIENT_RESULTS_PATHS, TEAM_RESULTS_PATHS } from "@/constants/routes/socialMediaRoutes";
 
 // What the open page is about, so that Pulse offers questions that fit
 export function getAssistantTopic({ pathname, postId, campaignId, adsetId, adId }) {
@@ -8,7 +8,7 @@ export function getAssistantTopic({ pathname, postId, campaignId, adsetId, adId 
   if (adsetId) return ASSISTANT_TOPICS.adset;
   if (campaignId) return ASSISTANT_TOPICS.campaign;
 
-  const isPage = (name) => [TEAM_GROWTH_PATHS[name], CLIENT_GROWTH_PATHS[name]].includes(pathname);
+  const isPage = (name) => [TEAM_RESULTS_PATHS[name], CLIENT_RESULTS_PATHS[name]].includes(pathname);
   if (isPage("adsPath")) return ASSISTANT_TOPICS.ads;
   if (isPage("postsPath")) return ASSISTANT_TOPICS.posts;
   if (isPage("overviewPath")) return ASSISTANT_TOPICS.social;

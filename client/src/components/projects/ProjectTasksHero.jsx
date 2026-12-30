@@ -5,16 +5,16 @@ import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ProjectFacts } from "@/components/projects/ProjectFacts";
 import { ProjectNextStep } from "@/components/projects/ProjectNextStep";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordNumbers } from "@/components/shared/DetailNumbers";
-import { RecordPicture } from "@/components/shared/DetailPicture";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNumbers } from "@/components/shared/DetailNumbers";
+import { DetailPicture } from "@/components/shared/DetailPicture";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Button } from "@/components/ui/button";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { buildTaskNumbers } from "@/utils/projects/projectNumbers";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { filterProjectTasks } from "@/utils/tasks/taskLists";
 
 // The top card of a development or other project: whose it is, when it is due, how many tasks are open, and the task
@@ -26,16 +26,16 @@ export function ProjectTasksHero({ project, projectKind, tasks, back, onEdit, on
   const filters = { projectKind, projectId: project.id, statusFilter: "all", searchQuery: "", sort: "eta_asc" };
   const projectTasks = tasks && filterProjectTasks(tasks, filters);
   const nextTask = projectTasks?.find((task) => task.status !== "done" && task.status !== "cancelled");
-  const isLate = project.eta_date && project.eta_date < serializeUrlDate(new Date());
+  const isLate = project.eta_date && project.eta_date < toIsoDay(new Date());
   const noTaskText = isLate
     ? "The project is late, but no task is open. Add the next task, or close the project."
     : "No task is open. Add one when there is more to do.";
   const hasNextStep = projectTasks && getProjectStatus(project) === "active";
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
-      picture={<RecordPicture icon={FolderKanban} />}
+      picture={<DetailPicture icon={FolderKanban} />}
       eyebrow={<ClientNameLink clientId={project.client_id} name={project.clients?.client_name} />}
       title={project.project_name}
       facts={<ProjectFacts project={project} hasDueDate={!canReadTasks} />}
@@ -68,7 +68,7 @@ export function ProjectTasksHero({ project, projectKind, tasks, back, onEdit, on
         ) : null
       }
     >
-      {canReadTasks ? <RecordNumbers numbers={buildTaskNumbers(project, projectTasks, new Date())} /> : null}
-    </RecordHero>
+      {canReadTasks ? <DetailNumbers numbers={buildTaskNumbers(project, projectTasks, new Date())} /> : null}
+    </DetailHero>
   );
 }

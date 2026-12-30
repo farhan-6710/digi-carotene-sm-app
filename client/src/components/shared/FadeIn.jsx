@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { m, useAnimationControls, useInView, useReducedMotion } from "framer-motion";
 
 import { getEntranceDelay } from "@/lib/entranceTimes";
-import { StandStillContext } from "@/lib/noFadeInContext";
+import { NoFadeInContext } from "@/lib/noFadeInContext";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -19,7 +19,7 @@ const KINDS = {
 // stand still when another one is chosen.
 // as: the element it becomes, such as "section" or "li". isStill: shows it at once
 export function FadeIn({ kind = "card", as = "div", isStill = false, ...props }) {
-  const mustStandStill = useContext(StandStillContext);
+  const mustStandStill = useContext(NoFadeInContext);
   const reducedMotion = useReducedMotion();
   const ref = useRef(null);
   const controls = useAnimationControls();

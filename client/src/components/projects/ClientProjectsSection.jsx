@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -33,7 +33,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
         <SectionCard
           title="Projects"
           description="No projects yet."
-          aside={can("projects.create") ? <DashboardCardLink to={PROJECTS_PATH}>Add a project</DashboardCardLink> : null}
+          aside={can("projects.create") ? <CardLink to={PROJECTS_PATH}>Add a project</CardLink> : null}
         />
       </FadeIn>
     );

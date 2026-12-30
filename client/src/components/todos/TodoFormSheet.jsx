@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -60,7 +60,7 @@ export function TodoFormSheet({ todo, onClose }) {
           className={`${formFieldClassName} min-h-24 resize-none`}
         />
       </label>
-      <PostDateTimePicker
+      <DateTimePicker
         label="Due date *"
         value={values.due}
         onChange={(due) => changeField("due", due)}

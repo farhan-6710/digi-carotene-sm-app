@@ -12,14 +12,14 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchFacebookNumbers } from "@/services/results/liveNumbersService";
 import { getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
 import { sumFacebook, toFacebookChartRows } from "@/utils/results/social-media/overviewNumbers";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // Facebook gives no reach for a post, so its reactions, comments and shares decide
 const BEST_BY = { value: "engagementRate", unit: "interactions" };
 
 // The overview of one Facebook Page. Its numbers come live from Facebook, up to yesterday
 export function FacebookOverview({ account, range }) {
-  const lastDay = serializeUrlDate(subDays(new Date(), 1));
+  const lastDay = toIsoDay(subDays(new Date(), 1));
   const periodBefore = getPeriodBefore(range, lastDay);
 
   // Fetch the numbers of the period

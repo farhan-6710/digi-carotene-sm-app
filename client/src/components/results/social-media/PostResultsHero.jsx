@@ -4,9 +4,9 @@ import { Link, useLocation } from "react-router";
 
 import { ZoomPicture } from "@/components/results/detail/ZoomPicture";
 import { UsualText } from "@/components/results/social-media/UsualText";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { Button } from "@/components/ui/button";
 import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
 import { formatCompact, formatPercent } from "@/utils/results/shared/formatters";
@@ -30,15 +30,15 @@ export function PostResultsHero({ post, username, usual, verdict, back, actions 
     );
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
       eyebrow={`Instagram · @${username}`}
       title={`${post.mediaType} post`}
       actions={actions}
       facts={
-        <RecordFact icon={CalendarCheck} label="Posted">
+        <DetailFact icon={CalendarCheck} label="Posted">
           {format(new Date(post.postedAt), "EEEE, MMMM d, yyyy 'at' h:mm a")}
-        </RecordFact>
+        </DetailFact>
       }
       nextStep={
         verdict ? (
@@ -58,7 +58,7 @@ export function PostResultsHero({ post, username, usual, verdict, back, actions 
         <ZoomPicture src={post.postThumbnail} alt="The picture of this post" />
         <div className="@container min-w-0 flex-1 space-y-4">
           {verdict ? <p className="section-title">{verdict.title}</p> : null}
-          <RecordNumbers
+          <DetailNumbers
             numbers={[
               { label: "Reach", value: formatCompact(post.reach), hint: toHint("reach", "people saw it") },
               { label: "Engagement", value: formatPercent(post.engagementRate), hint: toHint("engagementRate", "of them reacted") },
@@ -66,6 +66,6 @@ export function PostResultsHero({ post, username, usual, verdict, back, actions 
           />
         </div>
       </div>
-    </RecordHero>
+    </DetailHero>
   );
 }

@@ -2,7 +2,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { Switch } from "@/components/ui/switch";
-import { ACTIVE_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
+import { CLIENT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 
 // The search, status and renewal filters above the list of clients
 export function ClientsTableFilters({
@@ -30,7 +30,7 @@ export function ClientsTableFilters({
         label="Status"
         value={statusFilter}
         onChange={onStatusFilterChange}
-        options={ACTIVE_STATUS_FILTER_OPTIONS}
+        options={CLIENT_STATUS_FILTER_OPTIONS}
         isActive={statusFilter !== "active"}
         disabled={isLoading}
       />

@@ -8,7 +8,7 @@ import { PostsOnTimeChart } from "@/components/dashboard/PostsOnTimeChart";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { fetchPosts } from "@/services/posts/postsService";
@@ -63,7 +63,7 @@ export function PostsOnTime() {
 
       <LoadErrors parts={parts} />
 
-      <TabFadeIn tab={JSON.stringify([primary, compare, Boolean(chart)])} className="flex flex-1 flex-col">
+      <FadeInOnChange tab={JSON.stringify([primary, compare, Boolean(chart)])} className="flex flex-1 flex-col">
         {isLoading && !chart ? (
           <LoadingSkeleton>
             <div className="mx-4 mb-4 h-80 rounded-lg sm:mx-5 sm:mb-5" />
@@ -89,7 +89,7 @@ export function PostsOnTime() {
             </dl>
           </div>
         ) : null}
-      </TabFadeIn>
+      </FadeInOnChange>
     </FadeIn>
   );
 }

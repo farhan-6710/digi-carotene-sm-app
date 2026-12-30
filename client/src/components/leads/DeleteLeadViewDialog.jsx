@@ -14,7 +14,7 @@ export function DeleteLeadViewDialog({ view, onClose }) {
     mutationFn: () => deleteLeadSavedView(view.id),
     onSuccess: () => {
       showToast("success", `View "${view.name}" deleted.`);
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CRM_SAVED_VIEWS });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.LEAD_SAVED_VIEWS });
       onClose();
     },
     onError: (error) => showToast("error", error.message),

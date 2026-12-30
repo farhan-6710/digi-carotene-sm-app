@@ -10,7 +10,7 @@ import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { formatShortDays, getDaysBefore, periodInWords } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");
@@ -76,7 +76,7 @@ export function chooseNumberCards(can) {
 // usePeriod. People and late work are counted as they are now, and the text beside them is about the period
 export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, chosen, now = new Date()) {
   const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   const activeClients = clients?.filter((client) => client.is_active);
 
   return {

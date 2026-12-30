@@ -1,9 +1,9 @@
 import { addDays, differenceInCalendarDays } from "date-fns";
 
 import { STORED_DAYS } from "@/constants/results/social-media/socialMedia";
-import { parseUrlDateParam, serializeUrlDate } from "@/utils/shared/isoDay";
+import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
-const moveDay = (day, count) => serializeUrlDate(addDays(parseUrlDateParam(day), count));
+const moveDay = (day, count) => toIsoDay(addDays(parseIsoDay(day), count));
 
 // The days right before the period, as many as the period has numbers for: { from, to, days }. lastDay: the last day
 // with numbers, so December until the 23rd is compared with 23 days and not with a whole month.
@@ -14,7 +14,7 @@ export function getPeriodBefore({ from, to }, lastDay) {
   const end = to < lastDay ? to : lastDay;
   if (end < from) return null;
 
-  const days = differenceInCalendarDays(parseUrlDateParam(end), parseUrlDateParam(from)) + 1;
+  const days = differenceInCalendarDays(parseIsoDay(end), parseIsoDay(from)) + 1;
   const before = { from: moveDay(from, -days), to: moveDay(from, -1), days };
   return before.from < moveDay(lastDay, 1 - STORED_DAYS) ? null : before;
 }

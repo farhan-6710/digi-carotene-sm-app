@@ -3,7 +3,7 @@ function sortActiveFirst(items) {
 }
 
 // The clients or projects that match the active filter
-export function filterByActiveStatus(items, filter) {
+export function filterClientsByStatus(items, filter) {
   if (filter === "all") {
     return sortActiveFirst(items);
   }

@@ -4,14 +4,14 @@ import { LeadsBoardColumn } from "@/components/leads/LeadsBoardColumn";
 import { BoardSkeleton } from "@/components/shared/BoardSkeleton";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { boardStages, groupLeadsByStage } from "@/utils/leads/leadsBoard";
 
 const NO_LEADS = [];
 
 // The leads by stage: all columns next to each other, on a phone one at a time. list: what useLeadListFilters gives
 export function LeadsBoard({ leads, isLoading, list, canMove, onMove }) {
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
   const [isDragging, setIsDragging] = useState(false);
   const columns = boardStages(stages, list.showClosed);
   const leadsByStage = useMemo(() => groupLeadsByStage(leads), [leads]);

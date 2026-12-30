@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { SquareCheckBig } from "lucide-react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
@@ -44,7 +44,7 @@ export function TodoList({ isOnDashboard = false }) {
     <FadeIn as="section" aria-labelledby="my-todos" className={cn("flex min-w-0 flex-col raised-card", isOnDashboard && "h-full")}>
       <DashboardCardHeading id="my-todos" icon={SquareCheckBig} title="My to-dos" count={openTodos.length}>
         {isOnDashboard ? (
-          <DashboardCardLink to={TODOS_PATH}>All to-dos</DashboardCardLink>
+          <CardLink to={TODOS_PATH}>All to-dos</CardLink>
         ) : (
           <div className="flex max-sm:w-full">
             <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search to-dos" disabled={todos.isPending} />

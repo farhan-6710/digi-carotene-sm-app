@@ -3,13 +3,13 @@ import { Link } from "react-router";
 
 import { SCOPE_ALL } from "@/constants/follow-ups/followUps";
 import { FOLLOW_UPS_PATH, LEADS_PATH } from "@/constants/routes/crmRoutes";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { goingCold, noNextStep } from "@/utils/follow-ups/followUps";
 
 // The leads that nobody would see in the list of the day: those that go cold, and those without a next step.
 // Shows nothing when there are none. leads: those of the chosen person
 export function LeadsToCheck({ leads, scope }) {
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
   const links = [
     {
       count: goingCold(leads, settings.cold_after_days).length,

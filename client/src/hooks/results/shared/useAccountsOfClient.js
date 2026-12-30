@@ -4,7 +4,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/results/connectedAccountsService";
 
 // The connected accounts of one client. They decide which links to results that client has
-export function useGrowthAccountsByClientId(clientId) {
+export function useAccountsOfClient(clientId) {
   const organic = useQuery({
     queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(clientId),
     queryFn: () => fetchOrganicAccounts(clientId),

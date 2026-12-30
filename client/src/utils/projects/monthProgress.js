@@ -2,7 +2,7 @@ import { differenceInCalendarDays, format, getDaysInMonth, parseISO } from "date
 
 import { PROMISED_POST_TYPES } from "@/constants/projects/promisedPosts";
 import { getMonthDays } from "@/utils/posts/monthDays";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 
@@ -62,7 +62,7 @@ function toCountText(count, one) {
 // progress: from getMonthProgress
 export function getMonthNextStep({ types, monthPosts, promised, done }, today) {
   const late = monthPosts.filter(
-    (post) => post.status !== "posted" && post.to_be_posted_date < serializeUrlDate(today),
+    (post) => post.status !== "posted" && post.to_be_posted_date < toIsoDay(today),
   ).length;
   const missing = types
     .filter((item) => item.promised > item.planned)

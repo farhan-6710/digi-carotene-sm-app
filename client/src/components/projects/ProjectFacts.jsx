@@ -3,7 +3,7 @@ import { CalendarCheck } from "lucide-react";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/DetailFact";
+import { DetailFact } from "@/components/shared/DetailFact";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
 
 // The line below the name of a project: its status, who manages it and, with hasDueDate, until when it runs.
@@ -14,19 +14,19 @@ export function ProjectFacts({ project, hasDueDate = false }) {
   return (
     <>
       {getProjectStatus(project) ? (
-        <RecordFact label="Status">
+        <DetailFact label="Status">
           <ProjectStatusLabel project={project} />
-        </RecordFact>
+        </DetailFact>
       ) : null}
       {managerName ? (
-        <RecordFact label="Manager">
+        <DetailFact label="Manager">
           <PersonName name={managerName} />
-        </RecordFact>
+        </DetailFact>
       ) : null}
       {hasDueDate && project.eta_date ? (
-        <RecordFact icon={CalendarCheck} label="Due date">
+        <DetailFact icon={CalendarCheck} label="Due date">
           <ProjectDueDate project={project} />
-        </RecordFact>
+        </DetailFact>
       ) : null}
     </>
   );

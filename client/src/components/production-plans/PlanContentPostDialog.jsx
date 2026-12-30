@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
@@ -67,7 +67,7 @@ export function PlanContentPostDialog({ content, clientId, title, onClose }) {
           </DialogDescription>
         </DialogHeader>
 
-        <PostDateTimePicker
+        <DateTimePicker
           label="Planned date *"
           value={plannedFor}
           onChange={setPlannedFor}

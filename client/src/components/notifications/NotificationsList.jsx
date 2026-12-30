@@ -3,11 +3,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCheck } from "lucide-react";
 
 import { NotificationRow } from "@/components/notifications/NotificationRow";
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";
@@ -67,10 +67,10 @@ export function NotificationsList() {
           <RowsSkeleton rows={5} />
         </div>
       ) : null}
-      <TabFadeIn tab={tab} className="space-y-4">
+      <FadeInOnChange tab={tab} className="space-y-4">
         {query.data && days.length === 0 ? (
           <div className="raised-card">
-            <DataTableEmpty picture="all-caught-up" message="Nothing new here. You are all caught up." />
+            <EmptyState picture="all-caught-up" message="Nothing new here. You are all caught up." />
           </div>
         ) : null}
         {days.map(({ label, rows }) => (
@@ -83,7 +83,7 @@ export function NotificationsList() {
             </ul>
           </section>
         ))}
-      </TabFadeIn>
+      </FadeInOnChange>
     </div>
   );
 }

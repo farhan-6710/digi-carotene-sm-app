@@ -2,9 +2,9 @@ import { Link } from "react-router";
 
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
-import { RecordNumbers } from "@/components/shared/DetailNumbers";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TeamMemberDetailActions } from "@/components/team/TeamMemberDetailActions";
 import { TeamMemberNextStep } from "@/components/team/TeamMemberNextStep";
@@ -34,15 +34,15 @@ export function TeamMemberHero({ member, projects, plans, tasks, back, canManage
   }));
 
   return (
-    <RecordHero
+    <DetailHero
       back={back}
       picture={<PersonAvatar name={member.member_name} className="size-13 text-base" />}
       eyebrow={getRoleName(member.role)}
       title={member.member_name}
       facts={
-        <RecordFact label="Status">
+        <DetailFact label="Status">
           <StatusLabel label={member.on_leave ? "On leave" : "Working"} isOn={!member.on_leave} />
-        </RecordFact>
+        </DetailFact>
       }
       actions={<TeamMemberDetailActions member={member} onEdit={onEdit} onDeleted={onDeleted} />}
       nextStep={
@@ -52,7 +52,7 @@ export function TeamMemberHero({ member, projects, plans, tasks, back, canManage
       }
     >
       <ContactButtons phone={member.mobile_number} email={member.email} />
-      {numbers.length > 0 ? <RecordNumbers numbers={numbers} /> : null}
-    </RecordHero>
+      {numbers.length > 0 ? <DetailNumbers numbers={numbers} /> : null}
+    </DetailHero>
   );
 }

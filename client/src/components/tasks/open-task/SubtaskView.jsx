@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { TaskActivityList } from "@/components/tasks/open-task/TaskActivityList";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/open-task/TaskDetailsCard";
@@ -52,7 +52,7 @@ export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, on
           {work}
         </>
       ) : (
-        <RecordColumns side={facts}>{work}</RecordColumns>
+        <DetailColumns side={facts}>{work}</DetailColumns>
       )}
     </div>
   );

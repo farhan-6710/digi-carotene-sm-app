@@ -3,13 +3,13 @@ import { format, isSameDay, isToday } from "date-fns";
 
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // The days above the hours of a week. They stay on the screen while the hours scroll
 export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
   const rowRef = useRef(null);
   const indicatorId = useId();
-  const selectedDay = serializeUrlDate(selectedDate);
+  const selectedDay = toIsoDay(selectedDate);
 
   // On a phone the chosen day can be outside the screen
   useLayoutEffect(() => {
@@ -29,7 +29,7 @@ export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
         const isSelected = isSameDay(day, selectedDate);
         return (
           <button
-            key={serializeUrlDate(day)}
+            key={toIsoDay(day)}
             type="button"
             aria-pressed={isSelected}
             aria-label={format(day, "EEEE, MMMM d")}

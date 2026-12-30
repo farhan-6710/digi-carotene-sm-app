@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 
-import { ClientNeedsYou } from "@/components/client-portal/ClientNeedsAttention";
+import { ClientNeedsAttention } from "@/components/client-portal/ClientNeedsAttention";
 import { ClientNextPosts } from "@/components/client-portal/ClientNextPosts";
 import { ClientNextShoots } from "@/components/client-portal/ClientNextShoots";
 import { ClientNumbers } from "@/components/client-portal/ClientNumbers";
@@ -63,7 +63,7 @@ export function ClientHomePage() {
       }
     >
       <div className={DASHBOARD_ROW_CLASS}>
-        <ClientNeedsYou plans={plans} tasks={tasks} />
+        <ClientNeedsAttention plans={plans} tasks={tasks} />
         <ClientNextShoots bookings={bookings} />
       </div>
       <ClientNumbers posts={posts} bookings={bookings} />

@@ -11,9 +11,9 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectTasksHero } from "@/components/projects/ProjectTasksHero";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
-import { DEVELOPMENT_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
+import { DEV_PROJECTS_PATH } from "@/constants/routes/devProjectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useAllTasks } from "@/hooks/tasks/useAllTasks";
@@ -21,7 +21,7 @@ import { deleteDevProject, fetchDevProject } from "@/services/projects/devProjec
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
 
-const back = { to: DEVELOPMENT_PROJECTS_PATH, label: "Back to development projects" };
+const back = { to: DEV_PROJECTS_PATH, label: "Back to development projects" };
 
 // One development project: when it is due and how its tasks go, the tasks, and its details
 export function DevProjectDetailPage() {
@@ -75,9 +75,9 @@ export function DevProjectDetailPage() {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      <RecordColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
+      <DetailColumns side={<ProjectDetailsCard project={project} teamMembers={team.data} />}>
         {can("tasks.read") ? <ProjectTasksSection projectId={project.id} projectKind="dev" /> : null}
-      </RecordColumns>
+      </DetailColumns>
 
       <AnimatePresence>
         {isFormOpen ? <DevProjectFormSheet project={project} onClose={() => setIsFormOpen(false)} /> : null}
@@ -87,7 +87,7 @@ export function DevProjectDetailPage() {
         deleteProject={deleteDevProject}
         open={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}
-        onDeleted={() => goBack(navigate, location, DEVELOPMENT_PROJECTS_PATH)}
+        onDeleted={() => goBack(navigate, location, DEV_PROJECTS_PATH)}
       />
     </PageContent>
   );

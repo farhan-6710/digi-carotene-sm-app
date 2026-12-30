@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ClientPostsTable } from "@/components/client-portal/ClientPostsTable";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { CLIENT_LIST_PARAM, CLIENT_POSTS_CHOICES } from "@/constants/client-portal/listChoices";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -44,7 +44,7 @@ export function ClientPostsPage() {
       controls={problem || posts.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
       {problem || posts.isLoadingError ? null : (
-        <TabFadeIn tab={show}>
+        <FadeInOnChange tab={show}>
           <ClientPostsTable
             choice={show}
             posts={groups[show]}
@@ -52,7 +52,7 @@ export function ClientPostsPage() {
             emptyMessage={EMPTY_MESSAGES[show]}
             hasStatusFilter={show !== "posted"}
           />
-        </TabFadeIn>
+        </FadeInOnChange>
       )}
     </PageLayout>
   );

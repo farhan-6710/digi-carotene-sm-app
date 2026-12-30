@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
@@ -27,7 +27,7 @@ export function TaskActivityList({ taskId, version }) {
   ) : null;
   if (!entries) return errorBanner;
   if (entries.length === 0) {
-    return errorBanner ?? <DataTableEmpty picture="no-history" message="Nothing has changed yet." />;
+    return errorBanner ?? <EmptyState picture="no-history" message="Nothing has changed yet." />;
   }
 
   return (

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { getAllDatesPosts } from "@/utils/posts/waitingPosts";
+import { getWaitingPosts } from "@/utils/posts/waitingPosts";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const post = (id, to_be_posted_date, status = "scheduled", to_be_posted_time = "10:00 AM") => ({
@@ -14,7 +14,7 @@ const POSTS = [
   post("changes-later", "2027-01-05", "changes_suggested"),
   post("changes-late", "2026-12-20", "changes_suggested"),
 ];
-const ids = (show) => getAllDatesPosts(POSTS, show, NOW).map(({ id }) => id);
+const ids = (show) => getWaitingPosts(POSTS, show, NOW).map(({ id }) => id);
 
 test("Late shows every post that is not posted at its planned time, the oldest first", () => {
   expect(ids("late")).toEqual(["old", "changes-late", "this-morning"]);

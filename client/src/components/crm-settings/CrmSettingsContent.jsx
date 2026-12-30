@@ -7,8 +7,8 @@ import { PicklistEditorCard } from "@/components/crm-settings/PicklistEditorCard
 import { PipelineSettingsCard } from "@/components/crm-settings/PipelineSettingsCard";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { hasChangedDefaults } from "@/utils/crm-settings/followUpDefaults";
 
@@ -17,7 +17,7 @@ import { hasChangedDefaults } from "@/utils/crm-settings/followUpDefaults";
 export function CrmSettingsContent({ sectionId }) {
   const { can } = usePermission();
   const readOnly = !can("crmSettings.update");
-  const { settings, stages } = useCrmConfig();
+  const { settings, stages } = useCrmSettings();
   const [stagesDraft, setStagesDraft] = useState(null); // null means that nothing was changed
   const [defaultsDraft, setDefaultsDraft] = useState({}); // only the changed fields, as they were typed
 
@@ -53,7 +53,7 @@ export function CrmSettingsContent({ sectionId }) {
 
   return (
     <FadeIn className="min-w-0">
-      <TabFadeIn tab={sectionId}>{renderSection()}</TabFadeIn>
+      <FadeInOnChange tab={sectionId}>{renderSection()}</FadeInOnChange>
       <AskBeforeLeaving hasUnsavedChanges={hasChangedStages || hasUnsavedDefaults} />
     </FadeIn>
   );

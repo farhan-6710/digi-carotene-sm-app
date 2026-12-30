@@ -6,7 +6,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { ClientNameLink } from "@/components/clients/ClientNameLink";
 import { PageContent } from "@/components/layout/PageContent";
 import { PlanContentFormSheet } from "@/components/production-plans/PlanContentFormSheet";
-import { PlanView } from "@/components/production-plans/ProductionPlanDetail";
+import { ProductionPlanDetail } from "@/components/production-plans/ProductionPlanDetail";
 import { ProductionPlanActions } from "@/components/production-plans/ProductionPlanActions";
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
@@ -23,7 +23,7 @@ import { fetchProductionPlan } from "@/services/production-plans/productionPlans
 import { createPlanShareLink } from "@/services/share/shareService";
 import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { goBack } from "@/utils/shared/goBack";
-import { canGenerateShareLink } from "@/utils/share/shareAccess";
+import { canCreateShareLink } from "@/utils/share/shareAccess";
 
 const back = { to: PLANS_PATH, label: "Back to plans" };
 
@@ -64,7 +64,7 @@ export function ProductionPlanDetailPage() {
 
   return (
     <PageContent className="space-y-5">
-      <PlanView
+      <ProductionPlanDetail
         plan={plan}
         contents={plan.contents}
         access={access}
@@ -78,7 +78,7 @@ export function ProductionPlanDetailPage() {
             plan={plan}
             shareButton={
               <ShareLinkButton
-                canShare={canGenerateShareLink(isAdmin, teamMemberId, plan.manager_id)}
+                canShare={canCreateShareLink(isAdmin, teamMemberId, plan.manager_id)}
                 createShareLink={() => createPlanShareLink(plan.id)}
                 buildPath={buildSharedPlanPath}
               />

@@ -23,7 +23,7 @@ import {
   POSTS_VIEW_PARAM,
   setPostsListDateRange,
 } from "@/utils/posts/postsUrlParams";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const VIEW_IDS = ["list", ...CALENDAR_VIEWS.map((view) => view.id)];
 
@@ -43,8 +43,8 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
   const listRange = parsePostsListDateRange(searchParams);
   const monthDays = buildMonthDays(selectedDate);
   let { from, to } = getMonthDays(year, month);
-  if (isList && listRange) [from, to] = [listRange.from, listRange.to].map(serializeUrlDate);
-  if (!isList) [from, to] = [monthDays[0], monthDays.at(-1)].map(serializeUrlDate);
+  if (isList && listRange) [from, to] = [listRange.from, listRange.to].map(toIsoDay);
+  if (!isList) [from, to] = [monthDays[0], monthDays.at(-1)].map(toIsoDay);
 
   // Fetch the posts of these days using the posts API
   const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });

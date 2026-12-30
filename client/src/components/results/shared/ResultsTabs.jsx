@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { useSelectedAdAccount } from "@/hooks/results/shared/useSelectedAdAccount";
 import { useSelectedSocialAccount } from "@/hooks/results/shared/useSelectedSocialAccount";
-import { getClientGrowthTabs } from "@/utils/client-portal/clientResultsTabs";
+import { getClientResultsTabs } from "@/utils/client-portal/clientResultsTabs";
 
 // The tabs above the social media pages. In the client portal the ads are a tab here too, for the team a page of their own
 export function ResultsTabs({ activeId }) {
@@ -15,7 +15,7 @@ export function ResultsTabs({ activeId }) {
   const hasOrganic = useSelectedSocialAccount().hasAccounts;
   const hasAds = useSelectedAdAccount().hasAccounts;
   // A client sees only the tabs that fit their accounts
-  const tabs = isClient ? getClientGrowthTabs({ hasOrganic, hasAds }) : portal.tabs;
+  const tabs = isClient ? getClientResultsTabs({ hasOrganic, hasAds }) : portal.tabs;
   const [searchParams] = useSearchParams();
   const period = searchParams.get(PERIOD_PARAM);
   if (!tabs.some((tab) => tab.id === activeId)) return null;

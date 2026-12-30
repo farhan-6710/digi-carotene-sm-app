@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { SectionCard } from "@/components/shared/SectionCard";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { getPeriodRange } from "@/utils/shared/periods";
 import { toProjectRows } from "@/utils/team/teamMemberWorkRows";
 
@@ -36,7 +36,7 @@ export function TeamMemberProjectHistory({ assignments }) {
         title="Project history"
         aside={<PeriodPicker label="Month" value={month} onChange={setMonth} presets={[]} hasDates={false} />}
       >
-        <TabFadeIn tab={`${month.year}-${month.month}`}>
+        <FadeInOnChange tab={`${month.year}-${month.month}`}>
           {rows.length === 0 ? (
             <p className="text-muted-foreground">They were on no project team in this month.</p>
           ) : (
@@ -54,7 +54,7 @@ export function TeamMemberProjectHistory({ assignments }) {
               )}
             />
           )}
-        </TabFadeIn>
+        </FadeInOnChange>
       </SectionCard>
     </FadeIn>
   );

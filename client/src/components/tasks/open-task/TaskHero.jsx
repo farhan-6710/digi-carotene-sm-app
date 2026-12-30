@@ -2,8 +2,8 @@ import { CalendarClock, Pencil } from "lucide-react";
 import { Link } from "react-router";
 
 import { PersonName } from "@/components/shared/PersonName";
-import { RecordFact } from "@/components/shared/DetailFact";
-import { RecordHero } from "@/components/shared/DetailHero";
+import { DetailFact } from "@/components/shared/DetailFact";
+import { DetailHero } from "@/components/shared/DetailHero";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { TaskMenu } from "@/components/tasks/open-task/TaskMenu";
@@ -27,7 +27,7 @@ export function TaskHero({ task, isDrawer, reviewerName, buildPath, onEdit, onDe
   const needsYou = isReviewer(task, teamMemberId);
 
   return (
-    <RecordHero
+    <DetailHero
       eyebrow={
         task.parent ? (
           <>
@@ -51,7 +51,7 @@ export function TaskHero({ task, isDrawer, reviewerName, buildPath, onEdit, onDe
       }
       facts={
         <>
-          <RecordFact label="Assignee">
+          <DetailFact label="Assignee">
             {task.assignees.length > 0 ? (
               <span className="flex flex-wrap gap-x-4 gap-y-1.5">
                 {task.assignees.map((row) => (
@@ -61,13 +61,13 @@ export function TaskHero({ task, isDrawer, reviewerName, buildPath, onEdit, onDe
             ) : (
               <span className="text-muted-foreground">Nobody yet</span>
             )}
-          </RecordFact>
-          <RecordFact icon={CalendarClock} label="Due date">
+          </DetailFact>
+          <DetailFact icon={CalendarClock} label="Due date">
             <TaskDueText task={task} />
-          </RecordFact>
-          <RecordFact label="Priority">
+          </DetailFact>
+          <DetailFact label="Priority">
             {canEdit ? <TaskPriorityMenu task={task} quickEdit={quickEdit} /> : <TaskPriorityText priority={task.priority} />}
-          </RecordFact>
+          </DetailFact>
         </>
       }
       actions={
@@ -93,6 +93,6 @@ export function TaskHero({ task, isDrawer, reviewerName, buildPath, onEdit, onDe
           needsYou={needsYou}
         />
       )}
-    </RecordHero>
+    </DetailHero>
   );
 }

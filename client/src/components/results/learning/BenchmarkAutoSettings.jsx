@@ -1,9 +1,9 @@
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { MoreDetails } from "@/components/shared/MoreDetails";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_METHOD_OPTIONS,
@@ -35,21 +35,21 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
       )}
 
       <MoreDetails label="Calculation method">
-        <LeadSelectField
+        <SelectField
           label="Method"
           value={values.method}
           onChange={(method) => method && onFieldChange("method", method)}
           options={BENCHMARK_METHOD_OPTIONS}
           disabled={disabled}
         />
-        <LeadSelectField
+        <SelectField
           label="Period length"
           value={String(values.window_days)}
           onChange={(days) => days && onFieldChange("window_days", Number(days))}
           options={WINDOW_OPTIONS}
           disabled={disabled}
         />
-        <LeadSelectField
+        <SelectField
           label="Date range"
           value={String(values.lookback_days)}
           onChange={(days) => days && onFieldChange("lookback_days", Number(days))}
@@ -57,7 +57,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
           disabled={disabled}
         />
         <div className="space-y-2">
-          <Label className={LEAD_FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Minimum conversions</Label>
+          <Label className={FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Minimum conversions</Label>
           <Input
             id="benchmark-min-results"
             type="number"

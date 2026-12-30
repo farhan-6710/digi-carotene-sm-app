@@ -1,9 +1,9 @@
-import { GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY } from "@/constants/results/shared/accountUrlParams";
+import { SOCIAL_ACCOUNT_STORAGE_KEY } from "@/constants/results/shared/accountUrlParams";
 
 // The browser can block its storage. The choice in the address still works then
 function readRememberedAccount() {
   try {
-    return sessionStorage.getItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY);
+    return sessionStorage.getItem(SOCIAL_ACCOUNT_STORAGE_KEY);
   } catch {
     return null;
   }
@@ -11,7 +11,7 @@ function readRememberedAccount() {
 
 export function rememberAccount(id) {
   try {
-    sessionStorage.setItem(GROWTH_ORGANIC_ACCOUNT_STORAGE_KEY, id);
+    sessionStorage.setItem(SOCIAL_ACCOUNT_STORAGE_KEY, id);
   } catch {
     // Nothing is remembered then
   }

@@ -2,14 +2,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ComboBox } from "@/components/shared/ComboBox";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";
 
 // Picks who gets a new lead when no rule matches. A choice is saved at once
 export function FallbackOwnerField({ options, isLoading, readOnly }) {
   const queryClient = useQueryClient();
-  const { settings } = useCrmConfig();
+  const { settings } = useCrmSettings();
   const ownerId = settings.fallback_owner_id;
 
   // Save the owner using the CRM settings API

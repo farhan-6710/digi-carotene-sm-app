@@ -9,7 +9,7 @@ import {
   toMinutes,
 } from "@/utils/shoot-bookings/shootTimes";
 
-// Local time, so serializeUrlDate(now) is "2026-03-10".
+// Local time, so toIsoDay(now) is "2026-03-10".
 const NOW = new Date(2026, 2, 10, 9, 10);
 const TODAY = "2026-03-10";
 const TOMORROW = "2026-03-11";

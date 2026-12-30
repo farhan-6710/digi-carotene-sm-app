@@ -4,7 +4,7 @@ import { DeleteTimelineEntryDialog } from "@/components/leads/DeleteTimelineEntr
 import { LeadNoteForm } from "@/components/leads/LeadNoteForm";
 import { LeadTimelineDay } from "@/components/leads/LeadTimelineDay";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { TabFadeIn } from "@/components/shared/FadeInOnChange";
+import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { TIMELINE_EMPTY_MESSAGES, TIMELINE_FILTERS } from "@/constants/leads/leadTimeline";
@@ -35,7 +35,7 @@ export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntr
         </div>
       ) : null}
 
-      <TabFadeIn tab={filter}>
+      <FadeInOnChange tab={filter}>
         {days.length === 0 ? (
           <p className="px-4 py-10 text-center text-sm text-muted-foreground">{TIMELINE_EMPTY_MESSAGES[filter]}</p>
         ) : (
@@ -56,7 +56,7 @@ export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntr
             <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
           </div>
         ) : null}
-      </TabFadeIn>
+      </FadeInOnChange>
 
       <DeleteTimelineEntryDialog entry={deletingEntry} onClose={() => setDeletingEntry(null)} />
     </FadeIn>

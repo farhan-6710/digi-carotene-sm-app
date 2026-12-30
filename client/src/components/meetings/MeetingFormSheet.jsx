@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { MeetingLeadField } from "@/components/meetings/MeetingLeadField";
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { MultiSelect } from "@/components/shared/MultiSelect";
-import { LEAD_FIELD_LABEL_CLASS, VENUE_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
+import { FIELD_LABEL_CLASS, VENUE_SELECT_OPTIONS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -54,20 +54,20 @@ export function MeetingFormSheet({ lead, meeting, onClose }) {
       onClose={onClose}
     >
       {lead ? null : <MeetingLeadField leadId={leadId} onPick={pickLead} disabled={isSaving} />}
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Title *
         <input value={title} onChange={(event) => changeField("title", event.target.value)} disabled={isSaving} className={formFieldClassName} />
       </label>
-      <PostDateTimePicker label="From (IST)" value={from} onChange={(next) => changeField("from", next)} required disabled={isSaving} />
-      <PostDateTimePicker label="To (IST)" value={to} onChange={(next) => changeField("to", next)} required disabled={isSaving} />
-      <LeadSelectField
+      <DateTimePicker label="From (IST)" value={from} onChange={(next) => changeField("from", next)} required disabled={isSaving} />
+      <DateTimePicker label="To (IST)" value={to} onChange={(next) => changeField("to", next)} required disabled={isSaving} />
+      <SelectField
         label="Location"
         value={venue}
         onChange={(next) => next && changeField("venue", next)}
         options={VENUE_SELECT_OPTIONS}
         disabled={isSaving}
       />
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Meeting link
         <input
           type="url"
@@ -89,7 +89,7 @@ export function MeetingFormSheet({ lead, meeting, onClose }) {
         />
         <p className="text-xs text-muted-foreground">They get an email{meeting ? " about the change" : ""}.</p>
       </div>
-      <LeadSelectField
+      <SelectField
         label="Host"
         value={ownerId}
         onChange={(next) => next && changeField("ownerId", next)}

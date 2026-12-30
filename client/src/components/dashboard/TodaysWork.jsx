@@ -14,7 +14,7 @@ import { fetchPostApprovals } from "@/services/posts/postApprovalsService";
 import { fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getNeedsAttentionRows } from "@/utils/dashboard/needsAttention";
 import { buildTodaysRows } from "@/utils/dashboard/todaysRows";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 // People leave this page open all day, so it loads again when they come back to it
 const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
@@ -26,7 +26,7 @@ export function TodaysWork() {
   const canApprovePosts = can("posts.approve");
   const canUpdatePost = (post) => can("posts.update", post);
   const person = { ...usePlanPerson(), canApprovePosts, canUpdatePost, canOpenPlans: can("productionPlans.read") };
-  const day = serializeUrlDate(new Date());
+  const day = toIsoDay(new Date());
 
   // Fetch everything of the pages that the role opens, at the same time. The day is in the key, so tomorrow starts with new lists
   const approvals = useQuery({
@@ -61,7 +61,7 @@ export function TodaysWork() {
   });
   // The follow-ups and meetings of everyone whose leads this person may see
   const sales = useQuery({
-    queryKey: QUERY_KEYS.TODAY(null, null),
+    queryKey: QUERY_KEYS.FOLLOW_UPS(null, null),
     queryFn: () => fetchFollowUps(null, null),
     enabled: can("leads.read"),
     ...AGAIN_ON_RETURN,

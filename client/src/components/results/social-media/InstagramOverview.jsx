@@ -10,14 +10,14 @@ import { useInstagramNumbers } from "@/hooks/results/social-media/useInstagramNu
 import { countFollowers, toPostRow } from "@/utils/results/content/instagramPostMetrics";
 import { countFollowersBefore, getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
 import { sumInstagram, toInstagramChartRows } from "@/utils/results/social-media/overviewNumbers";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const BEST_BY = { value: "reach", unit: "reached" };
 
 // The overview of one Instagram account: is it growing, and which posts worked best.
 // profile: undefined when the account has no Instagram profile yet, so there are no posts to load
 export function InstagramOverview({ account, profile, range }) {
-  const lastDay = account.last_synced_at ? serializeUrlDate(new Date(account.last_synced_at)) : null;
+  const lastDay = account.last_synced_at ? toIsoDay(new Date(account.last_synced_at)) : null;
   const periodBefore = getPeriodBefore(range, lastDay);
 
   const now = useInstagramNumbers(profile, range);

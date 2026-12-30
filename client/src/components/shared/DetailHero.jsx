@@ -4,10 +4,10 @@ import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 import { cn } from "@/lib/utils";
 
 // The top card of the page of one record. From top to bottom: what it is, how far it is, and what to do next.
-// back: { to, label }. picture: a RecordPicture or PersonAvatar. eyebrow: the small line above the title, such as where it belongs.
-// title: a text, or a heading of its own. facts: a line of RecordFact below the title. actions: Edit, Share and More.
-// children: how far it is, such as StepsBar or RecordNumbers. nextStep: the last row, which is orange when needsYou
-export function RecordHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
+// back: { to, label }. picture: a DetailPicture or PersonAvatar. eyebrow: the small line above the title, such as where it belongs.
+// title: a text, or a heading of its own. facts: a line of DetailFact below the title. actions: Edit, Share and More.
+// children: how far it is, such as StepsBar or DetailNumbers. nextStep: the last row, which is orange when needsYou
+export function DetailHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
   // The link back is there already while the record loads
   const isSameBackLink = useIsSamePage(back?.label);
 

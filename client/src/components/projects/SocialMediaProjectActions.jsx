@@ -4,11 +4,11 @@ import { ProjectActions } from "@/components/projects/ProjectActions";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
 import { buildSharedProjectPath } from "@/constants/routes/shareRoutes";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useGrowthAccountsByClientId } from "@/hooks/results/shared/useAccountsOfClient";
+import { useAccountsOfClient } from "@/hooks/results/shared/useAccountsOfClient";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { createProjectShareLink } from "@/services/share/shareService";
 import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectResultsPaths";
-import { canGenerateShareLink } from "@/utils/share/shareAccess";
+import { canCreateShareLink } from "@/utils/share/shareAccess";
 
 // The quiet buttons at the top of the page of a social media project: edit, share, and the results of its client.
 // On a phone they are only icons
@@ -16,7 +16,7 @@ export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
   const { teamMemberId } = useAuth();
   const { can, isAdmin } = usePermission();
   const canUpdate = can("projects.update", project);
-  const { organic, ads, hasOrganic, hasAds } = useGrowthAccountsByClientId(can("results.read") ? project.client_id : null);
+  const { organic, ads, hasOrganic, hasAds } = useAccountsOfClient(can("results.read") ? project.client_id : null);
 
   const links = [
     hasOrganic && {
@@ -33,7 +33,7 @@ export function SocialMediaProjectActions({ project, onEdit, onDelete }) {
       onEdit={canUpdate || can("projects.socials") ? onEdit : undefined}
       shareButton={
         <ShareLinkButton
-          canShare={canGenerateShareLink(isAdmin, teamMemberId, project.manager_id)}
+          canShare={canCreateShareLink(isAdmin, teamMemberId, project.manager_id)}
           createShareLink={() => createProjectShareLink(project.id)}
           buildPath={buildSharedProjectPath}
         />

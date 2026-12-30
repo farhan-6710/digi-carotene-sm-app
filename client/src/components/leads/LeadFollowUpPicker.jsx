@@ -3,7 +3,7 @@ import {
   quickPickValue,
   toPickerValue,
 } from "@/utils/leads/leadFollowUpDates";
-import { PostDateTimePicker } from "@/components/shared/DateTimePicker";
+import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 
@@ -38,7 +38,7 @@ export function LeadFollowUpPicker({
           </Button>
         ))}
       </div>
-      <PostDateTimePicker
+      <DateTimePicker
         label="Date & time (IST)"
         value={toPickerValue(value)}
         onChange={(next) => onChange(fromPickerValue(next))}

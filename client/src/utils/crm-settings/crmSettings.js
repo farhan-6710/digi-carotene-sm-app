@@ -2,7 +2,7 @@ import { DEFAULT_CRM_SETTINGS } from "@/constants/crm-settings/crmSettings";
 import { completeStageList } from "@/utils/leads/leadStageRules";
 
 // The CRM settings as the screens read them: the stages, the picklists and the label of each value
-export function toCrmConfig({ settings, picklists }) {
+export function toCrmSettings({ settings, picklists }) {
   const stages = completeStageList(settings?.stage_config);
   const stageLabels = new Map(stages.map((stage) => [stage.key, stage.label]));
   const picklistLabels = new Map(picklists.map((item) => [`${item.type}:${item.key}`, item.label]));

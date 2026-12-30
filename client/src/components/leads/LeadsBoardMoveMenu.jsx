@@ -8,11 +8,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 
 // "Move" on a card of the board: the other stages. It works by keyboard and with a finger, where dragging does not
 export function LeadsBoardMoveMenu({ lead, onMove }) {
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
 
   return (
     // A click or key in the menu must not open the lead

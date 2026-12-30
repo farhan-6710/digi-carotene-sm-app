@@ -2,7 +2,7 @@ import { Trophy } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { PostPicture } from "@/components/results/social-media/PostPicture";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
@@ -56,7 +56,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
   return (
     <FadeIn as="section" aria-labelledby="best-posts" className="flex min-w-0 flex-col raised-card">
       <DashboardCardHeading id="best-posts" icon={Trophy} title="Best posts">
-        {best.length > 0 ? <DashboardCardLink to={`${postsPath}?${params}`}>All posts</DashboardCardLink> : null}
+        {best.length > 0 ? <CardLink to={`${postsPath}?${params}`}>All posts</CardLink> : null}
       </DashboardCardHeading>
 
       {best.length > 0 ? (

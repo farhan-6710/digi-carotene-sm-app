@@ -5,7 +5,7 @@ import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateLeadStage } from "@/services/leads/leadsService";
 import { missingStageFields } from "@/utils/leads/leadStageRules";
 import { showToast } from "@/utils/shared/showToast";
@@ -14,7 +14,7 @@ import { showToast } from "@/utils/shared/showToast";
 // Without canEdit, such as for a converted lead, it is only text
 export function LeadStageField({ lead, canEdit }) {
   const queryClient = useQueryClient();
-  const { stages, stageLabel } = useCrmConfig();
+  const { stages, stageLabel } = useCrmSettings();
   const [askingStage, setAskingStage] = useState(null); // the stage that needs a reason or a value first
 
   // Save the stage using the leads API

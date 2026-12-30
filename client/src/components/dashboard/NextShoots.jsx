@@ -3,7 +3,7 @@ import { Camera } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { DashboardCardLink } from "@/components/shared/CardLink";
+import { CardLink } from "@/components/shared/CardLink";
 import { Progress } from "@/components/ui/progress";
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
@@ -59,7 +59,7 @@ export function NextShoots() {
     <DashboardCard
       icon={Camera}
       title="Next shoots"
-      link={canOpenShoots ? <DashboardCardLink to={SHOOTS_PATH}>All shoots</DashboardCardLink> : null}
+      link={canOpenShoots ? <CardLink to={SHOOTS_PATH}>All shoots</CardLink> : null}
       parts={[{ name: "production plans", query: plans }]}
       rows={getNextShoots(plans.data ?? [])}
       renderRow={renderShoot}

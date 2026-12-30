@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { LeadSelectField } from "@/components/shared/SelectField";
+import { SelectField } from "@/components/shared/SelectField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
@@ -20,7 +20,7 @@ export function MeetingLeadField({ leadId, onPick, disabled }) {
       {leadsQuery.isError ? (
         <ErrorBanner message={leadsQuery.error.message} onRetry={() => void leadsQuery.refetch()} />
       ) : null}
-      <LeadSelectField
+      <SelectField
         label="Lead *"
         value={leadId}
         onChange={(id) => id && onPick(leads.find((lead) => lead.id === id))}

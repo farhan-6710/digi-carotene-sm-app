@@ -9,7 +9,7 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { RecordColumns } from "@/components/shared/DetailColumns";
+import { DetailColumns } from "@/components/shared/DetailColumns";
 import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskComments } from "@/components/tasks/comments/TaskComments";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
@@ -62,7 +62,7 @@ export function ClientTaskDetailPage() {
         }
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      <RecordColumns side={<ClientTaskFacts task={task} />}>
+      <DetailColumns side={<ClientTaskFacts task={task} />}>
         <FadeIn className="empty:hidden">
           <TaskDescription description={task.description} />
         </FadeIn>
@@ -79,7 +79,7 @@ export function ClientTaskDetailPage() {
             <TaskComments key={task.id} task={task} />
           </FadeIn>
         </div>
-      </RecordColumns>
+      </DetailColumns>
     </PageContent>
   );
 }

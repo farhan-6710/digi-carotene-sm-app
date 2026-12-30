@@ -1,11 +1,11 @@
 import { BellRing } from "lucide-react";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { NeedsYouRow } from "@/components/dashboard/NeedsAttentionRow";
-import { getClientNeedsYouRows } from "@/utils/client-portal/clientNeedsAttention";
+import { NeedsAttentionRow } from "@/components/dashboard/NeedsAttentionRow";
+import { getClientNeedsAttentionRows } from "@/utils/client-portal/clientNeedsAttention";
 
 // The first card on Home: the plans and tasks that wait for the client, each with a button to where it is done
-export function ClientNeedsYou({ plans, tasks }) {
+export function ClientNeedsAttention({ plans, tasks }) {
   return (
     <DashboardCard
       icon={BellRing}
@@ -14,8 +14,8 @@ export function ClientNeedsYou({ plans, tasks }) {
         { name: "plans", query: plans },
         { name: "tasks", query: tasks },
       ]}
-      rows={getClientNeedsYouRows({ plans: plans.data ?? [], tasks: tasks.data ?? [] })}
-      renderRow={(row) => <NeedsYouRow key={`${row.kind}-${row.id}`} {...row} />}
+      rows={getClientNeedsAttentionRows({ plans: plans.data ?? [], tasks: tasks.data ?? [] })}
+      renderRow={(row) => <NeedsAttentionRow key={`${row.kind}-${row.id}`} {...row} />}
       emptyPicture="all-caught-up"
       empty={
         <div>

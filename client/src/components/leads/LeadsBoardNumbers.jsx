@@ -2,13 +2,13 @@ import { Trophy, Wallet } from "lucide-react";
 
 import { StatsCards } from "@/components/shared/StatsCards";
 import { BOARD_SUMMARY_GROUPS, LIKELY_TEXT } from "@/constants/leads/leadStages";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { formatDealTotals } from "@/utils/leads/leadFormats";
 import { dealTotalsCard, leadsInStages, pipelineTotals, wonThisMonth, sumDealValues } from "@/utils/leads/leadTotals";
 
 // The value of the leads on the board: all open leads, its three parts, and what was won this month
 export function LeadsBoardNumbers({ leads, isLoading }) {
-  const { stages } = useCrmConfig();
+  const { stages } = useCrmSettings();
   const won = wonThisMonth(leads);
 
   const cards = [

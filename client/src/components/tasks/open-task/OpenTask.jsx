@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { DataTableEmpty } from "@/components/shared/EmptyState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { SubtaskView } from "@/components/tasks/open-task/SubtaskView";
@@ -25,7 +25,7 @@ export function OpenTask({ idOrKey, isDrawer = false, onOpenForm, onDeleted }) {
     <ErrorBanner message={taskQuery.error.message} onRetry={() => void taskQuery.refetch()} />
   ) : null;
   if (taskQuery.isLoadingError) return errorBanner;
-  if (!task) return <DataTableEmpty picture="nothing-found" message="Task not found." />;
+  if (!task) return <EmptyState picture="nothing-found" message="Task not found." />;
 
   // Another task opens where this one is open
   const buildPath = (other) => (isDrawer ? buildDrawerPath : buildTaskDetailPath)(other.key);

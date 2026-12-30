@@ -9,7 +9,7 @@ import {
   SHOOT_TRAVEL_BUFFER_MINUTES,
 } from "@/constants/shoot-bookings/shootBookings";
 import { toClock, toMinutes } from "@/utils/shoot-bookings/shootTimes";
-import { serializeUrlDate } from "@/utils/shared/isoDay";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
 const DAY_START = toMinutes(SHOOT_DAY_START);
 const DAY_END = toMinutes(SHOOT_DAY_END);
@@ -30,7 +30,7 @@ function busyBlocks(date, busy) {
 }
 
 function earliestStart(date, now) {
-  const today = serializeUrlDate(now);
+  const today = toIsoDay(now);
   if (date < today) return Number.POSITIVE_INFINITY;
   if (date > today) return DAY_START;
   const nowMinutes = now.getHours() * 60 + now.getMinutes() + 1;
@@ -39,8 +39,8 @@ function earliestStart(date, now) {
 
 export function getBookableRange(now = new Date()) {
   return {
-    first: serializeUrlDate(now),
-    last: serializeUrlDate(addDays(now, SHOOT_BOOKING_DAYS_AHEAD - 1)),
+    first: toIsoDay(now),
+    last: toIsoDay(addDays(now, SHOOT_BOOKING_DAYS_AHEAD - 1)),
   };
 }
 

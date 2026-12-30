@@ -16,7 +16,7 @@ export const PRIORITY_SELECT_OPTIONS = LEAD_ACTIVITY_PRIORITIES.map((priority) =
 }));
 
 // Label above a lead dialog field
-export const LEAD_FIELD_LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
+export const FIELD_LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 
 // Retainer vs one-off project: what the lead's deal value means
 export const LEAD_DEAL_TYPE_OPTIONS = [

@@ -4,7 +4,7 @@ import { keepAllowedColumns, moveColumnId, readSavedColumns, saveColumns } from 
 
 // The columns the user chose and their order, kept in this browser. allowedIds: saved columns that no longer exist are
 // left out, such as after another Google campaign type is opened
-export function usePersistedColumnIds(storageKey, defaults, allowedIds) {
+export function useSavedColumns(storageKey, defaults, allowedIds) {
   const [chosenIds, setChosenIds] = useState(() =>
     keepAllowedColumns(readSavedColumns(storageKey), defaults, allowedIds),
   );

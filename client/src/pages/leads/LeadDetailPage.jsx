@@ -8,7 +8,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { fetchLead } from "@/services/leads/leadsService";
 import { goBack } from "@/utils/shared/goBack";
@@ -18,7 +18,7 @@ export function LeadDetailPage() {
   const { leadId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const config = useCrmConfig();
+  const config = useCrmSettings();
   const members = useCrmMembers();
 
   // Back to where the user came from, such as page 2 of a filtered list or Follow-ups

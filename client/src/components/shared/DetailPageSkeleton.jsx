@@ -2,8 +2,8 @@ import { PageContent } from "@/components/layout/PageContent";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { BackLink } from "@/components/shared/BackLink";
-import { RecordColumns } from "@/components/shared/DetailColumns";
-import { RecordHero } from "@/components/shared/DetailHero";
+import { DetailColumns } from "@/components/shared/DetailColumns";
+import { DetailHero } from "@/components/shared/DetailHero";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
@@ -36,17 +36,17 @@ export function DetailPageSkeleton({ back, hasPicture = false }) {
           </FadeIn>
         ) : null}
         <LoadingSkeleton>
-          <RecordHero
+          <DetailHero
             picture={hasPicture ? <span className="block size-13" /> : null}
             eyebrow="Where it belongs"
             title="The name of the record"
             facts="A line with a few facts"
           >
             <StepsBar names={STEPS} done={1} />
-          </RecordHero>
+          </DetailHero>
         </LoadingSkeleton>
       </div>
-      <RecordColumns side={facts}>{work}</RecordColumns>
+      <DetailColumns side={facts}>{work}</DetailColumns>
     </PageContent>
   );
 }

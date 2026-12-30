@@ -1,21 +1,21 @@
 import { LeadDuplicateWarning } from "@/components/leads/LeadDuplicateWarning";
 import { LeadPhoneInput } from "@/components/leads/LeadPhoneInput";
-import { LeadSelectField } from "@/components/shared/SelectField";
-import { LEAD_FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
+import { SelectField } from "@/components/shared/SelectField";
+import { FIELD_LABEL_CLASS } from "@/constants/leads/leadFormOptions";
 import { formFieldClassName } from "@/constants/shared/formStyles";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // The fields every lead needs: name, phone or email, source and owner. Says when someone with the same contact is there
 export function LeadFormMainFields({ values, onFieldChange, duplicates, onContactBlur, disabled }) {
-  const { picklistOptions } = useCrmConfig();
+  const { picklistOptions } = useCrmSettings();
   const { ownerOptions } = useCrmMembers();
   const { can } = usePermission();
 
   return (
     <>
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Name *
         <input
           value={values.name}
@@ -27,7 +27,7 @@ export function LeadFormMainFields({ values, onFieldChange, duplicates, onContac
         />
       </label>
       <div className="space-y-2">
-        <div className={LEAD_FIELD_LABEL_CLASS}>
+        <div className={FIELD_LABEL_CLASS}>
           <label htmlFor="lead-phone">Phone *</label>
           <LeadPhoneInput
             id="lead-phone"
@@ -41,7 +41,7 @@ export function LeadFormMainFields({ values, onFieldChange, duplicates, onContac
         </div>
         <p className="text-xs text-muted-foreground">A phone number or an email is enough.</p>
       </div>
-      <label className={LEAD_FIELD_LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Email
         <input
           type="email"
@@ -54,14 +54,14 @@ export function LeadFormMainFields({ values, onFieldChange, duplicates, onContac
         />
       </label>
       <LeadDuplicateWarning duplicates={duplicates} />
-      <LeadSelectField
+      <SelectField
         label="Source *"
         value={values.source}
         onChange={(source) => onFieldChange("source", source)}
         options={picklistOptions("source").map((item) => ({ value: item.key, label: item.label }))}
         disabled={disabled}
       />
-      <LeadSelectField
+      <SelectField
         label="Owner *"
         value={values.ownerId}
         onChange={(ownerId) => onFieldChange("ownerId", ownerId)}

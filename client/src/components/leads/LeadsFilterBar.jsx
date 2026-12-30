@@ -14,7 +14,7 @@ import {
   OWNER_ME,
 } from "@/constants/leads/leadList";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
 import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
@@ -28,7 +28,7 @@ const FOLLOW_UP_OPTIONS = LEAD_FOLLOW_UP_FILTER_OPTIONS.map((option) => ({
 // The search, the filters and the order of the list and the board
 export function LeadsFilterBar({ filters, onChange, onClear }) {
   const { teamMemberId } = useAuth();
-  const { stages, picklistOptions } = useCrmConfig();
+  const { stages, picklistOptions } = useCrmSettings();
   const members = useCrmMembers();
   const activeCount = countActiveLeadFilters(filters);
 

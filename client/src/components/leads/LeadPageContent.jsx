@@ -10,8 +10,8 @@ import { LeadOpenItems } from "@/components/leads/LeadOpenItems";
 import { LeadPageForms } from "@/components/leads/LeadPageForms";
 import { LeadTimeline } from "@/components/leads/LeadTimeline";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { RecordColumns } from "@/components/shared/DetailColumns";
-import { useCrmConfig } from "@/hooks/crm-settings/useCrmSettings";
+import { DetailColumns } from "@/components/shared/DetailColumns";
+import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
@@ -22,7 +22,7 @@ import { buildLeadTimeline } from "@/utils/leads/leadTimeline";
 // data is the lead with everything on its timeline. errorBanner: shown when it did not load again
 export function LeadPageContent({ data, back, errorBanner }) {
   const { lead } = data;
-  const { stageLabel } = useCrmConfig();
+  const { stageLabel } = useCrmSettings();
   const { memberName } = useCrmMembers();
   // What is open: log, followUp, meeting, task, edit, merge, convert, history, delete or null
   const [openPart, setOpenPart] = useState(null);
@@ -61,7 +61,7 @@ export function LeadPageContent({ data, back, errorBanner }) {
         }
       />
       {errorBanner}
-      <RecordColumns
+      <DetailColumns
         side={
           <>
             <LeadDealCard lead={lead} onEdit={canEdit ? () => setOpenPart("edit") : undefined} />
@@ -75,7 +75,7 @@ export function LeadPageContent({ data, back, errorBanner }) {
           </FadeIn>
         ) : null}
         <LeadTimeline leadId={lead.id} entries={entries} canAddNote={canUpdate} canEdit={canEdit} onCloseEntry={closeItem} />
-      </RecordColumns>
+      </DetailColumns>
 
       <LeadPageForms data={data} openPart={openPart} onClose={() => setOpenPart(null)} />
       <CloseActivityDialog activity={closingItem} onClose={() => setClosingItem(null)} />
