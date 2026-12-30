@@ -1,5 +1,5 @@
 import { DetailsCard } from "@/components/shared/DetailsCard";
-import { GrowthSpendChart } from "@/components/growth/charts/GrowthSpendChart";
+import { SpendChart } from "@/components/growth/charts/SpendChart";
 import { AdCreativeCard } from "@/components/growth/detail/AdCreativeCard";
 import { AdsetAudienceCard } from "@/components/growth/detail/AdsetAudienceCard";
 import { AdsetsTable } from "@/components/growth/tables/AdsetsTable";
@@ -9,7 +9,7 @@ import { GoogleDailyMetricsTable } from "@/components/growth/tables/GoogleDailyM
 import { RecordColumns } from "@/components/shared/RecordColumns";
 import { useAdColumns } from "@/hooks/growth/campaigns/useAdColumns";
 import { buildAdItemDetails } from "@/utils/growth/campaigns/adItemDetails";
-import { googleCampaignChildEntityLabel, resolveGoogleCampaignType } from "@/utils/growth/campaigns/campaignTypeUtils";
+import { getGoogleAdsetLabel, getGoogleCampaignType } from "@/utils/growth/campaigns/googleCampaigns";
 
 const META_ADSET_LABEL = { singular: "Ad set", plural: "Ad sets" };
 
@@ -18,13 +18,13 @@ export function AdItemResults({ level, itemId, view, range, adAccountId, isGoogl
   // The tables of a page show the same columns
   const columnChoice = useAdColumns(isGoogle);
   const adsetLabel = isGoogle
-    ? googleCampaignChildEntityLabel(resolveGoogleCampaignType(view.objective))
+    ? getGoogleAdsetLabel(getGoogleCampaignType(view.objective))
     : META_ADSET_LABEL;
 
   return (
     <>
       <RecordColumns side={<DetailsCard details={buildAdItemDetails(level, view, isGoogle)} />}>
-        <GrowthSpendChart days={view.dailyRows} currencyCode={view.currency_code} />
+        <SpendChart days={view.dailyRows} currencyCode={view.currency_code} />
         {level === "adset" && !isGoogle ? <AdsetAudienceCard adset={view} /> : null}
         {level === "ad" && !isGoogle ? <AdCreativeCard ad={view} /> : null}
       </RecordColumns>

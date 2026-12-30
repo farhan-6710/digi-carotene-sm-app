@@ -14,7 +14,7 @@ import { REPORT_START_PERIOD } from "@/constants/analytics-reports/client-report
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePeriod } from "@/hooks/shared/usePeriod";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/connectedAccountsService";
 import { fetchOrganisation } from "@/services/organisation/organisationService";
 import { buildReportClients } from "@/utils/analytics-reports/client-report/reportClients";
 import { findPeriodProblem } from "@/utils/analytics-reports/client-report/reportPeriod";

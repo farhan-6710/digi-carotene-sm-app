@@ -24,6 +24,13 @@ export function InstagramOverview({ account, profile, range }) {
   // Without the period before, the page still works. It only compares nothing
   const before = useInstagramNumbers(periodBefore ? profile : undefined, periodBefore ?? {});
 
+  const beforeNumbers = before.isLoaded
+    ? {
+        ...sumInstagram(before.posts, []),
+        newFollowers: countFollowersBefore(now.followerDays, before.followerDays),
+      }
+    : undefined;
+
   const chartRows = useMemo(() => toInstagramChartRows(now.posts, now.followerDays), [now.posts, now.followerDays]);
 
   return (
@@ -31,34 +38,24 @@ export function InstagramOverview({ account, profile, range }) {
     <Fragment key={`${account.id} ${range.from} ${range.to}`}>
       {now.error ? <ErrorBanner message={now.error} onRetry={now.retry} /> : null}
 
-      {/* The cards need both, so one that did not load never shows as 0 */}
+      {/* The cards need both answers, so one that did not load never shows as 0 */}
       {now.isLoadingError ? null : (
-        <>
-          <OverviewNumbers
-            followers={countFollowers(account, profile)}
-            now={sumInstagram(now.posts, now.followerDays)}
-            before={
-              before.isLoaded
-                ? {
-                    ...sumInstagram(before.posts, []),
-                    newFollowers: countFollowersBefore(now.followerDays, before.followerDays),
-                  }
-                : undefined
-            }
-            periodBefore={periodBefore}
-            reachLabel="Reach"
-            isLoading={now.isLoading}
-          />
-          {now.isLoading ? (
-            <ChartSkeleton count={2} />
-          ) : (
-            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-              <SocialMediaChart rows={chartRows} numbers={INSTAGRAM_CHART_NUMBERS} range={range} lastDay={lastDay} />
-              <BestPostsCard posts={now.posts.map(toPostRow)} sortBy={BEST_BY} />
-            </div>
-          )}
-        </>
+        <OverviewNumbers
+          followers={countFollowers(account, profile)}
+          now={sumInstagram(now.posts, now.followerDays)}
+          before={beforeNumbers}
+          periodBefore={periodBefore}
+          reachLabel="Reach"
+          isLoading={now.isLoading}
+        />
       )}
+      {now.isLoading && !now.isLoadingError ? <ChartSkeleton count={2} /> : null}
+      {!now.isLoading && !now.isLoadingError ? (
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <SocialMediaChart rows={chartRows} numbers={INSTAGRAM_CHART_NUMBERS} range={range} lastDay={lastDay} />
+          <BestPostsCard posts={now.posts.map(toPostRow)} sortBy={BEST_BY} />
+        </div>
+      ) : null}
     </Fragment>
   );
 }

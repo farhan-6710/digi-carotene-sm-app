@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
-import { syncAdAccount, syncOrganicAccount } from "@/services/growth/growthSyncService";
-import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { syncAdAccount, syncOrganicAccount } from "@/services/growth/updateNumbersService";
+import { refreshResults } from "@/utils/growth/refreshResults";
 import { isAbortError } from "@/utils/growth/shared/syncSteps";
 import { showToast } from "@/utils/shared/showToast";
 
-// The "Update numbers" button of every Growth page: loads the last 90 days of the account again, behind a progress window
+// The "Update numbers" button of every page with results: loads the last 90 days of the account again, behind a progress window
 export function useAccountRefetch() {
   const queryClient = useQueryClient();
   const progress = useSyncProgress();
@@ -15,7 +15,7 @@ export function useAccountRefetch() {
     mutationFn: ({ sync, account }) => sync(account.id, progress.start()),
     onSuccess: async () => {
       // The window stays open until the new numbers are on the screen
-      await refreshGrowth(queryClient);
+      await refreshResults(queryClient);
       showToast("success", "Numbers updated.");
     },
     onError: (error) => {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
+import { getBreakdownTableMode } from "@/utils/growth/campaigns/metricsTable";
 
 describe("getBreakdownTableMode", () => {
   test("without a split the table shows the days", () => {

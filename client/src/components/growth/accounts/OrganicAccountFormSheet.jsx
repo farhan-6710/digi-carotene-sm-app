@@ -7,12 +7,12 @@ import { FormSheet } from "@/components/shared/FormSheet";
 import { emptyOrganicForm, FOLLOWER_DAYS_NOTE } from "@/constants/growth/accounts/accounts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
-import { updateOrganicAccount } from "@/services/growth/growthAccountsService";
-import { connectOrganicAccount } from "@/services/growth/growthSyncService";
-import { canSaveOrganicAccount, loadsNumbersOnConnect, toOrganicAccountForm } from "@/utils/growth/accounts/accountFormUtils";
+import { updateOrganicAccount } from "@/services/growth/connectedAccountsService";
+import { connectOrganicAccount } from "@/services/growth/updateNumbersService";
+import { canSaveOrganicAccount, loadsNumbersOnConnect, toOrganicAccountForm } from "@/utils/growth/accounts/accountForm";
 import { isAccountInList } from "@/utils/growth/accounts/accountRows";
 import { showConnectError } from "@/utils/growth/accounts/showConnectError";
-import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { refreshResults } from "@/utils/growth/refreshResults";
 import { showToast } from "@/utils/shared/showToast";
 
 // A Facebook Page is connected at once, so it needs no progress window and no cancelling
@@ -31,7 +31,7 @@ export function OrganicAccountFormSheet({ account, clientName, onClose }) {
     mutationFn: () => updateOrganicAccount(account.id, form),
     onSuccess: () => {
       showToast("success", "Account saved.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
       onClose();
     },
     onError: (error) => showToast("error", error.message),
@@ -42,13 +42,13 @@ export function OrganicAccountFormSheet({ account, clientName, onClose }) {
     mutationFn: () => connectOrganicAccount(form, loadsNumbersOnConnect(form) ? progress.start() : NO_PROGRESS),
     onSuccess: () => {
       showToast("success", "Account connected.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
       onClose();
     },
     onError: async (error) => {
       showConnectError(error);
       // The account can be saved although its numbers failed. Then it is in the list, else the form comes back
-      await refreshGrowth(queryClient);
+      await refreshResults(queryClient);
       if (isAccountInList(queryClient.getQueryData(QUERY_KEYS.ORGANIC_ACCOUNTS()) ?? [], form.account_id)) onClose();
     },
     onSettled: progress.close,

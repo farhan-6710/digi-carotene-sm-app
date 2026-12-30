@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { formatAdMetric } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { formatAdMetric } from "@/utils/growth/campaigns/metricsTable";
 
 const METRICS = { spend: 70, impressions: 200, reach: 100, clicks: 3, cpm: 0, frequency: 2, conversions: 7 };
 

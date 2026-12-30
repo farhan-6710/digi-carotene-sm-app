@@ -4,8 +4,7 @@ import { BreakdownSelect } from "@/components/growth/tables/BreakdownSelect";
 import { MetricsTable } from "@/components/growth/tables/MetricsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { useAdBreakdown } from "@/hooks/growth/campaigns/useAdBreakdown";
-import { getBreakdownTableMode } from "@/utils/growth/campaigns/breakdownTableMode";
-import { formatAdMetric } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { formatAdMetric, getBreakdownTableMode } from "@/utils/growth/campaigns/metricsTable";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 
 // The days of a campaign, ad set or ad. For Meta they can be split by age, gender or placement instead

@@ -1,6 +1,6 @@
 import { AccountClientField } from "@/components/growth/accounts/AccountClientField";
 import { AccountTextField } from "@/components/growth/accounts/AccountTextField";
-import { GrowthAdsPlatformToggle } from "@/components/growth/accounts/GrowthAdsPlatformToggle";
+import { AdsPlatformSwitch } from "@/components/growth/accounts/AdsPlatformSwitch";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { currencyOptions } from "@/constants/growth/accounts/accounts";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
@@ -15,7 +15,7 @@ export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) 
       {isEditing ? null : (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-muted-foreground">Platform</p>
-          <GrowthAdsPlatformToggle
+          <AdsPlatformSwitch
             value={values.platform}
             onChange={(platform) => onFieldChange("platform", platform)}
           />

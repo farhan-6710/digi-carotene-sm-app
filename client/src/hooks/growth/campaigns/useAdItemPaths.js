@@ -1,21 +1,22 @@
 import { useParams } from "react-router";
 
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 
-// The open campaign, ad set or ad: its id, what it is called, and the addresses around it.
-// `level` is "campaign", "adset" or "ad". Google calls an ad set an ad group
-export function useAdItemPaths(level) {
+// The open campaign, ad set or ad, read from the address: its level, its id, what it is called, and the addresses around it.
+// Google calls an ad set an ad group
+export function useAdItemPaths() {
   const { campaignId, adsetId, adId } = useParams();
-  const { accountId, activeAccount } = useGrowthSelectedAdAccount();
-  const paths = useGrowthPaths();
+  const { accountId, activeAccount } = useSelectedAdAccount();
+  const paths = useResultsPaths();
   const adsetLabel = activeAccount?.platform === "google_ads" ? "ad group" : "ad set";
 
   const campaignPath = paths.buildCampaignDetailPath(campaignId, accountId);
   const adsetPath = paths.buildAdsetDetailPath(campaignId, adsetId, accountId);
 
-  if (level === "campaign") {
+  if (!adsetId) {
     return {
+      level: "campaign",
       itemId: campaignId,
       label: "campaign",
       back: { to: paths.buildAdsPath(accountId), label: "Back to ads" },
@@ -25,8 +26,9 @@ export function useAdItemPaths(level) {
     };
   }
 
-  if (level === "adset") {
+  if (!adId) {
     return {
+      level: "adset",
       itemId: adsetId,
       label: adsetLabel,
       back: { to: campaignPath, label: "Back to campaign" },
@@ -37,6 +39,7 @@ export function useAdItemPaths(level) {
   }
 
   return {
+    level: "ad",
     itemId: adId,
     label: "ad",
     back: { to: adsetPath, label: `Back to ${adsetLabel}` },

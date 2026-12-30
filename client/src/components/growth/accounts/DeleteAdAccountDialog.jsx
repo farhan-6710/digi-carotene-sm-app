@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { deleteAdAccount } from "@/services/growth/growthAccountsService";
-import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { deleteAdAccount } from "@/services/growth/connectedAccountsService";
+import { refreshResults } from "@/utils/growth/refreshResults";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before removing an ad account
@@ -14,7 +14,7 @@ export function DeleteAdAccountDialog({ account, open, onOpenChange }) {
     mutationFn: () => deleteAdAccount(account.id),
     onSuccess: () => {
       showToast("success", "Ad account removed.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
     },
     onError: (error) => showToast("error", error.message),
     onSettled: () => onOpenChange(false),

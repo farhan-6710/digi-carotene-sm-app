@@ -5,19 +5,18 @@ import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { CAMPAIGNS_TABLE_GRID_CLASS } from "@/constants/growth/campaigns/campaignTables";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { cn } from "@/lib/utils";
-import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeUtils";
-import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
-import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
+import { campaignTypeLabel } from "@/utils/growth/campaigns/googleCampaigns";
+import { formatKpiValue, kpiLabel } from "@/utils/growth/learning/kpiLabels";
 import { formatConversions, formatCurrency, formatPercent } from "@/utils/growth/shared/formatters";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
 // One campaign. The row opens its numbers, the last cell opens Learning, which says why it does well or not
 export function CampaignsTableRow({ campaign, adAccountId, isGoogle, currencyCode }) {
-  const { buildCampaignDetailPath, buildCampaignLearningPath } = useGrowthPaths();
+  const { buildCampaignDetailPath, buildCampaignLearningPath } = useResultsPaths();
   const { primaryKpiKey, primaryKpiCurrent, benchmarkValue } = campaign;
-  const benchmarkName = campaign.learningMode === "tracking" ? "benchmark" : "usual";
+  const benchmarkName = campaign.hasBenchmark ? "benchmark" : "usual";
 
   return (
     <DataTableRow

@@ -2,19 +2,19 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation, useParams } from "react-router";
 
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
-import { GrowthDetailError } from "@/components/growth/detail/GrowthDetailError";
-import { GrowthDetailPager } from "@/components/growth/detail/GrowthDetailPager";
+import { ItemNotLoaded } from "@/components/growth/detail/ItemNotLoaded";
+import { PreviousNextButtons } from "@/components/growth/detail/PreviousNextButtons";
 import { PostResults } from "@/components/growth/social-media/PostResults";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { fetchInstagramPost } from "@/services/growth/instagramService";
 
 // One Instagram post, with links to the post before and after it
 export function SocialMediaPostPage() {
-  const { buildPostDetailPath, postsPath } = useGrowthPaths();
+  const { buildPostDetailPath, postsPath } = useResultsPaths();
   const { postId = "" } = useParams();
   // The account, period, order and format of the list, so Back returns to the same list
   const { search } = useLocation();
@@ -30,7 +30,7 @@ export function SocialMediaPostPage() {
 
   if (!page) {
     return (
-      <GrowthDetailError
+      <ItemNotLoaded
         back={back}
         entity="Post"
         message={query.error?.message ?? "Post not found."}
@@ -50,7 +50,7 @@ export function SocialMediaPostPage() {
         actions={
           <>
             <AskPulseButton />
-            <GrowthDetailPager
+            <PreviousNextButtons
               entity="post"
               previousHref={page.previous_id ? `${buildPostDetailPath(page.previous_id)}${search}` : null}
               nextHref={page.next_id ? `${buildPostDetailPath(page.next_id)}${search}` : null}

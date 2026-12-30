@@ -1,12 +1,15 @@
 import { MetricsTable } from "@/components/growth/tables/MetricsTable";
 import { useGoogleDailyColumns } from "@/hooks/growth/campaigns/useGoogleDailyColumns";
-import { resolveGoogleCampaignType } from "@/utils/growth/campaigns/campaignTypeUtils";
-import { buildGoogleKpiValues, formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
+import {
+  buildGoogleKpiValues,
+  formatGoogleKpiValue,
+  getGoogleCampaignType,
+} from "@/utils/growth/campaigns/googleCampaigns";
 import { dayLabel } from "@/utils/growth/shared/formatters";
 
 // The days of one Google campaign, with the numbers that its type has
 export function GoogleDailyMetricsTable({ view }) {
-  const columnChoice = useGoogleDailyColumns(resolveGoogleCampaignType(view.objective));
+  const columnChoice = useGoogleDailyColumns(getGoogleCampaignType(view.objective));
 
   return (
     <MetricsTable

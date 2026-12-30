@@ -1,6 +1,9 @@
 import { GOOGLE_KPIS } from "@/constants/growth/campaigns/googleKpis";
-import { campaignTypeLabel } from "@/utils/growth/campaigns/campaignTypeUtils";
-import { buildGoogleKpiValues, formatGoogleKpiValue } from "@/utils/growth/campaigns/googleKpiUtils";
+import {
+  buildGoogleKpiValues,
+  campaignTypeLabel,
+  formatGoogleKpiValue,
+} from "@/utils/growth/campaigns/googleCampaigns";
 import { formatCompact } from "@/utils/growth/shared/formatters";
 
 // The Google numbers that are not on the cards of a campaign

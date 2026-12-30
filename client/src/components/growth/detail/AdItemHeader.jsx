@@ -1,7 +1,7 @@
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
-import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
-import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
+import { UpdateNumbersButton } from "@/components/growth/shared/UpdateNumbersButton";
+import { UpdateNumbersModal } from "@/components/growth/shared/UpdateNumbersModal";
+import { NumbersAgeNotice } from "@/components/growth/shared/NumbersAgeNotice";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PageTabs } from "@/components/shared/PageTabs";
@@ -26,7 +26,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           // One item, so the two icons stay side by side next to a long name
           <div className="flex gap-2">
             <AskPulseButton />
-            <GrowthRefetchButton disabled={modalProps.open} onClick={refetch} />
+            <UpdateNumbersButton disabled={modalProps.open} onClick={refetch} />
           </div>
         }
         tabs={
@@ -41,14 +41,14 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
         }
       />
       <FadeIn kind="heading" isStill={isSamePage}>
-        <GrowthStaleDataBanner
+        <NumbersAgeNotice
           lastSyncedAt={account.last_synced_at}
           isStale={isSyncStale(account.last_synced_at)}
           onRefetch={refetch}
           refetchDisabled={modalProps.open}
         />
       </FadeIn>
-      <GrowthRefetchModal {...modalProps} />
+      <UpdateNumbersModal {...modalProps} />
     </>
   );
 }

@@ -1,21 +1,19 @@
 import { describe, expect, test } from "vitest";
 
 import {
+  buildBenchmarkSaveFields,
   canSaveBenchmarkForm,
+  initialBenchmarkForm,
   isFrequencyRangeOk,
   isPrimaryTargetOk,
-} from "@/utils/growth/learning/benchmarkFormChecks";
+} from "@/utils/growth/learning/benchmarkForm";
 import {
   benchmarkPreviewRow,
-  buildBenchmarkSaveFields,
-  initialBenchmarkForm,
   typedTarget,
-} from "@/utils/growth/learning/benchmarkFormValues";
-import {
   withFrequencyMax,
   withFrequencyMin,
   withTypedTarget,
-} from "@/utils/growth/learning/benchmarkManualValues";
+} from "@/utils/growth/learning/benchmarkTargetFields";
 
 const CONFIG = {
   primary_kpi: "cost_per_result",

@@ -3,11 +3,11 @@ import { Link } from "react-router";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Illustration } from "@/components/shared/Illustration";
 import { Button } from "@/components/ui/button";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 
 // In place of the preview: no client is chosen yet, or the client has no connected account
 export function ReportEmpty({ client }) {
-  const { canManageAccounts, connectedAccountsPath } = useGrowthPaths();
+  const { canManageAccounts, connectedAccountsPath } = useResultsPaths();
 
   return (
     <FadeIn as="section" aria-label="Report preview" className="flex min-h-80 flex-col items-center justify-center gap-3 raised-card px-4 py-10 text-center">

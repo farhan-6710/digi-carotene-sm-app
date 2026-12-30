@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
-import { deleteOrganicAccount } from "@/services/growth/growthAccountsService";
-import { refreshGrowth } from "@/utils/growth/refreshGrowth";
+import { deleteOrganicAccount } from "@/services/growth/connectedAccountsService";
+import { refreshResults } from "@/utils/growth/refreshResults";
 import { showToast } from "@/utils/shared/showToast";
 
 // Asks before removing an Instagram or Facebook account
@@ -14,7 +14,7 @@ export function DeleteOrganicAccountDialog({ account, open, onOpenChange }) {
     mutationFn: () => deleteOrganicAccount(account.id),
     onSuccess: () => {
       showToast("success", "Account removed.");
-      refreshGrowth(queryClient);
+      refreshResults(queryClient);
     },
     onError: (error) => showToast("error", error.message),
     onSettled: () => onOpenChange(false),

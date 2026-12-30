@@ -1,10 +1,14 @@
 import { Input } from "@/components/ui/input";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
-import { withFrequencyMax, withFrequencyMin, withTypedTarget } from "@/utils/growth/learning/benchmarkManualValues";
-import { benchmarkPreviewRow, typedTarget } from "@/utils/growth/learning/benchmarkFormValues";
-import { kpiDirection, kpiLabel, kpiUnit } from "@/utils/growth/learning/defaultCampaignKpis";
-import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
+import {
+  benchmarkPreviewRow,
+  typedTarget,
+  withFrequencyMax,
+  withFrequencyMin,
+  withTypedTarget,
+} from "@/utils/growth/learning/benchmarkTargetFields";
 import { formatGap } from "@/utils/growth/learning/gapStatus";
+import { formatKpiValue, kpiDirection, kpiLabel, kpiUnit } from "@/utils/growth/learning/kpiLabels";
 import { targetText } from "@/utils/growth/learning/learningWords";
 
 // One number of a benchmark: what it means, its target, and how the last 7 days do against it.

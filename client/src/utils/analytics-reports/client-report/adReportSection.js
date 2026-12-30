@@ -1,4 +1,4 @@
-import { buildCampaignRows } from "@/utils/growth/campaigns/campaignMetrics";
+import { buildCampaignRows } from "@/utils/growth/campaigns/campaignRows";
 import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
 import { toPdfText } from "@/utils/analytics-reports/client-report/pdfText";
 import { firstLoadedDay, getOldDataNotes } from "@/utils/analytics-reports/client-report/reportNotes";

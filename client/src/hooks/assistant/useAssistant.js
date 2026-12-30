@@ -19,7 +19,7 @@ import {
   stopReply,
   trimHistory,
 } from "@/utils/assistant/assistantChat";
-import { resolveAssistantChatScope } from "@/utils/assistant/assistantChatScope";
+import { getAssistantChatScope } from "@/utils/assistant/assistantChatScope";
 import { getAssistantTopic } from "@/utils/assistant/assistantTopic";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -28,7 +28,7 @@ export function useAssistant(isOpen) {
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
   const { campaignId = "", adsetId = "", adId = "", postId = "" } = useParams();
-  const chatScope = resolveAssistantChatScope({ searchParams, campaignId, adsetId, adId, postId });
+  const chatScope = getAssistantChatScope({ searchParams, campaignId, adsetId, adId, postId });
   const { chat, getChat, changeChat } = useAssistantChat(chatScope);
 
   // An answer that comes while its chat is closed is announced, so the chat has to know

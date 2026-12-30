@@ -1,11 +1,4 @@
-import {
-  googleAdsCpm,
-  googleAdsMetricGet,
-  googleAdsMicrosToCurrency,
-  googleAdsParseInt,
-  googleAdsRowHasDelivery,
-  mapGoogleCampaignStatus,
-} from "./googleNumbers";
+import { getCpm, readMetric, toMoney, toStatusName, toWholeNumber } from "./googleNumbers";
 
 // Turns the answers of Google Ads into rows for the database. Ad groups are saved as ad sets.
 // A row without its ids, or a day on which nothing was shown, is null
@@ -33,18 +26,20 @@ function readParts(row) {
 // `lastDay` is used when Google leaves the day out
 function toNumbers(row, lastDay) {
   const metrics = nested(row, "metrics", "metrics");
-  if (!googleAdsRowHasDelivery(metrics)) return null;
+  const spend = toMoney(readMetric(metrics, "costMicros", "cost_micros"));
+  const impressions = toWholeNumber(readMetric(metrics, "impressions"));
+  const clicks = toWholeNumber(readMetric(metrics, "clicks"));
+  if (spend <= 0 && impressions <= 0 && clicks <= 0) return null;
 
-  const impressions = googleAdsParseInt(googleAdsMetricGet(metrics, "impressions"));
   return {
     metric_date: toText(nested(row, "segments", "segments").date) || lastDay,
-    spend: googleAdsMicrosToCurrency(googleAdsMetricGet(metrics, "costMicros", "cost_micros")),
+    spend,
     impressions,
     reach: impressions,
-    clicks: googleAdsParseInt(googleAdsMetricGet(metrics, "clicks")),
-    cpm: googleAdsCpm(metrics),
+    clicks,
+    cpm: getCpm(metrics),
     frequency: 0,
-    conversions: Math.round(Number(googleAdsMetricGet(metrics, "conversions"))),
+    conversions: Math.round(Number(readMetric(metrics, "conversions"))),
   };
 }
 
@@ -55,11 +50,11 @@ export function toCampaignDay(row, lastDay) {
   const numbers = toNumbers(row, lastDay);
   if (!campaign_id || !numbers) return null;
 
-  const value = googleAdsMetricGet(nested(row, "metrics", "metrics"), "conversionsValue", "conversions_value");
+  const value = readMetric(nested(row, "metrics", "metrics"), "conversionsValue", "conversions_value");
   return {
     campaign_id,
     campaign_name: toText(campaign.name) || "Unnamed campaign",
-    status: mapGoogleCampaignStatus(campaign.status),
+    status: toStatusName(campaign.status),
     objective: campaign.advertisingChannelType ?? campaign.advertising_channel_type ?? null,
     ...numbers,
     conversion_value: Math.round(Number(value) * 100) / 100,
@@ -77,7 +72,7 @@ export function toAdset(row) {
     campaign_id,
     adset_id,
     adset_name: toText(adGroup.name) || "Unnamed ad group",
-    status: mapGoogleCampaignStatus(adGroup.status),
+    status: toStatusName(adGroup.status),
     performance_goal: null,
     location_summary: null,
     age_summary: null,
@@ -96,7 +91,7 @@ export function toAd(row) {
   if (!campaign_id || !adset_id || !ad_id) return null;
 
   const ad_name = toText(ad.name) || "Unnamed ad";
-  const status = mapGoogleCampaignStatus(adGroupAd.status);
+  const status = toStatusName(adGroupAd.status);
   return { campaign_id, adset_id, ad_id, ad_name, status, thumbnail_url: null, primary_text: null, headline: null };
 }
 

@@ -8,13 +8,13 @@ import { RecordFact } from "@/components/shared/RecordFact";
 import { RecordHero } from "@/components/shared/RecordHero";
 import { RecordNumbers } from "@/components/shared/RecordNumbers";
 import { Button } from "@/components/ui/button";
-import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
+import { useResultsPaths } from "@/hooks/growth/shared/useResultsPaths";
 import { formatCompact, formatPercent } from "@/utils/growth/shared/formatters";
 
 // The top card of a post: the picture, did it do well next to a usual post, and what to do next.
 // verdict: from getPostVerdict, null while the other posts load or when they did not load
 export function PostResultsHero({ post, username, usual, verdict, back, actions }) {
-  const { postsPath } = useGrowthPaths();
+  const { postsPath } = useResultsPaths();
   // The same account and period as the list, with the most seen posts first
   const { search } = useLocation();
   const bestPosts = new URLSearchParams(search);

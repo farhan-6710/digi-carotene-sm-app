@@ -1,34 +1,33 @@
-import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
-import { GrowthAdAccountSelect } from "@/components/growth/accounts/GrowthAdAccountSelect";
-import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
+import { AdAccountSelect } from "@/components/growth/accounts/AdAccountSelect";
+import { NoAccountsYet } from "@/components/growth/accounts/NoAccountsYet";
 import { AdAccountResults } from "@/components/growth/campaigns/AdAccountResults";
-import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
-import { GrowthRefetchModal } from "@/components/growth/shared/GrowthRefetchModal";
-import { GrowthStaleDataBanner } from "@/components/growth/shared/GrowthStaleDataBanner";
-import { GrowthTabs } from "@/components/growth/shared/GrowthTabs";
+import { UpdateNumbersButton } from "@/components/growth/shared/UpdateNumbersButton";
+import { UpdateNumbersModal } from "@/components/growth/shared/UpdateNumbersModal";
+import { NumbersAgeNotice } from "@/components/growth/shared/NumbersAgeNotice";
+import { ResultsTabs } from "@/components/growth/shared/ResultsTabs";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
-import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useResultsPeriod } from "@/hooks/growth/shared/useResultsPeriod";
+import { useResultsPortal } from "@/hooks/growth/shared/useResultsPortal";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchCampaigns } from "@/services/growth/adNumbersService";
 import { fetchActiveBenchmarks } from "@/services/growth/benchmarksService";
-import { GrowthPortalContext } from "@/providers/growthPortalContext";
 import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 const NO_ROWS = [];
 
 // The ads of one account: what was spent, what it brought and which campaign needs attention
 export function AdsPage() {
-  const { headings, descriptions } = useContext(GrowthPortalContext);
-  const { range, periodProps } = useGrowthDateRange();
+  const { headings, descriptions } = useResultsPortal();
+  const { range, periodProps } = useResultsPeriod();
   const { refetchAd, modalProps } = useAccountRefetch();
-  const accounts = useGrowthSelectedAdAccount();
+  const accounts = useSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
   const platform = activeAccount?.platform ?? "meta_ads";
 
@@ -56,22 +55,22 @@ export function AdsPage() {
         <>
           <AskPulseButton />
           {activeAccount ? (
-            <GrowthRefetchButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+            <UpdateNumbersButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
           ) : null}
         </>
       }
-      tabs={<GrowthTabs activeId="ads" />}
+      tabs={<ResultsTabs activeId="ads" />}
       controls={
         activeAccount ? (
           <div className="space-y-3">
             {/* On a phone the account and the period each have their own row, so nothing is cut */}
             <div className="flex justify-between gap-2 max-sm:flex-col sm:items-center max-sm:[&>button]:justify-start max-sm:[&>button>svg:last-child]:ml-auto">
               <div className="flex min-w-0 sm:flex-1">
-                <GrowthAdAccountSelect />
+                <AdAccountSelect />
               </div>
               <PeriodPicker {...periodProps} size="default" />
             </div>
-            <GrowthStaleDataBanner
+            <NumbersAgeNotice
               lastSyncedAt={activeAccount.last_synced_at}
               isStale={isSyncStale(activeAccount.last_synced_at)}
               onRefetch={() => refetchAd(activeAccount)}
@@ -82,17 +81,18 @@ export function AdsPage() {
       }
       error={accounts.error}
       onRetry={accounts.retry}
-      dialog={<GrowthRefetchModal {...modalProps} />}
+      dialog={<UpdateNumbersModal {...modalProps} />}
     >
       {campaigns.isError ? (
         <ErrorBanner message={campaigns.error.message} onRetry={() => void campaigns.refetch()} />
       ) : null}
 
-      {showNoAccounts ? (
-        accounts.error ? null : (
-          <GrowthNoAccountsEmpty accountKind="ads" />
-        )
-      ) : campaigns.isLoadingError ? null : (
+      {benchmarks.isError ? (
+        <ErrorBanner message={benchmarks.error.message} onRetry={() => void benchmarks.refetch()} />
+      ) : null}
+
+      {showNoAccounts && !accounts.error ? <NoAccountsYet kind="ads" /> : null}
+      {showNoAccounts || campaigns.isLoadingError ? null : (
         <AdAccountResults
           days={campaigns.data ?? NO_ROWS}
           benchmarks={benchmarks.data ?? NO_ROWS}

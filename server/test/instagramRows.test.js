@@ -1,26 +1,26 @@
 import { describe, expect, test } from "vitest";
 
-import { mapMetaMediaTypeToDb, resolvePostThumbnail, toFollowerDays, toPost } from "../growth/instagramRows";
+import { toMediaType, getPostPicture, toFollowerDays, toPost } from "../growth/instagramRows";
 
 const NUMBERS = { reach: 5, impressions: 9, saves: 1, shares: 2, reposts: 0 };
 
 describe("the kind of a post", () => {
   test("maps reels, carousels, videos and defaults to image", () => {
-    expect(mapMetaMediaTypeToDb("VIDEO", "REELS")).toBe("REEL");
-    expect(mapMetaMediaTypeToDb("REELS")).toBe("REEL");
-    expect(mapMetaMediaTypeToDb("CAROUSEL_ALBUM")).toBe("CAROUSEL");
-    expect(mapMetaMediaTypeToDb("VIDEO")).toBe("VIDEO");
-    expect(mapMetaMediaTypeToDb(undefined)).toBe("IMAGE");
+    expect(toMediaType("VIDEO", "REELS")).toBe("REEL");
+    expect(toMediaType("REELS")).toBe("REEL");
+    expect(toMediaType("CAROUSEL_ALBUM")).toBe("CAROUSEL");
+    expect(toMediaType("VIDEO")).toBe("VIDEO");
+    expect(toMediaType(undefined)).toBe("IMAGE");
   });
 });
 
 describe("the picture of a post", () => {
   test("images use media_url; videos prefer thumbnail_url", () => {
     const post = { id: "1", media_url: " m ", thumbnail_url: "t" };
-    expect(resolvePostThumbnail(post, "IMAGE")).toBe("m");
-    expect(resolvePostThumbnail(post, "REEL")).toBe("t");
-    expect(resolvePostThumbnail({ id: "2", media_url: "m" }, "VIDEO")).toBe("m");
-    expect(resolvePostThumbnail({ id: "3" }, "CAROUSEL")).toBeNull();
+    expect(getPostPicture(post, "IMAGE")).toBe("m");
+    expect(getPostPicture(post, "REEL")).toBe("t");
+    expect(getPostPicture({ id: "2", media_url: "m" }, "VIDEO")).toBe("m");
+    expect(getPostPicture({ id: "3" }, "CAROUSEL")).toBeNull();
   });
 });
 

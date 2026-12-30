@@ -1,6 +1,6 @@
 // Turns the answers of Meta about an Instagram account into rows for the database
 
-export function mapMetaMediaTypeToDb(mediaType, productType) {
+export function toMediaType(mediaType, productType) {
   if (productType === "REELS" || mediaType === "REELS") return "REEL";
   if (mediaType === "CAROUSEL_ALBUM") return "CAROUSEL";
   if (mediaType === "VIDEO") return "VIDEO";
@@ -8,7 +8,7 @@ export function mapMetaMediaTypeToDb(mediaType, productType) {
 }
 
 // The picture of a post: a video has its own still
-export function resolvePostThumbnail(post, mediaType) {
+export function getPostPicture(post, mediaType) {
   const picture = post.media_url?.trim() || null;
   const isVideo = mediaType === "REEL" || mediaType === "VIDEO";
   return isVideo ? post.thumbnail_url?.trim() || picture : picture;
@@ -16,7 +16,7 @@ export function resolvePostThumbnail(post, mediaType) {
 
 // One post with its numbers: { reach, impressions, saves, shares, reposts }
 export function toPost(post, numbers) {
-  const media_type = mapMetaMediaTypeToDb(post.media_type, post.media_product_type);
+  const media_type = toMediaType(post.media_type, post.media_product_type);
   return {
     post_id: post.id,
     caption: post.caption?.trim() || "(No caption)",
@@ -25,7 +25,7 @@ export function toPost(post, numbers) {
     likes: post.like_count ?? 0,
     comments: post.comments_count ?? 0,
     ...numbers,
-    post_thumbnail: resolvePostThumbnail(post, media_type),
+    post_thumbnail: getPostPicture(post, media_type),
   };
 }
 

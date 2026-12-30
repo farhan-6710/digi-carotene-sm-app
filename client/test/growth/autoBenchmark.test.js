@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { computeAutoBenchmark } from "@/utils/growth/learning/autoBenchmark";
-import { countDaysOfData } from "@/utils/growth/learning/autoBenchmarkDates";
+import { countDaysOfData } from "@/utils/growth/learning/learningDays";
 
 const BASE = {
   campaign_id: "c1",

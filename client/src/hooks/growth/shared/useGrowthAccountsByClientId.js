@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/growthAccountsService";
+import { fetchAdAccounts, fetchOrganicAccounts } from "@/services/growth/connectedAccountsService";
 
-// The Growth accounts of one client. They decide which Growth links and pages that client has
+// The connected accounts of one client. They decide which links to results that client has
 export function useGrowthAccountsByClientId(clientId) {
   const organic = useQuery({
     queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(clientId),

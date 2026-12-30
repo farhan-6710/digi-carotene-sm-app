@@ -1,16 +1,16 @@
-import { GrowthOrganicAccountSelect } from "@/components/growth/accounts/GrowthOrganicAccountSelect";
+import { SocialAccountSelect } from "@/components/growth/accounts/SocialAccountSelect";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { ORGANIC_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
-import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
-import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
-import { findAccountOnPlatform } from "@/utils/growth/accounts/organicAccountSelection";
+import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/platforms";
+import { useSelectedSocialAccount } from "@/hooks/growth/shared/useSelectedSocialAccount";
+import { findAccountOnPlatform } from "@/utils/growth/accounts/selectedSocialAccount";
 
 // What the social media pages show: Instagram or Facebook, the account and the period. On a phone and a tablet the account has
 // its own row below, so its name is not cut.
 // Another platform opens the account of the same client there
 export function SocialMediaControls({ periodProps }) {
-  const { accounts, activeAccount, setAccountId } = useGrowthSelectedOrganicAccount();
+  const { accounts, activeAccount, setAccountId } = useSelectedSocialAccount();
 
   const platforms = ORGANIC_PLATFORM_ORDER.map((platform) => ({
     id: platform,
@@ -31,7 +31,7 @@ export function SocialMediaControls({ periodProps }) {
         />
       </div>
       <div className="flex min-w-0 max-lg:order-last max-lg:w-full lg:flex-1">
-        <GrowthOrganicAccountSelect />
+        <SocialAccountSelect />
       </div>
       <div className="flex min-w-0 max-lg:flex-1 lg:ml-auto lg:shrink-0 max-lg:[&>button]:min-w-0 max-lg:[&>button]:flex-1 max-lg:[&>button]:justify-start max-lg:[&>button>svg:last-child]:ml-auto">
         <PeriodPicker {...periodProps} size="default" />

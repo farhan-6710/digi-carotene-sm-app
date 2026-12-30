@@ -4,8 +4,8 @@ import { Link } from "react-router";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
 import { gapStatusLabel } from "@/utils/growth/learning/gapStatus";
+import { buildLearningView } from "@/utils/growth/learning/learningView";
 import { mainNumberText } from "@/utils/growth/learning/learningWords";
 import { loadLearning } from "@/utils/growth/learning/loadLearning";
 
@@ -21,7 +21,7 @@ export function AdItemComparison({ level, itemId, account, learningPath }) {
   });
   const learning = query.data;
   const view = learning
-    ? buildCampaignLearningView({ learning, account, rangeDays: COMPARED_DAYS, chartKpi: learning.kpi_config.primary_kpi })
+    ? buildLearningView({ learning, account, rangeDays: COMPARED_DAYS, chartKpi: learning.kpi_config.primary_kpi })
     : null;
   const main = view?.kpis.find((kpi) => kpi.primary);
 

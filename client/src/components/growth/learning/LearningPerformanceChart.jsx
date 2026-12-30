@@ -5,8 +5,8 @@ import { ChartCard } from "@/components/shared/ChartCard";
 import { renderLearningChartReferences } from "@/components/growth/learning/learningChartReferences";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { learningChartConfig } from "@/constants/growth/learning/learning";
-import { kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
-import { buildLearningChartModel, formatChartValue } from "@/utils/growth/learning/learningChartModel";
+import { kpiLabel } from "@/utils/growth/learning/kpiLabels";
+import { buildLearningChart, formatChartValue } from "@/utils/growth/learning/learningChart";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 
 // The chosen KPI per day, with the benchmark as a line or a band
@@ -27,7 +27,7 @@ export function LearningPerformanceChart({
     description,
     usingDefault,
   } = useMemo(
-    () => buildLearningChartModel({ points, chartKpi, benchmark, fallbackValues }),
+    () => buildLearningChart({ points, chartKpi, benchmark, fallbackValues }),
     [points, chartKpi, benchmark, fallbackValues],
   );
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { buildAdNumberCards, buildAttentionCard } from "@/utils/growth/campaigns/adNumberCards";
-import { filterCampaigns } from "@/utils/growth/campaigns/filterCampaigns";
+import { filterCampaigns } from "@/utils/growth/campaigns/campaignRows";
 
 const CAMPAIGNS = [
   { id: "1", name: "Summer", status: "Active", gapStatus: "off_track" },

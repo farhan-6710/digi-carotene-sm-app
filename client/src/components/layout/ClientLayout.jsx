@@ -1,40 +1,18 @@
-import { useMemo } from "react";
-
 import { AppLayout } from "@/components/layout/AppLayout";
-import { CLIENT_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
 import { CLIENT_ACCOUNT_PAGE, CLIENT_SIDEBAR } from "@/constants/layout/clientSidebar";
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import { CLIENT_ACCOUNT_PATH } from "@/constants/routes/clientPortalRoutes";
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useClientGrowthAccounts } from "@/hooks/client-portal/useClientGrowthAccounts";
-import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
-import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
-import { GrowthPortalContext } from "@/providers/growthPortalContext";
-import { getClientGrowthTabs } from "@/utils/client-portal/clientGrowthTabs";
 
 const SEARCH_PAGES = [...CLIENT_SIDEBAR.flatMap((group) => group.links), CLIENT_ACCOUNT_PAGE];
 
-// The frame around every page of the client portal, with the social media and ad accounts of this client
+// The frame around every page of the client portal
 export function ClientLayout() {
-  const { clientId } = useAuth();
-  const { hasOrganic, hasAds } = useClientGrowthAccounts();
-  const growthPortal = useMemo(
-    () => ({ ...CLIENT_GROWTH_PORTAL, tabs: getClientGrowthTabs({ hasOrganic, hasAds }) }),
-    [hasOrganic, hasAds],
-  );
-
   return (
-    <GrowthPortalContext.Provider value={growthPortal}>
-      <GrowthSelectedOrganicAccountProvider clientId={clientId}>
-        <GrowthSelectedAdAccountProvider clientId={clientId}>
-          <AppLayout
-            homePath={CLIENT_HOME}
-            portalName="Client portal"
-            sidebar={CLIENT_SIDEBAR}
-            header={{ search: { pages: SEARCH_PAGES }, accountPath: CLIENT_ACCOUNT_PATH }}
-          />
-        </GrowthSelectedAdAccountProvider>
-      </GrowthSelectedOrganicAccountProvider>
-    </GrowthPortalContext.Provider>
+    <AppLayout
+      homePath={CLIENT_HOME}
+      portalName="Client portal"
+      sidebar={CLIENT_SIDEBAR}
+      header={{ search: { pages: SEARCH_PAGES }, accountPath: CLIENT_ACCOUNT_PATH }}
+    />
   );
 }

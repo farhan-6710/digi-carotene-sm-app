@@ -1,7 +1,12 @@
 import { describe, expect, test } from "vitest";
 
 import { formatGap } from "@/utils/growth/learning/gapStatus";
-import { benchmarkSourceText, mainNumberText, otherNumberGroups, targetText } from "@/utils/growth/learning/learningWords";
+import {
+  benchmarkSourceText,
+  mainNumberText,
+  otherNumberGroups,
+  targetText,
+} from "@/utils/growth/learning/learningWords";
 
 const MAIN = { key: "cost_per_result", label: "Cost per conversion", primary: true, current: 80, gap: -0.33, status: "off_track" };
 const viewWith = (main, values) => ({
