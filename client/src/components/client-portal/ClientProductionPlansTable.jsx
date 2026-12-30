@@ -2,7 +2,7 @@ import { DataTable } from "@/components/shared/DataTable";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
-import { CLIENT_PRODUCTION_PLANS_TABLE } from "@/constants/client-portal/productionPlansTable";
+import { CLIENT_PRODUCTION_PLANS_TABLE } from "@/constants/client-portal/clientTables";
 import { buildClientProductionPlanDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { cn } from "@/lib/utils";
 import { countToApprove } from "@/utils/client-portal/clientPlans";

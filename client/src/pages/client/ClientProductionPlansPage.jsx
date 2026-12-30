@@ -17,6 +17,9 @@ import { sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const SHOW_VALUES = CLIENT_PLANS_CHOICES.map(({ id }) => id);
+const NO_PLANS = { picture: "no-plans", message: "No plans yet. We tell you when the first one is ready to read." };
+const NOTHING_TO_APPROVE = { picture: "all-caught-up", message: "Nothing waits for your approval." };
+const NOTHING_FOUND = { picture: "nothing-found", message: "No plans match this search." };
 
 // The production plans of the client: all, or only those with contents to approve
 export function ClientProductionPlansPage() {
@@ -39,9 +42,18 @@ export function ClientProductionPlansPage() {
     count: plans.data ? groups[choice.id].length : undefined,
   }));
 
-  const isSearching = searchQuery.trim() !== "";
-  const emptyMessage =
-    show === "all" ? "No plans yet. We tell you when the first one is ready to read." : "Nothing waits for your approval.";
+  // Without the client or the plans there is no list to show, only the message
+  const hasNoList = Boolean(problem) || plans.isLoadingError;
+  let empty = show === "all" ? NO_PLANS : NOTHING_TO_APPROVE;
+  if (searchQuery.trim()) empty = NOTHING_FOUND;
+  const search = (
+    <TableSearchInput
+      value={searchQuery}
+      onChange={setSearchQuery}
+      placeholder="Search plans"
+      disabled={plans.isPending}
+    />
+  );
 
   return (
     <PageLayout
@@ -49,27 +61,16 @@ export function ClientProductionPlansPage() {
       description="Open a plan to see what we want to shoot, then approve each content or ask for a change."
       error={problem ?? plans.error?.message}
       onRetry={problem ? undefined : () => void plans.refetch()}
-      controls={problem || plans.isLoadingError ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
+      controls={hasNoList ? null : <ViewSwitch label="Show" items={choices} value={show} onChange={setShow} />}
     >
-      {problem || plans.isLoadingError ? null : (
+      {hasNoList ? null : (
         <TabFadeIn tab={show}>
           <ClientProductionPlansTable
             plans={groups[show]}
             isLoading={plans.isPending}
-            emptyPicture={isSearching ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
-            emptyMessage={isSearching ? "No plans match this search." : emptyMessage}
-            filters={
-              <TableFilters
-                search={
-                  <TableSearchInput
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                    placeholder="Search plans"
-                    disabled={plans.isPending}
-                  />
-                }
-              />
-            }
+            emptyPicture={empty.picture}
+            emptyMessage={empty.message}
+            filters={<TableFilters search={search} />}
           />
         </TabFadeIn>
       )}

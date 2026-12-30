@@ -4,7 +4,7 @@ import { BarChart3, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Links to this project's client in Social media and Ads. On a phone only icons
-export function ProjectGrowthNavButtons({ socialMediaHref, adsHref }) {
+export function ProjectResultsButtons({ socialMediaHref, adsHref }) {
   return (
     <>
       {socialMediaHref ? (

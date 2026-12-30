@@ -37,7 +37,17 @@ export function ClientTasksPage() {
     ...choice,
     count: tasksQuery.data ? groups[choice.id].length : undefined,
   }));
+
   const isSearching = searchQuery.trim() !== "";
+  const emptyPicture = show === "closed" ? "no-tasks" : "all-caught-up";
+  const search = (
+    <TableSearchInput
+      value={searchQuery}
+      onChange={setSearchQuery}
+      placeholder="Search tasks"
+      disabled={tasksQuery.isPending}
+    />
+  );
 
   return (
     <PageLayout
@@ -53,20 +63,10 @@ export function ClientTasksPage() {
             title="Tasks"
             tasks={groups[show]}
             isLoading={tasksQuery.isPending}
-            emptyPicture={isSearching ? "nothing-found" : show === "closed" ? "no-tasks" : "all-caught-up"}
+            emptyPicture={isSearching ? "nothing-found" : emptyPicture}
             emptyMessage={isSearching ? "No tasks match this search." : EMPTY_MESSAGES[show]}
             filters={
-              <TableFilters
-                activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1}
-                search={
-                  <TableSearchInput
-                    value={searchQuery}
-                    onChange={setSearchQuery}
-                    placeholder="Search tasks"
-                    disabled={tasksQuery.isPending}
-                  />
-                }
-              >
+              <TableFilters activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1} search={search}>
                 <TaskSortSelect value={sort} onChange={setSort} disabled={tasksQuery.isPending} />
               </TableFilters>
             }

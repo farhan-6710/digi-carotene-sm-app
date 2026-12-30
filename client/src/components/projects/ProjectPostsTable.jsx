@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { ProjectPostsTableRow } from "@/components/projects/ProjectPostsTableRow";
 import { DeletePostsBar } from "@/components/posts/DeletePostsBar";
 import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
@@ -6,7 +8,6 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
-import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 
@@ -14,9 +15,11 @@ import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 // canDelete: says for one post if this person may delete it. Without it there are no check boxes.
 // periodProps: from usePeriod, when the table has its own period
 export function ProjectPostsTable({ posts, canDelete, getPostPath, periodProps }) {
-  const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
-  const isFiltered = statusFilter !== ALL_POST_STATUSES;
-  const deletableIds = canDelete ? filteredPosts.filter(canDelete).map((post) => post.id) : [];
+  const [status, setStatus] = useState(ALL_POST_STATUSES);
+  const isFiltered = status !== ALL_POST_STATUSES;
+  const shownPosts = isFiltered ? posts.filter((post) => post.status === status) : posts;
+
+  const deletableIds = canDelete ? shownPosts.filter(canDelete).map((post) => post.id) : [];
   const selection = useBulkSelection(deletableIds);
   const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {
     enabled: Boolean(canDelete),
@@ -33,20 +36,20 @@ export function ProjectPostsTable({ posts, canDelete, getPostPath, periodProps }
       columns={columns}
       emptyPicture={isFiltered ? "nothing-found" : "no-posts"}
       emptyMessage={isFiltered ? "No posts with this status." : "No posts in this period."}
-      isEmpty={filteredPosts.length === 0}
+      isEmpty={shownPosts.length === 0}
       contentOf={JSON.stringify(periodProps?.value)}
-      count={filteredPosts.length}
+      count={shownPosts.length}
       actions={
         <>
           {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
           {periodProps ? <PeriodPicker {...periodProps} /> : null}
           <TableFilters activeCount={isFiltered ? 1 : 0}>
-            <PostStatusFilter value={statusFilter} onChange={setStatusFilter} />
+            <PostStatusFilter value={status} onChange={setStatus} />
           </TableFilters>
         </>
       }
     >
-      {filteredPosts.map((post) => (
+      {shownPosts.map((post) => (
         <ProjectPostsTableRow
           key={post.id}
           post={post}

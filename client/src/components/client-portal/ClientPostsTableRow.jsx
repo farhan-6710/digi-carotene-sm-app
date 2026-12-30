@@ -1,7 +1,7 @@
 import { ClientPostStatus } from "@/components/client-portal/ClientPostStatus";
 import { PostLinksList } from "@/components/posts/PostLinksList";
 import { EmptyCell } from "@/components/shared/EmptyCell";
-import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
+import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/clientTables";
 import { postTypeLabels } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 import { getPostDay, getPostTime } from "@/utils/client-portal/clientPosts";

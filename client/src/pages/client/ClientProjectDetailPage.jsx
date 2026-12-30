@@ -7,7 +7,7 @@ import { ClientProjectTasksSection } from "@/components/client-portal/ClientProj
 import { PageContent } from "@/components/layout/PageContent";
 import { NextPost } from "@/components/projects/NextPost";
 import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
-import { ProjectGrowthNavButtons } from "@/components/projects/ProjectGrowthNavButtons";
+import { ProjectResultsButtons } from "@/components/projects/ProjectResultsButtons";
 import { ProjectTabs } from "@/components/projects/ProjectTabs";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -81,7 +81,7 @@ export function ClientProjectDetailPage() {
         project={project}
         eyebrow="Social media"
         back={back}
-        actions={<ProjectGrowthNavButtons socialMediaHref={socialMediaHref} adsHref={adsHref} />}
+        actions={<ProjectResultsButtons socialMediaHref={socialMediaHref} adsHref={adsHref} />}
         hasDueDate
         numbers={buildPostNumbers(monthPosts, "This month")}
         tasks={tasks}
