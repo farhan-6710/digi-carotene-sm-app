@@ -1,6 +1,6 @@
 import { DetailsCard } from "@/components/shared/DetailsCard";
 import { PersonName } from "@/components/shared/PersonName";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 
 // The quiet facts of a production plan, for the team, the client and a guest: who is on it and how much is planned,
 // then its description. The day of the shoot stands in the top card

@@ -17,9 +17,8 @@ import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchPost } from "@/services/posts/postsService";
-import { buildPostContentView } from "@/utils/posts/postContentViewUtils";
-import { listPostLinks } from "@/utils/posts/postDetailUtils";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
+import { listPostLinks } from "@/utils/posts/postLinks";
+import { toDayAndTimeText } from "@/utils/posts/postText";
 import { goBack } from "@/utils/shared/goBack";
 
 // One post: when it goes out, how far it is, and what to make
@@ -70,7 +69,7 @@ export function PostDetailPage() {
       <PostHero post={post} back={back} canUpdate={can("posts.update", post)} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       <RecordColumns side={<DetailsCard details={details} />}>
-        <PostContent content={buildPostContentView(post, post.plan_content)} />
+        <PostContent post={post} />
       </RecordColumns>
 
       <AnimatePresence>

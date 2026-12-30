@@ -15,7 +15,7 @@ import { usePostsFilterParams } from "@/hooks/posts/usePostsFilterParams";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchPosts } from "@/services/posts/postsService";
 import { fetchProjects } from "@/services/projects/projectsService";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { filterPostsByScope } from "@/utils/posts/filterPosts";
 
 // The posts of one day
 export function PostsDayPage() {

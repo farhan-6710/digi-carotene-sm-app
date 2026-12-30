@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import {
   POSTS_CLIENTS_PARAM,
   POSTS_PROJECTS_PARAM,
@@ -31,7 +31,7 @@ export function usePostsFilterParams() {
     clientIds,
     projectIds,
     status,
-    activeCount: clientIds.length + projectIds.length + (status === POST_STATUS_SELECT_ALL ? 0 : 1),
+    activeCount: clientIds.length + projectIds.length + (status === ALL_POST_STATUSES ? 0 : 1),
     setClientIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_CLIENTS_PARAM, ids)),
     setProjectIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_PROJECTS_PARAM, ids)),
     setStatus: (next) => changeAddress((params) => setPostsStatusParam(params, next)),

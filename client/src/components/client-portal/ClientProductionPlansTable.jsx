@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { countToApprove } from "@/utils/client-portal/clientPlans";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 import { getPlanProgress } from "@/utils/production-plans/planProgress";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // One plan: when the shoot is, how far it is and what the client still has to approve. A click opens it

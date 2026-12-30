@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { createPlanContent } from "@/services/production-plans/planContentsService";
-import { toContentCopy } from "@/utils/production-plans/contentFormUtils";
+import { toContentCopy } from "@/utils/production-plans/planContentForm";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 

@@ -13,7 +13,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { updatePlanContentOrder } from "@/services/production-plans/planContentsService";
-import { filterContents } from "@/utils/production-plans/contentStatus";
+import { filterContents } from "@/utils/production-plans/planContentStatus";
 
 // The contents of a plan, for the team, the client and a guest, filtered by whose turn it is.
 // Who may edit the contents can drag them into another order.

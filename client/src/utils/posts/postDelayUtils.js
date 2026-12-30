@@ -1,3 +1,4 @@
+// The planned moment of a post as a Date. Null when the day or the time can not be read
 export function parseDateTime(dateStr, timeStr) {
   const [year, month, day] = dateStr.split("-").map(Number);
   if (!year || !month || !day) return null;
@@ -16,13 +17,4 @@ export function parseDateTime(dateStr, timeStr) {
   }
 
   return new Date(year, month - 1, day, hours, minutes);
-}
-
-// Whether a post went out later than planned
-export function isPostedLate(toBePostedDate, toBePostedTime, postedDate, postedTime) {
-  if (!postedDate || !postedTime) return false;
-
-  const planned = parseDateTime(toBePostedDate, toBePostedTime);
-  const posted = parseDateTime(postedDate, postedTime);
-  return Boolean(planned && posted) && posted > planned;
 }

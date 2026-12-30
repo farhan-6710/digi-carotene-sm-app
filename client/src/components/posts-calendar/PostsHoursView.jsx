@@ -4,7 +4,7 @@ import { PostsHour } from "@/components/posts-calendar/PostsHour";
 import { PostsWeekDays } from "@/components/posts-calendar/PostsWeekDays";
 import { formatHourLabel } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
-import { getPostsOfHour } from "@/utils/posts/calendarUtils";
+import { getPostsOfHour } from "@/utils/posts/postsCalendar";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
@@ -14,7 +14,7 @@ const DAY_COLUMNS = "grid-cols-[3.5rem_minmax(0,1fr)]";
 
 // A week or a day hour by hour. An hour gets higher when many posts are planned in it, so none hides another.
 // days: seven for a week, one for a day
-export function PostsHoursView({ days, selectedDate, onSelectDate, postsByDate, canCreate }) {
+export function PostsHoursView({ days, selectedDate, onSelectDate, postsByDate }) {
   const scrollerRef = useRef(null);
   const isWeek = days.length > 1;
   const columns = isWeek ? WEEK_COLUMNS : DAY_COLUMNS;
@@ -31,7 +31,7 @@ export function PostsHoursView({ days, selectedDate, onSelectDate, postsByDate, 
     scroller.scrollTop = row.offsetTop - daysHeight;
   }, [firstDay, firstHour]);
 
-  const hourProps = { days, getPosts, selectedDate, isWeek, canCreate, className: columns };
+  const hourProps = { days, getPosts, selectedDate, isWeek, className: columns };
 
   return (
     <div ref={scrollerRef} className="relative mt-4 h-[60dvh] min-h-0 overflow-auto sm:h-auto sm:flex-1">

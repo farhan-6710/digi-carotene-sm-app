@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { DEFAULT_POST_TYPE, postTypeLabels } from "@/constants/posts/postsManagement";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
-import { getContentStatus, isOpenContent, isRejected } from "@/utils/production-plans/contentStatus";
+import { getContentStatus, isOpenContent, isRejected } from "@/utils/production-plans/planContentStatus";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 
 // "Reel · Education · Sat, Dec 26". The day only when it is not the one of the plan

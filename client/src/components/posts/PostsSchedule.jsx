@@ -2,18 +2,20 @@ import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
 import { PostsFilters } from "@/components/posts/PostsFilters";
-import { PostsScheduleToolbar } from "@/components/posts/PostsScheduleToolbar";
+import { PostsListPeriod } from "@/components/posts/PostsListPeriod";
 import { PostsTable } from "@/components/posts/PostsTable";
 import { PostsCalendar } from "@/components/posts-calendar/PostsCalendar";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { CALENDAR_VIEWS } from "@/constants/posts/postsViews";
+import { FadeIn } from "@/components/shared/FadeIn";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
+import { CALENDAR_VIEWS, POSTS_VIEWS } from "@/constants/posts/postsViews";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchPosts } from "@/services/posts/postsService";
-import { buildMonthDays } from "@/utils/posts/calendarUtils";
-import { toListRange, toMonthDay } from "@/utils/posts/listPeriod";
+import { buildMonthDays, toMonthDay } from "@/utils/posts/postsCalendar";
+import { toListRange } from "@/utils/posts/listPeriod";
 import { getMonthDays } from "@/utils/posts/monthDays";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { filterPostsByScope } from "@/utils/posts/filterPosts";
 import {
   buildPostsDateSearchParams,
   parsePostsDateFromSearchParams,
@@ -63,16 +65,27 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
 
   return (
     <div className="space-y-4">
-      <PostsScheduleToolbar
-        isList={isList}
-        onIsListChange={(nextIsList) => setView(nextIsList ? "list" : "month")}
-        year={year}
-        month={month}
-        onMonthChange={changeMonth}
-        listRange={listRange}
-        onListRangeChange={(period) => changeListRange(toListRange(period))}
-        filters={<PostsFilters projects={projects} filters={filters} size="default" />}
-      />
+      {/* Calendar or list first, so the switch never moves. The list also has its month or dates; the calendar has its own arrows */}
+      <FadeIn kind="heading" className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <ViewSwitch
+          label="View"
+          items={POSTS_VIEWS}
+          value={isList ? "list" : "calendar"}
+          onChange={(id) => setView(id === "list" ? "list" : "month")}
+        />
+        {isList ? (
+          <PostsListPeriod
+            year={year}
+            month={month}
+            onMonthChange={changeMonth}
+            listRange={listRange}
+            onListRangeChange={(period) => changeListRange(toListRange(period))}
+          />
+        ) : null}
+        <div className="ml-auto">
+          <PostsFilters projects={projects} filters={filters} size="default" />
+        </div>
+      </FadeIn>
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
       {posts.isLoadingError ? null : isList ? (

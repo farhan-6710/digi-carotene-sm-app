@@ -4,14 +4,15 @@ import { Link } from "react-router";
 import { PostBlock } from "@/components/posts-calendar/PostBlock";
 import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { buildAddPostsPath } from "@/constants/routes/postsRoutes";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { cn } from "@/lib/utils";
-import { getPostsOfHour } from "@/utils/posts/calendarUtils";
+import { getPostsOfHour } from "@/utils/posts/postsCalendar";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // One hour of the week or the day, with its posts. A click on the free space adds a post at that time.
 // hour null: the posts without a time. getPosts(day): the posts of a day
-export function PostsHour({ hour, label, days, getPosts, selectedDate, isWeek, canCreate, className }) {
-  const canAdd = canCreate && POST_AVAILABLE_TIMES.includes(label);
+export function PostsHour({ hour, label, days, getPosts, selectedDate, isWeek, className }) {
+  const canAdd = usePermission().can("posts.create") && POST_AVAILABLE_TIMES.includes(label);
 
   return (
     <div data-hour={hour} className={cn("grid", hour === null ? "min-h-8" : "min-h-16", className)}>

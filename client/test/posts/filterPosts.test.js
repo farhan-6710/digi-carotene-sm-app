@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { filterPostsByScope } from "@/utils/posts/filterPosts";
 
 const post = (id, project_id, status) => ({ id, project_id, status });
 const posts = [post("a", "p1", "posted"), post("b", "p2", "editing"), post("c", "p3", "editing")];

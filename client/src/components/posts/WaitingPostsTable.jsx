@@ -7,7 +7,7 @@ import { WAITING_POSTS_TEXTS } from "@/constants/posts/postsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodaysPosts } from "@/services/dashboard/dashboardService";
 import { getAllDatesPosts } from "@/utils/posts/allDatesPosts";
-import { filterPostsByScope } from "@/utils/posts/postsFilterUtils";
+import { filterPostsByScope } from "@/utils/posts/filterPosts";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The late posts, or those with changes to make, whatever their date. show: "late" or "changes"

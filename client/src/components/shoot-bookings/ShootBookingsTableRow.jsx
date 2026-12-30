@@ -4,7 +4,7 @@ import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
 import { cn } from "@/lib/utils";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
-import { getShootStatus } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { getShootStatus } from "@/utils/shoot-bookings/shootBookingList";
 import { formatDuration, formatShootTime } from "@/utils/shoot-bookings/shootClockUtils";
 
 // One shoot in the list. isTeamView: with the client, and a link to the plan. actions: the buttons, or null

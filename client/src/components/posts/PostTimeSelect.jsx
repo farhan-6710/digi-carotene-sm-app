@@ -2,23 +2,18 @@ import { useState } from "react";
 import { ChevronDown, Clock3 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 import { cn } from "@/lib/utils";
 
-// Picks the time of a post from a list
-export function PostTimeSelect({
-  selectedTime,
-  summaryLabel,
-  listLabel,
-  onTimeChange,
-  disabled = false,
-}) {
+// Picks a time from a list. summaryLabel: the chosen day and time in words, above the list
+export function PostTimeSelect({ selectedTime, summaryLabel, onTimeChange, disabled = false }) {
   const [open, setOpen] = useState(false);
+
+  const chooseTime = (time) => {
+    onTimeChange(time);
+    setOpen(false);
+  };
 
   return (
     <Popover open={open} onOpenChange={setOpen} modal>
@@ -35,13 +30,7 @@ export function PostTimeSelect({
             <Clock3 className="size-3.5 opacity-70" aria-hidden="true" />
             {selectedTime.trim() ? selectedTime : "Select time"}
           </span>
-          <ChevronDown
-            className={cn(
-              "size-3.5 opacity-50 transition-transform",
-              open && "rotate-180",
-            )}
-            aria-hidden="true"
-          />
+          <ChevronDown className={cn("size-3.5 opacity-50 transition-transform", open && "rotate-180")} aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -51,43 +40,42 @@ export function PostTimeSelect({
         onWheel={(event) => event.stopPropagation()}
       >
         <div className="shrink-0 border-b border-border px-4 py-3">
-          <p className="text-center text-sm font-medium">{listLabel}</p>
-          <p className="mt-1 text-center text-xs text-muted-foreground">
-            {summaryLabel}
-          </p>
+          <p className="text-center text-sm font-medium">Time</p>
+          <p className="mt-1 text-center text-xs text-muted-foreground">{summaryLabel}</p>
         </div>
-        <div
-          role="listbox"
-          aria-label={listLabel}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
-          onWheel={(event) => event.stopPropagation()}
-        >
-          <div className="grid grid-cols-1 gap-2">
-            {POST_AVAILABLE_TIMES.map((time) => {
-              const isSelected =
-                time.toLowerCase() === selectedTime.trim().toLowerCase();
-
-              return (
-                <Button
-                  key={time}
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  size="sm"
-                  variant={isSelected ? "primary" : "outline"}
-                  className="w-full shrink-0"
-                  onClick={() => {
-                    onTimeChange(time);
-                    setOpen(false);
-                  }}
-                >
-                  {time}
-                </Button>
-              );
-            })}
-          </div>
-        </div>
+        <TimeList selectedTime={selectedTime} onChoose={chooseTime} />
       </PopoverContent>
     </Popover>
+  );
+}
+
+// Every time as a button, below each other
+function TimeList({ selectedTime, onChoose }) {
+  const isSelected = (time) => time.toLowerCase() === selectedTime.trim().toLowerCase();
+
+  return (
+    <div
+      role="listbox"
+      aria-label="Time"
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+      onWheel={(event) => event.stopPropagation()}
+    >
+      <div className="grid grid-cols-1 gap-2">
+        {POST_AVAILABLE_TIMES.map((time) => (
+          <Button
+            key={time}
+            type="button"
+            role="option"
+            aria-selected={isSelected(time)}
+            size="sm"
+            variant={isSelected(time) ? "primary" : "outline"}
+            className="w-full shrink-0"
+            onClick={() => onChoose(time)}
+          >
+            {time}
+          </Button>
+        ))}
+      </div>
+    </div>
   );
 }

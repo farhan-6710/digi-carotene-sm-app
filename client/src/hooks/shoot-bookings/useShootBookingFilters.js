@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { SHOOT_BOOKING_STATUS_PARAM } from "@/constants/shoot-bookings/shootBookings";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { sortShootBookings } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { sortShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const STATUS_VALUES = ["all", "booked", "completed", "cancelled"];

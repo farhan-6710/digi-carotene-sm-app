@@ -5,7 +5,7 @@ import {
   hasRequiredPlanFields,
   toPlanData,
   toPlanForm,
-} from "@/utils/production-plans/productionPlanFormUtils";
+} from "@/utils/production-plans/productionPlanForm";
 
 const plan = {
   client_id: "c1",

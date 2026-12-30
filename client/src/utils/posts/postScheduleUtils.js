@@ -27,14 +27,6 @@ function toPostDateString(year, month, day) {
   return format(new Date(year, month - 1, day), "yyyy-MM-dd");
 }
 
-export function formatOptionalPostScheduleLabel(year, month, day, time) {
-  if (!year || !month || !day || !time?.trim()) {
-    return "Not set";
-  }
-
-  return formatPostScheduleLabel(year, month, day, time);
-}
-
 export function toPostDateTimeValue(dateValue, timeValue) {
   const dateParts = parsePostDate(dateValue);
   const time = timeValue?.trim();

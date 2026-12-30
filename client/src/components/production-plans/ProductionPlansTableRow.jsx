@@ -8,7 +8,7 @@ import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlan
 import { cn } from "@/lib/utils";
 import { getTeamPlanAccess } from "@/utils/production-plans/planAccess";
 import { getPlanProgress } from "@/utils/production-plans/planProgress";
-import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanFormUtils";
+import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 
 // One production plan in the list. A click opens its page. person: from usePlanPerson.

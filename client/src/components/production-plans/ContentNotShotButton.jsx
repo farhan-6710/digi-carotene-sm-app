@@ -3,7 +3,7 @@ import { Undo2 } from "lucide-react";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
-import { isShotContent } from "@/utils/production-plans/contentStatus";
+import { isShotContent } from "@/utils/production-plans/planContentStatus";
 
 // "Not shot yet": takes "Shoot completed" back, as long as the content is not in the calendar
 export function ContentNotShotButton({ content, access }) {

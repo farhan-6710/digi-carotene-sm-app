@@ -1,5 +1,5 @@
 import { APPROVALS } from "@/constants/production-plans/approvals";
-import { getOwnWaitingApprovals, isAllApproved, isOpenContent, isRejected, isShotContent } from "@/utils/production-plans/contentStatus";
+import { getOwnWaitingApprovals, isAllApproved, isOpenContent, isRejected, isShotContent } from "@/utils/production-plans/planContentStatus";
 import { countWaiting } from "@/utils/production-plans/planProgress";
 
 const contentsText = (count) => (count === 1 ? "1 content" : `${count} contents`);

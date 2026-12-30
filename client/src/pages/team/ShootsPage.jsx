@@ -18,7 +18,7 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 
 const SHOW_VALUES = SHOOTS_SHOW_OPTIONS.map((option) => option.value);
 

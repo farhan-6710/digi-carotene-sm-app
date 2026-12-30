@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { getShootStatus, groupShootBookings } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { getShootStatus, groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 
 const NOW = new Date(2026, 2, 10, 9, 10);
 const shoot = (id, shoot_date, start_time, status = "booked") => ({ id, shoot_date, start_time, status });

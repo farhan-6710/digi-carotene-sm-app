@@ -4,7 +4,7 @@ import { PostStatusFilter } from "@/components/posts/PostStatusFilter";
 import { DataTable } from "@/components/shared/DataTable";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { TableFilters } from "@/components/shared/TableFilters";
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { useProjectPostsFilters } from "@/hooks/projects/useProjectPostsFilters";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
@@ -15,7 +15,7 @@ import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 // periodProps: from usePeriod, when the table has its own period
 export function ProjectPostsTable({ posts, canDelete, getPostPath, periodProps }) {
   const { filteredPosts, statusFilter, setStatusFilter } = useProjectPostsFilters(posts);
-  const isFiltered = statusFilter !== POST_STATUS_SELECT_ALL;
+  const isFiltered = statusFilter !== ALL_POST_STATUSES;
   const deletableIds = canDelete ? filteredPosts.filter(canDelete).map((post) => post.id) : [];
   const selection = useBulkSelection(deletableIds);
   const columns = useBulkSelectColumns(PROJECT_POSTS_TABLE.columns, {

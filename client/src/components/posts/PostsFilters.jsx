@@ -10,15 +10,7 @@ export function PostsFilters({ projects, filters, size }) {
 
   return (
     <TableFilters activeCount={filters.activeCount} size={size}>
-      {can("projects.read") ? (
-        <ClientProjectFilters
-          projects={projects}
-          selectedClientIds={filters.clientIds}
-          selectedProjectIds={filters.projectIds}
-          onClientChange={filters.setClientIds}
-          onProjectChange={filters.setProjectIds}
-        />
-      ) : null}
+      {can("projects.read") ? <ClientProjectFilters projects={projects} filters={filters} /> : null}
       <PostStatusFilter value={filters.status} onChange={filters.setStatus} />
     </TableFilters>
   );

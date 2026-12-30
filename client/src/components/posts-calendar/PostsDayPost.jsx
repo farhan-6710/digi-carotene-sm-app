@@ -5,7 +5,7 @@ import { POST_STEPS } from "@/constants/posts/postSteps";
 import { postTypeLabels, statusLabels } from "@/constants/posts/postsManagement";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
-import { getPostPlace, getPostTitle } from "@/utils/posts/postNames";
+import { getPostPlace, getPostTitle } from "@/utils/posts/postText";
 
 // One post of the chosen day: its time, title, status, and whose it is. On a very narrow phone the time stands above
 export function PostsDayPost({ post }) {

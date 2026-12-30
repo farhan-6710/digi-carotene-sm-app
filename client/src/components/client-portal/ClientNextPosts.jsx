@@ -5,8 +5,7 @@ import { DashboardCardLink } from "@/components/dashboard/DashboardCardLink";
 import { ClientPostStatus } from "@/components/client-portal/ClientPostStatus";
 import { CLIENT_POSTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { groupClientPosts } from "@/utils/client-portal/clientPosts";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
-import { getPostTitle } from "@/utils/posts/postNames";
+import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 
 // One planned post: what it is, when it goes out, and how far it is
 function renderPost(post) {

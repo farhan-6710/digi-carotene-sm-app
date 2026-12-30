@@ -9,7 +9,7 @@ import { updateShootBooking } from "@/services/shoot-bookings/shootBookingsServi
 import { formatShootDay } from "@/utils/production-plans/shootDay";
 import { showToast } from "@/utils/shared/showToast";
 import { formatShootTime, isUpcomingShoot } from "@/utils/shoot-bookings/shootClockUtils";
-import { withShootField } from "@/utils/shoot-bookings/shootSlotUtils";
+import { withShootField } from "@/utils/shoot-bookings/shootSlots";
 
 // Edits a shoot, for the team: the date and time while it is still ahead, and the notes of any shoot
 export function EditShootFormSheet({ booking, onClose }) {

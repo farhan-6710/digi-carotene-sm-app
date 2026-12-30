@@ -3,7 +3,7 @@ import { Check, MessageSquareWarning, X } from "lucide-react";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
-import { getOwnWaitingApprovals } from "@/utils/production-plans/contentStatus";
+import { getOwnWaitingApprovals } from "@/utils/production-plans/planContentStatus";
 
 // "Reject" and "Approve" for whoever this content waits for. A client reads "Ask for a change" instead of "Reject". They answer for every role this person has on the plan
 export function ContentApprovalButtons({ content, access, size }) {

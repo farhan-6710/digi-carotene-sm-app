@@ -2,12 +2,21 @@ import { PostStatusMenu } from "@/components/dashboard/PostStatusMenu";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useChangePostStatus } from "@/hooks/posts/useChangePostStatus";
-import { POST_NEXT_STEPS } from "@/utils/posts/postNextStep";
+
+// By status: what has to happen next. status and label: the step of the main button
+const NEXT_STEPS = {
+  editing: { text: "Make the post, then send it for approval.", status: "sent_for_approval", label: "Send for approval" },
+  sent_for_approval: { text: "Check the post, then approve it.", status: "approved", label: "Approve" },
+  changes_suggested: { text: "Make the changes, then send it again.", status: "sent_for_approval", label: "Send again" },
+  approved: { text: "Schedule it for the planned day.", status: "scheduled", label: "Mark as scheduled" },
+  scheduled: { text: "Once it is out, mark it as posted.", status: "posted", label: "Mark as posted" },
+  posted: { text: "It is out. Nothing left to do." },
+};
 
 // What has to happen next with a post: one main button for the next status, and the menu for every other one.
 // It is the last row of the top card. Who may not change posts only reads it
 export function PostNextStep({ post, canUpdate }) {
-  const { text, status, label } = POST_NEXT_STEPS[post.status];
+  const { text, status, label } = NEXT_STEPS[post.status];
   const changeStatus = useChangePostStatus(post.id);
   const isSaving = changeStatus.isPending;
 

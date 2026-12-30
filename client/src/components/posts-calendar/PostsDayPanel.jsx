@@ -9,11 +9,13 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { TabFadeIn } from "@/components/shared/TabFadeIn";
 import { Button } from "@/components/ui/button";
 import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRoutes";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The chosen day beside the calendar, with all its posts. Another day comes in softly
-export function PostsDayPanel({ day, posts, canCreate, isLoading }) {
+export function PostsDayPanel({ day, posts, isLoading }) {
   const [searchParams] = useSearchParams();
+  const canCreate = usePermission().can("posts.create");
   const tab = `${serializeUrlDate(day)} ${isLoading}`;
 
   return (

@@ -2,7 +2,7 @@ import { CheckCircle2, Pencil, Trash2, XCircle } from "lucide-react";
 
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { Button } from "@/components/ui/button";
-import { isShootToComplete } from "@/utils/shoot-bookings/shootBookingListUtils";
+import { isShootToComplete } from "@/utils/shoot-bookings/shootBookingList";
 
 // The buttons of one shoot, for who may change or delete shoots: "Complete" once it has started, then the rest
 export function ShootBookingActions({ booking, canUpdate, canDelete, onEdit, onDelete, onStatusChange }) {

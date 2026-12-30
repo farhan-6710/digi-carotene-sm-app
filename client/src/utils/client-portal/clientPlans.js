@@ -1,4 +1,4 @@
-import { getOwnWaitingApprovals } from "@/utils/production-plans/contentStatus";
+import { getOwnWaitingApprovals } from "@/utils/production-plans/planContentStatus";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 
 // How many contents of a plan wait for the approval of the client

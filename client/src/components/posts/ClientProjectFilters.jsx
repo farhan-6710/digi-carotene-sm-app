@@ -1,53 +1,40 @@
 import { useMemo } from "react";
-import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
+
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { getProjectDisplayLabel } from "@/utils/projects/projectFormUtils";
 
-// Filters posts by client and project. Choosing clients leaves only their projects to choose
-export function ClientProjectFilters({
-  projects,
-  selectedClientIds,
-  selectedProjectIds,
-  onClientChange,
-  onProjectChange,
-}) {
+// Filters posts by client and project. Choosing clients leaves only their projects to choose.
+// filters: from usePostsFilterParams
+export function ClientProjectFilters({ projects, filters }) {
+  const { clientIds, projectIds, setClientIds, setProjectIds } = filters;
+
+  // Every client once, by name
   const clientOptions = useMemo(() => {
-    const map = new Map();
-
-    for (const project of projects) {
-      if (project.clients) {
-        map.set(project.client_id, project.clients.client_name);
-      }
-    }
-
-    return [...map.entries()]
-      .sort((a, b) => a[1].localeCompare(b[1]))
-      .map(([id, name]) => ({ value: id, label: name }));
+    const nameById = new Map(
+      projects.filter((project) => project.clients).map((project) => [project.client_id, project.clients.client_name]),
+    );
+    return [...nameById]
+      .map(([id, name]) => ({ value: id, label: name }))
+      .sort((a, b) => a.label.localeCompare(b.label));
   }, [projects]);
 
-  const projectOptions = useMemo(() => {
-    const shownProjects =
-      selectedClientIds.length > 0 ? projects.filter((p) => selectedClientIds.includes(p.client_id)) : projects;
-
-    return [...shownProjects]
-      .sort((a, b) => a.project_name.localeCompare(b.project_name))
-      .map((project) => ({
-        value: project.id,
-        label: getProjectDisplayLabel(project),
-      }));
-  }, [projects, selectedClientIds]);
+  const projectOptions = projects
+    .filter((project) => clientIds.length === 0 || clientIds.includes(project.client_id))
+    .sort((a, b) => a.project_name.localeCompare(b.project_name))
+    .map((project) => ({ value: project.id, label: getProjectDisplayLabel(project) }));
 
   return (
     <>
       <MultiSelect
-        value={selectedClientIds}
-        onChange={onClientChange}
+        value={clientIds}
+        onChange={setClientIds}
         options={clientOptions}
         placeholder="All clients"
         emptyMessage="No clients available."
       />
       <MultiSelect
-        value={selectedProjectIds}
-        onChange={onProjectChange}
+        value={projectIds}
+        onChange={setProjectIds}
         options={projectOptions}
         placeholder="All projects"
         emptyMessage="No projects available."

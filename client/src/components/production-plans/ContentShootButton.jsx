@@ -6,7 +6,7 @@ import { PlanPostDialog } from "@/components/production-plans/PlanPostDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { useUpdateContent } from "@/hooks/production-plans/useUpdateContent";
-import { isAllApproved, isOpenContent, isShotContent } from "@/utils/production-plans/contentStatus";
+import { isAllApproved, isOpenContent, isShotContent } from "@/utils/production-plans/planContentStatus";
 
 // "Shoot completed" once all three have approved: it asks when the content is posted and puts it in the calendar.
 // Someone who may not add posts only marks it as shot. Then "Add to calendar" waits for someone who may

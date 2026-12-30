@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { filterContents, getContentStatus, waitsForPerson } from "@/utils/production-plans/contentStatus";
+import { filterContents, getContentStatus, waitsForPerson } from "@/utils/production-plans/planContentStatus";
 import { CLIENT_PLAN_ACCESS, getTeamPlanAccess, GUEST_PLAN_ACCESS } from "@/utils/production-plans/planAccess";
 import { getPlanProgress } from "@/utils/production-plans/planProgress";
 

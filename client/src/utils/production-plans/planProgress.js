@@ -1,5 +1,5 @@
 import { CONTENTS_SHOW_VALUES } from "@/constants/production-plans/approvals";
-import { filterContents, isAllApproved, isOpenContent, waitsForPerson } from "@/utils/production-plans/contentStatus";
+import { filterContents, isAllApproved, isOpenContent, waitsForPerson } from "@/utils/production-plans/planContentStatus";
 
 // How far a plan is, for StatusLabel, with the same three blocks as a content: approved, shot, in Posts
 export function getPlanProgress(contents, access) {

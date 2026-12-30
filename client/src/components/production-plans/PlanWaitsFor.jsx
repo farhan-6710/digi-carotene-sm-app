@@ -1,6 +1,6 @@
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { APPROVALS } from "@/constants/production-plans/approvals";
-import { waitsForPerson } from "@/utils/production-plans/contentStatus";
+import { waitsForPerson } from "@/utils/production-plans/planContentStatus";
 import { countWaiting } from "@/utils/production-plans/planProgress";
 
 // Who has to act on a plan, with the number of contents: first the person looking, then the others

@@ -1,5 +1,5 @@
 import { getWaitingPlans } from "@/utils/dashboard/waitingPlans";
-import { isOpenContent } from "@/utils/production-plans/contentStatus";
+import { isOpenContent } from "@/utils/production-plans/planContentStatus";
 import { serializeUrlDate } from "@/utils/shared/urlDateParams";
 
 // The next shoot first, then the past ones, the newest first

@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-import { POST_STATUS_SELECT_ALL } from "@/constants/posts/postStatusSelect";
+import { ALL_POST_STATUSES } from "@/constants/posts/postStatusFilter";
 
 // The status filter above a list of posts, and the posts that match it
 export function useProjectPostsFilters(posts) {
-  const [statusFilter, setStatusFilter] = useState(POST_STATUS_SELECT_ALL);
+  const [statusFilter, setStatusFilter] = useState(ALL_POST_STATUSES);
   const filteredPosts =
-    statusFilter === POST_STATUS_SELECT_ALL ? posts : posts.filter((post) => post.status === statusFilter);
+    statusFilter === ALL_POST_STATUSES ? posts : posts.filter((post) => post.status === statusFilter);
 
   return { filteredPosts, statusFilter, setStatusFilter };
 }

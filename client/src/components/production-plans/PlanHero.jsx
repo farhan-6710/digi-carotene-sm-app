@@ -6,7 +6,7 @@ import { RecordHero } from "@/components/shared/RecordHero";
 import { RecordPicture } from "@/components/shared/RecordPicture";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { cn } from "@/lib/utils";
-import { isOpenContent } from "@/utils/production-plans/contentStatus";
+import { isOpenContent } from "@/utils/production-plans/planContentStatus";
 import { getPlanNextStep } from "@/utils/production-plans/planNextStep";
 import { getPlanProgress, getPlanStepNames } from "@/utils/production-plans/planProgress";
 import { daysAwayText, formatShootDay, isPastShoot } from "@/utils/production-plans/shootDay";

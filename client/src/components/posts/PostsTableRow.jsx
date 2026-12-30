@@ -7,8 +7,7 @@ import { POST_STEPS } from "@/constants/posts/postSteps";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
-import { getPostPlace, getPostTitle } from "@/utils/posts/postNames";
+import { getPostPlace, getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
 // One post of PostsTable. A click opens the post. Without onToggleSelect there is no check box, and without

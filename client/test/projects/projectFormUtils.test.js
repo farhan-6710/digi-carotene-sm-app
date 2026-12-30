@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { toDevProjectData, toDevProjectForm } from "@/utils/projects/devProjectFormUtils";
-import { toOtherProjectData, toOtherProjectForm } from "@/utils/projects/otherProjectFormUtils";
+import { toDevProjectData, toDevProjectForm } from "@/utils/projects/devProjectForm";
+import { toOtherProjectData, toOtherProjectForm } from "@/utils/projects/otherProjectForm";
 import {
   hasRequiredProjectFields,
   toProjectData,

@@ -9,7 +9,7 @@ import {
   toPostData,
   toPostForm,
   toStatusValues,
-} from "@/utils/posts/postFormUtils";
+} from "@/utils/posts/postForm";
 
 const POST = {
   project_id: "p1",

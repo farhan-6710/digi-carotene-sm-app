@@ -26,7 +26,7 @@ import { filterPostsByDateRange } from "@/utils/posts/filterPostsByDateRange";
 import { isTaskOfProject } from "@/utils/projects/isTaskOfProject";
 import { getDaysOfMonth } from "@/utils/projects/monthProgress";
 import { nextPostsFirst } from "@/utils/projects/nextPostsFirst";
-import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectGrowthPaths";
+import { buildProjectAdsPath, buildProjectSocialMediaPath } from "@/utils/projects/projectResultsPaths";
 import { buildPostNumbers } from "@/utils/projects/projectNumbers";
 
 const NO_POSTS = [];

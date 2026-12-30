@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { toContentCopy, toContentData, toContentForm } from "@/utils/production-plans/contentFormUtils";
+import { toContentCopy, toContentData, toContentForm } from "@/utils/production-plans/planContentForm";
 
 const content = {
   id: "c1",

@@ -5,9 +5,8 @@ import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/postsTable";
 import { postTypeLabels } from "@/constants/posts/postsManagement";
 import { cn } from "@/lib/utils";
 import { getPostDay, getPostTime } from "@/utils/client-portal/clientPosts";
-import { toDayAndTimeText } from "@/utils/posts/plannedText";
-import { listPostLinks } from "@/utils/posts/postDetailUtils";
-import { getPostTitle } from "@/utils/posts/postNames";
+import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
+import { listPostLinks } from "@/utils/posts/postLinks";
 
 // One post of the client. When it is posted and has links, the platforms open it there
 export function ClientPostsTableRow({ post }) {

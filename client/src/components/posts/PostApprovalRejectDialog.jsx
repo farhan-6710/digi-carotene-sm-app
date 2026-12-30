@@ -4,7 +4,7 @@ import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import {
   formatApprovalPostLabel,
   formatApprovalPostingTimeLabel,
-} from "@/utils/posts/postApprovalDisplayUtils";
+} from "@/utils/posts/postApprovalText";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

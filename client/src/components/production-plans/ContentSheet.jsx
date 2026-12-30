@@ -13,7 +13,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { APPROVALS } from "@/constants/production-plans/approvals";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
-import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } from "@/utils/production-plans/contentStatus";
+import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } from "@/utils/production-plans/planContentStatus";
 
 // All details of one content in a panel, with the three approvals and what this person may do.
 // onPrevious and onNext go through the contents that are in the list. They are missing at its ends

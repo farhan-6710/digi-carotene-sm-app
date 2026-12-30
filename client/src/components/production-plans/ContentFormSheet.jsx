@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ContentFormFields } from "@/components/production-plans/ContentFormFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { createPlanContent, updatePlanContent } from "@/services/production-plans/planContentsService";
-import { toContentData, toContentForm } from "@/utils/production-plans/contentFormUtils";
+import { toContentData, toContentForm } from "@/utils/production-plans/planContentForm";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
 

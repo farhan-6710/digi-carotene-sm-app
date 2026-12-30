@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { listPostLinks } from "@/utils/posts/postDetailUtils";
+import { listPostLinks } from "@/utils/posts/postLinks";
 
 describe("listPostLinks", () => {
   test("keeps platforms with a saved link, matching names case-insensitively", () => {

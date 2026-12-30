@@ -5,7 +5,7 @@ import { statusLabels } from "@/constants/posts/postsManagement";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { PROJECT_POSTS_TABLE } from "@/constants/projects/projectPostsTable";
 import { cn } from "@/lib/utils";
-import { formatPostDateTime } from "@/utils/projects/projectPostDisplayUtils";
+import { formatPostDateTime } from "@/utils/projects/formatPostDateTime";
 
 // One post of a project. With `to`, a click opens the post. Without onToggleSelect there is no check box,
 // and without canSelect it can't be ticked
