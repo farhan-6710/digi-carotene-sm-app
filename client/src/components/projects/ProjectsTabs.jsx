@@ -1,7 +1,10 @@
 import { PageTabs } from "@/components/shared/PageTabs";
-import { DEV_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { OTHER_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
-import { PROMISED_POSTS_PATH, PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import {
+  DEV_PROJECTS_PATH,
+  OTHER_PROJECTS_PATH,
+  PROMISED_POSTS_PATH,
+  PROJECTS_PATH,
+} from "@/constants/routes/projectsRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 const TABS = [

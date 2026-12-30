@@ -4,7 +4,7 @@ import { DEFAULT_STAGE_CONFIG, LEAD_STATUS_STAGES } from "@/constants/leads/lead
 import { dealTotalsCard, pipelineTotals, stageGroupOf, wonThisMonth } from "@/utils/leads/leadTotals";
 import { makeTestLead } from "./leadTestFixtures";
 
-describe("leadSummaryUtils", () => {
+describe("the numbers of the leads", () => {
   test("finds the group of stages regardless of stage order", () => {
     const reversed = [...LEAD_STATUS_STAGES.active].reverse();
 

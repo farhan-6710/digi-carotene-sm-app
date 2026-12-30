@@ -6,13 +6,12 @@ import { toIsoDay } from "@/utils/shared/isoDay";
 import { dayText, lateText } from "@/utils/shared/dayText";
 import { groupRows } from "@/utils/dashboard/groupRows";
 import { isPostLate } from "@/utils/posts/isPostLate";
+import { getPostTitle } from "@/utils/posts/postText";
 import { getWaitingPlanRows } from "@/utils/dashboard/waitingPlans";
 import { getWaitingTaskRows } from "@/utils/dashboard/waitingTasks";
 
 // The rows with the area they belong to, for the switch
 const inArea = (area, rows) => rows.map((row) => ({ ...row, area }));
-
-const titleOf = (post) => post.post_title?.trim() || "Post without a title";
 
 const toApprovalRow = (request) => ({
   id: request.id,
@@ -25,7 +24,7 @@ const toApprovalRow = (request) => ({
 const toLatePostRow = (post, now) => ({
   id: post.id,
   kind: "post",
-  title: titleOf(post),
+  title: getPostTitle(post),
   detail: [post.project_name, post.client_name].filter(Boolean).join(" · "),
   since: lateText(post.to_be_posted_date, post.to_be_posted_time, now),
   isLate: true,
@@ -38,7 +37,7 @@ const toLatePostRow = (post, now) => ({
 const toChangesRow = (post, now) => ({
   ...toLatePostRow(post, now),
   kind: "changes",
-  title: `Make changes: ${titleOf(post)}`,
+  title: `Make changes: ${getPostTitle(post)}`,
   since: `Planned for ${dayText(post.to_be_posted_date, now)}`,
   isLate: isPostLate(post, now),
   post: null,

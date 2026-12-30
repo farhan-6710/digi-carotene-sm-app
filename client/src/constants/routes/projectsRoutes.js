@@ -17,3 +17,10 @@ export function buildDevProjectDetailPath(projectId) {
 export function buildOtherProjectDetailPath(projectId) {
   return `${OTHER_PROJECTS_PATH}/${projectId}`;
 }
+
+// The address of the page of a project, by its kind
+export const PROJECT_PAGES = {
+  sm: buildProjectDetailPath,
+  dev: buildDevProjectDetailPath,
+  other: buildOtherProjectDetailPath,
+};

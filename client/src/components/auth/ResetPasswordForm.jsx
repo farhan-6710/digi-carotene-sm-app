@@ -5,12 +5,11 @@ import { useNavigate } from "react-router";
 import { AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/utils/account/newPassword";
+import { ACCOUNT_PASSWORD_MIN_LENGTH, validateNewPassword } from "@/utils/account/newPassword";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
-import { validateNewPassword } from "@/utils/account/newPassword";
 
 const REDIRECT_DELAY_MS = 1200;
 

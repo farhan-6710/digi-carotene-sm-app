@@ -2,10 +2,8 @@ import { ClientSelect } from "@/components/clients/ClientSelect";
 import { ProjectFormGroup } from "@/components/projects/ProjectFormGroup";
 import { ProjectTeamFields } from "@/components/projects/ProjectTeamFields";
 import { DatePicker } from "@/components/shared/DatePicker";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
-
-const LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 
 // The first fields of every project form, in the same order for all kinds: project, team and dates.
 // project: the saved project, or null for a new one
@@ -15,7 +13,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
   return (
     <>
       <ProjectFormGroup title="Project">
-        <label className={LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Project name *
           <input
             value={form.projectName}
@@ -25,7 +23,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
             disabled={disabled}
           />
         </label>
-        <label className={LABEL_CLASS}>
+        <label className={FIELD_LABEL_CLASS}>
           Client *
           <div className="mt-2">
             <ClientSelect
@@ -38,7 +36,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
           </div>
         </label>
         {hasDescription ? (
-          <label className={LABEL_CLASS}>
+          <label className={FIELD_LABEL_CLASS}>
             Description
             <textarea
               value={form.description}

@@ -2,11 +2,9 @@ import { Bell, CalendarDays, ChartColumn, Columns3, FileChartColumn, FolderKanba
 
 import { ACCOUNT_PATH } from "@/constants/routes/accountRoutes";
 import { LEADS_BOARD_PATH } from "@/constants/routes/crmRoutes";
-import { DEV_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
+import { DEV_PROJECTS_PATH, OTHER_PROJECTS_PATH, PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
-import { OTHER_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { ADD_POSTS_PATH } from "@/constants/routes/postsRoutes";
-import { PROMISED_POSTS_PATH } from "@/constants/routes/projectsRoutes";
 import {
   CLIENT_REPORT_PDF_PATH,
   CLIENTS_REPORT_PATH,

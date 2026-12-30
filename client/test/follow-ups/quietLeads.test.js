@@ -5,7 +5,7 @@ import { byLastContact, goingCold, noNextStep } from "@/utils/follow-ups/followU
 
 const NOW = new Date("2026-12-08T10:00:00Z");
 
-describe("followUpsUtils", () => {
+describe("leads to check", () => {
   test("flags open leads untouched for longer than the limit", () => {
     const leads = [
       makeTestLead({ stage: "contacted", last_activity_at: "2026-11-01T10:00:00Z" }),

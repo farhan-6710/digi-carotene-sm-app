@@ -1,5 +1,5 @@
 import { kpisFromMetricRows, median, totalResults, totalSpend } from "@/utils/results/learning/kpiValues";
-import { getToday } from "@/utils/results/learning/learningDays";
+import { getTodayUtc } from "@/utils/results/learning/learningDays";
 import { addDays } from "@/utils/shared/isoDay";
 
 // Newer days may still be incomplete
@@ -8,7 +8,7 @@ const MOST_LEARNING_DAYS = 2;
 
 // Every day that Auto looks at, oldest first
 function getLookbackDays(lookbackDays) {
-  const last = addDays(getToday(), -NEWEST_DAY_AGO);
+  const last = addDays(getTodayUtc(), -NEWEST_DAY_AGO);
   return Array.from({ length: lookbackDays }, (_, index) => addDays(last, index + 1 - lookbackDays));
 }
 

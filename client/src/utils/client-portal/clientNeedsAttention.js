@@ -1,6 +1,5 @@
 import { CLIENT_PLANS_TO_APPROVE_PATH, CLIENT_WAITING_TASKS_PATH } from "@/constants/client-portal/listChoices";
-import { buildClientProductionPlanDetailPath } from "@/constants/routes/clientPortalRoutes";
-import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
+import { buildClientProductionPlanDetailPath, buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { countToApprove, groupClientPlans } from "@/utils/client-portal/clientPlans";
 import { groupClientTasks } from "@/utils/client-portal/clientTasks";
 import { dayText } from "@/utils/shared/dayText";

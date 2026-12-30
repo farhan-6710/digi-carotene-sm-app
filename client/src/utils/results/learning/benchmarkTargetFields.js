@@ -1,12 +1,12 @@
 import { LEARNING_RATIO_KPI_KEYS } from "@/constants/results/learning/learning";
 import { compareWithTarget } from "@/utils/results/learning/gapStatus";
 import { kpisFromMetricRows, readKpiValue } from "@/utils/results/learning/kpiValues";
-import { getToday, toDay } from "@/utils/results/learning/learningDays";
+import { getTodayUtc, toDay } from "@/utils/results/learning/learningDays";
 import { addDays } from "@/utils/shared/isoDay";
 
 // The KPIs of the last 7 days, with today
 export function getLastWeekKpis(days) {
-  const from = addDays(getToday(), -6);
+  const from = addDays(getTodayUtc(), -6);
   return kpisFromMetricRows(days.filter((day) => toDay(day.metric_date) >= from));
 }
 

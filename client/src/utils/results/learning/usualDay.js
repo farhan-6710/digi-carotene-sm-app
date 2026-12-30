@@ -1,7 +1,7 @@
 import { LEARNING_RATIO_KPI_KEYS } from "@/constants/results/learning/learning";
 import { kpiDirection } from "@/utils/results/learning/kpiLabels";
 import { kpisFromMetricRows, median, readKpiValue } from "@/utils/results/learning/kpiValues";
-import { getToday, toDay } from "@/utils/results/learning/learningDays";
+import { getTodayUtc, toDay } from "@/utils/results/learning/learningDays";
 
 // The target is this much better than a usual day
 const NUDGE = 0.08;
@@ -25,7 +25,7 @@ function nudgeToBetter({ low, high, center }, direction) {
 // The targets without a benchmark: a usual good day, from every stored day up to today. A KPI without numbers is left out.
 // Frequency gets a range, because too low is not better
 export function getUsualDayTargets(days, keys) {
-  const today = getToday();
+  const today = getTodayUtc();
   const kpisPerDay = days.filter((day) => toDay(day.metric_date) <= today).map((day) => kpisFromMetricRows([day]));
   const targets = {};
 

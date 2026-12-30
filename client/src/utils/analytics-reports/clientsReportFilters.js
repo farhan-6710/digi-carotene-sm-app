@@ -31,4 +31,3 @@ export function withReportStatuses(searchParams, statuses) {
   else next.set("status", statuses.join(","));
   return next;
 }
-

@@ -4,11 +4,10 @@ import { useMutation } from "@tanstack/react-query";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Label } from "@/components/ui/label";
-import { ACCOUNT_PASSWORD_MIN_LENGTH } from "@/utils/account/newPassword";
+import { ACCOUNT_PASSWORD_MIN_LENGTH, validateNewPassword } from "@/utils/account/newPassword";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
-import { validateNewPassword } from "@/utils/account/newPassword";
 import { getUserEmail } from "@/utils/auth/authUserDisplay";
 import { showToast } from "@/utils/shared/showToast";
 

@@ -8,7 +8,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { DetailColumns } from "@/components/shared/DetailColumns";
 
 // The page of a production plan, for the team, the client and a guest: the top card, the contents and the details.
-// access: from utils/production-plans/planAccess. eyebrow: the small line above the name. actions: Edit, Share and More.
+// access: from utils/production-plans/productionPlanAccess. eyebrow: the small line above the name. actions: Edit, Share and More.
 // error, onRetry: the data did not load again. onAddContent: adds a content, for the team
 export function ProductionPlanDetail({ plan, contents, access, back, eyebrow, actions, onAddContent, error, onRetry }) {
   // The open content, and the ids that were in the list then: a content that is approved stays open

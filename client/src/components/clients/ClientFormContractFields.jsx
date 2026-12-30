@@ -3,12 +3,11 @@ import { DatePicker } from "@/components/shared/DatePicker";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 import { Input } from "@/components/ui/input";
 import { CLIENT_LIFECYCLE_OPTIONS } from "@/constants/clients/clientAccount";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
-
-const LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 
 // The contract part of the client form: owner, lifecycle, services, retainer and dates
 export function ClientFormContractFields({ values, onFieldChange, disabled }) {
@@ -22,7 +21,7 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
       <h3 className="font-semibold">Contract</h3>
       <div className="grid gap-4 @sm:grid-cols-2">
         <div className="space-y-2">
-          <label htmlFor="account-owner" className={LABEL_CLASS}>
+          <label htmlFor="account-owner" className={FIELD_LABEL_CLASS}>
             Account owner
           </label>
           <ComboBox
@@ -39,7 +38,7 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
           />
         </div>
         <div className="space-y-2">
-          <label htmlFor="lifecycle" className={LABEL_CLASS}>
+          <label htmlFor="lifecycle" className={FIELD_LABEL_CLASS}>
             Lifecycle
           </label>
           <ComboBox
@@ -63,7 +62,7 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
         disabled={disabled}
       />
 
-      <label className={`${LABEL_CLASS} space-y-2`}>
+      <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
         <span>Monthly retainer (₹)</span>
         <Input
           type="number"

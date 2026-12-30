@@ -2,7 +2,7 @@ const SCOPES = ["own", "all"];
 const ON = ["all"];
 
 // Every screen with its actions, and what a role may save for each. The client has the same list with the words
-// (client/src/constants/shared/permissions.js): change both together
+// (client/src/constants/roles/roleScreens.js): change both together
 export const PERMISSIONS = {
   dashboard: { read: ON },
   tasks: { read: SCOPES, create: ON, update: SCOPES, delete: SCOPES },

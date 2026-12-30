@@ -1,15 +1,11 @@
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { buildDevProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { buildOtherProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
+import { PROJECT_PAGES } from "@/constants/routes/projectsRoutes";
 import { ALL_TASKS_PATH, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { TASK_FILTER_PARAMS, TASK_PROJECT_FILTER_PARAM } from "@/constants/tasks/taskFilters";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { encodeProjectKey } from "@/utils/projects/projectKind";
-
-const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 
 // Drops characters that have a meaning in a database filter
 export const cleanSearchTerm = (raw) => raw.replace(/[%,()*\\]/g, " ").replace(/\s+/g, " ").trim();

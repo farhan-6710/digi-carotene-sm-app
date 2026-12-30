@@ -1,12 +1,9 @@
-import { buildDevProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { buildOtherProjectDetailPath } from "@/constants/routes/projectsRoutes";
+import { PROJECT_PAGES } from "@/constants/routes/projectsRoutes";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
 import { encodeProjectKey, projectKindLabel } from "@/utils/projects/projectKind";
 import { formatDate } from "@/utils/shared/formatDate";
 
 const PLAN_ROLE_LABELS = { manager: "Plan manager", shoot_incharge: "Shoot incharge" };
-const PROJECT_PAGES = { sm: buildProjectDetailPath, dev: buildDevProjectDetailPath, other: buildOtherProjectDetailPath };
 
 // With spaces that never break, so a narrow screen does not show "Dec 3," and "2026" on two lines
 const formatDay = (value) => formatDate(value).replaceAll(" ", "\u00a0");

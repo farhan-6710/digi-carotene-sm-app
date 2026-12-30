@@ -4,7 +4,7 @@ import { addDays } from "@/utils/shared/isoDay";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export const getToday = () => new Date().toISOString().slice(0, 10);
+export const getTodayUtc = () => new Date().toISOString().slice(0, 10);
 
 export const toDay = (moment) => moment.slice(0, 10);
 
@@ -12,7 +12,7 @@ export const toDay = (moment) => moment.slice(0, 10);
 export function formatDay(iso) {
   const [year, month, day] = iso.split("-");
   const label = `${Number(day)} ${MONTHS[Number(month) - 1] ?? month}`;
-  return year === getToday().slice(0, 4) ? label : `${label} ${year}`;
+  return year === getTodayUtc().slice(0, 4) ? label : `${label} ${year}`;
 }
 
 // How many different days have numbers
@@ -20,7 +20,7 @@ export const countDaysOfData = (rows) => new Set(rows.map((row) => toDay(row.met
 
 // The rows of the last days, and the day they end on: the newest one with numbers, not today. 0 days gives every row
 export function filterRowsByRange(rows, rangeDays) {
-  const today = getToday();
+  const today = getTodayUtc();
   const end = rows.map((row) => toDay(row.metric_date)).filter((day) => day <= today).sort().at(-1);
   if (!end) return { rows: [], end: null };
 
@@ -31,6 +31,6 @@ export function filterRowsByRange(rows, rangeDays) {
 
 // Which day the chosen days count back from
 export function rangeNote(end) {
-  if (!end || end >= addDays(getToday(), -1)) return "Up to the newest day.";
+  if (!end || end >= addDays(getTodayUtc(), -1)) return "Up to the newest day.";
   return `Up to ${formatDay(end)}, the last day with numbers.`;
 }

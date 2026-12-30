@@ -58,4 +58,3 @@ export function buildFormatResults(posts) {
     })
     .sort((a, b) => b.engagement - a.engagement);
 }
-

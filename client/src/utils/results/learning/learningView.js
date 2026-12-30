@@ -2,7 +2,7 @@ import { LEARNING_NEW_BEST_DAYS, LEARNING_NEW_BEST_GAP } from "@/constants/resul
 import { compareWithTarget, computeGap, gapToStatus } from "@/utils/results/learning/gapStatus";
 import { kpiDirection, kpiLabel } from "@/utils/results/learning/kpiLabels";
 import { kpisFromMetricRows, readKpiValue, totalResults } from "@/utils/results/learning/kpiValues";
-import { countDaysOfData, filterRowsByRange, getToday, rangeNote, toDay } from "@/utils/results/learning/learningDays";
+import { countDaysOfData, filterRowsByRange, getTodayUtc, rangeNote, toDay } from "@/utils/results/learning/learningDays";
 import { getUsualDayTargets } from "@/utils/results/learning/usualDay";
 
 const MOST_CARDS = 5;
@@ -26,7 +26,7 @@ function buildKpiCard(key, { rows, targets, primaryKpi, minResults, isDefault })
 
 // True when the last 7 days beat the benchmark, unless someone hid that message for now
 function hasNewBest(days, benchmark, { primary_kpi, primary_direction, min_results }) {
-  const today = getToday();
+  const today = getTodayUtc();
   if (benchmark.new_best_dismissed_until && today <= benchmark.new_best_dismissed_until) return false;
 
   // The newest days with numbers. Today is not complete yet

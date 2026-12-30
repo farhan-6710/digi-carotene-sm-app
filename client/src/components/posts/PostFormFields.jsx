@@ -4,10 +4,8 @@ import { PostStatusField } from "@/components/posts/PostStatusField";
 import { PostTypeSelect } from "@/components/posts/PostTypeSelect";
 import { ProjectSelect } from "@/components/posts/ProjectSelect";
 import { SocialsSelect } from "@/components/posts/SocialsSelect";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { toStatusValues } from "@/utils/posts/postForm";
-
-const LABEL_CLASS = "block text-xs font-semibold text-muted-foreground";
 
 // The fields of a post, for PostFormSheet and the Add posts page. lockProject: the project can't be changed
 export function PostFormFields({ form, setForm, disabled = false, lockProject = false }) {
@@ -15,7 +13,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
 
   return (
     <div className="@container space-y-5">
-      <label className={LABEL_CLASS}>
+      <label className={FIELD_LABEL_CLASS}>
         Title
         <input
           value={form.postTitle}
@@ -27,7 +25,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
       </label>
 
       <div className="space-y-2">
-        <label htmlFor="post-project" className={LABEL_CLASS}>
+        <label htmlFor="post-project" className={FIELD_LABEL_CLASS}>
           Project *
         </label>
         <ProjectSelect
@@ -41,7 +39,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
 
       <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
         <div className="space-y-2">
-          <label htmlFor="post-type" className={LABEL_CLASS}>
+          <label htmlFor="post-type" className={FIELD_LABEL_CLASS}>
             Type
           </label>
           <PostTypeSelect
