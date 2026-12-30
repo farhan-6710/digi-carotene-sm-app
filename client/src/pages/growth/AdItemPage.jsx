@@ -14,7 +14,7 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchAd, fetchAdset, fetchCampaign } from "@/services/growth/adNumbersService";
 import { buildGrowthAdDetailView, buildGrowthAdsetDetailView } from "@/utils/growth/campaigns/growthAdsetDetail";
 import { buildGrowthCampaignDetailView } from "@/utils/growth/campaigns/growthCampaignDetail";
@@ -25,13 +25,13 @@ const LEVELS = {
   ad: { queryKey: QUERY_KEYS.AD, fetchItem: fetchAd, buildView: buildGrowthAdDetailView },
 };
 
-// The Overview tab of one campaign, ad set or ad, with its numbers in the chosen period. `level` says which
-export function AdResultsPageLayout({ level }) {
-  const { queryKey, fetchItem, buildView } = LEVELS[level];
-  const accounts = useGrowthSelectedAdAccount();
+// The Overview tab of one campaign, ad set or ad, with its numbers in the chosen period
+export function AdItemPage() {
+  const accounts = useSelectedAdAccount();
   const { accountId, activeAccount } = accounts;
-  const itemPaths = useAdItemPaths(level);
-  const { itemId, label, back } = itemPaths;
+  const itemPaths = useAdItemPaths();
+  const { level, itemId, label, back } = itemPaths;
+  const { queryKey, fetchItem, buildView } = LEVELS[level];
   const { range, periodProps, periodLabel } = useGrowthDateRange();
 
   // Fetch every stored day once. Another period only filters them here

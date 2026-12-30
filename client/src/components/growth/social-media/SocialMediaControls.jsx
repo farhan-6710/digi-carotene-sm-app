@@ -3,14 +3,14 @@ import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { ORGANIC_PLATFORM_ICON } from "@/constants/growth/accounts/accounts";
 import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/growth/shared/growthPlatforms";
-import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
-import { findAccountOnPlatform } from "@/utils/growth/accounts/organicAccountSelection";
+import { useSelectedSocialAccount } from "@/hooks/growth/shared/useSelectedSocialAccount";
+import { findAccountOnPlatform } from "@/utils/growth/accounts/selectedSocialAccount";
 
 // What the social media pages show: Instagram or Facebook, the account and the period. On a phone and a tablet the account has
 // its own row below, so its name is not cut.
 // Another platform opens the account of the same client there
 export function SocialMediaControls({ periodProps }) {
-  const { accounts, activeAccount, setAccountId } = useGrowthSelectedOrganicAccount();
+  const { accounts, activeAccount, setAccountId } = useSelectedSocialAccount();
 
   const platforms = ORGANIC_PLATFORM_ORDER.map((platform) => ({
     id: platform,

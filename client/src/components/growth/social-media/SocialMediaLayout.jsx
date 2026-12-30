@@ -1,5 +1,3 @@
-import { useContext } from "react";
-
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { GrowthNoAccountsEmpty } from "@/components/growth/accounts/GrowthNoAccountsEmpty";
 import { GrowthRefetchButton } from "@/components/growth/shared/GrowthRefetchButton";
@@ -12,18 +10,18 @@ import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { FOLLOWER_DAYS_NOTE } from "@/constants/growth/accounts/accounts";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
-import { useGrowthSelectedOrganicAccount } from "@/hooks/growth/shared/useGrowthSelectedOrganicAccount";
+import { useResultsPortal } from "@/hooks/growth/shared/useResultsPortal";
+import { useSelectedSocialAccount } from "@/hooks/growth/shared/useSelectedSocialAccount";
 import { useSocialMediaPeriod } from "@/hooks/growth/social-media/useSocialMediaPeriod";
-import { GrowthPortalContext } from "@/providers/growthPortalContext";
 import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 // The frame of Overview and Posts: the title, the tabs, what is chosen and how new the numbers are.
 // renderInstagram, renderFacebook: the content, with { account, profile, range }
 export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }) {
-  const { headings, descriptions } = useContext(GrowthPortalContext);
+  const { headings, descriptions } = useResultsPortal();
   const { range, periodProps } = useSocialMediaPeriod();
   const { refetchOrganic, modalProps } = useAccountRefetch();
-  const accounts = useGrowthSelectedOrganicAccount();
+  const accounts = useSelectedSocialAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
   const isInstagram = activeAccount?.platform === "instagram";
 

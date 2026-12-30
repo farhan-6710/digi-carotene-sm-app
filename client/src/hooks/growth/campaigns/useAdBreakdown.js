@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchAdBreakdown } from "@/services/growth/liveNumbersService";
 
 // The numbers of a campaign, ad set or ad by age, gender or placement, once one is chosen. Only Meta has them.
 // `level` is "campaign", "adset" or "ad"
 export function useAdBreakdown(level, itemId, range, breakdowns) {
-  const { activeAccount, accountId } = useGrowthSelectedAdAccount();
+  const { activeAccount, accountId } = useSelectedAdAccount();
   const chosen = [...breakdowns].sort().join(",");
 
   const query = useQuery({

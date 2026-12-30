@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { AD_PLATFORM_ORDER, PLATFORM_LABEL, PLATFORM_TEXT_CLASS } from "@/constants/growth/shared/growthPlatforms";
 
@@ -13,7 +13,7 @@ export function GrowthAdAccountSelect() {
     accountId,
     setAccountId,
     isLoading,
-  } = useGrowthSelectedAdAccount();
+  } = useSelectedAdAccount();
   const [searchParams] = useSearchParams();
 
   const options = useMemo(() => {

@@ -10,13 +10,17 @@ export const socialMediaRoutes = [
   { path: "posts/:postId", element: lazyPage(() => import("@/pages/growth/SocialMediaPostPage"), "SocialMediaPostPage") },
 ];
 
-// The ads pages, in both portals: campaigns, ad sets, ads and what was learned from each
+const loadAdItemPage = () => import("@/pages/growth/AdItemPage");
+const loadAdItemLearningPage = () => import("@/pages/growth/AdItemLearningPage");
+
+// The ads pages, in both portals: campaigns, ad sets, ads and what was learned from each.
+// Each address calls lazyPage itself, so going from a campaign to its ad set opens a new page with nothing kept
 export const adsRoutes = [
   { index: true, element: lazyPage(() => import("@/pages/growth/AdsPage"), "AdsPage") },
-  { path: ":campaignId", element: lazyPage(() => import("@/pages/growth/CampaignPage"), "CampaignPage") },
-  { path: ":campaignId/learning", element: lazyPage(() => import("@/pages/growth/CampaignLearningPage"), "CampaignLearningPage") },
-  { path: adset, element: lazyPage(() => import("@/pages/growth/AdsetPage"), "AdsetPage") },
-  { path: `${adset}/learning`, element: lazyPage(() => import("@/pages/growth/AdsetLearningPage"), "AdsetLearningPage") },
-  { path: ad, element: lazyPage(() => import("@/pages/growth/AdPage"), "AdPage") },
-  { path: `${ad}/learning`, element: lazyPage(() => import("@/pages/growth/AdLearningPage"), "AdLearningPage") },
+  { path: ":campaignId", element: lazyPage(loadAdItemPage, "AdItemPage") },
+  { path: ":campaignId/learning", element: lazyPage(loadAdItemLearningPage, "AdItemLearningPage") },
+  { path: adset, element: lazyPage(loadAdItemPage, "AdItemPage") },
+  { path: `${adset}/learning`, element: lazyPage(loadAdItemLearningPage, "AdItemLearningPage") },
+  { path: ad, element: lazyPage(loadAdItemPage, "AdItemPage") },
+  { path: `${ad}/learning`, element: lazyPage(loadAdItemLearningPage, "AdItemLearningPage") },
 ];

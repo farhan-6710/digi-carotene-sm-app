@@ -1,4 +1,3 @@
-import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
@@ -15,20 +14,20 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAccountRefetch } from "@/hooks/growth/shared/useAccountRefetch";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useResultsPortal } from "@/hooks/growth/shared/useResultsPortal";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchCampaigns } from "@/services/growth/adNumbersService";
 import { fetchActiveBenchmarks } from "@/services/growth/benchmarksService";
-import { GrowthPortalContext } from "@/providers/growthPortalContext";
 import { isSyncStale } from "@/utils/growth/shared/syncAge";
 
 const NO_ROWS = [];
 
 // The ads of one account: what was spent, what it brought and which campaign needs attention
 export function AdsPage() {
-  const { headings, descriptions } = useContext(GrowthPortalContext);
+  const { headings, descriptions } = useResultsPortal();
   const { range, periodProps } = useGrowthDateRange();
   const { refetchAd, modalProps } = useAccountRefetch();
-  const accounts = useGrowthSelectedAdAccount();
+  const accounts = useSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
   const platform = activeAccount?.platform ?? "meta_ads";
 

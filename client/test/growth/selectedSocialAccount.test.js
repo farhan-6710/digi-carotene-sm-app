@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { findAccountOnPlatform, resolveOrganicAccount } from "@/utils/growth/accounts/organicAccountSelection";
+import { findAccountOnPlatform, findSelectedAccount } from "@/utils/growth/accounts/selectedSocialAccount";
 
 const account = (id) => ({
   id,
@@ -14,18 +14,18 @@ const account = (id) => ({
 
 const ACCOUNTS = [account("a"), account("b")];
 
-describe("resolveOrganicAccount", () => {
+describe("findSelectedAccount", () => {
   test("uses the URL id when it matches an account", () => {
-    expect(resolveOrganicAccount(ACCOUNTS, "b")?.id).toBe("b");
+    expect(findSelectedAccount(ACCOUNTS, "b")?.id).toBe("b");
   });
 
   test("falls back to the first account (no storage in tests)", () => {
-    expect(resolveOrganicAccount(ACCOUNTS, "missing")?.id).toBe("a");
-    expect(resolveOrganicAccount(ACCOUNTS, "")?.id).toBe("a");
+    expect(findSelectedAccount(ACCOUNTS, "missing")?.id).toBe("a");
+    expect(findSelectedAccount(ACCOUNTS, "")?.id).toBe("a");
   });
 
   test("returns undefined with no accounts", () => {
-    expect(resolveOrganicAccount([], "a")).toBeUndefined();
+    expect(findSelectedAccount([], "a")).toBeUndefined();
   });
 });
 

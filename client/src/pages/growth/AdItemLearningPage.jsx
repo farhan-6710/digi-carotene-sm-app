@@ -9,16 +9,16 @@ import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
-import { useGrowthSelectedAdAccount } from "@/hooks/growth/shared/useGrowthSelectedAdAccount";
+import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
 import { loadLearning } from "@/utils/growth/learning/loadLearning";
 
-// The Learning tab of a campaign, ad set or ad. `level` says which
-export function LearningPageLayout({ level }) {
-  const accounts = useGrowthSelectedAdAccount();
+// The Learning tab of one campaign, ad set or ad: what does well, what does not, and compared with what
+export function AdItemLearningPage() {
+  const accounts = useSelectedAdAccount();
   const { accountId, activeAccount } = accounts;
-  const itemPaths = useAdItemPaths(level);
-  const { itemId, label, back } = itemPaths;
+  const itemPaths = useAdItemPaths();
+  const { level, itemId, label, back } = itemPaths;
   const [rangeDays, setRangeDays] = useState(7);
   const [pickedKpi, setPickedKpi] = useState(null);
 

@@ -1,13 +1,13 @@
-import { useContext, useMemo } from "react";
+import { useMemo } from "react";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 import { CONNECTED_ACCOUNTS_PATH } from "@/constants/routes/settingsRoutes";
+import { useResultsPortal } from "@/hooks/growth/shared/useResultsPortal";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { GrowthPortalContext } from "@/providers/growthPortalContext";
 
 // The addresses of the social media and ads pages in this portal: team or client
 export function useGrowthPaths() {
-  const portal = useContext(GrowthPortalContext);
+  const portal = useResultsPortal();
   const { paths } = portal;
   // Only in the team portal, and only with a role that connects accounts
   const canManageAccounts = usePermission().can("results.create") && portal.canManageAccounts;

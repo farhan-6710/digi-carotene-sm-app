@@ -2,29 +2,34 @@ import { useQuery } from "@tanstack/react-query";
 
 import { GROWTH_AD_ACCOUNT_PARAM } from "@/constants/growth/shared/growthUrlParams";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { GrowthSelectedAdAccountContext } from "@/providers/growthSelectedAdAccountContext";
 import { fetchAdAccounts } from "@/services/growth/growthAccountsService";
 
 const NO_ACCOUNTS = [];
 
-// Gives the Growth pages the ad accounts and the chosen one. The choice is in the address, as ?adAccount=.
-// isEnabled: false loads nothing, for a role that opens none of these pages
-export function GrowthSelectedAdAccountProvider({ children, clientId = null, isEnabled = true }) {
+// The ad accounts and the chosen one. The choice is in the address, as ?adAccount=
+export function useSelectedAdAccount() {
+  const auth = useAuth();
+  const clientId = auth.isClient ? auth.clientId : null;
+  const canSeeResults = usePermission().can("results.read") || auth.isClient;
   const [accountParam, setAccountId] = useUrlParam(GROWTH_AD_ACCOUNT_PARAM, "");
 
-  // Fetch the ad accounts using the Growth API: all of them, or those of one client
+  // Fetch the ad accounts: all of them for the team, or those of the signed-in client.
+  // Many components use this hook, so the loaded list stays fresh until something changes it
   const query = useQuery({
     queryKey: QUERY_KEYS.AD_ACCOUNTS(clientId),
     queryFn: () => fetchAdAccounts(clientId),
-    enabled: isEnabled,
+    enabled: canSeeResults,
+    staleTime: Infinity,
   });
   const accounts = query.data ?? NO_ACCOUNTS;
 
   // An unknown account in the address falls back to the first one
   const activeAccount = accounts.find((account) => account.id === accountParam) ?? accounts[0];
 
-  const value = {
+  return {
     accounts,
     accountId: activeAccount?.id ?? "",
     setAccountId,
@@ -34,6 +39,4 @@ export function GrowthSelectedAdAccountProvider({ children, clientId = null, isE
     retry: () => void query.refetch(),
     hasAccounts: accounts.length > 0,
   };
-
-  return <GrowthSelectedAdAccountContext.Provider value={value}>{children}</GrowthSelectedAdAccountContext.Provider>;
 }
