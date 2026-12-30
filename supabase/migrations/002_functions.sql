@@ -1470,6 +1470,16 @@ as $$
   end;
 $$;
 
+-- When a meeting starts, as one moment in India. The server sorts the Meetings page by it, like by a column
+create or replace function public.dc_meeting_starts_at(p_meeting public.dc_lead_meetings)
+returns timestamptz
+language sql
+stable
+set search_path = public
+as $$
+  select public.dc_crm_follow_up_due_at(p_meeting.from_date, p_meeting.from_time);
+$$;
+
 -- Who gets a lead when no rule fits. Who is signed in can ask it only about their own organisation
 create or replace function public.dc_crm_fallback_owner(p_organisation_id uuid)
 returns uuid

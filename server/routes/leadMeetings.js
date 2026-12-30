@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { getLeadMeetings } from "../controllers/leadActivitiesController";
+import { getLeadMeetings } from "../controllers/leadMeetingsController";
 import { updateLeadMeeting } from "../controllers/leadActivitySaveController";
 import { checkId } from "../lib/checkId";
 import { emailLimit } from "../lib/rateLimits";

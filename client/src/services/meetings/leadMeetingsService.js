@@ -2,9 +2,10 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get every meeting with a lead, for the Meetings page
-export async function fetchLeadMeetings() {
-  const res = await axios({ url: API_URL.GET_LEAD_MEETINGS.url, method: API_URL.GET_LEAD_MEETINGS.type });
+// Get one page of the meetings with leads: { rows, total, page, page_count, counts }.
+// params: { when, person, search, page }. counts holds how many meetings each choice of `when` has
+export async function fetchLeadMeetings(params) {
+  const res = await axios({ url: API_URL.GET_LEAD_MEETINGS.url, method: API_URL.GET_LEAD_MEETINGS.type, params });
   return res.data;
 }
 

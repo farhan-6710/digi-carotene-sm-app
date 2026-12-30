@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { AnimatePresence } from "framer-motion";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
+import { ServerTablePagination } from "@/components/shared/ServerTablePagination";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
@@ -14,11 +15,11 @@ import { ShootActions } from "@/components/shoot-bookings/ShootActions";
 import { ShootsTable } from "@/components/shoot-bookings/ShootsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SHOOT_BOOKING_STATUS_PARAM, SHOOTS_SHOW_OPTIONS } from "@/constants/shoot-bookings/shootBookings";
+import { useDebouncedValue } from "@/hooks/shared/useDebouncedValue";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { useServerPage } from "@/hooks/shared/useServerPage";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
-import { matchesTableSearch } from "@/utils/shared/tableSearch";
-import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
+import { fetchTeamShoots } from "@/services/shoot-bookings/shootBookingsService";
 
 const SHOW_VALUES = SHOOTS_SHOW_OPTIONS.map((option) => option.value);
 
@@ -35,20 +36,23 @@ export function ShootsPage() {
   const [deletingBooking, setDeletingBooking] = useState(null);
   const [statusChange, setStatusChange] = useState(null);
 
-  // Fetch the shoots
-  const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
-  const matches = (bookings.data ?? []).filter((booking) =>
-    matchesTableSearch(searchQuery, [booking.client_name, booking.plan_name, booking.notes]),
-  );
-  const groups = groupShootBookings(matches);
+  // Fetch one page of the shoots
+  const search = useDebouncedValue(searchQuery.trim());
+  const { page, setPage } = useServerPage(`${show} ${search}`);
+  const bookings = useQuery({
+    queryKey: QUERY_KEYS.TEAM_SHOOTS({ show, search }, page),
+    queryFn: () => fetchTeamShoots({ show, search, page }),
+    // The numbers and the page buttons stay in place while another page loads
+    placeholderData: keepPreviousData,
+  });
   const choices = SHOOTS_SHOW_OPTIONS.map(({ value, label }) => ({
     id: value,
     label,
-    count: bookings.data ? groups[value].length : undefined,
+    count: bookings.data?.counts[value],
   }));
 
   // What the table says when it has no rows
-  const isSearching = searchQuery.trim() !== "";
+  const isSearching = search !== "";
   const emptyMessage = SHOOTS_SHOW_OPTIONS.find((option) => option.value === show).emptyMessage;
   const emptyPicture = show === "to-complete" ? "all-caught-up" : "no-shoots";
 
@@ -62,7 +66,7 @@ export function ShootsPage() {
       onStatusChange={setStatusChange}
     />
   );
-  const search = (
+  const searchInput = (
     <TableSearchInput
       value={searchQuery}
       onChange={setSearchQuery}
@@ -94,14 +98,18 @@ export function ShootsPage() {
         <FadeInOnChange tab={show}>
           <ShootsTable
             title="Shoots"
-            bookings={groups[show]}
-            isLoading={bookings.isPending}
+            bookings={bookings.data?.rows ?? []}
+            total={bookings.data?.total}
+            isLoading={bookings.isPending || bookings.isPlaceholderData}
             emptyPicture={isSearching ? "nothing-found" : emptyPicture}
             emptyMessage={isSearching ? "No shoots match your search." : emptyMessage}
             isTeamView
             canComplete={canUpdate}
             renderActions={canUpdate || canDelete ? renderActions : undefined}
-            filters={<TableFilters search={search} />}
+            filters={<TableFilters search={searchInput} />}
+            footer={
+              bookings.data?.page_count > 1 ? <ServerTablePagination list={bookings.data} onPageChange={setPage} /> : undefined
+            }
           />
         </FadeInOnChange>
       )}

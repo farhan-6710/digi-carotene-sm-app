@@ -2,9 +2,16 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get the shoots: all for the team, for a client their own
+// Get every shoot of the signed-in client
 export async function fetchShootBookings() {
   const res = await axios({ url: API_URL.GET_SHOOT_BOOKINGS.url, method: API_URL.GET_SHOOT_BOOKINGS.type });
+  return res.data;
+}
+
+// Get one page of the shoots for the team: { rows, total, page, page_count, counts }. params: { show, search, page }.
+// counts holds how many shoots each choice of `show` has
+export async function fetchTeamShoots(params) {
+  const res = await axios({ url: API_URL.GET_TEAM_SHOOTS.url, method: API_URL.GET_TEAM_SHOOTS.type, params });
   return res.data;
 }
 

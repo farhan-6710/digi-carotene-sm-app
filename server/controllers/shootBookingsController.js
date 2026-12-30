@@ -1,31 +1,18 @@
 import { getAllRows } from "../lib/getAllRows";
 import { can } from "../lib/permissions";
+import { SHOOT_COLUMNS, toShootBooking } from "../lib/shootRow";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
 import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_shoot_bookings";
-const COLUMNS = `id, client_id, production_plan_id, shoot_date, start_time, end_time, notes, status, created_at,
-  clients:dc_clients ( client_name ), production_plans:dc_production_plans ( plan_name )`;
-
 const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
-// A row as the screens use it, with the names of its client and plan
-function toShootBooking({ clients, production_plans, ...row }) {
-  return {
-    ...row,
-    start_time: toClock(row.start_time),
-    end_time: toClock(row.end_time),
-    client_name: clients?.client_name ?? "",
-    plan_name: production_plans?.plan_name ?? null,
-  };
-}
-
-// Get the shoots, latest first. Row level security picks them: all for who may read shoots, for a client their own
+// Get every shoot, latest first, for the client portal. Row level security picks them: for a client their own
 export async function getShootBookings(_req, res) {
   const query = res.locals.supabase
     .from(TABLE)
-    .select(COLUMNS)
+    .select(SHOOT_COLUMNS)
     .order("shoot_date", { ascending: false })
     .order("start_time", { ascending: false })
     .order("id");

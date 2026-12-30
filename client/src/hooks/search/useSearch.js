@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-import { SEARCH_DEBOUNCE_MS, SEARCH_MIN_CHARS } from "@/constants/search/search";
+import { SEARCH_MIN_CHARS } from "@/constants/search/search";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useDebouncedValue } from "@/hooks/shared/useDebouncedValue";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchSearchResults } from "@/services/search/searchService";
 import { cleanSearchTerm, findPages, toSearchResults } from "@/utils/search/searchResults";
@@ -14,13 +14,7 @@ export function useSearch(text, pages, findsRecords) {
   const { can } = usePermission();
   const term = cleanSearchTerm(text);
   const isSearchable = findsRecords && term.length >= SEARCH_MIN_CHARS;
-  const [searchedTerm, setSearchedTerm] = useState("");
-
-  // Wait until the typing stops
-  useEffect(() => {
-    const timer = setTimeout(() => setSearchedTerm(term), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [term]);
+  const searchedTerm = useDebouncedValue(term);
 
   // Search using the search API. The results of the last search stay until the new ones are there
   const { data, error, isFetching } = useQuery({

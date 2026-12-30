@@ -48,20 +48,6 @@ export async function getLeadActivities(_req, res) {
   res.json({ tasks, meetings, calls });
 }
 
-// Get every meeting with a lead that is not deleted, for the Meetings page
-export async function getLeadMeetings(_req, res) {
-  const query = res.locals.supabase
-    .from("dc_lead_meetings")
-    .select(
-      `id, lead_id, title, description, status, from_date, from_time, to_date, to_time, venue, meeting_link, owner_id,
-      attendee_ids, lead:dc_leads!inner ( name, stage, owner_id )`,
-    )
-    .is("lead.deleted_at", null)
-    .order("from_date", { ascending: false })
-    .order("id");
-  res.json(await getAllRows(query));
-}
-
 // Mark an activity as done: { status: "completed" }. A meeting can come with its result, { result }, which is its
 // description in the database. Sent again for a meeting that is done, it changes the result
 export async function updateLeadActivityStatus(req, res) {

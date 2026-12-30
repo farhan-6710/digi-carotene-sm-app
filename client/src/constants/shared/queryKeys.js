@@ -60,8 +60,10 @@ export const QUERY_KEYS = {
   PRODUCTION_PLAN: (planId) => ["production-plans", "one", planId],
   CLIENT_PRODUCTION_PLANS: (clientId) => ["production-plans", "client", clientId],
 
+  // SHOOT_BOOKINGS is every shoot of a client. TEAM_SHOOTS is one page of the list of the team.
   // The busy slots are the times that are taken, for the booking calendar
   SHOOT_BOOKINGS: ["shoot-bookings"],
+  TEAM_SHOOTS: (filters, page) => ["shoot-bookings", "team", filters, page],
   TODAYS_SHOOTS: (day) => ["shoot-bookings", "today", day],
   SHOOT_BUSY_SLOTS: ["shoot-bookings", "busy-slots"],
 
@@ -102,7 +104,7 @@ export const QUERY_KEYS = {
   LEAD: (leadId) => ["leads", "one", leadId],
   LEAD_MATCHING_CLIENTS: (leadId) => ["leads", "matching-clients", leadId],
   LEAD_ACTIVITIES: ["leads", "activities"],
-  LEAD_MEETINGS: ["leads", "meetings"],
+  LEAD_MEETINGS: (filters, page) => ["leads", "meetings", filters, page],
   FOLLOW_UPS: (ownerId, date) => ["leads", "follow-ups", ownerId, date],
   CLIENT_SALES_HISTORY: (leadId) => ["leads", "sales-history", leadId],
   DELETED_LEADS: ["leads", "deleted"],

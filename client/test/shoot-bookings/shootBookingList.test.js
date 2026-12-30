@@ -1,35 +1,22 @@
 import { describe, expect, test } from "vitest";
 
-import { getShootStatus, groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
+import { getShootStatus, sortShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 
 const NOW = new Date(2026, 2, 10, 9, 10);
 const shoot = (id, shoot_date, start_time, status = "booked") => ({ id, shoot_date, start_time, status });
-const ids = (bookings) => bookings.map((booking) => booking.id);
 
 const OVER = shoot("over", "2026-03-10", "09:00");
 const LATER_TODAY = shoot("later today", "2026-03-10", "10:00");
 
-describe("groupShootBookings", () => {
-  test("a booked shoot moves from coming up to to complete once it has started", () => {
-    const groups = groupShootBookings([OVER, LATER_TODAY], NOW);
-    expect(ids(groups.booked)).toEqual(["later today"]);
-    expect(ids(groups["to-complete"])).toEqual(["over"]);
-  });
-
-  test("the soonest shoot comes first, finished ones the newest first", () => {
-    const groups = groupShootBookings(
-      [
-        shoot("next year", "2099-01-02", "08:00"),
-        shoot("sooner", "2099-01-01", "08:00"),
-        shoot("old", "2026-01-01", "08:00", "completed"),
-        shoot("newer", "2026-02-01", "08:00", "completed"),
-        shoot("called off", "2099-02-01", "08:00", "cancelled"),
-      ],
-      NOW,
-    );
-    expect(ids(groups.booked)).toEqual(["sooner", "next year"]);
-    expect(ids(groups.completed)).toEqual(["newer", "old"]);
-    expect(ids(groups.cancelled)).toEqual(["called off"]);
+describe("the shoots of a client", () => {
+  test("upcoming ones come first, the soonest on top, then the others with the newest on top", () => {
+    const shoots = [
+      shoot("next year", "2099-01-02", "08:00"),
+      shoot("sooner", "2099-01-01", "08:00"),
+      shoot("old", "2026-01-01", "08:00", "completed"),
+      shoot("newer", "2026-02-01", "08:00", "completed"),
+    ];
+    expect(sortShootBookings(shoots).map((booking) => booking.id)).toEqual(["sooner", "next year", "newer", "old"]);
   });
 });
 

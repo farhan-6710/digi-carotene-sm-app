@@ -64,6 +64,7 @@ const OWN_ANSWERS = {
   dc_is_admin: () => [],
   dc_is_organisation_paused: () => [],
   dc_is_team_profile: () => [],
+  dc_meeting_starts_at: () => [null],
   dc_permission: () => ["tasks", "read"],
   dc_task_bulk: () => [[a.task.id], "priority", { priority: "low" }],
   submit_website_lead: () => ["website_contact_page", "Visitor", "visitor@test.test"],
@@ -151,6 +152,30 @@ test("a task of another organisation answers like one that does not exist", asyn
     const unknown = await call(name, [crypto.randomUUID(), ...others], callers.admin);
     expect(theirs.error.message).toBe(unknown.error.message);
   }
+});
+
+test("the Meetings page can sort by when a meeting starts, in the morning before the afternoon", async () => {
+  await runAs(db, a.admin, async (tx) => {
+    const add = (title, from_time, from_date = "2031-05-01") =>
+      insert(tx, "dc_lead_meetings", { lead_id: a.lead.id, title, from_date, from_time, to_date: from_date, to_time: "11:00 PM", venue: "online" });
+    await add("afternoon", "1:00 PM");
+    await add("morning", "9:30 AM");
+    await add("late morning", "10:00 AM");
+    await add("the day before", "8:00 PM", "2031-04-30");
+    const { rows } = await tx.query(
+      "select title from public.dc_lead_meetings where from_date > '2031-01-01' order by dc_lead_meetings.dc_meeting_starts_at");
+    expect(rows.map(({ title }) => title)).toEqual(["the day before", "morning", "late morning", "afternoon"]);
+  });
+});
+
+test("everybody reads and counts only their own notifications, a client none", async () => {
+  const { rows } = await db.query("select recipient_id, count(*)::int as count from public.dc_notifications group by 1");
+  const countOf = (memberId) => rows.find((row) => row.recipient_id === memberId)?.count ?? 0;
+  expect(countOf(a.member.id)).toBeGreaterThan(0);
+  const read = async (login) => (await tryAs(db, login, "select distinct recipient_id from public.dc_notifications")).rows;
+  expect(await read(a.memberLogin)).toEqual([{ recipient_id: a.member.id }]);
+  expect((await read(a.admin)).every((row) => row.recipient_id === a.adminMember.id)).toBe(true);
+  expect(await read(a.clientLogin)).toEqual([]);
 });
 
 test("two leads of one organisation can be put together, and its history says so", async () => {

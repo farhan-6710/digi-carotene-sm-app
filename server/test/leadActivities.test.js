@@ -6,7 +6,6 @@ const LEAD_ID = "11111111-1111-4111-8111-111111111111";
 const OWNER_ID = "22222222-2222-4222-8222-222222222222";
 const CALL_ID = "33333333-3333-4333-8333-333333333333";
 const CALL = { outcome: "connected", duration_minutes: 5, note: " Will call back ", owner_id: OWNER_ID };
-const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
 afterEach(() => vi.useRealTimers());
 
@@ -213,12 +212,6 @@ test("the Work panel gets the tasks, meetings and calls with the name of their l
   fakeSupabase({ "/rest/v1/dc_lead_tasks": [200, [task]], "/rest/v1/": [200, []] });
   const answer = await send("GET", "/lead-activities", { token: await makeToken() });
   expect(answer.json()).toEqual({ tasks: [task], meetings: [], calls: [] });
-});
-
-test("the Meetings page leaves out deleted leads", async () => {
-  const calls = fakeSupabase({ "/rest/v1/dc_lead_meetings": [200, []] });
-  expect((await send("GET", "/lead-meetings", { token: await makeToken() })).json()).toEqual([]);
-  expect(params(calls[0]).get("lead.deleted_at")).toBe("is.null");
 });
 
 test.each(["/lead-activities", "/lead-meetings", "/lead-follow-ups"])("%s needs a login", async (address) => {

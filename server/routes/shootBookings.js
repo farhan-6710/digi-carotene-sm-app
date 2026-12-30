@@ -7,6 +7,7 @@ import {
   getShootBusySlots,
   updateShootBookingStatus,
 } from "../controllers/shootBookingsController";
+import { getTeamShoots } from "../controllers/teamShootsController";
 import { checkId } from "../lib/checkId";
 
 // Addresses for shoot bookings, under /shoot-bookings
@@ -15,6 +16,7 @@ const router = Router();
 router.param("id", checkId);
 
 router.get("/", getShootBookings);
+router.get("/team", getTeamShoots);
 router.get("/busy-slots", getShootBusySlots);
 router.post("/", createShootBooking);
 router.put("/:id", updateShootBooking);

@@ -5,8 +5,8 @@ import { DashboardCard } from "@/components/dashboard/DashboardCard";
 import { CardLink } from "@/components/shared/CardLink";
 import { buildClientProductionPlanDetailPath, CLIENT_SHOOTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
-import { groupShootBookings } from "@/utils/shoot-bookings/shootBookingList";
-import { formatShootTime } from "@/utils/shoot-bookings/shootTimes";
+import { sortShootBookings } from "@/utils/shoot-bookings/shootBookingList";
+import { formatShootTime, isUpcomingShoot } from "@/utils/shoot-bookings/shootTimes";
 
 // One booked shoot: the day, the time and its plan
 function renderShoot(booking) {
@@ -37,7 +37,7 @@ export function ClientNextShoots({ bookings }) {
       title="Next shoots"
       link={<CardLink to={CLIENT_SHOOTS_PATH}>All shoots</CardLink>}
       parts={[{ name: "shoots", query: bookings }]}
-      rows={groupShootBookings(bookings.data ?? []).booked}
+      rows={sortShootBookings((bookings.data ?? []).filter((booking) => isUpcomingShoot(booking)))}
       renderRow={renderShoot}
       emptyPicture="no-shoots"
       empty="No shoot is booked. Open All shoots to book one."

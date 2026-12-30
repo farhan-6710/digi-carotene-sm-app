@@ -65,6 +65,9 @@ supabase/migrations/   the four files that build the database
 
 - A query key starts with its area, so refreshing `["tasks"]` refreshes every list, page and number of tasks. Areas that hang together have one refresh function in `utils/`.
 - Lists of leads and tasks load everything once and filter in the browser. The filters live in the address.
+- The audit log, Shoots and Meetings grow without end, so the server sends 30 rows or fewer at a time: `?page=` (the first is 0) with the filters, answered with `{ rows, total, page, page_count }`. A page past the end gives the last one (`lib/getPage.js`). `counts` holds the numbers of the choices above the list. On the screen: `useServerPage` and `ServerTablePagination`.
+- A list that someone groups, sorts by any column, adds up, exports or picks from needs all its rows, so it stays whole.
+- Two reads that do not need each other's answer run at the same time (`Promise.all`), also the one that asks who is signed in.
 - The database returns at most 1,000 rows without saying so. Read longer lists with `getAllRows`.
 - **Several saves in a row are not one transaction.** The step that must not get lost comes last, and a new row is removed again when the next step fails. Converting a lead and bulk changes run in one database function.
 - "Today" and "late" are decided in India time, on the server too.

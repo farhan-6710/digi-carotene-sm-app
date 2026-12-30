@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import { MeetingForms } from "@/components/meetings/MeetingForms";
+import { MeetingsFilters } from "@/components/meetings/MeetingsFilters";
 import { MeetingsTableRow } from "@/components/meetings/MeetingsTableRow";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { DataTable } from "@/components/shared/DataTable";
-import { FilterSelect } from "@/components/shared/FilterSelect";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
-import { TableFilters } from "@/components/shared/TableFilters";
-import { TableSearchInput } from "@/components/shared/TableSearchInput";
+import { ServerTablePagination } from "@/components/shared/ServerTablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import {
@@ -22,12 +21,11 @@ import {
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
+import { useDebouncedValue } from "@/hooks/shared/useDebouncedValue";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { useServerPage } from "@/hooks/shared/useServerPage";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchLeadMeetings } from "@/services/meetings/leadMeetingsService";
-import { istDateString } from "@/utils/leads/istDate";
-import { isMeetingOf, meetingsOfView } from "@/utils/meetings/meetings";
-import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const VIEWS = MEETINGS_WHEN_OPTIONS.map((item) => item.id);
 
@@ -41,29 +39,27 @@ export function MeetingsPage() {
   const [search, setSearch] = useState("");
   const [opened, setOpened] = useState(null);
 
-  // Fetch the meetings using the lead meetings API
-  const meetingsQuery = useQuery({ queryKey: QUERY_KEYS.LEAD_MEETINGS, queryFn: fetchLeadMeetings });
-  const isLoading = meetingsQuery.isPending || members.isLoading; // the rows show the name of the host
+  // Fetch one page of the meetings using the lead meetings API
+  const searchedText = useDebouncedValue(search.trim());
   const memberId = person === "me" ? teamMemberId : person;
-  const matching = (meetingsQuery.data ?? []).filter(
-    (meeting) =>
-      (person === "all" || isMeetingOf(meeting, memberId)) &&
-      matchesTableSearch(search, [meeting.title, meeting.lead?.name, meeting.description]),
-  );
-  const today = istDateString();
-  const meetings = meetingsOfView(matching, when, today);
+  const { page, setPage } = useServerPage(`${when} ${person} ${searchedText}`);
+  const filters = { when, person: person === "all" ? undefined : memberId, search: searchedText };
+  const meetingsQuery = useQuery({
+    queryKey: QUERY_KEYS.LEAD_MEETINGS(filters, page),
+    queryFn: () => fetchLeadMeetings({ ...filters, page }),
+    // The numbers and the page buttons stay in place while another page loads
+    placeholderData: keepPreviousData,
+  });
+  // The rows show the name of the host
+  const isLoading = meetingsQuery.isPending || meetingsQuery.isPlaceholderData || members.isLoading;
+  const meetings = meetingsQuery.data?.rows ?? [];
   const views = MEETINGS_WHEN_OPTIONS.map((item) => ({
     ...item,
-    count: meetingsQuery.data ? meetingsOfView(matching, item.id, today).length : undefined,
+    count: meetingsQuery.data?.counts[item.id],
   }));
 
   const planMeeting = () => setOpened({ form: "add" });
-  const isFiltered = Boolean(search) || person !== "all";
-  const people = [
-    { value: "all", label: "Everyone" },
-    { value: "me", label: "Me" },
-    ...members.memberOptions.filter((option) => option.value !== teamMemberId),
-  ];
+  const isFiltered = Boolean(searchedText) || person !== "all";
 
   return (
     <PageLayout
@@ -87,14 +83,9 @@ export function MeetingsPage() {
         <FadeInOnChange tab={when}>
           <DataTable
             title={MEETINGS_TEXTS[when].title}
-            count={isLoading ? undefined : meetings.length}
+            count={isLoading ? undefined : meetingsQuery.data?.total}
             actions={
-              <TableFilters
-                activeCount={person === "all" ? 0 : 1}
-                search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search meetings" />}
-              >
-                <FilterSelect label="Host or attendee" value={person} options={people} onChange={setPerson} isActive={person !== "all"} />
-              </TableFilters>
+              <MeetingsFilters person={person} onPersonChange={setPerson} search={search} onSearchChange={setSearch} />
             }
             gridClass={MEETINGS_TABLE.gridClass}
             columns={MEETINGS_TABLE.columns}
@@ -102,6 +93,9 @@ export function MeetingsPage() {
             isEmpty={meetings.length === 0}
             emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
             emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
+            footer={
+              meetingsQuery.data?.page_count > 1 ? <ServerTablePagination list={meetingsQuery.data} onPageChange={setPage} /> : undefined
+            }
             emptyAction={isFiltered || when !== "upcoming" || !canPlan ? undefined : { label: "Plan meeting", onClick: planMeeting }}
           >
             {meetings.map((meeting) => (

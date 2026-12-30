@@ -6,7 +6,7 @@ import { AuditLogFiltersBar } from "@/components/settings/AuditLogFiltersBar";
 import { AuditLogTableRow } from "@/components/settings/AuditLogTableRow";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { DataTable } from "@/components/shared/DataTable";
-import { TablePagination } from "@/components/shared/TablePagination";
+import { ServerTablePagination } from "@/components/shared/ServerTablePagination";
 import { AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
@@ -76,13 +76,7 @@ export function AuditLogPage() {
           }
           paginated={false}
           footer={
-            log.data?.page_count > 1 ? (
-              <TablePagination
-                page={log.data.page + 1}
-                pageCount={log.data.page_count}
-                onPageChange={(newPage) => changePage(newPage - 1)}
-              />
-            ) : undefined
+            log.data?.page_count > 1 ? <ServerTablePagination list={log.data} onPageChange={changePage} /> : undefined
           }
         >
           {(log.data?.rows ?? []).map((entry) => (

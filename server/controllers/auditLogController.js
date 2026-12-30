@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
+import { getPage } from "../lib/getPage";
 import { can } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
@@ -38,7 +39,7 @@ export async function getAuditLog(req, res) {
     return res.status(403).json({ error: "You don't have permission to open the audit log." });
   }
 
-  // Count first: Supabase answers a page past the end with an error, so show the last page instead.
+  // Count first, to know the last page.
   // It asks for one row too, because a count without rows would hide why a filter was refused
   const { supabase } = res.locals;
   const { count } = await filterRows(
@@ -47,14 +48,12 @@ export async function getAuditLog(req, res) {
   )
     .limit(1)
     .throwOnError();
-  const page_count = Math.max(1, Math.ceil(count / PAGE_SIZE));
-  const askedPage = Math.max(0, Math.floor(Number(req.query.page)) || 0);
-  const page = Math.min(askedPage, page_count - 1);
+  const { page, page_count, first, last } = getPage(req.query.page, count, PAGE_SIZE);
 
   const { data: rows } = await filterRows(supabase.from("dc_audit_log").select(COLUMNS), req.query)
     .order("created_at", { ascending: false })
     .order("id")
-    .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1)
+    .range(first, last)
     .throwOnError();
 
   // Add the name of the lead or client. A record that is gone has none

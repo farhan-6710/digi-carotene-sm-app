@@ -16,7 +16,7 @@ describe("the names of the leads and their numbers", () => {
       QUERY_KEYS.LEAD("l1"),
       QUERY_KEYS.LEAD_MATCHING_CLIENTS("l1"),
       QUERY_KEYS.LEAD_ACTIVITIES,
-      QUERY_KEYS.LEAD_MEETINGS,
+      QUERY_KEYS.LEAD_MEETINGS({ when: "past" }, 1),
       QUERY_KEYS.FOLLOW_UPS("m1", null),
       QUERY_KEYS.CLIENT_SALES_HISTORY("l1"),
     ];
