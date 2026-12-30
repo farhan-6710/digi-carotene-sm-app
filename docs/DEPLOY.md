@@ -34,7 +34,6 @@ When API addresses change, client and server must go live together. Tabs that we
 
 - `ORGANISATION_KEYS_SECRET` belongs to the database. When it is lost or changed, every organisation has to enter its keys again. Keep a safe copy.
 - A local server with the live database needs the same one as Render.
-- A test project has its own.
 
 ## Client on Vercel
 
@@ -72,24 +71,6 @@ DNS is managed at Hostinger. Do not change the nameservers. Two records belong t
 4. Google sign-in: the redirect address in Google Cloud is `https://<project>.supabase.co/auth/v1/callback`.
 5. Authentication → Emails: the SMTP of Resend.
 6. Sign up in the app and choose "Create organisation". Then fill Settings → Organisation, Team, Clients, Projects, Posts.
-
-## Test project
-
-Try database changes, and everything with two organisations, in a second Supabase project, never on the live data.
-
-1. Fill it as [above](#new-database), with `http://localhost:5173` as Site URL.
-2. Copy `server/.env.example` to `server/.env.testproject` (Git ignores it) and fill it in, with an `ORGANISATION_KEYS_SECRET` of its own.
-3. Start the server in `server/`:
-
-```bash
-bun --env-file=.env.testproject index.js
-```
-
-4. Start the client in `client/`. `--strictPort` stops it when the port is in use, because the server accepts only that address:
-
-```bash
-VITE_API_URL=http://localhost:4000 bun run dev --strictPort
-```
 
 ## Pause an organisation
 

@@ -6,7 +6,7 @@ Team and client portal for digital marketing agencies: content calendar and appr
 
 ## Setup
 
-You need only [Bun](https://bun.sh) and a Supabase project. Use a [test project](docs/DEPLOY.md#test-project), not the live data.
+You need only [Bun](https://bun.sh) and the keys of the live Supabase project. There is no test database: what you save on your computer is live data.
 
 ```bash
 cp server/.env.example server/.env

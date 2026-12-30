@@ -128,15 +128,6 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
     });
   });
 
-  test("the script for the test project changes nothing in a database that is new already, also twice", async () => {
-    const updated = await makeDatabase();
-    const expected = await describeDatabase(updated);
-    const update = readFileSync(new URL("organisations-testproject.private.sql", ROOT), "utf8");
-    await runAsOwner(updated, update);
-    await runAsOwner(updated, update);
-    expect(await describeDatabase(updated)).toEqual(expected);
-  });
-
   test("a second run stops and changes nothing", async () => {
     await expect(runAsOwner(db, script)).rejects.toThrow("This script has run before. Nothing was changed.");
     expect(await getAllRows(db, tables)).toEqual(before);
