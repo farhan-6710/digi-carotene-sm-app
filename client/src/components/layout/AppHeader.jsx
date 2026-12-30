@@ -1,18 +1,18 @@
 import { PanelLeft, Plus } from "lucide-react";
 import { Link } from "react-router";
 
-import { HeaderAccountMenu } from "@/components/layout/HeaderAccountMenu";
+import { AppHeaderAccountMenu } from "@/components/layout/AppHeaderAccountMenu";
 import { NewMenu } from "@/components/layout/NewMenu";
-import { NotificationsHeaderButton } from "@/components/notifications/NotificationsHeaderButton";
+import { AppHeaderNotifications } from "@/components/notifications/AppHeaderNotifications";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
-import { HeaderSearch } from "@/components/search/HeaderSearch";
+import { AppHeaderSearch } from "@/components/search/AppHeaderSearch";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/constants/shared/brand";
 
 // The top of every page: search, New, light or dark, notifications and your account. On a phone New is in the bar at the bottom.
 // Notifications and New are only for the team
-export function Header({
+export function AppHeader({
   homePath,
   search,
   accountPath,
@@ -38,7 +38,7 @@ export function Header({
         <PanelLeft aria-hidden="true" />
       </Button>
 
-      <HeaderSearch {...search} />
+      <AppHeaderSearch {...search} />
 
       <div className="flex shrink-0 items-center gap-2 md:ml-auto">
         {hasNewMenu ? (
@@ -50,8 +50,8 @@ export function Header({
           </NewMenu>
         ) : null}
         <ThemeModeToggle variant="outline" />
-        {hasNotifications ? <NotificationsHeaderButton /> : null}
-        <HeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
+        {hasNotifications ? <AppHeaderNotifications /> : null}
+        <AppHeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
       </div>
     </FadeIn>
   );

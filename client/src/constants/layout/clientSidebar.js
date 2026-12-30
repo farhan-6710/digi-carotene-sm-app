@@ -11,7 +11,7 @@ import {
 } from "@/constants/routes/clientPortalRoutes";
 import { CLIENT_TASKS_PATH } from "@/constants/routes/clientPortalTaskRoutes";
 
-// The sidebar of the client portal. words: what the search finds a page by too, such as its old name
+// The sidebar of the client portal. On a phone its first links are in the bar at the bottom. words: what the search finds a page by too, such as its old name
 export const CLIENT_SIDEBAR = [
   {
     heading: "",
@@ -26,9 +26,6 @@ export const CLIENT_SIDEBAR = [
     ],
   },
 ];
-
-// The links in the bar at the bottom of a phone. "Menu" comes at the end
-export const CLIENT_PHONE_BAR = [CLIENT_HOME, CLIENT_POSTS_PATH, CLIENT_PLANS_PATH, CLIENT_SHOOTS_PATH];
 
 // In the menu of the picture in the header, so only the search finds it
 export const CLIENT_ACCOUNT_PAGE = { label: "Account", to: CLIENT_ACCOUNT_PATH, Icon: UserRound, words: "profile password" };

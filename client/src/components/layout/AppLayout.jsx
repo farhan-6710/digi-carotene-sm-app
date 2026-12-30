@@ -2,18 +2,20 @@ import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 import { Outlet } from "react-router";
 
-import { Header } from "@/components/layout/Header";
-import { PhoneBar } from "@/components/layout/PhoneBar";
-import { MobileSidebar, Sidebar } from "@/components/layout/Sidebar";
+import { AppBottomNav } from "@/components/layout/AppBottomNav";
+import { AppHeader } from "@/components/layout/AppHeader";
+import { AppMobileSidebar } from "@/components/layout/AppMobileSidebar";
+import { AppSidebar } from "@/components/layout/AppSidebar";
 import { BRAND } from "@/constants/shared/brand";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
+import { getBottomNavLinks } from "@/utils/layout/sidebarLinks";
 import { startsWithCompactSidebar } from "@/utils/settings/settingsPreferences";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
-// portalName: the small text under the logo for Digi Carotene, others see their organisation. phoneBar: the addresses in that bar.
-// newMenu: true shows the New button. header: what Header needs
-export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu = false, header }) {
+// portalName: the small text under the logo for Digi Carotene, others see their organisation.
+// header: what AppHeader needs: search, accountPath, settingsPath and hasNotifications
+export function AppLayout({ homePath, portalName, sidebar, hasNewMenu = false, header }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollPosition = useScrollPosition();
@@ -30,13 +32,13 @@ export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-foreground">
-      <Sidebar {...sidebarProps} isCollapsed={isSidebarCollapsed} />
+      <AppSidebar {...sidebarProps} isCollapsed={isSidebarCollapsed} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header
+        <AppHeader
           {...header}
           homePath={homePath}
-          hasNewMenu={newMenu}
+          hasNewMenu={hasNewMenu}
           isSidebarCollapsed={isSidebarCollapsed}
           onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
@@ -49,14 +51,14 @@ export function SidebarLayout({ homePath, portalName, sidebar, phoneBar, newMenu
         >
           <Outlet />
         </m.main>
-        <PhoneBar
-          links={phoneBar.map((to) => sidebar.flatMap((group) => group.links).find((link) => link.to === to)).filter(Boolean)}
-          hasNewMenu={newMenu}
+        <AppBottomNav
+          links={getBottomNavLinks(sidebar, hasNewMenu)}
+          hasNewMenu={hasNewMenu}
           onOpenMenu={() => setIsMenuOpen(true)}
         />
       </div>
 
-      <MobileSidebar {...sidebarProps} open={isMenuOpen} onOpenChange={setIsMenuOpen} />
+      <AppMobileSidebar {...sidebarProps} open={isMenuOpen} onOpenChange={setIsMenuOpen} />
     </div>
   );
 }

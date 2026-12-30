@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { CLIENT_SIDEBAR } from "@/constants/layout/clientSidebar";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
-import { isLinkOpen } from "@/utils/layout/openLink";
-import { getPhoneBar, getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
+import { getBottomNavLinks, isLinkOpen } from "@/utils/layout/sidebarLinks";
+import { getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
 import { can } from "@/utils/shared/permissions";
 
 import { ROLES } from "../auth/sampleRoles";
@@ -11,7 +12,7 @@ const permissionOf = (role) => ({ isAdmin: ROLES[role].is_admin, can: (permissio
 const sidebarOf = (role) => getTeamSidebar(permissionOf(role), 3);
 const linksOf = (role) => sidebarOf(role).flatMap((group) => group.links);
 const labelsOf = (role) => linksOf(role).map((link) => link.label);
-const phoneBarOf = (role) => getPhoneBar(sidebarOf(role)).map((path) => path.replace("/team-portal/", ""));
+const bottomNavOf = (role) => getBottomNavLinks(sidebarOf(role), true).map((link) => link.to.replace("/team-portal/", ""));
 const pagesOf = (role) => getTeamSearchPages(permissionOf(role)).map((page) => page.to.replace("/team-portal/", ""));
 
 describe("the sidebar", () => {
@@ -46,10 +47,15 @@ describe("the sidebar", () => {
   });
 });
 
-test("the phone bar has the first links that the role opens, with Dashboard, Tasks and Posts first", () => {
-  expect(phoneBarOf("admin")).toEqual(["dashboard", "tasks", "posts"]);
-  expect(phoneBarOf("sales")).toEqual(["tasks", "follow-ups", "leads"]);
-  expect(phoneBarOf("noRole")).toEqual(["settings/general"]);
+test("the bar at the bottom of a phone has the first links that the role opens, with Dashboard, Tasks and Posts first", () => {
+  expect(bottomNavOf("admin")).toEqual(["dashboard", "tasks", "posts"]);
+  expect(bottomNavOf("sales")).toEqual(["tasks", "follow-ups", "leads"]);
+  expect(bottomNavOf("noRole")).toEqual(["settings/general"]);
+});
+
+test("in the client portal, without New, that bar has four links", () => {
+  const paths = getBottomNavLinks(CLIENT_SIDEBAR, false).map((link) => link.to.replace("/client-portal/", ""));
+  expect(paths).toEqual(["home", "posts", "plans", "shoots"]);
 });
 
 test("a link is open for all pages below it, and Analytics & Reports for each report", () => {

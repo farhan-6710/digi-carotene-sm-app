@@ -16,7 +16,8 @@ import { ADS_PATH, SOCIAL_MEDIA_PATH } from "@/constants/routes/socialMediaRoute
 import { TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 
-// The sidebar of the team portal, sorted by job. needs: the permission to open the page, the same as in teamRoutes.
+// The sidebar of the team portal, sorted by job. On a phone the first links that a role opens are in the bar at the
+// bottom. needs: the permission to open the page, the same as in teamRoutes.
 // onlyWithout: with that permission another link stands in its place. area: the address that all pages of the link
 // start with, when that is not `to`. words: what the search finds it by too, such as its old name
 export const TEAM_SIDEBAR = [
@@ -67,6 +68,3 @@ export const TEAM_SIDEBAR = [
     ],
   },
 ];
-
-// How many links the bar at the bottom of a phone has, next to New and Menu
-export const PHONE_BAR_LINKS = 3;

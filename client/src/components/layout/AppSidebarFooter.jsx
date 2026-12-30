@@ -6,7 +6,7 @@ import { useSignedInPerson } from "@/hooks/layout/useSignedInPerson";
 import { cn } from "@/lib/utils";
 
 // The signed-in person at the bottom of the sidebar, opens the account page. Collapsed, only the picture shows, in the same place
-export function SidebarAccountLink({ accountPath, isCollapsed, onNavigate }) {
+export function AppSidebarFooter({ accountPath, isCollapsed, onNavigate }) {
   const { name, email, picture } = useSignedInPerson();
 
   return (

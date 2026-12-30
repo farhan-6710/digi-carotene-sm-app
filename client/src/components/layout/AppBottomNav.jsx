@@ -3,10 +3,10 @@ import { Menu, Plus } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
 import { NewMenu } from "@/components/layout/NewMenu";
-import { SidebarBadge } from "@/components/layout/SidebarBadge";
+import { AppSidebarBadge } from "@/components/layout/AppSidebarBadge";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
-import { isLinkOpen } from "@/utils/layout/openLink";
+import { isLinkOpen } from "@/utils/layout/sidebarLinks";
 
 const ITEM_CLASS =
   "relative isolate flex h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset";
@@ -16,7 +16,7 @@ const CIRCLE_ABOVE_BAR = 32;
 
 // The bar at the bottom of a phone: the most used pages, New in the middle, and Menu with all links.
 // It takes its own space below the page. Only the circle of New stands half above it
-export function PhoneBar({ links, hasNewMenu, onOpenMenu }) {
+export function AppBottomNav({ links, hasNewMenu, onOpenMenu }) {
   const { pathname } = useLocation();
   const indicatorId = useId();
   const linksBeforeNew = hasNewMenu ? 2 : links.length;
@@ -34,7 +34,7 @@ export function PhoneBar({ links, hasNewMenu, onOpenMenu }) {
         <link.Icon className="size-5" aria-hidden="true" />
         <span className="max-w-full truncate px-0.5">{link.label}</span>
         <span className="absolute top-1 left-1/2 ml-1.5">
-          <SidebarBadge count={link.badge} />
+          <AppSidebarBadge count={link.badge} />
         </span>
       </Link>
     );

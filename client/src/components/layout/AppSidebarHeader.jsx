@@ -10,7 +10,7 @@ const [FIRST_WORD, SECOND_WORD] = BRAND.name.split(" ");
 // The logo at the top of the sidebar: the symbol of Digi Carotene, and next to it its name with the organisation under it,
 // always in the middle. Collapsed, the text closes and the symbol stays in the middle. On a phone there is room for the
 // close button
-export function SidebarLogo({ homePath, portalName, isCollapsed, onNavigate }) {
+export function AppSidebarHeader({ homePath, portalName, isCollapsed, onNavigate }) {
   const { organisation_name } = useOrganisation();
   const smallText = getSidebarSmallText(organisation_name, portalName);
 

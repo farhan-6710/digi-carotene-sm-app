@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
-import { countUnread, filterByTab, getSentText, getTargetName, getTargetPath, getTargetPermission, groupByDay } from "@/utils/notifications/notificationUtils";
+import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationList";
+import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationTarget";
 
 const NOW = new Date(2026, 11, 24, 10, 0);
 const at = (id, type, day, hour, read_at = null) => ({ id, type, read_at, created_at: new Date(2026, 11, day, hour).toISOString() });

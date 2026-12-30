@@ -14,7 +14,7 @@ import { NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchNotifications, markAllNotificationsRead } from "@/services/notifications/notificationsService";
-import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationUtils";
+import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationList";
 import { showToast } from "@/utils/shared/showToast";
 
 const NONE = [];

@@ -1,21 +1,21 @@
 import { useId } from "react";
 import { useLocation } from "react-router";
 
-import { SidebarAccountLink } from "@/components/layout/SidebarAccountLink";
-import { SidebarLink } from "@/components/layout/SidebarLink";
-import { SidebarLogo } from "@/components/layout/SidebarLogo";
+import { AppSidebarFooter } from "@/components/layout/AppSidebarFooter";
+import { AppSidebarHeader } from "@/components/layout/AppSidebarHeader";
+import { AppSidebarLink } from "@/components/layout/AppSidebarLink";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { cn } from "@/lib/utils";
-import { isLinkOpen } from "@/utils/layout/openLink";
+import { isLinkOpen } from "@/utils/layout/sidebarLinks";
 
 // Everything in the sidebar: the logo, the links under their headings and the signed-in person. Collapsed, a line takes the place of each heading
-export function SidebarContent({ homePath, portalName, accountPath, sidebar, isCollapsed, onNavigate }) {
+export function AppSidebarContent({ homePath, portalName, accountPath, sidebar, isCollapsed, onNavigate }) {
   const { pathname } = useLocation();
   const indicatorId = useId();
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <SidebarLogo homePath={homePath} portalName={portalName} isCollapsed={isCollapsed} onNavigate={onNavigate} />
+      <AppSidebarHeader homePath={homePath} portalName={portalName} isCollapsed={isCollapsed} onNavigate={onNavigate} />
       <nav aria-label="Pages" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 [scrollbar-width:none]">
         {sidebar.map(({ heading, links }) => (
           <div key={heading} className="space-y-0.5">
@@ -33,7 +33,7 @@ export function SidebarContent({ homePath, portalName, accountPath, sidebar, isC
             ) : null}
             {links.map((link) => (
               <FadeIn key={link.to} kind="sidebar">
-                <SidebarLink
+                <AppSidebarLink
                   link={link}
                   indicatorId={indicatorId}
                   isOpen={isLinkOpen(link, pathname)}
@@ -45,7 +45,7 @@ export function SidebarContent({ homePath, portalName, accountPath, sidebar, isC
           </div>
         ))}
       </nav>
-      <SidebarAccountLink accountPath={accountPath} isCollapsed={isCollapsed} onNavigate={onNavigate} />
+      <AppSidebarFooter accountPath={accountPath} isCollapsed={isCollapsed} onNavigate={onNavigate} />
     </div>
   );
 }

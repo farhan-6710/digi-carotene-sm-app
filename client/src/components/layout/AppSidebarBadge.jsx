@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 // The red number next to a link, such as the overdue follow-ups
-export function SidebarBadge({ count, isCollapsed = false }) {
+export function AppSidebarBadge({ count, isCollapsed = false }) {
   if (!count) return null;
 
   return (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { SEARCH_DEBOUNCE_MS, SEARCH_MIN_CHARS } from "@/constants/search/search";
@@ -29,13 +29,11 @@ export function useSearch(text, pages, findsRecords) {
     enabled: findsRecords && searchedTerm.length >= SEARCH_MIN_CHARS,
     placeholderData: keepPreviousData,
   });
-  const foundPages = useMemo(() => findPages(pages, text), [pages, text]);
   const foundRecords = isSearchable && data ? toSearchResults(data, searchedTerm, can) : NO_RESULTS;
 
   return {
-    results: [...foundPages, ...foundRecords],
+    results: [...findPages(pages, text), ...foundRecords],
     isLoading: isSearchable && (isFetching || term !== searchedTerm),
     error: isSearchable ? error?.message : undefined,
-    isSearchable,
   };
 }

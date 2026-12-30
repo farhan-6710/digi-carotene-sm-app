@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 
-import { SidebarBadge } from "@/components/layout/SidebarBadge";
+import { AppSidebarBadge } from "@/components/layout/AppSidebarBadge";
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { cn } from "@/lib/utils";
 
 // One link of the sidebar with its icon and number. indicatorId: the same for all links. Collapsed, the name shows next to it on hover
-export function SidebarLink({ link, indicatorId, isOpen, isCollapsed, onNavigate }) {
+export function AppSidebarLink({ link, indicatorId, isOpen, isCollapsed, onNavigate }) {
   const { label, to, Icon, badge } = link;
 
   return (
@@ -30,7 +30,7 @@ export function SidebarLink({ link, indicatorId, isOpen, isCollapsed, onNavigate
         >
           {label}
         </span>
-        <SidebarBadge count={badge} isCollapsed={isCollapsed} />
+        <AppSidebarBadge count={badge} isCollapsed={isCollapsed} />
       </Link>
     </ButtonTooltip>
   );

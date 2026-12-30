@@ -10,7 +10,7 @@ import { SEARCH_SHORTCUT_KEY } from "@/constants/search/search";
 import { useSearch } from "@/hooks/search/useSearch";
 
 // The search in the header, also opened with Cmd or Ctrl + K. It finds pages, and with findsRecords everything else too
-export function HeaderSearch({ pages, findsRecords = false }) {
+export function AppHeaderSearch({ pages, findsRecords = false }) {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [text, setText] = useState("");

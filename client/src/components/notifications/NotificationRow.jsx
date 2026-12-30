@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { markNotificationRead } from "@/services/notifications/notificationsService";
-import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationUtils";
+import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationTarget";
 import { showToast } from "@/utils/shared/showToast";
 
 // One notification: who did what, the comment or note, and when. A click opens the task or lead and marks it as

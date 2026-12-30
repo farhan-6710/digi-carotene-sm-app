@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { SidebarLayout } from "@/components/layout/SidebarLayout";
+import { AppLayout } from "@/components/layout/AppLayout";
 import { QuickAdd } from "@/components/tasks/QuickAdd";
 import { TaskShortcutsDialog } from "@/components/tasks/TaskShortcutsDialog";
 import { TEAM_GROWTH_PORTAL } from "@/constants/growth/shared/growthPortals";
@@ -13,7 +13,7 @@ import { listenForChanges } from "@/lib/socket";
 import { GrowthSelectedAdAccountProvider } from "@/providers/GrowthSelectedAdAccountProvider";
 import { GrowthSelectedOrganicAccountProvider } from "@/providers/GrowthSelectedOrganicAccountProvider";
 import { GrowthPortalContext } from "@/providers/growthPortalContext";
-import { getPhoneBar, getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
+import { getTeamSearchPages, getTeamSidebar } from "@/utils/layout/teamSidebar";
 
 // The frame around every page of the team portal, with the social media and ad accounts that are chosen.
 // It shows and loads only what the role of this member opens
@@ -31,12 +31,11 @@ export function TeamLayout() {
     <GrowthPortalContext.Provider value={TEAM_GROWTH_PORTAL}>
       <GrowthSelectedOrganicAccountProvider isEnabled={canOpenResults}>
         <GrowthSelectedAdAccountProvider isEnabled={canOpenResults}>
-          <SidebarLayout
+          <AppLayout
             homePath={homePath}
             portalName="Team portal"
             sidebar={sidebar}
-            phoneBar={getPhoneBar(sidebar)}
-            newMenu
+            hasNewMenu
             header={{
               search: { pages: getTeamSearchPages(permission), findsRecords: true },
               accountPath: ACCOUNT_PATH,

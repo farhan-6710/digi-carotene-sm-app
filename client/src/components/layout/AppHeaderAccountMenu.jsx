@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 // The signed-in person in the header with the menu behind it: account, settings and sign out. On a small screen only the picture
-export function HeaderAccountMenu({
+export function AppHeaderAccountMenu({
   accountPath,
   settingsPath,
 }) {

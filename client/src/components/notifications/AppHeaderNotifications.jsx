@@ -10,7 +10,7 @@ import { fetchUnreadNotificationsCount } from "@/services/notifications/notifica
 import { fetchPostApprovalsCount } from "@/services/posts/postApprovalsService";
 
 // The bell in the header. Its number is the unread notifications and the posts that wait for this member's approval
-export function NotificationsHeaderButton() {
+export function AppHeaderNotifications() {
   const canApprovePosts = usePermission().can("posts.approve");
 
   // Fetch the unread notifications, and again when the person comes back: there may have been no live connection
