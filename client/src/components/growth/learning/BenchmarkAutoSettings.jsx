@@ -9,7 +9,7 @@ import {
   BENCHMARK_METHOD_OPTIONS,
   BENCHMARK_WINDOW_DAYS,
 } from "@/constants/growth/learning/learning";
-import { formatDay } from "@/utils/growth/learning/learningRange";
+import { formatDay } from "@/utils/growth/learning/learningDays";
 
 const WINDOW_OPTIONS = BENCHMARK_WINDOW_DAYS.map((days) => ({ value: String(days), label: `${days} days` }));
 const LOOKBACK_OPTIONS = BENCHMARK_LOOKBACK_DAYS.map((days) => ({ value: String(days), label: `Last ${days} days` }));

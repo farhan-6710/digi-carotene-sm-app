@@ -9,7 +9,7 @@ import { GoogleDailyMetricsTable } from "@/components/growth/tables/GoogleDailyM
 import { RecordColumns } from "@/components/shared/RecordColumns";
 import { useAdColumns } from "@/hooks/growth/campaigns/useAdColumns";
 import { buildAdItemDetails } from "@/utils/growth/campaigns/adItemDetails";
-import { googleCampaignChildEntityLabel, resolveGoogleCampaignType } from "@/utils/growth/campaigns/campaignTypeUtils";
+import { getGoogleAdsetLabel, getGoogleCampaignType } from "@/utils/growth/campaigns/googleCampaigns";
 
 const META_ADSET_LABEL = { singular: "Ad set", plural: "Ad sets" };
 
@@ -18,7 +18,7 @@ export function AdItemResults({ level, itemId, view, range, adAccountId, isGoogl
   // The tables of a page show the same columns
   const columnChoice = useAdColumns(isGoogle);
   const adsetLabel = isGoogle
-    ? googleCampaignChildEntityLabel(resolveGoogleCampaignType(view.objective))
+    ? getGoogleAdsetLabel(getGoogleCampaignType(view.objective))
     : META_ADSET_LABEL;
 
   return (

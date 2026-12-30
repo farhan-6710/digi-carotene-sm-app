@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { filterRowsByRange, formatDay, rangeNote } from "@/utils/growth/learning/learningRange";
+import { filterRowsByRange, formatDay, rangeNote } from "@/utils/growth/learning/learningDays";
 
 const BASE = {
   campaign_id: "c1",

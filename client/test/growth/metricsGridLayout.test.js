@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { metricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { metricsGridLayout } from "@/utils/growth/campaigns/metricsTable";
 
 describe("metricsGridLayout", () => {
   test("the columns share the free width and know when to scroll", () => {

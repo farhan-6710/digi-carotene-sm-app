@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { buildCampaignRows } from "@/utils/growth/campaigns/campaignMetrics";
+import { buildCampaignRows } from "@/utils/growth/campaigns/campaignRows";
 import { buildSpendTrend } from "@/utils/growth/campaigns/campaignSpendTrend";
 import { buildCampaignStatCards } from "@/utils/growth/campaigns/campaignStatCards";
 

@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { BENCHMARK_STATUS_LABELS } from "@/constants/growth/learning/learning";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchBenchmarks } from "@/services/growth/benchmarksService";
-import { formatDay } from "@/utils/growth/learning/learningRange";
+import { formatDay } from "@/utils/growth/learning/learningDays";
 import { benchmarkSourceText } from "@/utils/growth/learning/learningWords";
 
 // The side panel with every benchmark of one campaign or ad set, newest first

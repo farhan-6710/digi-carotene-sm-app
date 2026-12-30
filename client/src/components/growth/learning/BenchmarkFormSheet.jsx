@@ -10,8 +10,14 @@ import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { BENCHMARK_MODE_OPTIONS, BENCHMARK_MODE_TEXT } from "@/constants/growth/learning/learning";
 import { createBenchmark } from "@/services/growth/benchmarksService";
 import { computeAutoBenchmark } from "@/utils/growth/learning/autoBenchmark";
-import { canSaveBenchmarkForm, isFrequencyRangeOk, isPrimaryTargetOk } from "@/utils/growth/learning/benchmarkFormChecks";
-import { buildBenchmarkSaveFields, currentWindowKpis, initialBenchmarkForm } from "@/utils/growth/learning/benchmarkFormValues";
+import {
+  buildBenchmarkSaveFields,
+  canSaveBenchmarkForm,
+  initialBenchmarkForm,
+  isFrequencyRangeOk,
+  isPrimaryTargetOk,
+} from "@/utils/growth/learning/benchmarkForm";
+import { getLastWeekKpis } from "@/utils/growth/learning/benchmarkTargetFields";
 import { refreshBenchmarks } from "@/utils/growth/learning/refreshBenchmarks";
 import { showToast } from "@/utils/shared/showToast";
 
@@ -26,7 +32,7 @@ export function BenchmarkFormSheet({ view, days, item, onClose }) {
   const changeField = (field, value) => setValues((prev) => ({ ...prev, [field]: value }));
 
   const preview = useMemo(() => computeAutoBenchmark(days, { ...kpiConfig, ...values }), [days, kpiConfig, values]);
-  const lastWeek = useMemo(() => currentWindowKpis(days), [days]);
+  const lastWeek = useMemo(() => getLastWeekKpis(days), [days]);
   const targets = mode === "auto" ? preview.values : typedTargets;
 
   // Save the benchmark. The panel closes only when it worked, so a failed save keeps what was typed

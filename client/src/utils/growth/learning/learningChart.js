@@ -1,9 +1,6 @@
 import { LEARNING_RATIO_KPI_KEYS } from "@/constants/growth/learning/learning";
-import {
-  frequencyRangeMid,
-  readFrequencyRange,
-} from "@/utils/growth/learning/gapStatus";
-import { readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
+import { frequencyRangeMid, readFrequencyRange } from "@/utils/growth/learning/gapStatus";
+import { readKpiValue } from "@/utils/growth/learning/kpiValues";
 import { dayLabel, formatCompact } from "@/utils/growth/shared/formatters";
 
 // Axis / tooltip labels. Ratios stay as percent so small CTRs do not round to 0
@@ -21,7 +18,7 @@ export function formatChartValue(key, value) {
 }
 
 // Chart rows, benchmark line / band, auto windows, y-axis domain and the caption for the learning chart
-export function buildLearningChartModel({
+export function buildLearningChart({
   points,
   chartKpi,
   benchmark,

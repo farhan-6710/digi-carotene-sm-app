@@ -4,87 +4,58 @@ import {
   BENCHMARK_DEFAULT_MIN_RESULTS,
   BENCHMARK_DEFAULT_WINDOW_DAYS,
 } from "@/constants/growth/learning/learning";
-import { collectWindowCandidates } from "@/utils/growth/learning/autoBenchmarkCandidates";
-import { toDateOnly } from "@/utils/growth/learning/autoBenchmarkDates";
-import { pickBenchmarkWindows } from "@/utils/growth/learning/autoBenchmarkPicks";
-import {
-  buildLookbackDates,
-  windowMedians,
-} from "@/utils/growth/learning/autoBenchmarkWindows";
-import { kpisFromMetricRows } from "@/utils/growth/learning/kpiFromMetrics";
+import { getBenchmarkPeriods } from "@/utils/growth/learning/benchmarkPeriods";
+import { kpisFromMetricRows } from "@/utils/growth/learning/kpiValues";
+import { toDay } from "@/utils/growth/learning/learningDays";
 
-// Auto benchmark from daily metrics (PDF §7.2). Uses complete days only, ending no later than 3 days ago
-export function computeAutoBenchmark(dailyRows, cfg) {
-  const windowDays = cfg.window_days ?? BENCHMARK_DEFAULT_WINDOW_DAYS;
-  const lookbackDays = cfg.lookback_days ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS;
-  const minResults = cfg.min_results ?? BENCHMARK_DEFAULT_MIN_RESULTS;
-  const method = cfg.method ?? BENCHMARK_DEFAULT_METHOD;
-  const learningDates = cfg.learningDates ?? new Set();
-  const byDate = new Map();
-  for (const row of dailyRows) {
-    byDate.set(toDateOnly(row.metric_date), row);
+// The best periods that do not overlap, at most `count`
+function pickBest(bestFirst, count) {
+  const picked = [];
+  for (const period of bestFirst) {
+    const overlaps = picked.some((other) => period.start <= other.end && period.end >= other.start);
+    if (picked.length < count && !overlaps) picked.push(period);
   }
+  return picked;
+}
 
-  const dates = buildLookbackDates(lookbackDays);
-  const { medianSpend, medianClicks } = windowMedians(dates, byDate, windowDays);
-  const goalChange = cfg.last_goal_change_at
-    ? toDateOnly(cfg.last_goal_change_at)
-    : null;
-  const { candidates, excluded } = collectWindowCandidates({
-    dates,
-    byDate,
-    windowDays,
-    minResults,
-    primaryKpi: cfg.primary_kpi,
-    goalChange,
-    learningDates,
-    medianSpend,
-    medianClicks,
+// "p80": the one period that is better than 80% of them. "top3" and "best": the best periods
+function pickPeriods(periods, method, direction) {
+  const isBetter = (a, b) => (direction === "lower" ? a.primaryValue < b.primaryValue : a.primaryValue > b.primaryValue);
+  const bestFirst = periods.toSorted((a, b) => (isBetter(a, b) ? -1 : 1));
+  if (method !== "p80") return pickBest(bestFirst, method === "top3" ? 3 : 1);
+
+  const index = Math.floor((1 - 0.8) * (bestFirst.length - 1));
+  return bestFirst.slice(index, index + 1);
+}
+
+// The targets that Auto works out from the days of a campaign or ad set, and the periods they come from
+export function computeAutoBenchmark(days, settings) {
+  const method = settings.method ?? BENCHMARK_DEFAULT_METHOD;
+  const { periods, excluded } = getBenchmarkPeriods({
+    rowByDay: new Map(days.map((row) => [toDay(row.metric_date), row])),
+    windowDays: settings.window_days ?? BENCHMARK_DEFAULT_WINDOW_DAYS,
+    lookbackDays: settings.lookback_days ?? BENCHMARK_DEFAULT_LOOKBACK_DAYS,
+    minResults: settings.min_results ?? BENCHMARK_DEFAULT_MIN_RESULTS,
+    primaryKpi: settings.primary_kpi,
+    goalChange: settings.last_goal_change_at ? toDay(settings.last_goal_change_at) : null,
+    learningDates: settings.learningDates ?? new Set(),
   });
 
-  if (candidates.length === 0) {
-    return {
-      status: "insufficient_data",
-      values: {},
-      windows: [],
-      eligible: 0,
-      excluded,
-      method,
-    };
-  }
+  const picked = periods.length ? pickPeriods(periods, method, settings.primary_direction) : [];
+  const found = { eligible: periods.length, excluded, method };
+  if (picked.length === 0) return { ...found, status: "insufficient_data", values: {}, windows: [] };
 
-  const picked = pickBenchmarkWindows(candidates, method, cfg.primary_direction);
-
-  if (picked.length === 0) {
-    return {
-      status: "insufficient_data",
-      values: {},
-      windows: [],
-      eligible: candidates.length,
-      excluded,
-      method,
-    };
-  }
-
-  const combinedRows = picked.flatMap((w) => w.rows);
-  const values = kpisFromMetricRows(combinedRows);
-  // Frequency ideal band: ±15% around the auto value (manual uses explicit min/max).
-  const freq = values.frequency;
-  if (typeof freq === "number" && freq > 0) {
-    values.frequency_min = Number((freq * 0.85).toFixed(3));
-    values.frequency_max = Number((freq * 1.15).toFixed(3));
-  }
-  const windows = picked.map((w) => ({
-    start: w.start,
-    end: w.end,
-  }));
-
+  const values = kpisFromMetricRows(picked.flatMap((period) => period.rows));
+  const { frequency } = values;
+  // Frequency gets a range: 15% below to 15% above
+  const range =
+    frequency > 0
+      ? { frequency_min: Number((frequency * 0.85).toFixed(3)), frequency_max: Number((frequency * 1.15).toFixed(3)) }
+      : {};
   return {
+    ...found,
     status: "ok",
-    values,
-    windows,
-    eligible: candidates.length,
-    excluded,
-    method,
+    values: { ...values, ...range },
+    windows: picked.map(({ start, end }) => ({ start, end })),
   };
 }

@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { DEFAULT_COLUMN_IDS, GOOGLE_COLUMNS_STORAGE_KEY } from "@/constants/growth/campaigns/dailyMetricsColumns";
 import { GOOGLE_KPIS } from "@/constants/growth/campaigns/googleKpis";
 import { usePersistedColumnIds } from "@/hooks/shared/usePersistedColumnIds";
-import { googleKpisOfType } from "@/utils/growth/campaigns/campaignTypeUtils";
+import { googleKpisOfType } from "@/utils/growth/campaigns/googleCampaigns";
 
 // The columns the user chose for the days of a Google campaign, kept in this browser
 export function useGoogleDailyColumns(typeId) {

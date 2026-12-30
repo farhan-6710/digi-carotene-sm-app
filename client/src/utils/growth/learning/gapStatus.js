@@ -1,4 +1,4 @@
-import { readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
+import { readKpiValue } from "@/utils/growth/learning/kpiValues";
 import { GAP_BELOW_MIN, GAP_ON_TRACK_MIN } from "@/constants/growth/learning/learning";
 
 // Direction-aware gap: positive = better than benchmark (PDF §7.5)

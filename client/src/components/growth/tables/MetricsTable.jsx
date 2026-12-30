@@ -1,7 +1,7 @@
 import { MetricsTableRow } from "@/components/growth/tables/MetricsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterMenu } from "@/components/shared/FilterMenu";
-import { metricsGridLayout } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { metricsGridLayout } from "@/utils/growth/campaigns/metricsTable";
 
 // A table of numbers with the columns the user chose: ad sets, ads, days, or the numbers by age, gender or placement.
 // rows: { id, to, leading, metrics }. `leading` fills the first columns, `to` opens a page

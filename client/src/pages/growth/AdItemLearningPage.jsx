@@ -10,7 +10,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
 import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
-import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
+import { buildLearningView } from "@/utils/growth/learning/learningView";
 import { loadLearning } from "@/utils/growth/learning/loadLearning";
 
 // The Learning tab of one campaign, ad set or ad: what does well, what does not, and compared with what
@@ -31,7 +31,7 @@ export function AdItemLearningPage() {
   const learning = query.data;
   const chartKpi = pickedKpi ?? learning?.kpi_config.primary_kpi;
   const view = useMemo(
-    () => (learning && activeAccount ? buildCampaignLearningView({ learning, account: activeAccount, rangeDays, chartKpi }) : null),
+    () => (learning && activeAccount ? buildLearningView({ learning, account: activeAccount, rangeDays, chartKpi }) : null),
     [learning, activeAccount, rangeDays, chartKpi],
   );
   const error = accounts.error ?? query.error?.message;

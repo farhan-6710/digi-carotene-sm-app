@@ -1,7 +1,7 @@
 import { AdStatusLabel } from "@/components/growth/shared/AdStatusLabel";
 import { MetricsTable } from "@/components/growth/tables/MetricsTable";
 import { useGrowthPaths } from "@/hooks/growth/shared/useGrowthPaths";
-import { formatAdMetric } from "@/utils/growth/campaigns/dailyMetricsUtils";
+import { formatAdMetric } from "@/utils/growth/campaigns/metricsTable";
 
 // The ads of one ad set. A click opens one
 export function AdsTable({ view, adAccountId, columnChoice }) {

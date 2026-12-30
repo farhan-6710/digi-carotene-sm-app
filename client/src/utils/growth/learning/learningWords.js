@@ -1,8 +1,7 @@
-import { formatDay } from "@/utils/growth/learning/learningRange";
-import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
-import { kpiDirection, kpiLabel } from "@/utils/growth/learning/defaultCampaignKpis";
 import { formatGap, gapStatusLabel, readFrequencyRange } from "@/utils/growth/learning/gapStatus";
-import { readKpiValue } from "@/utils/growth/learning/kpiFromMetrics";
+import { formatKpiValue, kpiDirection, kpiLabel } from "@/utils/growth/learning/kpiLabels";
+import { readKpiValue } from "@/utils/growth/learning/kpiValues";
+import { formatDay } from "@/utils/growth/learning/learningDays";
 
 // The target of a KPI in words: "₹60.00 or less", "10.0 or more" or "1.1 to 1.7". null without a target
 export function targetText(key, targets, currencyCode) {

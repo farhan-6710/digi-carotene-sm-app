@@ -9,7 +9,7 @@ import {
   CAMPAIGN_STATUS_OPTIONS,
   CAMPAIGNS_TABLE_GRID_CLASS,
 } from "@/constants/growth/campaigns/campaignTables";
-import { filterCampaigns } from "@/utils/growth/campaigns/filterCampaigns";
+import { filterCampaigns } from "@/utils/growth/campaigns/campaignRows";
 
 // The campaigns of one ad account: what each cost, what it brought and how it does against its benchmark.
 // contentOf: see DataTable

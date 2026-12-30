@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { KPI_EXPLANATIONS } from "@/constants/growth/learning/kpiExplanations";
 import { STAT_CARD_COLORS } from "@/constants/shared/statCardColors";
 import { cn } from "@/lib/utils";
-import { formatKpiValue } from "@/utils/growth/learning/formatKpiValue";
+import { formatKpiValue } from "@/utils/growth/learning/kpiLabels";
 import { targetText } from "@/utils/growth/learning/learningWords";
 
 // A card for each number: its value, what it should be and how far it is from that. The chosen one fills the chart

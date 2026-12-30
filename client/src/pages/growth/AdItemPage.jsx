@@ -16,13 +16,12 @@ import { useAdItemPaths } from "@/hooks/growth/campaigns/useAdItemPaths";
 import { useGrowthDateRange } from "@/hooks/growth/shared/useGrowthDateRange";
 import { useSelectedAdAccount } from "@/hooks/growth/shared/useSelectedAdAccount";
 import { fetchAd, fetchAdset, fetchCampaign } from "@/services/growth/adNumbersService";
-import { buildGrowthAdDetailView, buildGrowthAdsetDetailView } from "@/utils/growth/campaigns/growthAdsetDetail";
-import { buildGrowthCampaignDetailView } from "@/utils/growth/campaigns/growthCampaignDetail";
+import { buildAdView, buildAdsetView, buildCampaignView } from "@/utils/growth/campaigns/adItemView";
 
 const LEVELS = {
-  campaign: { queryKey: QUERY_KEYS.CAMPAIGN, fetchItem: fetchCampaign, buildView: buildGrowthCampaignDetailView },
-  adset: { queryKey: QUERY_KEYS.ADSET, fetchItem: fetchAdset, buildView: buildGrowthAdsetDetailView },
-  ad: { queryKey: QUERY_KEYS.AD, fetchItem: fetchAd, buildView: buildGrowthAdDetailView },
+  campaign: { queryKey: QUERY_KEYS.CAMPAIGN, fetchItem: fetchCampaign, buildView: buildCampaignView },
+  adset: { queryKey: QUERY_KEYS.ADSET, fetchItem: fetchAdset, buildView: buildAdsetView },
+  ad: { queryKey: QUERY_KEYS.AD, fetchItem: fetchAd, buildView: buildAdView },
 };
 
 // The Overview tab of one campaign, ad set or ad, with its numbers in the chosen period

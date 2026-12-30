@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { buildCampaignLearningView } from "@/utils/growth/learning/buildCampaignLearningView";
-import { enrichCampaignRowsWithLearning } from "@/utils/growth/learning/enrichCampaignRowsWithLearning";
+import { compareCampaigns } from "@/utils/growth/campaigns/campaignRows";
+import { buildLearningView } from "@/utils/growth/learning/learningView";
 
 const dayAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 const DAYS = Array.from({ length: 10 }, (_, index) => ({
@@ -13,7 +13,7 @@ const KPI_CONFIG = {
 const ACTIVE = { id: "b1", mode: "manual", values: { cost_per_result: 50 }, best_windows: [], new_best_dismissed_until: null };
 
 const buildView = (active_benchmark) =>
-  buildCampaignLearningView({
+  buildLearningView({
     learning: { name: "Winter", days: DAYS, kpi_config: KPI_CONFIG, active_benchmark, pending_benchmark: null },
     account: { platform: "meta_ads", currency_code: "USD" },
     rangeDays: 7,
@@ -39,15 +39,15 @@ describe("what a learning tab shows", () => {
   });
 
   test("'New best' shows when 7 days beat the benchmark, until it was dismissed", () => {
-    expect(buildView(ACTIVE).learningMode.newBest).toBe(true);
-    expect(buildView({ ...ACTIVE, new_best_dismissed_until: dayAgo(-14) }).learningMode.newBest).toBe(false);
-    expect(buildView({ ...ACTIVE, new_best_dismissed_until: dayAgo(1) }).learningMode.newBest).toBe(true);
+    expect(buildView(ACTIVE).hasNewBest).toBe(true);
+    expect(buildView({ ...ACTIVE, new_best_dismissed_until: dayAgo(-14) }).hasNewBest).toBe(false);
+    expect(buildView({ ...ACTIVE, new_best_dismissed_until: dayAgo(1) }).hasNewBest).toBe(true);
   });
 });
 
 test("the campaign list compares each campaign with its own active benchmark", () => {
   const rows = [{ id: "c1", objective: "LEADS" }, { id: "c2", objective: "LEADS" }];
-  const [first, second] = enrichCampaignRowsWithLearning(rows, DAYS, [{ campaign_id: "c1", values: { cost_per_result: 50 } }], "meta_ads");
-  expect(first).toMatchObject({ primaryKpiKey: "cost_per_result", primaryKpiCurrent: 25, benchmarkValue: 50, gapStatus: "on_track", learningMode: "tracking" });
+  const [first, second] = compareCampaigns(rows, DAYS, [{ campaign_id: "c1", values: { cost_per_result: 50 } }], "meta_ads");
+  expect(first).toMatchObject({ primaryKpiKey: "cost_per_result", primaryKpiCurrent: 25, benchmarkValue: 50, gapStatus: "on_track", hasBenchmark: true });
   expect(second).toMatchObject({ primaryKpiCurrent: null, benchmarkValue: null, gapStatus: null });
 });

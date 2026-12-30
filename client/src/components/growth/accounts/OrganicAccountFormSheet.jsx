@@ -9,7 +9,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useSyncProgress } from "@/hooks/growth/shared/useSyncProgress";
 import { updateOrganicAccount } from "@/services/growth/growthAccountsService";
 import { connectOrganicAccount } from "@/services/growth/growthSyncService";
-import { canSaveOrganicAccount, loadsNumbersOnConnect, toOrganicAccountForm } from "@/utils/growth/accounts/accountFormUtils";
+import { canSaveOrganicAccount, loadsNumbersOnConnect, toOrganicAccountForm } from "@/utils/growth/accounts/accountForm";
 import { isAccountInList } from "@/utils/growth/accounts/accountRows";
 import { showConnectError } from "@/utils/growth/accounts/showConnectError";
 import { refreshGrowth } from "@/utils/growth/refreshGrowth";

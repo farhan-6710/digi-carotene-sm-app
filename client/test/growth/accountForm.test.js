@@ -7,7 +7,7 @@ import {
   loadsNumbersOnConnect,
   toAdAccountForm,
   toOrganicAccountForm,
-} from "@/utils/growth/accounts/accountFormUtils";
+} from "@/utils/growth/accounts/accountForm";
 
 const META_FORM = { ...emptyAdForm, client_id: "c", account_name: "A", ad_account_id: "act_1" };
 const GOOGLE_FORM = { ...META_FORM, platform: "google_ads", manager_id: "m" };

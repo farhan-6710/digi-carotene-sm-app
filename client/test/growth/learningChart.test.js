@@ -1,9 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  buildLearningChartModel,
-  formatChartValue,
-} from "@/utils/growth/learning/learningChartModel";
+import { buildLearningChart, formatChartValue } from "@/utils/growth/learning/learningChart";
 
 const POINTS = [
   { date: "2026-03-01", value: 10 },
@@ -21,7 +18,7 @@ describe("learning chart helpers", () => {
 
 describe("buildLearningChartModel", () => {
   test("no benchmark and no fallback", () => {
-    const model = buildLearningChartModel({ points: POINTS, chartKpi: "cost_per_result", benchmark: null });
+    const model = buildLearningChart({ points: POINTS, chartKpi: "cost_per_result", benchmark: null });
     expect(model.plottedCount).toBe(2);
     expect(model.benchmarkValue).toBeNull();
     expect(model.showDots).toBe(true);
@@ -30,7 +27,7 @@ describe("buildLearningChartModel", () => {
   });
 
   test("fallback values draw a default line", () => {
-    const model = buildLearningChartModel({
+    const model = buildLearningChart({
       points: POINTS,
       chartKpi: "cost_per_result",
       benchmark: null,
@@ -42,7 +39,7 @@ describe("buildLearningChartModel", () => {
   });
 
   test("frequency uses the band mid and explains the band", () => {
-    const model = buildLearningChartModel({
+    const model = buildLearningChart({
       points: POINTS,
       chartKpi: "frequency",
       benchmark: null,
@@ -53,11 +50,11 @@ describe("buildLearningChartModel", () => {
   });
 
   test("a rate that was typed as a percentage is drawn as that percentage", () => {
-    const model = buildLearningChartModel({ points: POINTS, chartKpi: "ctr", benchmark: { mode: "manual", values: { ctr: 1.2 } } });
+    const model = buildLearningChart({ points: POINTS, chartKpi: "ctr", benchmark: { mode: "manual", values: { ctr: 1.2 } } });
     expect(formatChartValue("ctr", model.benchmarkValue)).toBe("1.20%");
   });
 
   test("no points gives no domain", () => {
-    expect(buildLearningChartModel({ points: [], chartKpi: "ctr", benchmark: null }).yDomain).toBeUndefined();
+    expect(buildLearningChart({ points: [], chartKpi: "ctr", benchmark: null }).yDomain).toBeUndefined();
   });
 });

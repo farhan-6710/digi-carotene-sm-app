@@ -3,8 +3,8 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import { LEARNING_MIN_HISTORY_DAYS } from "@/constants/growth/learning/learning";
+import { formatDay } from "@/utils/growth/learning/learningDays";
 import { benchmarkSourceText } from "@/utils/growth/learning/learningWords";
-import { formatDay } from "@/utils/growth/learning/learningRange";
 
 const USUAL_DAY_TEXT =
   "No benchmark is set, so the numbers are compared with a usual good day so far.";
@@ -12,7 +12,7 @@ const USUAL_DAY_TEXT =
 // What the numbers are compared with, where it comes from, and the buttons to change it.
 // onEdit: undefined for an ad, which has no benchmarks of its own
 export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
-  const { learningMode, benchmark } = view;
+  const { daysOfData, benchmark } = view;
 
   return (
     <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-5">
@@ -28,8 +28,8 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
         <p>{USUAL_DAY_TEXT}</p>
       ) : (
         <p>
-          {learningMode.daysOfData < LEARNING_MIN_HISTORY_DAYS
-            ? `There is not enough history yet: ${learningMode.daysOfData} of ${LEARNING_MIN_HISTORY_DAYS} days.`
+          {daysOfData < LEARNING_MIN_HISTORY_DAYS
+            ? `There is not enough history yet: ${daysOfData} of ${LEARNING_MIN_HISTORY_DAYS} days.`
             : "There is nothing to compare with yet, because there were no results."}
           {onEdit ? " You can already type in a benchmark." : ""}
         </p>
@@ -39,7 +39,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
         <StatusLabel label="Check this benchmark before you trust the comparison" needsYou={canApprove} />
       ) : null}
 
-      {learningMode.newBest ? (
+      {view.hasNewBest ? (
         <NewBestNotice benchmark={benchmark} {...item} canDismiss={canApprove} onReview={onEdit} />
       ) : null}
 
