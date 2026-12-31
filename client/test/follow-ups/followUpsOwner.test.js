@@ -7,7 +7,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { FollowUpsToDo } from "@/components/follow-ups/FollowUpsToDo";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
-import { FollowUpsPage } from "@/pages/follow-ups/FollowUpsPage";
+import { FollowUpsPage } from "@/pages/team/FollowUpsPage";
 import { AuthContext } from "@/providers/authContext";
 
 // Only what the page gives to the list and to the picker counts here
