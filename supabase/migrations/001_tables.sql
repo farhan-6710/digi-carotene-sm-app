@@ -1078,8 +1078,8 @@ create index on public.dc_leads (organisation_id);
 create index on public.dc_assignment_rules (organisation_id);
 create index on public.dc_audit_log (organisation_id);
 
--- Storage. Files on tasks are private
+-- Storage. Files on tasks are private. The logos are public, because shared pages and reports show them without a login
 
 insert into storage.buckets (id, name, public)
-values ('task-files', 'task-files', false)
+values ('task-files', 'task-files', false), ('organisation-logos', 'organisation-logos', true)
 on conflict (id) do update set public = excluded.public;

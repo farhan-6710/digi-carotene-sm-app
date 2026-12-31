@@ -112,7 +112,8 @@ After a change the server sends a short message without content to the team of t
 - Limits and types stand only on the server (`taskFilesController.js`, `fileTypes.js`). The screen gets them together with the files.
 - **Adding:** first the row in `dc_task_files`, then the file in storage, named `<organisation id>/<id of the row>`. When storage fails, the row is deleted again. When the server stops in between, the list shows a file that does not open: delete it and add it again.
 - **Deleting:** only the row, also when the whole task or project is deleted. Nobody can open the file from then on. Then the server removes every file of the organisation without a row (`dc_leftover_task_files`), at most 1,000 at a time. When that fails it is only logged, and the next delete of a file, task or project tries again.
-- Deleting a task or project in SQL leaves its files until that next delete. An organisation deleted in SQL leaves them for good: empty its folder in the bucket `task-files` in the Supabase dashboard.
+- Deleting a task or project in SQL leaves its files until that next delete. An organisation deleted in SQL leaves them for good: empty its folder in the bucket `task-files`, and remove its logo, in the Supabase dashboard.
+- **The logo** is one file for each organisation, named after its id. `logo_url` gets a new ending with each upload, so nobody sees the old one from memory. Removing takes the file first, then the address.
 
 ## CRM
 

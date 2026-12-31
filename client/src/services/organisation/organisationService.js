@@ -20,6 +20,23 @@ export async function updateOrganisation(data) {
   return res.data;
 }
 
+// Upload the logo, which replaces the last one. The body is the picture itself. Answers { logo_url }
+export async function updateOrganisationLogo(file) {
+  const res = await axios({
+    url: API_URL.UPDATE_ORGANISATION_LOGO.url,
+    method: API_URL.UPDATE_ORGANISATION_LOGO.type,
+    data: file,
+    headers: { "Content-Type": "application/octet-stream" },
+  });
+  return res.data;
+}
+
+// Remove the logo. Answers { logo_url: null }
+export async function deleteOrganisationLogo() {
+  const res = await axios({ url: API_URL.DELETE_ORGANISATION_LOGO.url, method: API_URL.DELETE_ORGANISATION_LOGO.type });
+  return res.data;
+}
+
 // Get which keys are saved: { has_meta_key, has_google_ads_key }. The keys themselves never come back
 export async function fetchOrganisationKeys() {
   const res = await axios({ url: API_URL.GET_ORGANISATION_KEYS.url, method: API_URL.GET_ORGANISATION_KEYS.type });

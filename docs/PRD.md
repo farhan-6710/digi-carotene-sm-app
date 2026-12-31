@@ -19,7 +19,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 - Everyone with a confirmed email may create one, without approval, and becomes its admin.
 - It starts with six roles, CRM settings and the choices of the lead form. All else is empty.
 - One email belongs to one organisation, as a team member or a client.
-- Settings → Organisation (admins): name, contact details that clients see, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
+- Settings → Organisation (admins): name, contact details that clients see, the logo, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
 - **"Digi Carotene"** with its logo stands on the website, the sign-in page and at the top of both portals, for everyone. **The organisation's name** stands in the small line under it, the browser tab, shared pages, the client report and emails.
 - Only the owner of the app can pause one. Its people see "Your organisation is paused", and nothing is lost.
 - Made for India: India time, rupees, Indian phone numbers.
@@ -105,6 +105,6 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Not built
 
 - **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
-- **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
+- **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, deleting one in the app, invites for team members, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
 - Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat ([TASKS](./TASKS.md)).

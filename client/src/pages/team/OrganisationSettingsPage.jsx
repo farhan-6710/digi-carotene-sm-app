@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { PageLayout } from "@/components/layout/PageLayout";
 import { OrganisationForm } from "@/components/organisation/OrganisationForm";
+import { OrganisationLogoCard } from "@/components/organisation/OrganisationLogoCard";
 import { OrganisationKeysCard } from "@/components/organisation/OrganisationKeysCard";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -9,7 +10,7 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchOrganisation } from "@/services/organisation/organisationService";
 
-// Settings → Organisation: the name, contact details and keys of the agency. Only for admins
+// Settings → Organisation: the name, contact details, logo and keys of the agency. Only for admins
 export function OrganisationSettingsPage() {
   // Fetch the organisation using the organisation API
   const organisationQuery = useQuery({ queryKey: QUERY_KEYS.ORGANISATION, queryFn: fetchOrganisation });
@@ -17,7 +18,7 @@ export function OrganisationSettingsPage() {
   return (
     <PageLayout
       heading="Settings"
-      description="Keep the name, contact details and keys of your organisation up to date."
+      description="Keep the name, contact details, logo and keys of your organisation up to date."
       tabs={<SettingsTabs activeId="organisation" />}
       error={organisationQuery.error?.message}
       onRetry={() => void organisationQuery.refetch()}
@@ -29,9 +30,14 @@ export function OrganisationSettingsPage() {
           </div>
         ) : null}
         {organisationQuery.data ? (
-          <FadeIn>
-            <OrganisationForm organisation={organisationQuery.data} />
-          </FadeIn>
+          <>
+            <FadeIn>
+              <OrganisationForm organisation={organisationQuery.data} />
+            </FadeIn>
+            <FadeIn>
+              <OrganisationLogoCard organisation={organisationQuery.data} />
+            </FadeIn>
+          </>
         ) : null}
         <FadeIn>
           <OrganisationKeysCard />

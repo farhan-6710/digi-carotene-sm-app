@@ -657,6 +657,10 @@ create policy "Upload own task files" on storage.objects for insert to authentic
         or f.author_client_id = (select public.dc_current_profile_client_id())));
 create policy "Remove leftover task files" on storage.objects for delete to authenticated
   using (bucket_id = 'task-files' and name in (select public.dc_leftover_task_files()));
+-- The logo is named after its organisation. Replacing it needs all four rights
+create policy "Admins manage the logo of their organisation" on storage.objects for all to authenticated
+  using (bucket_id = 'organisation-logos' and (select public.dc_is_admin())
+    and name = (select public.dc_current_organisation_id())::text);
 
 -- The policies above decide per row. This lets a signed-in person reach the tables at all
 grant select, insert, update, delete on

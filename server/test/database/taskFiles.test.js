@@ -2,10 +2,11 @@ import { beforeAll, describe, expect, test } from "vitest";
 import { makeOrganisation } from "./fillOrganisation";
 import { getOne, insert, makeDatabase, runAs, tryAs } from "./testDatabase";
 
-// Who may read, add and delete the files on tasks, in the tables and in storage
+// Who may read, add and delete the files on tasks and the logos, in the tables and in storage
 const db = await makeDatabase();
 const NOT_ALLOWED = "42501";
 const TASK_FILES = "task-files";
+const LOGOS = "organisation-logos";
 const ADD_ROW = "insert into public.dc_task_files (task_id, author_team_member_id, author_client_id, file_name, size_bytes) values ($1, $2, $3, 'x.png', 1)";
 const ADD_OBJECT = "insert into storage.objects (bucket_id, name, owner_id) values ($1, $2, auth.uid()::text)";
 const DELETE_ROW = "delete from public.dc_task_files where id = $1";
@@ -136,6 +137,25 @@ describe("a file without its row", () => {
   });
 });
 
-test("the bucket of the files is not public", async () => {
-  expect((await db.query("select id, public from storage.buckets")).rows).toEqual([{ id: TASK_FILES, public: false }]);
+describe("the logo", () => {
+  const upload = async (login, name) => (await tryAs(db, login, ADD_OBJECT, [LOGOS, name])).error?.code;
+
+  test("is saved only by an admin, only for their own organisation", async () => {
+    expect(await upload(a.admin, a.id)).toBeUndefined();
+    for (const login of [a.memberLogin, a.clientLogin, b.admin, null]) expect(await upload(login, a.id)).toBe(NOT_ALLOWED);
+    expect(await upload(a.admin, `${a.id}/other.png`)).toBe(NOT_ALLOWED);
+  });
+
+  test("is replaced and removed only by an admin of the same organisation", async () => {
+    const before = `insert into storage.objects (bucket_id, name) values ('${LOGOS}', '${a.id}')`;
+    for (const sql of ["update storage.objects set owner_id = 'x' where bucket_id = $1", "delete from storage.objects where bucket_id = $1"]) {
+      expect((await tryAs(db, a.admin, sql, [LOGOS], { before })).affectedRows).toBe(1);
+      for (const login of [a.memberLogin, a.clientLogin, b.admin]) expect((await tryAs(db, login, sql, [LOGOS], { before })).affectedRows).toBe(0);
+    }
+  });
+
+  test("its bucket is public, the one of the files is not", async () => {
+    const { rows } = await db.query("select id, public from storage.buckets order by id");
+    expect(rows).toEqual([{ id: LOGOS, public: true }, { id: TASK_FILES, public: false }]);
+  });
 });

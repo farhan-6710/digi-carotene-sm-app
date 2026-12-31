@@ -126,11 +126,12 @@ What the table does not say:
 
 ## Files
 
-One storage bucket. Its rules stand in `003_access.sql`, on `storage.objects`, and the server uses storage with the login of the person.
+Two storage buckets. Their rules stand in `003_access.sql`, on `storage.objects`, and the server uses storage with the login of the person.
 
 | Bucket | Read | Write |
 |--------|------|-------|
 | `task-files`, private | through a signed link that works for 10 minutes, also for whoever gets the link | who may add files to the task |
+| `organisation-logos`, public | everyone with the address | admins, only the one of their organisation |
 
 - The server checks size and type, and sets the type itself. HTML and SVG are refused. Files open from the address of Supabase, never from ours, so nothing in them runs in our app.
 - The browser gets links, never a key.

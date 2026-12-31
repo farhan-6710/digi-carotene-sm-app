@@ -27,3 +27,10 @@ export function getFileType(fileName) {
   const ending = fileName.split(".").at(-1).toLowerCase();
   return Object.hasOwn(FILE_TYPES, ending) ? FILE_TYPES[ending] : undefined;
 }
+
+// The type of a logo, read from its first bytes, or undefined when it is no PNG, JPG or WebP
+export function getLogoType(bytes) {
+  if (bytes.subarray(0, 8).toString("latin1") === "\x89PNG\r\n\x1a\n") return "image/png";
+  if (bytes.subarray(0, 3).toString("latin1") === "\xff\xd8\xff") return "image/jpeg";
+  if (bytes.subarray(0, 4).toString("latin1") === "RIFF" && bytes.subarray(8, 12).toString("latin1") === "WEBP") return "image/webp";
+}
