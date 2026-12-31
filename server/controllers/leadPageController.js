@@ -3,7 +3,8 @@ import { getAllRows } from "../lib/getAllRows";
 const LEAD_COLUMNS = `id, name, company, email, phone, phone_e164, website, industry, city,
   source, source_detail, source_url, campaign, tags, stage, stage_changed_at, owner_id, next_follow_up_at,
   lost_reason, lost_note, service_interest, expected_value_monthly, deal_type, converted_client_id, created_at,
-  owner:dc_team_members!owner_id ( id, member_name ), converted_client:dc_clients!converted_client_id ( id, client_name )`;
+  owner:dc_team_members!owner_id ( id, member_name ), converted_client:dc_clients!converted_client_id ( id, client_name ),
+  stars:dc_lead_stars ( lead_id )`;
 
 const AUDIT_COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,
   actor:dc_team_members!actor_id ( id, member_name )`;

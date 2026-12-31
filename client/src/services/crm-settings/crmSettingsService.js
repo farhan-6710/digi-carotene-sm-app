@@ -14,6 +14,12 @@ export async function updateCrmSettings(data) {
   return res.data;
 }
 
+// Give the public form a new link. Answers all settings, and the old link stops working
+export async function createFormLink() {
+  const res = await axios({ url: API_URL.CREATE_FORM_LINK.url, method: API_URL.CREATE_FORM_LINK.type });
+  return res.data;
+}
+
 // Add a value to a picklist: { type, label }
 export async function createPicklistItem(data) {
   const res = await axios({ url: API_URL.CREATE_PICKLIST_ITEM.url, method: API_URL.CREATE_PICKLIST_ITEM.type, data });

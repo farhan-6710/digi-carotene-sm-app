@@ -1,3 +1,5 @@
+import { Star } from "lucide-react";
+
 import { LeadLinkFilters } from "@/components/leads/LeadLinkFilters";
 import { LeadSortControl } from "@/components/leads/LeadSortControl";
 import { FilterMenu } from "@/components/shared/FilterMenu";
@@ -16,6 +18,7 @@ import {
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
+import { cn } from "@/lib/utils";
 import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
 import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 
@@ -46,6 +49,17 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
       activeCount={activeCount}
       search={<TableSearchInput value={filters.q} onChange={(q) => onChange({ q })} placeholder="Search leads" />}
     >
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        aria-pressed={filters.starred}
+        className={cn(filters.starred && "border-primary bg-secondary bg-none text-secondary-foreground")}
+        onClick={() => onChange({ starred: !filters.starred })}
+      >
+        <Star className={cn(filters.starred && "fill-current")} aria-hidden="true" />
+        Starred
+      </Button>
       <FilterMenu
         label="Stage"
         options={stages.map((stage) => ({ value: stage.key, label: stage.label }))}

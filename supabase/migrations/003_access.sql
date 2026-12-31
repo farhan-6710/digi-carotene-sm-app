@@ -524,6 +524,11 @@ create policy "Team remove lead calls" on public.dc_lead_calls for delete to aut
 create policy "Team read stage history" on public.dc_lead_stage_history for select to authenticated
   using (lead_id in (select id from public.dc_leads));
 
+-- dc_lead_stars. Taking a star away works also when the person may not see the lead any more
+create policy "Team manage own lead stars" on public.dc_lead_stars for all to authenticated
+  using (team_member_id = (select public.dc_current_team_member_id()))
+  with check (team_member_id = (select public.dc_current_team_member_id()) and public.dc_crm_can_view_lead(lead_id));
+
 -- dc_assignment_rules
 create policy "Only own organisation" on public.dc_assignment_rules as restrictive for all to authenticated
   using (organisation_id = (select public.dc_current_organisation_id()));
@@ -707,6 +712,7 @@ grant select, insert, update, delete on
   public.dc_lead_meetings,
   public.dc_lead_calls,
   public.dc_lead_stage_history,
+  public.dc_lead_stars,
   public.dc_assignment_rules,
   public.dc_crm_picklists,
   public.dc_crm_settings,
@@ -776,6 +782,7 @@ revoke execute on function
   public.dc_handle_team_member_portal_link,
   public.dc_handle_updated_at,
   public.dc_inherit_task_project,
+  public.dc_intake_form,
   public.dc_is_admin,
   public.dc_is_linked_to_task,
   public.dc_is_organisation_paused,
@@ -878,9 +885,10 @@ grant execute on function
   public.dc_works_on_task_project
 to authenticated;
 
--- Without a login: the share links and the forms of the website
+-- Without a login: the share links, the public form of an organisation and the forms of the website
 grant execute on function
   public.dc_fetch_shared_project,
   public.dc_fetch_shared_production_plan,
+  public.dc_intake_form,
   public.submit_website_lead
 to anon;

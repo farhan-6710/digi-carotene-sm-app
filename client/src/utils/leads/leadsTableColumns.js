@@ -6,7 +6,7 @@ import {
   LEAD_SELECT_TRACK,
 } from "@/constants/leads/leadColumns";
 
-// The same grid for the header and every row: checkbox, chosen columns, edit button
+// The same grid for the header and every row: checkbox, chosen columns, star and edit button
 export function leadGridStyle(columns) {
   const tracks = [
     LEAD_SELECT_TRACK,

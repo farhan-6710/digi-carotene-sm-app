@@ -3,8 +3,8 @@ import { BRAND } from "./brand_manifest.js";
 // The addresses that search engines may show
 const PUBLIC_PAGES = ["/", "/about"];
 
-// The addresses that they stay out of: share links, sign-in and the portals
-const PRIVATE_PATHS = ["/share/", "/auth", "/team-portal", "/client-portal", "/user-portal"];
+// The addresses that they stay out of: share links, public forms, sign-in and the portals
+const PRIVATE_PATHS = ["/share/", "/form/", "/auth", "/team-portal", "/client-portal", "/user-portal"];
 
 // The %BRAND_…% words in index.html
 const BRAND_WORDS = {

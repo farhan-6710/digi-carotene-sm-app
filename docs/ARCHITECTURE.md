@@ -131,9 +131,11 @@ After a change the server sends a short message without content to the team of t
 
 - `useCrmSettings()` gives the stages and picklists. Their keys never change, and unused ones are switched off, never deleted: leads and reports hold them.
 - Saving a lead can answer `not_saved` (its follow-up or note failed), and converting `invite_failed`. The lead or client is there, so nobody should add it again.
+- Stars are rows of `dc_lead_stars`, and each person reads only their own: `lead.stars` is empty or holds one. A merge copies them to the kept lead.
 - An import goes in groups of 200. When the connection is lost it stops and never sends a group twice.
 - The first assignment rule that fits decides, so their order matters.
 - `submit_website_lead` is a database function for the form of Digi Carotene's website. No code here calls it.
+- `dc_intake_form` is the public form of every organisation: it says what the page shows, and with answers it makes the lead. The same person within 10 minutes stays one lead. The owner gets the notification, but no email and no live message, because nobody is signed in.
 - The sales funnel counts stage changes, not the stage of today. Monthly and one-time deals are never added up.
 
 ## Lists that people put in order
@@ -213,7 +215,7 @@ clients
   ├── shoot_bookings
   └── growth_organic_accounts, growth_ad_accounts → numbers, benchmarks
 
-leads → notes, calls, meetings, tasks, follow-ups, stage history
+leads → notes, calls, meetings, tasks, follow-ups, stage history, stars
 notifications → one team member or one client, and a task, plan, shoot or lead
 ```
 

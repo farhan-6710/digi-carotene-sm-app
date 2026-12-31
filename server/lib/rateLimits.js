@@ -31,6 +31,15 @@ export const shareLimit = rateLimit({
   message,
 });
 
+// Sending the public form of an organisation, which makes a lead. Counted per address
+export const formLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message,
+});
+
 // Questions to Pulse, because Gemini's free quota is shared by everyone. Counted per signed-in user, not per address
 export const assistantLimit = rateLimit({
   windowMs: FIFTEEN_MINUTES,

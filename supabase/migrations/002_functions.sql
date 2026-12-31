@@ -1656,6 +1656,10 @@ begin
   update public.dc_lead_calls set lead_id = p_survivor_id where lead_id = p_other_id;
   update public.dc_lead_follow_ups set lead_id = p_survivor_id where lead_id = p_other_id;
   update public.dc_lead_stage_history set lead_id = p_survivor_id where lead_id = p_other_id;
+  -- Someone may have a star on both, so their stars are copied
+  insert into public.dc_lead_stars (lead_id, team_member_id)
+  select p_survivor_id, team_member_id from public.dc_lead_stars where lead_id = p_other_id
+  on conflict do nothing;
 
   update public.dc_leads set deleted_at = now(), deleted_by = public.dc_current_team_member_id()
   where id = p_other_id;
@@ -1946,6 +1950,93 @@ begin
   end if;
 
   return 'ok';
+end;
+$$;
+
+-- The public form of an organisation. Answers what the page shows, and with p_answers it also saves them as a lead.
+-- Null for a link that is unknown or switched off and while the organisation is paused, so all three look the same.
+-- Only guests may call it
+create or replace function public.dc_intake_form(p_token text, p_answers jsonb default null)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_organisation public.dc_organisations%rowtype;
+  v_shown json;
+  v_name text := trim(coalesce(p_answers ->> 'name', ''));
+  v_email text := nullif(lower(trim(p_answers ->> 'email')), '');
+  v_phone text := nullif(trim(p_answers ->> 'phone'), '');
+  v_company text := nullif(trim(p_answers ->> 'company'), '');
+  v_message text := nullif(trim(p_answers ->> 'message'), '');
+  v_digits text := regexp_replace(v_phone, '\D', '', 'g');
+  v_e164 text;
+  v_lead_id uuid;
+begin
+  select o.* into v_organisation
+  from public.dc_crm_settings s
+  join public.dc_organisations o on o.id = s.organisation_id and o.is_active
+  where s.form_token = p_token and s.is_form_on;
+  if not found then
+    return null;
+  end if;
+  v_shown := json_build_object('organisation_name', v_organisation.organisation_name,
+    'email', v_organisation.email, 'logo_url', v_organisation.logo_url);
+
+  -- Bots fill in "topic", which people do not see. They get the same answer, and nothing is saved
+  if p_answers is null or trim(coalesce(p_answers ->> 'topic', '')) <> '' then
+    return v_shown;
+  end if;
+
+  if char_length(v_name) not between 1 and 120 then
+    raise exception 'Enter your name, in at most 120 characters.';
+  end if;
+  if v_phone is null and v_email is null then
+    raise exception 'Add a phone number or an email.';
+  end if;
+  if char_length(v_phone) > 32 or char_length(v_digits) not between 7 and 15 then
+    raise exception 'Enter a valid phone number.';
+  end if;
+  if char_length(v_email) > 254 or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
+    raise exception 'Enter a valid email address.';
+  end if;
+  if char_length(v_company) > 200 then
+    raise exception 'Write the company in at most 200 characters.';
+  end if;
+  if char_length(v_message) > 2000 then
+    raise exception 'Write the message in at most 2000 characters.';
+  end if;
+  -- 10 digits are an Indian number, any other has its country code
+  v_e164 := case when char_length(v_digits) = 10 then '+91' || v_digits else '+' || v_digits end;
+
+  -- At most 20 leads in 10 minutes. This comes before the next check, so it never tells who wrote before
+  if (
+    select count(*) from public.dc_leads
+    where organisation_id = v_organisation.id and source = 'website_form' and source_detail is null and created_by is null
+      and created_at > now() - interval '10 minutes'
+  ) >= 20 then
+    raise exception 'Too many tries. Wait a few minutes and try again.';
+  end if;
+
+  -- The same person again within 10 minutes, such as a second click: keep the first lead
+  if exists (
+    select 1 from public.dc_leads
+    where organisation_id = v_organisation.id and source = 'website_form' and source_detail is null and created_by is null
+      and created_at > now() - interval '10 minutes'
+      and (lower(email) = v_email or phone_e164 = v_e164)
+  ) then
+    return v_shown;
+  end if;
+
+  -- Without an owner, so the assignment rules pick one
+  insert into public.dc_leads (organisation_id, name, email, phone, phone_e164, company, source)
+  values (v_organisation.id, v_name, v_email, v_phone, v_e164, v_company, 'website_form')
+  returning id into v_lead_id;
+  if v_message is not null then
+    insert into public.dc_lead_notes (lead_id, body) values (v_lead_id, 'Message from the form' || E'\n' || v_message);
+  end if;
+  return v_shown;
 end;
 $$;
 

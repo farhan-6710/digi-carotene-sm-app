@@ -5,6 +5,7 @@ export const CRM_API = {
   // The settings, which come with the values of all picklists
   GET_CRM_SETTINGS: { url: `${BASE}/crm-settings`, type: REQUEST_TYPE.GET },
   UPDATE_CRM_SETTINGS: { url: `${BASE}/crm-settings`, type: REQUEST_TYPE.PUT },
+  CREATE_FORM_LINK: { url: `${BASE}/crm-settings/form-link`, type: REQUEST_TYPE.POST },
   CREATE_PICKLIST_ITEM: { url: `${BASE}/crm-picklists`, type: REQUEST_TYPE.POST },
   UPDATE_PICKLIST_ITEM: { url: `${BASE}/crm-picklists`, type: REQUEST_TYPE.PUT },
   UPDATE_PICKLIST_ORDER: { url: `${BASE}/crm-picklists/order`, type: REQUEST_TYPE.PUT },
@@ -21,7 +22,7 @@ export const CRM_API = {
   GET_CRM_PREFERENCES: { url: `${BASE}/crm-preferences`, type: REQUEST_TYPE.GET },
   UPDATE_CRM_PREFERENCES: { url: `${BASE}/crm-preferences`, type: REQUEST_TYPE.PUT },
 
-  // Leads. One lead is at /leads/:id, with its stage at /stage and its owner at /owner
+  // Leads. One lead is at /leads/:id, with its stage at /stage, its owner at /owner and the own star at /star
   GET_LEADS: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
   GET_LEAD: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
   GET_LEAD_HISTORY: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
@@ -29,6 +30,7 @@ export const CRM_API = {
   UPDATE_LEAD: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEAD_STAGE: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEAD_OWNER: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
+  UPDATE_LEAD_STAR: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEADS_IN_BULK: { url: `${BASE}/leads/bulk`, type: REQUEST_TYPE.PUT },
   FIND_LEAD_DUPLICATES: { url: `${BASE}/leads/duplicates`, type: REQUEST_TYPE.POST },
   MERGE_LEADS: { url: `${BASE}/leads/merge`, type: REQUEST_TYPE.POST },

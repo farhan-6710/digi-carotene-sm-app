@@ -7,9 +7,10 @@ import {
   OAUTH_CALLBACK_PATH,
   USER_HOME,
 } from "@/constants/routes/authRoutes";
+import { INTAKE_FORM_PATH } from "@/constants/routes/shareRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
-// Public site, auth, share links and the pages of people without a portal
+// Public site, auth, share links, public forms and the pages of people without a portal
 export const publicRoutes = [
   {
     path: "/",
@@ -30,6 +31,11 @@ export const publicRoutes = [
       { path: "project/:token", element: lazyPage(() => import("@/pages/share/SharedProjectPage"), "SharedProjectPage") },
       { path: "plan/:token", element: lazyPage(() => import("@/pages/share/SharedProductionPlanPage"), "SharedProductionPlanPage") },
     ],
+  },
+  {
+    path: `${INTAKE_FORM_PATH}/:token`,
+    element: lazyPage(() => import("@/pages/share/IntakeFormPage"), "IntakeFormPage"),
+    errorElement: <RouteErrorPage />,
   },
   {
     element: <PortalRoute portal="none" />,

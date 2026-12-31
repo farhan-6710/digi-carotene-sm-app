@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 import { PageContent } from "@/components/layout/PageContent";
 import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
 import { OrganisationName } from "@/components/organisation/OrganisationName";
+import { IntakeFormSkeleton } from "@/components/share/IntakeFormSkeleton";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -12,8 +13,8 @@ import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
 
 // What stands in the middle of a shared page: its content, or why there is none
-function SharedContent({ shared, heading, children }) {
-  if (shared.isPending) return <DetailPageSkeleton hasPicture />;
+function SharedContent({ shared, heading, isForm, children }) {
+  if (shared.isPending) return isForm ? <IntakeFormSkeleton /> : <DetailPageSkeleton hasPicture />;
   if (shared.data) return children;
   if (!shared.isError) {
     return (
@@ -36,8 +37,9 @@ function SharedContent({ shared, heading, children }) {
 }
 
 // The frame around a shared page, for a guest without an account: which organisation shares it, and how to reach it.
-// shared: the query with the shared page. Its data is null when the link is not valid, and then no organisation shows
-export function ShareLayout({ shared, heading, children }) {
+// shared: the query with the shared page. Its data is null when the link is not valid, and then no organisation shows.
+// isForm: the public form of the organisation, where guests also write something
+export function ShareLayout({ shared, heading, isForm = false, children }) {
   const organisation = shared.data?.organisation;
 
   return (
@@ -50,21 +52,25 @@ export function ShareLayout({ shared, heading, children }) {
               <OrganisationName name={organisation.organisation_name} />
             </FadeIn>
           ) : null}
-          <span className="ml-auto flex shrink-0 items-center gap-1.5 text-muted-foreground">
-            <Eye className="size-4" aria-hidden="true" />
-            View only
-          </span>
-          <ThemeModeToggle />
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            {isForm ? null : (
+              <span className="flex items-center gap-1.5 text-muted-foreground">
+                <Eye className="size-4" aria-hidden="true" />
+                View only
+              </span>
+            )}
+            <ThemeModeToggle />
+          </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        <SharedContent shared={shared} heading={heading}>
+        <SharedContent shared={shared} heading={heading} isForm={isForm}>
           {children}
         </SharedContent>
       </main>
       {organisation ? (
         <footer className="border-t px-4 py-5 text-center wrap-anywhere text-muted-foreground">
-          Shared with you by {organisation.organisation_name}.
+          {isForm ? organisation.organisation_name : `Shared with you by ${organisation.organisation_name}`}.
           {organisation.email ? (
             <>
               {" "}

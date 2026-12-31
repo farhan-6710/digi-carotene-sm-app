@@ -41,6 +41,7 @@ describe("saving the CRM settings", () => {
   test("writes only the part that was sent, and never an unknown column", async () => {
     const parts = [
       [{ fallback_owner_id: OWNER, id: false }, { fallback_owner_id: OWNER }],
+      [{ is_form_on: true, form_token: "abc" }, { is_form_on: true }],
       [
         { follow_up_offset_days: 0, cold_after_days: 90, unknown_column: 3 },
         { follow_up_offset_days: 0, cold_after_days: 90 },
@@ -73,6 +74,7 @@ describe("saving the CRM settings", () => {
       ["Next follow-up must be 0–30 days.", { follow_up_offset_days: 31 }],
       ["Next follow-up must be 0–30 days.", { follow_up_offset_days: null }],
       ["Cold after must be 1–90 days.", { cold_after_days: 2.5 }],
+      ["Switch the form on or off.", { is_form_on: "yes" }],
       ["Pick a fallback owner from the list.", { fallback_owner_id: null }],
     ];
     for (const [error, body] of problems) {

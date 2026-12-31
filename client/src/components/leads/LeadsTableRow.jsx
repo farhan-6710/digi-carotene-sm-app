@@ -1,4 +1,5 @@
 import { LeadCell } from "@/components/leads/LeadCell";
+import { LeadStarButton } from "@/components/leads/LeadStarButton";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { RowEditButton } from "@/components/shared/RowEditButton";
@@ -21,6 +22,7 @@ export function LeadsTableRow({ lead, columns, gridStyle, isSelected, canSelect,
           </div>
         ))}
         <div className="flex justify-end">
+          {lead.deleted_at ? null : <LeadStarButton lead={lead} variant="ghost" size="icon-sm" />}
           {canEdit ? <RowEditButton label={`Edit ${lead.name}`} onClick={() => onEdit(lead)} /> : null}
         </div>
       </div>

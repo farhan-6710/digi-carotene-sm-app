@@ -19,7 +19,7 @@ Only what is open, the most important first in each section. Delete a line when 
 ## Build
 
 - [ ] Send client reports on a schedule
-- [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads
+- [ ] CRM: booking pages, inbox, scorecard
 - [ ] Real-time chat, after the owner's decision
 - [ ] Organisations: payments, a page for the owner of the app, deleting one in the app
 

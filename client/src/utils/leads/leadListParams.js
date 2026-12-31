@@ -44,6 +44,7 @@ export function parseLeadFilters(params) {
     became: list(params, LEAD_PARAM.BECAME).filter((s) => LEAD_STAGES.includes(s)),
     becameIn: readLeadDateRange(params.get(LEAD_PARAM.BECAME_IN)) ? params.get(LEAD_PARAM.BECAME_IN) : d.becameIn,
     followUp: oneOf(params.get(LEAD_PARAM.FOLLOW_UP), LEAD_FOLLOW_UP_FILTER_OPTIONS, d.followUp),
+    starred: params.get(LEAD_PARAM.STARRED) === "1",
     sort: oneOf(params.get(LEAD_PARAM.SORT), LEAD_SORT_KEYS, d.sort),
     dir: params.get(LEAD_PARAM.DIR) === "asc" ? "asc" : "desc",
   };
@@ -66,6 +67,7 @@ export function withLeadFilters(params, patch) {
     [LEAD_PARAM.BECAME, merged.became.join(",")],
     [LEAD_PARAM.BECAME_IN, merged.becameIn === "all" ? "" : merged.becameIn],
     [LEAD_PARAM.FOLLOW_UP, merged.followUp === "all" ? "" : merged.followUp],
+    [LEAD_PARAM.STARRED, merged.starred ? "1" : ""],
     [LEAD_PARAM.SORT, merged.sort === DEFAULT_LEAD_FILTERS.sort ? "" : merged.sort],
     [LEAD_PARAM.DIR, merged.dir === DEFAULT_LEAD_FILTERS.dir ? "" : merged.dir],
   ];
@@ -91,6 +93,7 @@ export function countActiveLeadFilters(filters) {
     filters.reached !== "",
     filters.became.length > 0,
     filters.followUp !== "all",
+    filters.starred,
   ].filter(Boolean).length;
 }
 

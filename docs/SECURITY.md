@@ -91,7 +91,7 @@ What the table does not say:
 - `leads.read` also reads client rows, to match a lead with a client. The Clients screen stays closed.
 - A report needs `reports.read` and the `read` of what it counts.
 - A project manager needs a role with `projects.update`, a lead owner one with `leads.read`.
-- A checklist item is seen only by who added it, admins included.
+- A checklist item is seen only by who added it, admins included. So is the star of a lead.
 - Rows from before the roles have no `created_by`, so nobody "created" them.
 
 ### Add a screen or an action
@@ -111,17 +111,18 @@ What the table does not say:
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** each is for one team member or one client, who reads only their own ones, without those about something they can't open. Only `read_at` can change.
 - **Profiles:** nobody writes them from outside.
-- **Guests** reach no table, only the two share functions and `submit_website_lead`.
+- **Guests** reach no table, only the two share functions, `dc_intake_form` and `submit_website_lead`.
 
 ## The server
 
 - `requireUser` checks the login on every route except `/health`, sign-in and `/share`.
 - Browsers may call it, and logins may return, only from and to the addresses in `CLIENT_ORIGIN`.
-- Limits for sign-in, share links, Pulse, emails and new organisations: `lib/rateLimits.js`.
+- Limits for sign-in, share links, the intake form, Pulse, emails and new organisations: `lib/rateLimits.js`.
 - Raw errors are logged, never sent. Tokens, passwords and request bodies are never logged.
 - **Pulse** only reads, as the signed-in user.
 - **Emails:** invites and alerts go only to addresses from our database. A client report goes to any address, so it needs `reports.read` and must be a real PDF. An alert never holds the text of a comment or a reason.
 - **Share links** are view-only and show only named fields. An admin or the manager of the project or plan gets the link.
+- **The intake form** gives a guest only the name, email and logo of the organisation. A link that is unknown or switched off and a paused organisation answer the same, and no answer says whether someone was a lead before. `dc_intake_form` checks every value and its length again, saves at most 20 leads in 10 minutes for each organisation, and leaves out bots, which fill in a hidden field. Who may change the CRM settings switches the form and makes a new link.
 - **The live connection** takes only team members, and each hears only their own organisation.
 
 ## Files

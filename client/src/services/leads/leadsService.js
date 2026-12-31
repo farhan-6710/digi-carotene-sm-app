@@ -63,6 +63,16 @@ export async function updateLeadOwner(id, ownerId) {
   return res.data;
 }
 
+// Give a lead a star, or take it away. Only the signed-in member sees it
+export async function updateLeadStar(id, isStarred) {
+  const res = await axios({
+    url: `${API_URL.UPDATE_LEAD_STAR.url}/${id}/star`,
+    method: API_URL.UPDATE_LEAD_STAR.type,
+    data: { is_starred: isStarred },
+  });
+  return res.data;
+}
+
 // Do one thing with many leads: { ids, action, value }. Answers how many changed: { changed }
 export async function updateLeadsInBulk(data) {
   const res = await axios({ url: API_URL.UPDATE_LEADS_IN_BULK.url, method: API_URL.UPDATE_LEADS_IN_BULK.type, data });

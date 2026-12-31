@@ -1,14 +1,17 @@
 import { Router } from "express";
 
+import { getIntakeForm, sendIntakeForm } from "../controllers/intakeFormController";
 import { getSharedPlan, getSharedProject } from "../controllers/sharedPagesController";
-import { shareLimit } from "../lib/rateLimits";
+import { formLimit, shareLimit } from "../lib/rateLimits";
 
-// Addresses for guests with a share link, under /share. They need no login
+// Addresses for guests with a link, under /share. They need no login
 const router = Router();
 
 router.use(shareLimit);
 
 router.get("/projects/:token", getSharedProject);
 router.get("/plans/:token", getSharedPlan);
+router.get("/forms/:token", getIntakeForm);
+router.post("/forms/:token", formLimit, sendIntakeForm);
 
 export default router;

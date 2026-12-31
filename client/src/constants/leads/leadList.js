@@ -12,6 +12,7 @@ export const LEAD_PARAM = {
   BECAME: "became",
   BECAME_IN: "became_in",
   FOLLOW_UP: "followUp",
+  STARRED: "starred",
   SORT: "sort",
   DIR: "dir",
   CLOSED: "closed",
@@ -98,6 +99,7 @@ export const DEFAULT_LEAD_FILTERS = {
   became: [],
   becameIn: "all",
   followUp: "all",
+  starred: false,
   sort: "created",
   dir: "desc",
 };

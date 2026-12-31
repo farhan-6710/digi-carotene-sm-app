@@ -657,6 +657,15 @@ create table public.dc_lead_stage_history (
 );
 alter table public.dc_lead_stage_history enable row level security;
 
+-- The leads that a team member marked with a star, for themselves only
+create table public.dc_lead_stars (
+  lead_id uuid not null references public.dc_leads (id) on delete cascade,
+  team_member_id uuid not null references public.dc_team_members (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (lead_id, team_member_id)
+);
+alter table public.dc_lead_stars enable row level security;
+
 -- Who gets a new lead. The first active rule that fits decides
 create table public.dc_assignment_rules (
   id uuid primary key default gen_random_uuid(),
@@ -699,7 +708,10 @@ create table public.dc_crm_settings (
     check (no_answer_nudge_attempts >= 1 and no_answer_nudge_attempts <= 10),
   updated_at timestamptz not null default now(),
   cold_after_days integer not null default 14 check (cold_after_days >= 1 and cold_after_days <= 90),
-  organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id)
+  organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id),
+  -- The public form that makes leads, at /form/<form_token>. A new token makes the old link stop working
+  is_form_on boolean not null default false,
+  form_token text not null default (gen_random_uuid())::text unique
 );
 alter table public.dc_crm_settings enable row level security;
 
