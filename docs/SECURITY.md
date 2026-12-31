@@ -18,6 +18,10 @@ Nobody sees or changes anything of another organisation.
 - **An email** is in one list of one organisation in the whole app (`dc_check_email_is_free`). The message never says where it is used.
 - **Admins** may change the name and contact details, not the task numbers or the pause.
 - **A paused organisation:** the functions that say who is asking answer null, so nobody of it reaches anything and its share links show nothing. [How to pause](./DEPLOY.md#pause-an-organisation).
+- **The owner of the app** is marked in `dc_profiles.is_app_owner`. Only SQL in the Supabase editor sets it: no screen, address or function does. Being admin of an organisation is not enough.
+  - They see the page Organisations: name, contact email, date, status, and how many team members and clients. Nothing else of another organisation.
+  - They pause and open organisations there, but never the one they belong to.
+  - For everyone else that page and its addresses do not exist.
 
 **A `security definer` function skips the access rules.** So each one must:
 
@@ -109,7 +113,7 @@ What the table does not say:
 - **The server picks the columns.** A row with fields for the team only is cut to what the client portal shows: the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list.
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** only the own ones, and only `read_at` can change.
-- **Profiles:** nobody writes them from outside.
+- **Profiles:** everyone reads only their own. Only triggers write them.
 - **Guests** reach no table, only the two share functions and `submit_website_lead`.
 
 ## The server

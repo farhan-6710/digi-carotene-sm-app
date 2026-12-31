@@ -13,7 +13,7 @@ import { ROLES } from "./sampleRoles";
 
 const OPEN_FOR_EVERYONE = ["", "tasks/to-dos", "settings/general", "notifications", "account"].map((page) => `/team-portal/${page}`);
 
-// What the address asks for: { permission } or { onlyAdmin }, and null when it is open for the whole team.
+// What the address asks for: { permission }, { onlyAdmin } or { onlyAppOwner }, and null when it is open for the whole team.
 // PermissionRoute checks it, so it stands above every page
 function neededFor(path) {
   const matches = matchRoutes([teamRoutes], path);
@@ -72,11 +72,16 @@ describe("the pages of the team portal", () => {
     expect(opens(ROLES.sales, `/team-portal/${page}`)).toBe(false);
   });
 
+  test("the list of all organisations is the only page for the owner of the app", () => {
+    expect(ALL_PATHS.filter((path) => neededFor(path)?.onlyAppOwner)).toEqual(["/team-portal/organisations"]);
+  });
+
   test("the sidebar and the search ask for the same permission as the page they open", () => {
     for (const link of [...TEAM_SIDEBAR.flatMap((group) => group.links), ...TEAM_SEARCH_PAGES]) {
       const needed = neededFor(link.to);
       expect(link.needs, link.label).toBe(needed?.permission);
       expect(Boolean(link.onlyAdmin), link.label).toBe(Boolean(needed?.onlyAdmin));
+      expect(Boolean(link.onlyAppOwner), link.label).toBe(Boolean(needed?.onlyAppOwner));
     }
   });
 });

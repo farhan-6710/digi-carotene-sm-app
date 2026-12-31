@@ -70,6 +70,7 @@ export function AuthProvider({ children }) {
     teamMemberId: profile?.team_member_id ?? null,
     isTeam: hasTeamPortalAccess(profile),
     isClient: hasClientPortalAccess(profile),
+    isAppOwner: hasTeamPortalAccess(profile) && profile.is_app_owner,
     homePath: getHomePath(profile),
     loading: isOpeningLink || (Boolean(user) && profileQuery.isPending),
     isOpeningLink,

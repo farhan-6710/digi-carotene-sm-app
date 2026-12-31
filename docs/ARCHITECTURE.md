@@ -81,7 +81,7 @@ After a change the server sends a short message without content to the team of t
 | `tasks-changed` | a task or comment changes | tasks, notifications |
 | `shoots-changed` | a shoot is booked, changed, completed, cancelled or deleted | shoots (also on the Dashboard), notifications |
 | `notifications-changed` | leads get an owner; a plan or its content changes | notifications |
-| `roles-changed` | a role, or someone's role, changes | the profile first, then everything |
+| `roles-changed` | a role, or someone's role, changes; the organisation is paused or opened | the profile first, then everything |
 
 - Send it with `tellOrganisation(res.locals, "tasks-changed")`. Never use `io` in a controller: it reaches every organisation, and a test fails.
 - Without a connection the app works as usual. Changes that do not go through our server, such as the morning job, show when the person comes back.

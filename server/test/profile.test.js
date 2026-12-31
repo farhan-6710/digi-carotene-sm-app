@@ -3,14 +3,14 @@ import { describe, expect, test } from "vitest";
 import { fakeSupabase, makeToken, send, USER_ID } from "./testApp";
 
 const PROFILES = "/rest/v1/dc_profiles";
-const TEAM = { id: USER_ID, role: "team", client_id: null, team_member_id: "m1" };
-const CLIENT = { id: USER_ID, role: "client", client_id: "c1", team_member_id: null };
+const TEAM = { id: USER_ID, role: "team", client_id: null, team_member_id: "m1", is_app_owner: false };
+const CLIENT = { id: USER_ID, role: "client", client_id: "c1", team_member_id: null, is_app_owner: false };
 
 const ROLE = { id: "r1", name: "Writer", is_admin: false, permissions: { posts: { read: "own" } } };
 
 const ORGANISATION = { id: "o1", organisation_name: "Sunrise Media", logo_url: null };
 const PAUSED = "/rest/v1/rpc/dc_is_organisation_paused";
-const NO_ACCESS = { id: USER_ID, role: "user", client_id: null, team_member_id: null, access: null, organisation: null };
+const NO_ACCESS = { id: USER_ID, role: "user", client_id: null, team_member_id: null, is_app_owner: false, access: null, organisation: null };
 
 const token = await makeToken();
 
@@ -67,7 +67,7 @@ describe("the profile", () => {
   });
 
   test("of someone who waits for access asks nothing more", async () => {
-    const waiting = { id: USER_ID, role: "user", client_id: null, team_member_id: null };
+    const waiting = { id: USER_ID, role: "user", client_id: null, team_member_id: null, is_app_owner: false };
     const calls = fakeSupabase({ [PROFILES]: [200, [{ ...waiting, team_members: null, clients: null }]] });
     expect((await send("GET", "/profile", { token })).json()).toEqual({ ...NO_ACCESS, is_organisation_paused: false });
     expect(calls).toHaveLength(1);

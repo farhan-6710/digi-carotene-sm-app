@@ -71,20 +71,20 @@ DNS is managed at Hostinger. Do not change the nameservers. Two records belong t
 4. Google sign-in: the redirect address in Google Cloud is `https://<project>.supabase.co/auth/v1/callback`.
 5. Authentication → Emails: the SMTP of Resend.
 6. Sign up in the app and choose "Create organisation". Then fill Settings → Organisation, Team, Clients, Projects, Posts.
+7. Mark the owner of the app, as below.
+
+## Mark the owner of the app
+
+Only in the SQL Editor, with the email of their login. It must show one row. `false` takes the mark away.
+
+```sql
+update dc_profiles p set is_app_owner = true from auth.users u
+where u.id = p.id and lower(u.email) = lower('the email') returning u.email;
+```
 
 ## Pause an organisation
 
-Only the owner of the app, in the SQL Editor. Find the id first, because two organisations can have the same name:
-
-```sql
-select id, organisation_name, email, is_active from dc_organisations order by created_at;
-```
-
-```sql
-update dc_organisations set is_active = false where id = 'the id';
-```
-
-`true` opens it again. Nothing is lost.
+Only the owner of the app: Organisations in the sidebar, then Pause. Open undoes it, and nothing is lost.
 
 ## Desktop app (planned)
 

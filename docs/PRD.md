@@ -21,7 +21,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 - One email belongs to one organisation, as a team member or a client.
 - Settings → Organisation (admins): name, contact details that clients see, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
 - **"Digi Carotene"** with its logo stands on the website, the sign-in page and at the top of both portals, for everyone. **The organisation's name** stands in the small line under it, the browser tab, shared pages, the client report and emails.
-- Only the owner of the app can pause one. Its people see "Your organisation is paused", and nothing is lost.
+- Only the owner of the app sees the list of all organisations, and can pause or open the others there. People of a paused one see "Your organisation is paused", and nothing is lost.
 - Made for India: India time, rupees, Indian phone numbers.
 
 ## Team portal
@@ -42,6 +42,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity, sales, PDF for a client |
 | Team | `team` | people by role, their work |
 | Settings | `settings/general`, `/organisation`, `/roles`, `/crm`, `/connected-accounts`, `/audit-log` | |
+| Organisations | `organisations` | every agency, pause and open. Only for the owner of the app |
 | Notifications, Account | `notifications`, `account` | |
 
 Everywhere: one search (Ctrl or Cmd + K), "New", and notifications. Everyone sees only what their role allows.
@@ -104,6 +105,6 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Not built
 
 - **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
-- **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
+- **Organisations:** payments, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
 - Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).

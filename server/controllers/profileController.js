@@ -1,5 +1,5 @@
 const ORGANISATION = "organisation:dc_organisations ( id, organisation_name, logo_url )";
-const COLUMNS = `id, role, client_id, team_member_id,
+const COLUMNS = `id, role, client_id, team_member_id, is_app_owner,
   team_members:dc_team_members ( role:dc_roles ( id, name, is_admin, permissions ), ${ORGANISATION} ),
   clients:dc_clients ( is_active, ${ORGANISATION} )`;
 

@@ -7,4 +7,8 @@ export const ORGANISATION_API = {
   UPDATE_ORGANISATION: { url: `${BASE}/organisation`, type: REQUEST_TYPE.PUT },
   GET_ORGANISATION_KEYS: { url: `${BASE}/organisation/keys`, type: REQUEST_TYPE.GET },
   UPDATE_ORGANISATION_KEYS: { url: `${BASE}/organisation/keys`, type: REQUEST_TYPE.PUT },
+
+  // All organisations, only for the owner of the app
+  GET_ORGANISATIONS: { url: `${BASE}/organisations`, type: REQUEST_TYPE.GET },
+  UPDATE_ORGANISATION_STATUS: { url: (id) => `${BASE}/organisations/${id}/status`, type: REQUEST_TYPE.PUT },
 };

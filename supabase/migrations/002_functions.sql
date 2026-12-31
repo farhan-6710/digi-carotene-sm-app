@@ -670,6 +670,67 @@ begin
 end;
 $$;
 
+-- Is the owner of the app signed in? Being admin of an organisation is not enough
+create or replace function public.dc_is_app_owner()
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.dc_profiles where id = auth.uid() and is_app_owner);
+$$;
+
+-- Does the owner of the app belong to this organisation?
+create or replace function public.dc_has_app_owner(p_organisation_id uuid)
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.dc_profiles p
+    left join public.dc_team_members t on t.id = p.team_member_id
+    left join public.dc_clients c on c.id = p.client_id
+    where p.is_app_owner and p_organisation_id in (t.organisation_id, c.organisation_id)
+  );
+$$;
+
+-- The list of all organisations, only for the owner of the app. Everyone else gets no row. It counts the people and
+-- clients, and shows nothing else of an organisation
+create or replace function public.dc_fetch_organisations()
+returns table(id uuid, organisation_name text, email text, created_at timestamptz, is_active boolean, member_count integer, client_count integer)
+language sql
+stable security definer
+set search_path = public
+as $$
+  select o.id, o.organisation_name, o.email, o.created_at, o.is_active,
+    (select count(*)::int from public.dc_team_members t where t.organisation_id = o.id),
+    (select count(*)::int from public.dc_clients c where c.organisation_id = o.id)
+  from public.dc_organisations o
+  where (select public.dc_is_app_owner());
+$$;
+
+-- Pause or open an organisation, only as the owner of the app. False for everyone else, and when there is no such one
+create or replace function public.dc_set_organisation_active(p_organisation_id uuid, p_is_active boolean)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.dc_is_app_owner() then
+    return false;
+  end if;
+  if not p_is_active and public.dc_has_app_owner(p_organisation_id) then
+    raise exception 'You can''t pause your own organisation.';
+  end if;
+
+  update public.dc_organisations set is_active = p_is_active where id = p_organisation_id;
+  return found;
+end;
+$$;
+
 -- What a row names (a client, a person, a project) must be of the same organisation as the row. Each trigger gives pairs:
 -- a column and the table it points to. A row without organisation_id belongs to what its first column names.
 -- The error has the code of an id that does not exist, but its own text

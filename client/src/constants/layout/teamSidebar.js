@@ -1,11 +1,12 @@
 import {
-  BriefcaseBusiness, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
+  BriefcaseBusiness, Building2, CalendarDays, Camera, ChartColumn, Clapperboard, FileChartColumn, Funnel, FolderKanban,
   Handshake, LayoutDashboard, ListTodo, Megaphone, PhoneCall, Settings, Users,
 } from "lucide-react";
 
 import { DASHBOARD_PATH } from "@/constants/routes/authRoutes";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { FOLLOW_UPS_PATH, LEADS_PATH, MEETINGS_PATH } from "@/constants/routes/crmRoutes";
+import { ORGANISATIONS_PATH } from "@/constants/routes/organisationsRoutes";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
@@ -18,8 +19,9 @@ import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 
 // The sidebar of the team portal, sorted by job. On a phone the first links that a role opens are in the bar at the
 // bottom. needs: the permission to open the page, the same as in teamRoutes.
-// onlyWithout: with that permission another link stands in its place. area: the address that all pages of the link
-// start with, when that is not `to`. words: what the search finds it by too, such as its old name
+// onlyAppOwner: only for the owner of the app. onlyWithout: with that permission another link stands in its place.
+// area: the address that all pages of the link start with, when that is not `to`. words: what the search finds it by
+// too, such as its old name
 export const TEAM_SIDEBAR = [
   {
     heading: "",
@@ -65,6 +67,7 @@ export const TEAM_SIDEBAR = [
     links: [
       { label: "Team", to: TEAM_PATH, Icon: Users, needs: "team.read", words: "members people" },
       { label: "Settings", to: GENERAL_SETTINGS_PATH, area: SETTINGS_PATH, Icon: Settings },
+      { label: "Organisations", to: ORGANISATIONS_PATH, Icon: Building2, onlyAppOwner: true, words: "agencies pause" },
     ],
   },
 ];
