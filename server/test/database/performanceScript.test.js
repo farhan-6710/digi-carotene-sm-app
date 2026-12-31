@@ -13,8 +13,10 @@ const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("performance.private.sql", ROOT);
 // The last files with the slow rules
 const BEFORE = "7993fe8b";
-const readOldFile = (name) =>
-  execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
+// The files right after this script. Later scripts change more
+const AFTER = "7051f4d9";
+const readOldFile = (commit, name) =>
+  execFileSync("git", ["show", `${commit}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
 const TIMEOUT_MS = 600_000;
 // Every fourth login, to stay quick. After a change of the rules, try all of them with more rows: PROOF_ROWS=8 with
@@ -25,7 +27,7 @@ const [PART, PARTS] = (process.env.PROOF_PART ?? "1/4").split("/").map(Number);
 describe.skipIf(!existsSync(SCRIPT))("the script that makes the rules fast", () => {
   test("everybody still reads, adds, changes and deletes the same, and the result is the same as the files", async () => {
     const script = readFileSync(SCRIPT, "utf8");
-    const db = await makeDatabase(FILES.map(readOldFile));
+    const db = await makeDatabase(FILES.map((name) => readOldFile(BEFORE, name)));
     const organisation = await makeOrganisation(db, "alpha");
     const other = await makeOrganisation(db, "beta");
     const { logins } = await fillManyRows(db, organisation);
@@ -60,7 +62,7 @@ describe.skipIf(!existsSync(SCRIPT))("the script that makes the rules fast", () 
 
     // A second run changes nothing
     await runAsOwner(db, script);
-    expect(await describeDatabase(db)).toEqual(await describeDatabase(await makeDatabase()));
+    expect(await describeDatabase(db)).toEqual(await describeDatabase(await makeDatabase(FILES.map((name) => readOldFile(AFTER, name)))));
     const [, expected] = script.match(/this must show (\d+)/);
     const { rows } = await db.query(script.slice(script.indexOf("-- Check:")));
     expect(rows).toEqual([{ finished_parts: Number(expected) }]);

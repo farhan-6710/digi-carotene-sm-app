@@ -9,6 +9,7 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Owner
 
+- [ ] Before the next release to `main`: run the prepared script for the live database, then [mark the owner of the app](./DEPLOY.md#mark-the-owner-of-the-app)
 - [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
 - [ ] Delete the two old OAuth clients in the Google Cloud project
 - [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))

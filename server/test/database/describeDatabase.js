@@ -10,11 +10,13 @@ const PARTS = {
   constraints: `select conrelid::regclass || ' ' || conname || ' ' || pg_get_constraintdef(oid) || ' ' || convalidated as line
     from pg_constraint where connamespace = 'public'::regnamespace`,
   indexes: "select indexdef as line from pg_indexes where schemaname = 'public'",
-  policies: `select tablename || ' ' || policyname || ' ' || permissive || ' ' || roles::text || ' ' || cmd || ' ' || coalesce(qual, '') || ' ' || coalesce(with_check, '') as line
-    from pg_policies where schemaname = 'public'`,
+  policies: `select schemaname || ' ' || tablename || ' ' || policyname || ' ' || permissive || ' ' || roles::text || ' ' || cmd || ' ' || coalesce(qual, '') || ' ' || coalesce(with_check, '') as line
+    from pg_policies where schemaname in ('public', 'storage')`,
   triggers: `select pg_get_triggerdef(oid) || ' ' || tgenabled::text as line from pg_trigger where not tgisinternal`,
   functions: `select pg_get_functiondef(oid) || ' ' || (select string_agg(allowed, ' ' order by allowed) from unnest(proacl::text[]) allowed) as line
     from pg_proc where pronamespace = 'public'::regnamespace`,
+  storage: `select id || ' ' || name || ' ' || public as line from storage.buckets
+    union all select 'rules on objects ' || relrowsecurity from pg_class where oid = 'storage.objects'::regclass`,
   extensions: "select extname || ' ' || extnamespace::regnamespace as line from pg_extension",
 };
 

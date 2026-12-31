@@ -6,6 +6,12 @@ export const SHOOT = { shoot_date: "2030-05-10", start_time: "10:00", end_time: 
 const EVERYTHING = { read: "all", create: "all", update: "all", delete: "all" };
 const DAY = { metric_date: "2026-12-01" };
 
+// Adds nothing when the table is missing: the databases of the script tests are older than some tables
+async function insertIfTable(tx, table, row) {
+  const { found } = await getOne(tx, "select to_regclass($1) is not null as found", [`public.${table}`]);
+  return found ? insert(tx, table, row) : null;
+}
+
 // Register an organisation, as the page "Create organisation" does. Answers its id and the login of its admin
 export async function register(db, name) {
   const admin = await signUp(db, `admin@${name}.test`);
@@ -59,7 +65,7 @@ async function addWork(tx, name, { adminMember, member, client }) {
   await insert(tx, "dc_task_checklist_items", { task_id: task.id, title: "Step", created_by: adminMember.id, done_by: adminMember.id });
   const comment = await insert(tx, "dc_task_comments", {
     task_id: task.id, author_team_member_id: adminMember.id, body: "Hello", mentioned_team_member_ids: [member.id] });
-  const file = await insert(tx, "dc_task_files", { task_id: task.id, author_team_member_id: adminMember.id, file_name: "a.png", size_bytes: 1 });
+  const file = await insertIfTable(tx, "dc_task_files", { task_id: task.id, author_team_member_id: adminMember.id, file_name: "a.png", size_bytes: 1 });
   await insert(tx, "dc_task_comment_reads", { task_id: task.id, team_member_id: adminMember.id });
   await insert(tx, "dc_task_saved_views", { team_member_id: adminMember.id, name: "Late", shared: true });
   await insert(tx, "dc_team_todos", { team_member_id: adminMember.id, title: "To-do", eta_date: "2030-01-01", eta_time: "10:00" });
@@ -75,7 +81,7 @@ async function addLeads(tx, name, { adminMember, member, client }) {
   await tx.query("update public.dc_leads set converted_client_id = $1 where id = $2", [client.id, wonLead.id]);
   const about = { lead_id: lead.id };
   await insert(tx, "dc_lead_notes", { ...about, body: "Note" });
-  await insert(tx, "dc_lead_stars", { ...about, team_member_id: adminMember.id });
+  await insertIfTable(tx, "dc_lead_stars", { ...about, team_member_id: adminMember.id });
   await insert(tx, "dc_lead_follow_ups", { ...about, follow_up_date: "2030-01-01", follow_up_time: "10:00 AM" });
   await insert(tx, "dc_lead_tasks", { ...about, title: "Send offer", priority: "low", eta_date: "2030-01-01", eta_time: "10:00" });
   await insert(tx, "dc_lead_meetings", {
@@ -121,7 +127,7 @@ export async function fillOrganisation(db, name, admin) {
     shoot: await insert(tx, "dc_shoot_bookings", { client_id: client.id, ...SHOOT }),
     answer: await insert(tx, "dc_task_comments", {
       task_id: rows.task.id, author_client_id: client.id, body: "Thanks", mentioned_client_ids: [client.id], parent_comment_id: rows.comment.id }),
-    clientFile: await insert(tx, "dc_task_files", { task_id: rows.task.id, author_client_id: client.id, file_name: "b.pdf", size_bytes: 1 }),
+    clientFile: await insertIfTable(tx, "dc_task_files", { task_id: rows.task.id, author_client_id: client.id, file_name: "b.pdf", size_bytes: 1 }),
   }));
   return { name, admin, ...people, ...rows, shoot, answer, clientFile };
 }

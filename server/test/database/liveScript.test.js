@@ -10,11 +10,11 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
-// Run after it, in this order: faster access rules for clients, then for everyone, then the notifications of clients
+// Run after it, in this order: faster access rules for clients, then for everyone, then the features built since
 const LATER_SCRIPTS = [
   "client-portal-speed.private.sql",
   "performance.private.sql",
-  "live-client-notifications.private.sql",
+  "live-build-features.private.sql",
 ].map((name) => new URL(name, ROOT));
 
 // The files that made the live database
@@ -22,12 +22,19 @@ const BEFORE = "5806da2b";
 const readOldFile = (name) =>
   execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
-// All rows without what the script adds or takes away
+// What each table gets or loses. Every other table only gets organisation_id
+const CHANGED_COLUMNS = {
+  dc_crm_settings: ["organisation_id", "id", "is_form_on", "form_token"],
+  dc_notifications: ["organisation_id", "recipient_client_id"],
+  dc_profiles: ["organisation_id", "is_app_owner"],
+};
+
+// All rows without what the scripts add or take away
 async function getAllRows(db, tables) {
   const all = {};
   for (const table of tables) {
-    const without = table === "dc_crm_settings" ? "'{organisation_id,id}'" : "'{organisation_id}'";
-    const { rows } = await db.query(`select (to_jsonb(r) - ${without}::text[])::text as row from public.${table} r order by 1`);
+    const without = CHANGED_COLUMNS[table] ?? ["organisation_id"];
+    const { rows } = await db.query(`select (to_jsonb(r) - $1::text[])::text as row from public.${table} r order by 1`, [without]);
     all[table] = rows.map(({ row }) => row);
   }
   return all;
@@ -50,10 +57,13 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const { rows: checked } = await db.query(readFileSync(CHECK, "utf8"));
   for (const laterScript of LATER_SCRIPTS) await runAsOwner(db, readFileSync(laterScript, "utf8"));
   const after = await getAllRows(db, tables);
+  const expected = await describeDatabase(await makeDatabase());
+  // Another one, that is not as expected
+  const other = await makeDatabase(FILES.map(readOldFile));
+  await other.exec("drop index public.dc_roles_lower_idx");
 
   test("makes the same database as the four files", async () => {
     const parts = await describeDatabase(db);
-    const expected = await describeDatabase(await makeDatabase());
     for (const name of Object.keys(expected)) expect(parts[name], name).toEqual(expected[name]);
     expect(expected.policies.length).toBeGreaterThan(141);
   });
@@ -113,8 +123,6 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   });
 
   test("stops before it changes anything when the database is not as expected", async () => {
-    const other = await makeDatabase(FILES.map(readOldFile));
-    await other.exec("drop index public.dc_roles_lower_idx");
     await expect(runAsOwner(other, script)).rejects.toThrow("Expected 8 unique rules to replace, but found 7.");
     expect(await getTables(other)).toEqual(tables);
   });
