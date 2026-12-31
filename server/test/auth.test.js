@@ -81,6 +81,48 @@ describe("rate limits", () => {
   });
 });
 
+describe("tries for one email", () => {
+  const SESSION = [200, { access_token: "a", refresh_token: "b", expires_in: 3600, user: {} }];
+  const WRONG = [400, { error_code: "invalid_credentials", msg: "Invalid login credentials" }];
+
+  // Signs in with a right or a wrong password, each time from another address
+  let visitor = 0;
+  async function tryLogin(email, answer) {
+    visitor += 1;
+    const calls = fakeSupabase({ "/auth/v1/token": answer });
+    const { statusCode } = await send("POST", "/auth/login", { cloudflare: `198.51.100.${visitor}`, body: { email, password: "x" } });
+    return { statusCode, calls };
+  }
+
+  test("after 10 wrong ones the email has to wait, from any address and however it is written", async () => {
+    for (let i = 0; i < 10; i += 1) expect((await tryLogin("wrong@b.co", WRONG)).statusCode).toBe(400);
+    for (const email of ["wrong@b.co", " Wrong@B.co "]) {
+      const { statusCode, calls } = await tryLogin(email, SESSION);
+      expect(statusCode).toBe(429);
+      expect(calls).toHaveLength(0);
+    }
+    expect((await tryLogin("other@b.co", SESSION)).statusCode).toBe(200);
+  });
+
+  test("the right password works after 9 wrong ones, and does not count", async () => {
+    for (let i = 0; i < 9; i += 1) await tryLogin("right@b.co", WRONG);
+    for (let i = 0; i < 3; i += 1) expect((await tryLogin("right@b.co", SESSION)).statusCode).toBe(200);
+    expect((await tryLogin("right@b.co", WRONG)).statusCode).toBe(400);
+    expect((await tryLogin("right@b.co", SESSION)).statusCode).toBe(429);
+  });
+
+  test("a missing email or one that is no text is refused, and never counts", async () => {
+    for (const email of [undefined, null, "", "  ", 5, {}, ["right@b.co"]]) {
+      for (let i = 0; i < 11; i += 1) expect((await tryLogin(email, SESSION)).statusCode).toBe(400);
+    }
+  });
+
+  test("Supabase gets the email as the limit counts it", async () => {
+    const { calls } = await tryLogin(" Asha@B.co ", SESSION);
+    expect(calls[0].body.email).toBe("asha@b.co");
+  });
+});
+
 describe("signed-in actions", () => {
   test("signing out ends the login everywhere, and works when it has already ended", async () => {
     const calls = fakeSupabase({ "/auth/v1/logout": [403, { error_code: "session_not_found" }] });

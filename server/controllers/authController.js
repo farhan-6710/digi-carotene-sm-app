@@ -1,14 +1,15 @@
 import { isOwnAddress } from "../lib/clientOrigins";
+import { cleanEmail } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 import { SUPABASE_URL } from "../lib/supabase";
 import { callAuth, createCodeSecret, toSession, toUser } from "../lib/login/supabaseAuth";
 
-// Sign in with email and password
+// Sign in with email and password. The email is cleaned as the limit of tries counts it
 export async function login(req, res) {
   const { email, password } = req.body;
   if (!isFilled(email) || !password) return res.status(400).json({ error: "Email and password are required." });
 
-  const answer = await callAuth("/token?grant_type=password", { data: { email: email.trim(), password } });
+  const answer = await callAuth("/token?grant_type=password", { data: { email: cleanEmail(email), password } });
   res.json(toSession(answer));
 }
 

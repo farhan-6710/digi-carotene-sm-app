@@ -10,7 +10,7 @@ import {
   startGoogleLogin,
   updatePassword,
 } from "../controllers/authController";
-import { loginLimit, refreshLimit } from "../lib/rateLimits";
+import { emailTriesLimit, loginLimit, refreshLimit } from "../lib/rateLimits";
 import { requireUser } from "../lib/login/requireUser";
 
 // Addresses for signing in and passwords, under /auth
@@ -23,7 +23,7 @@ router.post("/logout", requireUser, logout);
 router.use(loginLimit);
 
 // For everyone
-router.post("/login", login);
+router.post("/login", emailTriesLimit, login);
 router.post("/signup", signup);
 router.post("/google", startGoogleLogin);
 router.post("/exchange", exchangeCode);

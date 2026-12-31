@@ -1,4 +1,8 @@
+import { createHash } from "node:crypto";
+
 import { ipKeyGenerator, rateLimit } from "express-rate-limit";
+
+import { cleanEmail } from "./cleanText";
 
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const message = { error: "Too many tries. Wait a few minutes and try again." };
@@ -14,6 +18,19 @@ export const loginLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: getVisitorAddress,
+  message,
+});
+
+// Wrong passwords for one email, from any address. Without an email the sign-in is refused anyway.
+// Counted by a hash, so a very long text takes no space
+export const emailTriesLimit = rateLimit({
+  windowMs: FIFTEEN_MINUTES,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => !cleanEmail(req.body.email),
+  keyGenerator: (req) => createHash("sha256").update(cleanEmail(req.body.email)).digest("hex"),
+  skipSuccessfulRequests: true,
   message,
 });
 
