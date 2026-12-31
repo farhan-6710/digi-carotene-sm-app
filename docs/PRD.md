@@ -11,7 +11,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 | Team member | `/team-portal` |
 | Client | `/client-portal` |
 | Signed up, without a portal | `/user-portal`: create an organisation, or wait until an agency adds the email |
-| Guest with a link | a view-only project or plan |
+| Guest with a link | a view-only project or plan, or the intake form of an organisation |
 | Visitor | the website and sign-in |
 
 ## Organisations
@@ -82,6 +82,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **Leads:** list and board, own stars, saved views, bulk actions, import, export, restore, merge.
 - **Lead page:** contacts, next step, timeline, notes, deal.
 - **Meetings:** attendees get an email with a calendar file. When done, only the result can change.
+- **Intake form** (Settings → CRM, off at first): one public page for each organisation, `/form/<token>`, with name, phone, email, company and message. What is sent becomes a lead with the source "Website form", an owner by the assignment rules, and the message as a note. A new link makes the old one stop working.
 - 11 fixed stages, which can be renamed, sorted, hidden and given a win %.
 - New leads without a fitting assignment rule go to the fallback owner, else to the oldest admin.
 - A deal is a monthly retainer or a one-time project. Totals keep them apart.
@@ -103,7 +104,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Not built
 
-- **CRM:** R2, inbox, booking pages, intake forms or API, scorecard.
+- **CRM:** R2, inbox, booking pages, API, scorecard.
 - **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
 - Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).

@@ -735,6 +735,7 @@ revoke execute on function
   public.dc_handle_team_member_portal_link,
   public.dc_handle_updated_at,
   public.dc_inherit_task_project,
+  public.dc_intake_form,
   public.dc_is_admin,
   public.dc_is_linked_to_task,
   public.dc_is_organisation_paused,
@@ -834,9 +835,10 @@ grant execute on function
   public.dc_works_on_task_project
 to authenticated;
 
--- Without a login: the share links and the forms of the website
+-- Without a login: the share links, the public form of an organisation and the forms of the website
 grant execute on function
   public.dc_fetch_shared_project,
   public.dc_fetch_shared_production_plan,
+  public.dc_intake_form,
   public.submit_website_lead
 to anon;

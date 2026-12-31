@@ -694,7 +694,10 @@ create table public.dc_crm_settings (
     check (no_answer_nudge_attempts >= 1 and no_answer_nudge_attempts <= 10),
   updated_at timestamptz not null default now(),
   cold_after_days integer not null default 14 check (cold_after_days >= 1 and cold_after_days <= 90),
-  organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id)
+  organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id),
+  -- The public form that makes leads, at /form/<form_token>. A new token makes the old link stop working
+  is_form_on boolean not null default false,
+  form_token text not null default (gen_random_uuid())::text unique
 );
 alter table public.dc_crm_settings enable row level security;
 

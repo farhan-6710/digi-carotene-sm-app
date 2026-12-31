@@ -22,7 +22,7 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] Files on tasks: storage with access rules, upload, preview, delete
 - [ ] Update the numbers of Social media and Ads automatically
 - [ ] Send client reports on a schedule, after the automatic numbers
-- [ ] CRM: intake forms, booking pages, inbox, scorecard
+- [ ] CRM: booking pages, inbox, scorecard
 - [ ] Real-time chat, after the owner's decision
 - [ ] Organisations: payments, a page for the owner of the app, logo upload, deleting one in the app
 - [ ] Desktop app ([steps](./DEPLOY.md#desktop-app-planned))

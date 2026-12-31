@@ -5,6 +5,7 @@ export const CRM_API = {
   // The settings, which come with the values of all picklists
   GET_CRM_SETTINGS: { url: `${BASE}/crm-settings`, type: REQUEST_TYPE.GET },
   UPDATE_CRM_SETTINGS: { url: `${BASE}/crm-settings`, type: REQUEST_TYPE.PUT },
+  CREATE_FORM_LINK: { url: `${BASE}/crm-settings/form-link`, type: REQUEST_TYPE.POST },
   CREATE_PICKLIST_ITEM: { url: `${BASE}/crm-picklists`, type: REQUEST_TYPE.POST },
   UPDATE_PICKLIST_ITEM: { url: `${BASE}/crm-picklists`, type: REQUEST_TYPE.PUT },
   UPDATE_PICKLIST_ORDER: { url: `${BASE}/crm-picklists/order`, type: REQUEST_TYPE.PUT },

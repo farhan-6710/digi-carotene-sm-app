@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AssignmentRulesCard } from "@/components/crm-settings/AssignmentRulesCard";
 import { FollowUpDefaultsCard } from "@/components/crm-settings/FollowUpDefaultsCard";
 import { ImportSettingsCard } from "@/components/crm-settings/ImportSettingsCard";
+import { IntakeFormCard } from "@/components/crm-settings/IntakeFormCard";
 import { PicklistEditorCard } from "@/components/crm-settings/PicklistEditorCard";
 import { PipelineSettingsCard } from "@/components/crm-settings/PipelineSettingsCard";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
@@ -26,6 +27,7 @@ export function CrmSettingsContent({ sectionId }) {
 
   function renderSection() {
     if (sectionId === "import") return <ImportSettingsCard />;
+    if (sectionId === "form") return <IntakeFormCard readOnly={readOnly} />;
     if (sectionId === "assignment") return <AssignmentRulesCard readOnly={readOnly} />;
     if (sectionId === "pipeline") {
       return (

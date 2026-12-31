@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import "@/lib/axios";
 import { saveSession } from "@/lib/session";
 import { refreshSession } from "@/services/auth/authService";
-import { createProjectShareLink, fetchSharedPlan, fetchSharedProject } from "@/services/share/shareService";
+import { createProjectShareLink, fetchIntakeForm, fetchSharedPlan, fetchSharedProject, sendIntakeForm } from "@/services/share/shareService";
 import { canCreateShareLink } from "@/utils/share/shareAccess";
 
 import { fakeBrowser, makeSession } from "../auth/fakeBrowser";
@@ -29,7 +29,7 @@ beforeEach(() => fakeBrowser());
 
 describe("opening a share link", () => {
   test("an unknown link is null, and any other failure is an error with the server's text", async () => {
-    for (const open of [fetchSharedProject, fetchSharedPlan]) {
+    for (const open of [fetchSharedProject, fetchSharedPlan, fetchIntakeForm]) {
       fakeServer(404, { error: "This share link is invalid." });
       expect(await open("abc")).toBeNull();
       fakeServer(500, { error: "Something went wrong. Please try again." });
@@ -43,7 +43,9 @@ describe("opening a share link", () => {
     const requests = fakeServer(200, { posts: [] });
     expect(await fetchSharedProject("abc")).toEqual({ posts: [] });
     await fetchSharedPlan("abc");
-    expect(requests.map((request) => request.headers.Authorization)).toEqual([undefined, undefined]);
+    await fetchIntakeForm("abc");
+    await sendIntakeForm("abc", { name: "Asha" });
+    expect(requests.map((request) => request.headers.Authorization)).toEqual([undefined, undefined, undefined, undefined]);
     expect(refreshSession).not.toHaveBeenCalled();
 
     // Making a link does need the login

@@ -1,10 +1,12 @@
+import { randomUUID } from "node:crypto";
+
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { LEAD_STAGES } from "../lib/leads/leadStages";
 import { getOrganisationId } from "../lib/organisation";
 
-const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days";
+const COLUMNS = "stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days, is_form_on, form_token";
 const PICKLIST_COLUMNS = "id, type, key, label, sort_order, active, category";
 
 const isBetween = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -25,7 +27,7 @@ function findStagesProblem(stages) {
 
 // Why these settings can't be saved, or null when they can. A value that was not sent is skipped
 function findProblem(settings) {
-  const { stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days } = settings;
+  const { stage_config, fallback_owner_id, follow_up_offset_days, cold_after_days, is_form_on } = settings;
 
   if (stage_config !== undefined) {
     const problem = findStagesProblem(stage_config);
@@ -38,6 +40,7 @@ function findProblem(settings) {
     return "Cold after must be 1–90 days.";
   }
   if (fallback_owner_id !== undefined && !isId(fallback_owner_id)) return "Pick a fallback owner from the list.";
+  if (is_form_on !== undefined && typeof is_form_on !== "boolean") return "Switch the form on or off.";
   return null;
 }
 
@@ -53,6 +56,7 @@ function toColumns(settings) {
     follow_up_offset_days: settings.follow_up_offset_days,
     cold_after_days: settings.cold_after_days,
     fallback_owner_id: settings.fallback_owner_id,
+    is_form_on: settings.is_form_on,
   };
 }
 
@@ -70,11 +74,19 @@ export async function getCrmSettings(_req, res) {
 export async function updateCrmSettings(req, res) {
   const problem = findProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
+  await saveSettings(toColumns(req.body), res);
+}
 
+// Give the public form a new link, and answer all settings. The old link stops working at once
+export async function createFormLink(_req, res) {
+  await saveSettings({ form_token: randomUUID() }, res);
+}
+
+async function saveSettings(columns, res) {
   const { supabase } = res.locals;
   const { data } = await supabase
     .from("dc_crm_settings")
-    .update(toColumns(req.body))
+    .update(columns)
     .eq("organisation_id", await getOrganisationId(supabase))
     .select(COLUMNS)
     .maybeSingle()

@@ -3,7 +3,7 @@ import { useId } from "react";
 import { Switch } from "@/components/ui/switch";
 
 // One setting: its name, what it does and the switch. A click on the text works too
-export function SettingSwitch({ label, description, checked, onCheckedChange }) {
+export function SettingSwitch({ label, description, checked, disabled = false, onCheckedChange }) {
   const id = useId();
 
   return (
@@ -17,6 +17,7 @@ export function SettingSwitch({ label, description, checked, onCheckedChange }) 
       <Switch
         id={id}
         checked={checked}
+        disabled={disabled}
         onCheckedChange={onCheckedChange}
         aria-label={label}
         aria-describedby={`${id}-help`}

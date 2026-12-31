@@ -71,6 +71,7 @@ export const QUERY_KEYS = {
   SHARED: ["shared"],
   SHARED_PROJECT: (token) => ["shared", "project", token],
   SHARED_PLAN: (token) => ["shared", "plan", token],
+  INTAKE_FORM: (token) => ["shared", "form", token],
 
   // The member's notifications. The bell shows both counts, this one and the one of the approvals, as one number
   NOTIFICATIONS: ["notifications"],
@@ -114,7 +115,6 @@ export const QUERY_KEYS = {
 
   // One chat with Pulse for each campaign, ad set, ad, post or account
   ASSISTANT_CHAT: (chatScope) => ["assistant-chat", chatScope],
-
   ...TASK_QUERY_KEYS,
   ...RESULTS_QUERY_KEYS,
 };

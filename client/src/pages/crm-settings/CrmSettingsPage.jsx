@@ -1,4 +1,4 @@
-import { Briefcase, Building2, CalendarClock, Columns3, MapPin, Megaphone, Route, Upload, XCircle } from "lucide-react";
+import { Briefcase, Building2, CalendarClock, ClipboardList, Columns3, MapPin, Megaphone, Route, Upload, XCircle } from "lucide-react";
 import { Navigate, useSearchParams } from "react-router";
 
 import { CrmSettingsContent } from "@/components/crm-settings/CrmSettingsContent";
@@ -24,6 +24,7 @@ const SETTINGS_SECTIONS = [
   { id: "city", label: "Cities", Icon: MapPin, permission: "crmSettings.read" },
   { id: "assignment", label: "Assignment rules", Icon: Route, permission: "crmSettings.read" },
   { id: "alerts", label: "Follow-up defaults", Icon: CalendarClock, permission: "crmSettings.read" },
+  { id: "form", label: "Intake form", Icon: ClipboardList, permission: "crmSettings.read" },
   { id: "import", label: "Import", Icon: Upload, permission: "leads.import" },
 ];
 

@@ -107,8 +107,8 @@ test("every function that can be called has a test", () => {
   expect(callable).toEqual([...Object.keys(CALLS), ...Object.keys(OWN_ANSWERS)].sort());
 });
 
-test("a guest can call only the share links and the form of the website", async () => {
-  expect(await getCallableFunctions(db, "anon")).toEqual(["dc_fetch_shared_production_plan", "dc_fetch_shared_project", "submit_website_lead"]);
+test("a guest can call only the share links, the public form and the form of the website", async () => {
+  expect(await getCallableFunctions(db, "anon")).toEqual(["dc_fetch_shared_production_plan", "dc_fetch_shared_project", "dc_intake_form", "submit_website_lead"]);
 });
 
 describe.each(["admin", "member", "client"])("%s of another organisation", (who) => {
