@@ -4,18 +4,15 @@ import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 import { AssignmentRuleFormSheet } from "@/components/crm-settings/AssignmentRuleFormSheet";
-import { AssignmentRuleRow } from "@/components/crm-settings/AssignmentRuleRow";
+import { AssignmentRulesList } from "@/components/crm-settings/AssignmentRulesList";
 import { SettingsCard } from "@/components/settings/SettingsCard";
 import { DeleteAssignmentRuleDialog } from "@/components/crm-settings/DeleteAssignmentRuleDialog";
 import { FallbackOwnerField } from "@/components/crm-settings/FallbackOwnerField";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { SortableList } from "@/components/shared/SortableList";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
-import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
-import { fetchAssignmentRules, updateAssignmentRuleOrder } from "@/services/crm-settings/assignmentRulesService";
+import { fetchAssignmentRules } from "@/services/crm-settings/assignmentRulesService";
 
 // Who gets a new lead: the rules in the order they are checked, and the owner when none matches
 export function AssignmentRulesCard({ readOnly }) {
@@ -25,13 +22,6 @@ export function AssignmentRulesCard({ readOnly }) {
 
   // Fetch the rules using the assignment rules API
   const rulesQuery = useQuery({ queryKey: QUERY_KEYS.ASSIGNMENT_RULES, queryFn: fetchAssignmentRules });
-  const rules = rulesQuery.data ?? [];
-  const { sortedItems, isSavingOrder, saveOrder } = useSaveOrder({
-    items: rules,
-    saveIds: (ids) => updateAssignmentRuleOrder({ ids }),
-    queryKey: QUERY_KEYS.ASSIGNMENT_RULES,
-  });
-  const isLoading = rulesQuery.isPending || members.isLoading;
   const error = rulesQuery.error?.message ?? members.error;
 
   const ownerOptions = members.owners.map((member) => ({
@@ -61,30 +51,14 @@ export function AssignmentRulesCard({ readOnly }) {
 
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
 
-      {rulesQuery.isLoadingError || members.isLoadingError ? null : isLoading ? (
-        <RowsSkeleton />
-      ) : rules.length === 0 ? (
-        <p className="py-2 text-sm text-muted-foreground">
-          No rules yet, so every new lead without an owner goes to the fallback owner.
-          {readOnly ? "" : " Add a rule to share leads by source, campaign, city or service."}
-        </p>
-      ) : (
-        <SortableList
-          items={sortedItems}
-          getLabel={(rule) => rule.name}
-          canSort={!readOnly}
-          disabled={isSavingOrder}
-          onSort={saveOrder}
-          renderRow={(rule, index) => (
-            <AssignmentRuleRow
-              rule={rule}
-              number={index + 1}
-              readOnly={readOnly}
-              members={members.members}
-              onEdit={() => setForm({ rule })}
-              onDelete={() => setDeletingRule(rule)}
-            />
-          )}
+      {rulesQuery.isLoadingError || members.isLoadingError ? null : (
+        <AssignmentRulesList
+          rules={rulesQuery.data ?? []}
+          members={members.members}
+          isLoading={rulesQuery.isPending || members.isLoading}
+          readOnly={readOnly}
+          onEdit={(rule) => setForm({ rule })}
+          onDelete={setDeletingRule}
         />
       )}
 

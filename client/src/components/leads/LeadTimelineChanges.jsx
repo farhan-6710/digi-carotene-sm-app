@@ -28,6 +28,12 @@ function ChangeRow({ entry, authorName }) {
   );
 }
 
+function getButtonText(expanded, hidden) {
+  if (expanded) return "Show less";
+  if (hidden === 1) return "Show 1 earlier change";
+  return `Show ${hidden} earlier changes`;
+}
+
 // Back-to-back system changes: the latest one shows, the rest open on demand
 export function LeadTimelineChanges({ entries, memberName }) {
   const [expanded, setExpanded] = useState(false);
@@ -42,7 +48,7 @@ export function LeadTimelineChanges({ entries, memberName }) {
       {hidden > 0 ? (
         <li className="pl-11">
           <Button type="button" variant="link" size="inline" className="text-xs" onClick={() => setExpanded((open) => !open)}>
-            {expanded ? "Show less" : `Show ${hidden} earlier ${hidden === 1 ? "change" : "changes"}`}
+            {getButtonText(expanded, hidden)}
           </Button>
         </li>
       ) : null}

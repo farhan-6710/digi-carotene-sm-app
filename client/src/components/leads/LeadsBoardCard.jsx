@@ -8,11 +8,16 @@ import { cn } from "@/lib/utils";
 import { formatDealValue } from "@/utils/leads/leadFormats";
 import { daysInStage } from "@/utils/leads/leadStageRules";
 
+function getTimeInStage(days) {
+  if (days === 0) return "New here today";
+  if (days === 1) return "1 day here";
+  return `${days} days here`;
+}
+
 // One lead on the board. It opens its page, and moves by dragging or with its Move button
 export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
   const navigate = useNavigate();
   const open = () => navigate(buildLeadDetailPath(lead.id));
-  const days = daysInStage(lead.stage_changed_at);
   const dealValue = formatDealValue(lead);
 
   return (
@@ -50,7 +55,7 @@ export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
           </span>
         ) : null}
         <span className="min-w-0 flex-1 text-xs text-muted-foreground">
-          {days === 0 ? "New here today" : `${days} day${days === 1 ? "" : "s"} here`}
+          {getTimeInStage(daysInStage(lead.stage_changed_at))}
         </span>
         {canMove ? <LeadsBoardMoveMenu lead={lead} onMove={(stage) => onMove(lead.id, stage)} /> : null}
       </div>

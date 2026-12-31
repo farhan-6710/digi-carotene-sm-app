@@ -11,6 +11,23 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { leadGridStyle } from "@/utils/leads/leadsTableColumns";
 import { countActiveLeadFilters } from "@/utils/leads/leadListParams";
 
+// Why the table is empty, and what to do next
+function LeadsEmptyText({ hasFilters, showDeleted, canCreate, onClearFilters }) {
+  if (hasFilters) {
+    return (
+      <>
+        No leads match these filters.{" "}
+        <Button type="button" variant="link" size="inline" onClick={onClearFilters}>
+          Clear filters
+        </Button>
+      </>
+    );
+  }
+  if (showDeleted) return "No deleted leads.";
+  if (canCreate) return "No leads yet. Add the first one.";
+  return "No leads yet.";
+}
+
 // The leads that match the filters, one page at a time. tools: the search and the filters.
 // While leads are selected, what to do with them stands in their place
 export function LeadsTable({ matchingLeads, list, columns, isLoading, showDeleted, tools, onAdd, onEdit }) {
@@ -50,19 +67,6 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
     { id: "actions", label: "", align: "right" },
   ];
 
-  const emptyMessage = hasFilters ? (
-    <>
-      No leads match these filters.{" "}
-      <Button type="button" variant="link" size="inline" onClick={list.clearFilters}>
-        Clear filters
-      </Button>
-    </>
-  ) : showDeleted ? (
-    "No deleted leads."
-  ) : (
-    `No leads yet.${canCreate ? " Add the first one." : ""}`
-  );
-
   return (
     <DataTable
       title={showDeleted ? "Deleted leads" : "Leads"}
@@ -74,7 +78,14 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
       contentOf={page}
       isEmpty={matchingLeads.length === 0}
       emptyPicture={hasFilters ? "nothing-found" : "no-leads"}
-      emptyMessage={emptyMessage}
+      emptyMessage={
+        <LeadsEmptyText
+          hasFilters={hasFilters}
+          showDeleted={showDeleted}
+          canCreate={canCreate}
+          onClearFilters={list.clearFilters}
+        />
+      }
       emptyAction={hasFilters || showDeleted || !canCreate ? undefined : { label: "Add lead", onClick: onAdd }}
       paginated={false}
       contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
