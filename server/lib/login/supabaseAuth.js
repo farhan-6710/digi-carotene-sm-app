@@ -44,7 +44,6 @@ export function toUser(user) {
     user_metadata: user.user_metadata ?? {},
     app_metadata: { provider: user.app_metadata?.provider },
     identities: (user.identities ?? []).map(({ provider }) => ({ provider })),
-    has_mfa: (user.factors ?? []).some((factor) => factor.status === "verified"),
   };
 }
 

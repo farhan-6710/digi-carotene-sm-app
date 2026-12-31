@@ -48,6 +48,7 @@ import todos from "./routes/todos";
 
 // The whole server without its port, so the tests use the same one
 export const app = express();
+app.disable("x-powered-by");
 
 // Tells Render and UptimeRobot that the server is awake. It comes first, so no limit or login check can block it
 app.get("/health", (_req, res) => {
@@ -67,10 +68,9 @@ app.use((req, _res, next) => {
 app.use("/auth", auth);
 app.use("/share", share);
 
-// Every route below needs a signed-in user
+// Every route below needs a signed-in user. Each address goes to its route file, which picks the function in controllers/
 app.use(requireUser);
 
-// Each address goes to its route file, which picks the function in controllers/
 app.use("/profile", profile);
 app.use("/organisation", organisation);
 app.use("/organisations", organisations);
