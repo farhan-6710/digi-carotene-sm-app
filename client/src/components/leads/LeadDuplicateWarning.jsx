@@ -4,6 +4,7 @@ import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { getSiteOrigin } from "@/utils/shared/platform";
 
 // "Possible duplicate: <name> (Stage, Owner)" with a link that opens in a new tab. A client is only a name for who
 // may not open clients
@@ -23,7 +24,7 @@ export function LeadDuplicateWarning({ duplicates }) {
             <span>
               Possible duplicate:{" "}
               {dup.kind === "lead" || can("clients.read") ? (
-                <a href={to} target="_blank" rel="noreferrer" className="font-semibold underline">
+                <a href={`${getSiteOrigin()}${to}`} target="_blank" rel="noreferrer" className="font-semibold underline">
                   {dup.name}
                 </a>
               ) : (

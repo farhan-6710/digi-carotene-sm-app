@@ -1,0 +1,17 @@
+[package]
+name = "digi-carotene"
+version = "0.1.0"
+description = "Digi Carotene desktop app"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2.6"
+
+[dependencies]
+# tauri::generate_context! needs it
+serde_json = "1"
+tauri = "2.13"
+tauri-plugin-deep-link = "2.6"
+tauri-plugin-opener = "2.7"
+# On Windows a link starts the app a second time. This hands the link to the window that is already open
+tauri-plugin-single-instance = { version = "2.5", features = ["deep-link"] }

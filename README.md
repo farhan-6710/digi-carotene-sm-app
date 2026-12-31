@@ -57,6 +57,7 @@ Open http://localhost:5173. The server accepts only this address.
 |--------|---------|------|
 | `client/` | `bun run dev` | the app at http://localhost:5173 |
 | `client/` | `bun run build` | build to `client/dist/` |
+| `client/` | `bun run tauri:dev`, `bun run tauri:build` | the [desktop app](docs/DEPLOY.md#desktop-app). Needs Rust |
 | `server/` | `bun run dev` | the server at http://localhost:4000, restarts after a change |
 | `server/` | `bun run start` | the server as on Render, without `server/.env` |
 | `server/` | `bun run test-email you@example.com` | sends one test alert |

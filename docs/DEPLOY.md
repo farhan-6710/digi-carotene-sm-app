@@ -86,25 +86,44 @@ update dc_organisations set is_active = false where id = 'the id';
 
 `true` opens it again. Nothing is lost.
 
-## Desktop app (planned)
+## Desktop app
 
-The same client in a Tauri window, copied from DayFlow (`apps/web/client/src-tauri`). Nothing of it is in the repository yet.
+The same client in a Tauri window, for macOS and Windows: `client/src-tauri/`. How it works: [ARCHITECTURE](./ARCHITECTURE.md#desktop-app). It is not released yet.
 
-- Building needs Rust, on the system you build for (macOS or Windows). `tauri icon` makes the icons from a square logo.
-- Local: `bun run tauri:dev` in `client/`, with the server running.
-- Release: set the version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock`, then in `client/`:
+**Once, before the first build** (owner):
+
+| Where | What |
+|-------|------|
+| Render, `CLIENT_ORIGIN` | `https://digicarotene.in,tauri://localhost,http://tauri.localhost`. The website stays first: buttons in emails open the first one |
+| Supabase → Authentication → URL Configuration | the redirect address `https://digicarotene.in/auth/desktop-oauth-bridge` |
+| `main` | the client with the page `/auth/desktop-oauth-bridge` is live |
+
+**Build.** It needs [Rust](https://rustup.rs), on the system you build for. On Windows also the Microsoft C++ Build Tools.
+
+1. Set the version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock`.
+2. In `client/` on macOS:
 
 ```bash
 VITE_API_URL=https://digi-carotene-sm-app.onrender.com bun run tauri:build
 ```
 
-| Must match | Where |
-|------------|-------|
-| `tauri://localhost,http://tauri.localhost` | added to `CLIENT_ORIGIN` |
-| The Render address (`https` and `wss`) | `csp` in `tauri.conf.json` |
-| `https://digicarotene.in/auth/desktop-oauth-bridge` | redirect addresses in Supabase |
+On Windows, in PowerShell:
 
-- Google sign-in, to copy from DayFlow: `useTauriOAuthDeepLink`, `oauthDesktop.js`, `platform.js` and `DesktopOAuthBridgePage`, with the link scheme `digicarotene://`. The bridge page must be live before the app is built.
-- Share, task and email links are built from `https://digicarotene.in`, and links to a new tab open in the normal browser.
-- CSV and PDF exports may do nothing. Test each on macOS and Windows.
-- The app is not signed, so both systems warn on the first open.
+```powershell
+$env:VITE_API_URL="https://digi-carotene-sm-app.onrender.com"; bun run tauri:build
+```
+
+The installers are in `client/src-tauri/target/release/bundle/`.
+
+- When the address of the server changes, change it in the `csp` of `tauri.conf.json` too (`https` and `wss`), and build again. An installed app keeps the old one.
+- Local: `bun run tauri:dev` in `client/`, with the server running. Signing in with Google works only in an installed app, because the system must know the `digicarotene://` links.
+- New icons: `bunx tauri icon public/icons/icon-512.png`, then keep only the three files that `tauri.conf.json` names.
+- The app is not signed, so both systems warn on the first open. It does not update itself.
+
+**Test on macOS and Windows** before giving it to anyone:
+
+- sign in with email and with Google, also with the app closed while the browser is open
+- a CSV export of leads and the PDF of a client report: both go to the Downloads folder
+- a share link and a task link start with `https://digicarotene.in`
+- links to WhatsApp, a website, an email address and a phone number open outside the app
+- a change by someone else shows without a reload

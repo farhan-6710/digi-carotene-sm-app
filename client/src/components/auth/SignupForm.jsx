@@ -13,6 +13,7 @@ import { CREATE_ORGANISATION_PATH } from "@/constants/routes/authRoutes";
 import { saveSession } from "@/lib/session";
 import { signup } from "@/services/auth/authService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { getSiteOrigin } from "@/utils/shared/platform";
 
 // The form to create an account with email and password
 export function SignupForm() {
@@ -36,7 +37,7 @@ export function SignupForm() {
         email: email.trim(),
         password,
         // The link may open on another device, so the next page is in its address
-        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login, next)}`,
+        redirect_to: `${getSiteOrigin()}${buildAuthUrl(AUTH_FORM_TYPES.login, next)}`,
       });
     },
     onSuccess: ({ session }) => (session ? saveSession(session) : setIsEmailSent(true)),

@@ -9,6 +9,7 @@ import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { requestPasswordReset } from "@/services/account/accountService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
+import { getSiteOrigin } from "@/utils/shared/platform";
 
 // Asks for the email and sends a link to choose a new password. It starts with an error when an older link did not work
 export function ForgotPasswordForm() {
@@ -20,7 +21,7 @@ export function ForgotPasswordForm() {
     mutationFn: () =>
       requestPasswordReset({
         email: email.trim(),
-        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.resetPassword)}`,
+        redirect_to: `${getSiteOrigin()}${buildAuthUrl(AUTH_FORM_TYPES.resetPassword)}`,
       }),
   });
 

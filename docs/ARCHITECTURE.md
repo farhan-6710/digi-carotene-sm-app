@@ -23,6 +23,7 @@ client/
     constants/    API.js, api-addresses/, routes/, query keys, options, texts
     hooks/ utils/ providers/ lib/
   test/           one folder per area
+  src-tauri/      the desktop app: its window, permissions and icons
 server/
   index.js        opens the port and the live connection
   app.js          the checks for every request, and which address belongs to which route file
@@ -57,9 +58,20 @@ supabase/migrations/   the four files that build the database
 
 - The browser keeps the session in `localStorage`, and all tabs follow it.
 - `freshToken()` in `lib/axios.js` is the only place that renews a login. One tab at a time does it, because a renewal works once. Only a refused renewal signs out, never a lost connection.
-- Email links work on any device. Google must finish in the browser where it started.
+- Email links work on any device. Google must finish in the browser where it started. The [desktop app](#desktop-app) hands over a code instead.
 - Another person signs in: the query cache and the chats with Pulse are emptied.
 - Signing out ends the login on every device. An open screen elsewhere works for at most an hour.
+
+## Desktop app
+
+The same client in a Tauri window. Building and testing it: [DEPLOY](./DEPLOY.md#desktop-app).
+
+- `isDesktopApp()` in `utils/shared/platform.js` tells the two apart. The website never downloads the code for the desktop.
+- **Google sign-in** happens in the browser, because Google refuses app windows. The app keeps a secret and opens the browser. Google returns to `/auth/desktop-oauth-bridge` on the website, which opens `digicarotene://auth/callback?code=…`. The app trades the code and its secret for a session (`utils/auth/desktopSignIn.js`). The code works once and is useless without the secret. Never put a token into that link.
+- **A link that others open** starts with `getSiteOrigin()`, never with `window.location.origin`: the address of the window works only inside the app.
+- `main.rs` opens links to other sites, emails and phone numbers outside the app, and allows downloads, which macOS drops otherwise.
+- The window may call only what `capabilities/default.json` lists, and load only what the `csp` in `tauri.conf.json` allows. A new outside address needs an entry there.
+- Closing the window does not ask about unsaved changes, as a browser tab does.
 
 ## Data on the screen
 

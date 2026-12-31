@@ -8,6 +8,7 @@ import { buildTaskDetailPath } from "@/constants/routes/tasksRoutes";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { copyTask } from "@/services/tasks/tasksService";
+import { getSiteOrigin } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
@@ -35,7 +36,7 @@ export function TaskMenu({ task, onDeleted }) {
   });
 
   async function copyLink() {
-    await navigator.clipboard.writeText(`${window.location.origin}${buildTaskDetailPath(task.key)}`);
+    await navigator.clipboard.writeText(`${getSiteOrigin()}${buildTaskDetailPath(task.key)}`);
     showToast("success", "Link copied.");
   }
 

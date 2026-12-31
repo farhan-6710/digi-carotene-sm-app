@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Only what signing in with Google needs: open the browser, and hear the link that comes back",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "deep-link:allow-get-current",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://*" }] }
+  ]
+}

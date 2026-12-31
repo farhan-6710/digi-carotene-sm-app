@@ -14,6 +14,7 @@ import { convertLead, fetchMatchingClients } from "@/services/leads/leadConvertS
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 import { leadToConvertValues, toConvertData } from "@/utils/leads/leadConvertForm";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
+import { getSiteOrigin } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
 // Makes a client of a won lead, or links it to a client that is already there. Show it only while it is open
@@ -38,7 +39,7 @@ export function LeadConvertSheet({ lead, onClose }) {
     mutationFn: () =>
       convertLead(lead.id, {
         ...toConvertData(lead, values, existingId),
-        redirect_to: `${window.location.origin}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
+        redirect_to: `${getSiteOrigin()}${buildAuthUrl(AUTH_FORM_TYPES.login)}`,
       }),
     onSuccess: ({ client_id, invite_failed }) => {
       const savedText = existingId ? "Linked to the client" : "The lead is a client now";

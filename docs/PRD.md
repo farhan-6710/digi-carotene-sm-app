@@ -101,9 +101,13 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - An admin or the manager of a project or plan copies a view-only link.
 - Notifications go only to the people involved, live. The important ones also come by email ([list](./ARCHITECTURE.md#notifications-and-email-alerts)).
 
+## Desktop app
+
+The same app in its own window, for macOS and Windows. It starts with signing in; Google sign-in opens the browser. Built, but not [released](./DEPLOY.md#desktop-app) yet.
+
 ## Not built
 
 - **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
 - **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
-- Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).
+- Planned: chat and task files ([TASKS](./TASKS.md)).
