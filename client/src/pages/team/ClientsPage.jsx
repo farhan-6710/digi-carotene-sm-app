@@ -9,6 +9,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { PermissionButton } from "@/components/shared/PermissionButton";
 import { RENEWAL_FILTER_PARAM, RENEWAL_FILTER_VALUE } from "@/constants/clients/clientAccount";
 import { CLIENTS_TABLE_TITLES } from "@/constants/clients/clientsTable";
+import { CLIENT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
@@ -16,6 +17,8 @@ import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientStatus";
 import { filterClientsByStatus } from "@/utils/clients/filterClientsByStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
+
+const STATUSES = CLIENT_STATUS_FILTER_OPTIONS.map((option) => option.value);
 
 // True when the renewal is late or in the next 30 days
 const isRenewalDue = (client) => {
@@ -28,8 +31,8 @@ export function ClientsPage() {
   const canCreate = usePermission().can("clients.create");
   const [isFormOpen, setIsFormOpen] = useState(false);
 
-  // The filters. The renewal filter is also in the address, as ?renewal=30
-  const [statusFilter, setStatusFilter] = useState("active");
+  // The filters. Status and renewal are in the address, such as ?status=all&renewal=30
+  const [statusFilter, setStatusFilter] = useUrlParam("status", "active", STATUSES);
   const [searchQuery, setSearchQuery] = useState("");
   const [renewal, setRenewal] = useUrlParam(RENEWAL_FILTER_PARAM, "");
   const renewalOnly = renewal === RENEWAL_FILTER_VALUE;

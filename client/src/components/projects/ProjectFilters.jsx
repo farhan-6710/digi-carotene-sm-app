@@ -1,7 +1,6 @@
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
-import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 
 // The search and the status filter above every list of projects
 export function ProjectFilters({
@@ -9,7 +8,7 @@ export function ProjectFilters({
   onSearchQueryChange,
   status,
   onStatusChange,
-  statusOptions = PROJECT_STATUS_FILTER_OPTIONS,
+  statusOptions,
   disabled,
 }) {
   const isFiltered = status !== "active";

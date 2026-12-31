@@ -6,7 +6,9 @@ import { PromisedPostsTable } from "@/components/projects/PromisedPostsTable";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
 import { StatsCards } from "@/components/shared/StatsCards";
+import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchPosts } from "@/services/posts/postsService";
 import { fetchProjects } from "@/services/projects/projectsService";
 import { getDaysOfMonth, getMonthProgress, sortByBehind } from "@/utils/projects/monthProgress";
@@ -14,9 +16,11 @@ import { buildPromisedPostsCards } from "@/utils/projects/projectNumbers";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+const STATUSES = PROJECT_STATUS_FILTER_OPTIONS.map((option) => option.value);
+
 // What the social media projects promised for this month, and which of them are behind
 export function PromisedPostsPage() {
-  const [status, setStatus] = useState("active");
+  const [status, setStatus] = useUrlParam("status", "active", STATUSES);
   const [searchQuery, setSearchQuery] = useState("");
   const today = new Date();
   const { from, to } = getDaysOfMonth(today);
@@ -65,6 +69,7 @@ export function PromisedPostsPage() {
                 onSearchQueryChange={setSearchQuery}
                 status={status}
                 onStatusChange={setStatus}
+                statusOptions={PROJECT_STATUS_FILTER_OPTIONS}
                 disabled={isLoading}
               />
             }

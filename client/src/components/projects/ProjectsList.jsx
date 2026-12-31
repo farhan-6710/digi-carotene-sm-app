@@ -6,7 +6,9 @@ import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { ProjectsTable } from "@/components/projects/ProjectsTable";
 import { ProjectsTabs } from "@/components/projects/ProjectsTabs";
 import { PermissionButton } from "@/components/shared/PermissionButton";
+import { PROJECT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { filterProjectsByStatus } from "@/utils/projects/projectStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
@@ -18,13 +20,13 @@ export function ProjectsList({
   description,
   projects,
   AddSheet,
-  statusOptions,
+  statusOptions = PROJECT_STATUS_FILTER_OPTIONS,
   hasLinks,
   buildPath,
   deleteByIds,
 }) {
   const { can } = usePermission();
-  const [status, setStatus] = useState("active");
+  const [status, setStatus] = useUrlParam("status", "active", statusOptions.map((option) => option.value));
   const [searchQuery, setSearchQuery] = useState("");
   const [isAdding, setIsAdding] = useState(false);
 
