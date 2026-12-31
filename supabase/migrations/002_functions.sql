@@ -2202,7 +2202,8 @@ $$;
 -- people save
 
 -- A comment: the people named in it, and the author of the comment it answers. A change tells only people who were
--- added. A deleted comment takes its notifications with it
+-- added. A deleted comment takes its notifications with it.
+-- The client hears about each comment of the team on a visible task. The page of a subtask shows a client no comments
 create or replace function public.dc_notify_comment()
 returns trigger
 language plpgsql
@@ -2234,6 +2235,14 @@ begin
       and p.author_team_member_id is not null
       and p.author_team_member_id is distinct from new.author_team_member_id
     on conflict do nothing;
+
+    insert into public.dc_notifications (recipient_client_id, type, actor_team_member_id, task_id, comment_id)
+    select coalesce(s.client_id, d.client_id, o.client_id), 'comment', new.author_team_member_id, new.task_id, new.id
+    from public.dc_tasks t
+    left join public.dc_sm_projects s on s.id = t.sm_project_id
+    left join public.dc_dev_projects d on d.id = t.dev_project_id
+    left join public.dc_other_projects o on o.id = t.other_project_id
+    where t.id = new.task_id and t.client_visible and t.parent_id is null and new.author_team_member_id is not null;
   end if;
   return null;
 exception when others then
@@ -2515,8 +2524,53 @@ exception when others then
 end;
 $$;
 
+-- Content that waits for the client now. A plan has one unread notification with the number of its contents that wait
+create or replace function public.dc_notify_client_approval()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_actor uuid := public.dc_current_team_member_id();
+  v_count integer;
+begin
+  if v_actor is null or old.client_approval = 'pending' or new.client_approval <> 'pending'
+    or new.shoot_completed or new.moved_to_post_id is not null then
+    return null;
+  end if;
+
+  -- One at a time, so two requests at the same moment do not both start a row
+  perform pg_advisory_xact_lock(hashtext('dc_notify_client_approval'), hashtext(new.production_plan_id::text));
+
+  select count(*) into v_count
+  from public.dc_production_plan_items
+  where production_plan_id = new.production_plan_id
+    and client_approval = 'pending' and not shoot_completed and moved_to_post_id is null;
+
+  update public.dc_notifications n
+  set count = v_count, actor_team_member_id = v_actor, created_at = now()
+  from public.dc_production_plans p
+  where p.id = new.production_plan_id
+    and n.production_plan_id = p.id
+    and n.recipient_client_id = p.client_id
+    and n.type = 'approval_needed'
+    and n.read_at is null;
+  if not found then
+    insert into public.dc_notifications (recipient_client_id, type, actor_team_member_id, production_plan_id, count)
+    select client_id, 'approval_needed', v_actor, id, v_count
+    from public.dc_production_plans
+    where id = new.production_plan_id;
+  end if;
+  return null;
+exception when others then
+  raise warning 'A notification about an approval failed: %', sqlerrm;
+  return null;
+end;
+$$;
+
 -- A shoot that is booked, moved or cancelled: everyone in the organisation who may change shoots, and the shoot
--- incharge of its plan
+-- incharge of its plan. The client hears what the team does, also that the shoot is completed
 create or replace function public.dc_notify_shoot()
 returns trigger
 language plpgsql
@@ -2532,6 +2586,8 @@ begin
     v_type := 'shoot_booked';
   elsif new.status = 'cancelled' and old.status <> 'cancelled' then
     v_type := 'shoot_cancelled';
+  elsif new.status = 'completed' and old.status <> 'completed' then
+    v_type := 'shoot_completed';
   elsif (new.shoot_date, new.start_time, new.end_time) is distinct from (old.shoot_date, old.start_time, old.end_time) then
     v_type := 'shoot_moved';
   end if;
@@ -2543,9 +2599,14 @@ begin
   select m.id, v_type, v_actor, v_client, new.id
   from public.dc_team_members m
   where m.organisation_id = new.organisation_id
+    and v_type <> 'shoot_completed'
     and m.id is distinct from v_actor
     and (public.dc_member_permission(m.id, 'shoots', 'update') is not null
       or m.id = (select shoot_incharge_id from public.dc_production_plans where id = new.production_plan_id));
+
+  insert into public.dc_notifications (recipient_client_id, type, actor_team_member_id, shoot_booking_id)
+  select new.client_id, v_type, v_actor, new.id
+  where v_actor is not null;
   return null;
 exception when others then
   raise warning 'A notification about a shoot failed: %', sqlerrm;
@@ -2650,6 +2711,8 @@ create trigger set_updated_at before update on public.dc_production_plan_items
 create trigger notify_plan_approvals
   after update of manager_approval, shoot_incharge_approval, client_approval on public.dc_production_plan_items
   for each row execute function public.dc_notify_plan_approvals();
+create trigger notify_client_approval after insert or update of client_approval on public.dc_production_plan_items
+  for each row execute function public.dc_notify_client_approval();
 create trigger set_updated_at before update on public.dc_shoot_bookings
   for each row execute function public.dc_handle_updated_at();
 create trigger notify_shoot

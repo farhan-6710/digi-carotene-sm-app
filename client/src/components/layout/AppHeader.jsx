@@ -11,14 +11,14 @@ import { Button } from "@/components/ui/button";
 import { BRAND } from "@brand";
 
 // The top of every page: search, New, light or dark, notifications and your account. On a phone New is in the bar at the bottom.
-// Notifications and New are only for the team
+// New is only for the team
 export function AppHeader({
   homePath,
   search,
   accountPath,
   settingsPath,
   hasNewMenu,
-  hasNotifications,
+  notificationsPath,
   isSidebarCollapsed,
   onToggleSidebar,
 }) {
@@ -50,7 +50,7 @@ export function AppHeader({
           </NewMenu>
         ) : null}
         <ThemeModeToggle variant="outline" />
-        {hasNotifications ? <AppHeaderNotifications /> : null}
+        <AppHeaderNotifications path={notificationsPath} />
         <AppHeaderAccountMenu accountPath={accountPath} settingsPath={settingsPath} />
       </div>
     </FadeIn>

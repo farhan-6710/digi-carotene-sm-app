@@ -14,7 +14,7 @@ export function sendInBackground(sendAlerts) {
 }
 
 // Who did it: { teamMemberId, name }. The name is that of the team member or the client who is signed in
-async function getActor({ supabase, userId }) {
+export async function getActor({ supabase, userId }) {
   const { data } = await supabase
     .from("dc_profiles")
     .select("team_member:dc_team_members ( id, member_name ), client:dc_clients ( client_name )")
@@ -41,13 +41,13 @@ async function getEmails(supabase, memberIds, permission, actor) {
 }
 
 // Send one alert, to one address: the sentence is the subject and the text, and the button opens the path.
-// organisation: { id, name }
-export const sendAlertEmail = (to, sentence, path, organisation) =>
+// organisation: { id, name }. portal: the one that it opens
+export const sendAlertEmail = (to, sentence, path, organisation, portal = "team portal") =>
   sendEmail({
     organisationId: organisation.id,
     to,
     subject: sentence,
-    html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path, organisation.name),
+    html: buildAlertEmailHtml(sentence, CLIENT_ORIGINS[0] + path, organisation.name, portal),
   });
 
 // Email these team members what the signed-in person did: "Asha" and `words`, such as "gave you a new lead".

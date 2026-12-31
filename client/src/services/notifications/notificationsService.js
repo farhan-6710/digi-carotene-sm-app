@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { API_URL } from "@/constants/API";
 
-// Get the signed-in member's notifications, newest first: every unread one and the latest that were read
+// Get the notifications of the signed-in member or client, newest first: every unread one and the latest that were read
 export async function fetchNotifications() {
   const res = await axios({ url: API_URL.GET_NOTIFICATIONS.url, method: API_URL.GET_NOTIFICATIONS.type });
   return res.data;

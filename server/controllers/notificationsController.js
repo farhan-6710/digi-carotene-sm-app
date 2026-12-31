@@ -1,13 +1,12 @@
 import { getAllRows } from "../lib/getAllRows";
 import { toClock } from "../lib/shootSlots";
-import { getTeamMemberId } from "../lib/signedInUser";
 
 const TABLE = "dc_notifications";
 
 // All unread ones are shown, and this many of those that were read
 const MAX_READ = 50;
 
-const COLUMNS = `id, type, text, count, read_at, created_at,
+const COLUMNS = `id, type, text, count, read_at, created_at, recipient_client_id,
   actor_team_member:dc_team_members!actor_team_member_id ( id, member_name ),
   actor_client:dc_clients!actor_client_id ( id, client_name ),
   task:dc_tasks ( id, key, title ), lead:dc_leads ( id, name ), comment:dc_task_comments ( body ),
@@ -20,9 +19,10 @@ function toActor({ actor_team_member, actor_client }) {
   return actor_client ? { id: actor_client.id, name: actor_client.client_name } : null;
 }
 
-// What it is about: a task, a production plan, a shoot, a lead, or many leads at once
-function toTarget({ task, plan, shoot, lead }) {
-  if (task) return { type: "task", id: task.id, key: task.key, label: task.title };
+// What it is about: a task, a production plan, a shoot, a lead, or many leads at once.
+// The key of a task is only for the team
+function toTarget({ recipient_client_id, task, plan, shoot, lead }) {
+  if (task) return { type: "task", id: task.id, key: recipient_client_id ? undefined : task.key, label: task.title };
   if (plan) return { type: "plan", id: plan.id, label: plan.plan_name };
   if (shoot) {
     const { id, shoot_date, start_time, client } = shoot;
@@ -42,7 +42,8 @@ const toNotification = (row) => ({
   created_at: row.created_at,
 });
 
-// Get the member's notifications, newest first. Row level security gives only their own, without what they may not open
+// Get the notifications of a team member or a client, newest first. Row level security gives only their own, without
+// what they may not open
 export async function getNotifications(_req, res) {
   const select = () =>
     res.locals.supabase
@@ -59,7 +60,7 @@ export async function getNotifications(_req, res) {
   res.json(rows.map(toNotification));
 }
 
-// Count the member's unread notifications, for the bell. Row level security counts only their own
+// Count the unread notifications, for the bell. Row level security counts only their own
 export async function getUnreadNotificationsCount(_req, res) {
   const { count } = await res.locals.supabase
     .from(TABLE)
@@ -69,7 +70,7 @@ export async function getUnreadNotificationsCount(_req, res) {
   res.json({ count: count ?? 0 });
 }
 
-// Mark one notification as read. Row level security finds only the member's own
+// Mark one notification as read. Row level security finds only the person's own
 export async function markNotificationRead(req, res) {
   const { data } = await res.locals.supabase
     .from(TABLE)
@@ -81,15 +82,11 @@ export async function markNotificationRead(req, res) {
   res.json({ success: true });
 }
 
-// Mark all of the member's notifications as read
+// Mark all as read. Row level security finds only the person's own
 export async function markAllNotificationsRead(_req, res) {
-  const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.status(403).json({ error: "Only team members have notifications." });
-
   await res.locals.supabase
     .from(TABLE)
     .update({ read_at: new Date().toISOString() })
-    .eq("recipient_id", teamMemberId)
     .is("read_at", null)
     .throwOnError();
   res.json({ success: true });

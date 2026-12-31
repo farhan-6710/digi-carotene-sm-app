@@ -168,14 +168,14 @@ test("the Meetings page can sort by when a meeting starts, in the morning before
   });
 });
 
-test("everybody reads and counts only their own notifications, a client none", async () => {
+test("everybody reads and counts only their own notifications", async () => {
   const { rows } = await db.query("select recipient_id, count(*)::int as count from public.dc_notifications group by 1");
   const countOf = (memberId) => rows.find((row) => row.recipient_id === memberId)?.count ?? 0;
   expect(countOf(a.member.id)).toBeGreaterThan(0);
-  const read = async (login) => (await tryAs(db, login, "select distinct recipient_id from public.dc_notifications")).rows;
-  expect(await read(a.memberLogin)).toEqual([{ recipient_id: a.member.id }]);
+  const read = async (login) => (await tryAs(db, login, "select distinct recipient_id, recipient_client_id from public.dc_notifications")).rows;
+  expect(await read(a.memberLogin)).toEqual([{ recipient_id: a.member.id, recipient_client_id: null }]);
   expect((await read(a.admin)).every((row) => row.recipient_id === a.adminMember.id)).toBe(true);
-  expect(await read(a.clientLogin)).toEqual([]);
+  expect(await read(a.clientLogin)).toEqual([{ recipient_id: null, recipient_client_id: a.client.id }]);
 });
 
 test("two leads of one organisation can be put together, and its history says so", async () => {

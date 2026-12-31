@@ -611,6 +611,15 @@ create policy "Team read own notifications" on public.dc_notifications for selec
     end);
 create policy "Team mark own notifications as read" on public.dc_notifications for update to authenticated
   using (recipient_id = (select public.dc_current_team_member_id()));
+create policy "Clients read own notifications" on public.dc_notifications for select to authenticated
+  using (recipient_client_id = (select public.dc_current_profile_client_id())
+    and case
+      when task_id is not null then task_id in (select id from public.dc_tasks)
+      when production_plan_id is not null then production_plan_id in (select id from public.dc_production_plans)
+      else shoot_booking_id in (select id from public.dc_shoot_bookings)
+    end);
+create policy "Clients mark own notifications as read" on public.dc_notifications for update to authenticated
+  using (recipient_client_id = (select public.dc_current_profile_client_id()));
 
 -- dc_audit_log
 create policy "Only own organisation" on public.dc_audit_log as restrictive for all to authenticated
@@ -756,6 +765,7 @@ revoke execute on function
   public.dc_my_work_project_ids,
   public.dc_notify_assignee,
   public.dc_notify_changes_requested,
+  public.dc_notify_client_approval,
   public.dc_notify_comment,
   public.dc_notify_due_tasks,
   public.dc_notify_lead_owners,

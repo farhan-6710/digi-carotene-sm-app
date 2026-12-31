@@ -32,6 +32,7 @@ export const clientRoutes = {
           element: lazyPage(() => import("@/pages/client/ClientResultsPages"), "ClientResultsPages"),
           children: [...socialMediaRoutes, { path: "ads", children: adsRoutes }],
         },
+        { path: "notifications", element: lazyPage(() => import("@/pages/client/ClientNotificationsPage"), "ClientNotificationsPage") },
         { path: "account", element: lazyPage(() => import("@/pages/client/ClientAccountPage"), "ClientAccountPage") },
       ],
     },

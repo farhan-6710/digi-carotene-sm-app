@@ -70,6 +70,13 @@ test("each row says who did it, what it is about, and the comment or the reason"
   ]);
 });
 
+test("a client gets the title of a task without its key", async () => {
+  fakeRows([{ ...EMPTY, type: "comment", recipient_client_id: CLIENT, actor_team_member: asha, task: reel, comment: { body: "Look" } }], []);
+  const [row] = (await send("GET", "/notifications", { token })).json();
+  expect(row).toMatchObject({ type: "comment", actor: { name: "Asha" }, text: "Look" });
+  expect(row.target).toEqual({ type: "task", id: TASK, label: "Reel" });
+});
+
 test("a plan and a shoot come with what the row shows, also when the client is hidden", async () => {
   const shoot = { id: LEAD, shoot_date: "2026-12-28", start_time: "10:00:00", client: { client_name: "Acme" } };
   fakeRows(
@@ -108,16 +115,17 @@ test("marking one as read changes only its time, and one that is missing or not 
 });
 
 test("marking all as read changes only one's own unread ones", async () => {
+  // Whose they are is decided by the access rules: test/database/clientNotifications.test.js
   const calls = fakeSupabase({ ...me, [NOTIFICATIONS]: [200, []] });
   expect((await send("PUT", "/notifications", { token })).statusCode).toBe(200);
-  expect(calls.at(-1).body).toEqual({ read_at: expect.any(String) });
-  expect(params(calls.at(-1)).get("recipient_id")).toBe(`eq.${ME}`);
+  expect(calls.at(-1)).toMatchObject({ method: "PATCH", body: { read_at: expect.any(String) } });
+  expect(Object.keys(calls.at(-1).body)).toEqual(["read_at"]);
   expect(params(calls.at(-1)).get("read_at")).toBe("is.null");
 });
 
-test("a client can mark none as read, and nobody can do anything without a login", async () => {
-  fakeSupabase({ [PROFILES]: [200, { team_member_id: null }] });
-  expect((await send("PUT", "/notifications", { token })).statusCode).toBe(403);
+test("nobody can do anything without a login", async () => {
+  fakeSupabase();
+  expect((await send("PUT", "/notifications")).statusCode).toBe(401);
   expect((await send("GET", "/notifications")).statusCode).toBe(401);
 });
 

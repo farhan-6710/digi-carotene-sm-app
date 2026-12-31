@@ -7,19 +7,29 @@ import { Button } from "@/components/ui/button";
 import { NOTIFICATION_TYPES } from "@/constants/notifications/notificationTypes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { markNotificationRead } from "@/services/notifications/notificationsService";
-import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationTarget";
+import {
+  getClientTargetPath,
+  getSentText,
+  getTargetName,
+  getTargetPath,
+  getTargetPermission,
+} from "@/utils/notifications/notificationTarget";
 import { showToast } from "@/utils/shared/showToast";
 
 // One notification: who did what, the comment or note, and when. A click opens the task or lead and marks it as
-// read, but it is only text when the role does not open that page. The check only marks it as read
+// read, but it is only text when the role does not open that page. A client gets only what they can open.
+// The check only marks it as read
 export function NotificationRow({ notification }) {
   const queryClient = useQueryClient();
   const { id, type, actor, target, text, read_at, created_at } = notification;
   const { Icon, words, wordsWithoutPerson } = NOTIFICATION_TYPES[type];
   const isUnread = !read_at;
-  const canOpen = usePermission().can(getTargetPermission(notification));
+  const { isClient } = useAuth();
+  const { can } = usePermission();
+  const canOpen = isClient || can(getTargetPermission(notification));
 
   // Mark it as read, then load the list and the number on the bell again
   const readMutation = useMutation({
@@ -31,7 +41,7 @@ export function NotificationRow({ notification }) {
   const targetName = (
     <span className="font-semibold">
       {target.key ? <span className="whitespace-nowrap">{target.key} </span> : null}
-      {getTargetName(notification)}
+      {getTargetName(notification, isClient)}
     </span>
   );
 
@@ -58,7 +68,7 @@ export function NotificationRow({ notification }) {
       <div className="min-w-0 flex-1 wrap-anywhere">
         {canOpen ? (
           <Link
-            to={getTargetPath(notification)}
+            to={isClient ? getClientTargetPath(notification) : getTargetPath(notification)}
             onClick={() => (isUnread ? readMutation.mutate() : null)}
             className={cn("after:absolute after:inset-0", !isUnread && "text-muted-foreground")}
           >

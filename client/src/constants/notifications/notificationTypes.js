@@ -1,6 +1,7 @@
 import {
   AtSign,
   Ban,
+  CalendarCheck,
   CalendarClock,
   CalendarX,
   Camera,
@@ -8,6 +9,7 @@ import {
   Clapperboard,
   Eye,
   ListTodo,
+  MessageSquare,
   Reply,
   Undo2,
   UserPlus,
@@ -21,6 +23,9 @@ export const NOTIFICATION_TABS = [
   { id: "plans", label: "Plans and shoots", needs: "productionPlans.read" },
   { id: "leads", label: "Leads", needs: "leads.read" },
 ];
+
+// The tabs for a client
+export const CLIENT_NOTIFICATION_TAB_IDS = ["all", "tasks", "plans"];
 
 // For each type: its tab, its icon and the words between the person and what it is about,
 // such as "Asha mentioned you in Festival reel". Without a person it starts with the thing: "Logo is not blocked anymore"
@@ -39,5 +44,8 @@ export const NOTIFICATION_TYPES = {
   shoot_booked: { tab: "plans", Icon: Camera, words: "booked a shoot:" },
   shoot_moved: { tab: "plans", Icon: CalendarClock, words: "moved a shoot, now:" },
   shoot_cancelled: { tab: "plans", Icon: CalendarX, words: "cancelled a shoot:" },
+  shoot_completed: { tab: "plans", Icon: CalendarCheck, words: "marked a shoot as completed:" },
+  approval_needed: { tab: "plans", Icon: Clapperboard, words: "asks you to approve" },
+  comment: { tab: "tasks", Icon: MessageSquare, words: "commented on" },
   lead_assigned: { tab: "leads", Icon: UserPlus, words: "gave you", wordsWithoutPerson: "came in for you" },
 };

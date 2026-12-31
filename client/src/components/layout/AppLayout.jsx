@@ -14,7 +14,7 @@ import { startsWithCompactSidebar } from "@/utils/settings/compactSidebar";
 
 // The frame of both portals: sidebar, header, the open page and, on a phone, the bar at the bottom.
 // portalName: the small text under the logo for Digi Carotene, others see their organisation.
-// header: what AppHeader needs: search, accountPath, settingsPath and hasNotifications
+// header: what AppHeader needs: search, accountPath, settingsPath and notificationsPath
 export function AppLayout({ homePath, portalName, sidebar, hasNewMenu = false, header }) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);

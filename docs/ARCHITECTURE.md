@@ -122,7 +122,7 @@ After a change the server sends a short message without content to the team of t
 ## Notifications and email alerts
 
 - Database triggers (`dc_notify_*`) write the notifications, never for the person who did it. One that fails never stops the change.
-- The controllers send the emails with `emailTeam` inside `sendInBackground`, because only the server has the key.
+- The controllers send the emails with `emailTeam`, or `emailClientApproval` for a client, inside `sendInBackground`, because only the server has the key.
 
 | `type` | When | Who | Email, if the role has |
 |--------|------|-----|------------------------|
@@ -144,7 +144,17 @@ After a change the server sends a short message without content to the team of t
 - Leads from the same person within 10 minutes are one notification with a `count`, and one email.
 - A bulk change is one email per person.
 - `task_due` comes from `pg_cron` at 03:30 UTC. Did it run? `select * from cron.job_run_details order by start_time desc limit 5;`
-- Clients get no notifications.
+
+**For clients.** They are not live: the bell and the list load on open and when the person comes back to the tab.
+
+| `type` | When | Email |
+|--------|------|-------|
+| `approval_needed` | the team adds content, or asks again for its approval | yes |
+| `shoot_booked`, `shoot_moved`, `shoot_cancelled`, `shoot_completed` | the team does it. Only clients book today | — |
+| `comment` | the team comments on a task that is visible to the client, not on a subtask: its page shows them no comments | — |
+
+- A plan has one unread `approval_needed` with the number of contents that wait (`count`), and at most one email in 10 minutes.
+- The email goes to the portal email of an active client.
 
 **All emails**
 
@@ -182,7 +192,7 @@ clients
   └── growth_organic_accounts, growth_ad_accounts → numbers, benchmarks
 
 leads → notes, calls, meetings, tasks, follow-ups, stage history
-notifications → one team member, and a task, plan, shoot or lead
+notifications → one team member or one client, and a task, plan, shoot or lead
 ```
 
 - The database itself writes `dc_task_activity`, `dc_lead_stage_history`, `dc_audit_log` and `dc_notifications`.
