@@ -80,4 +80,14 @@ describe("finishAuthLink", () => {
     expect(app.getCodeVerifier()).toBeNull();
     expect(window.location.href).not.toContain("code=");
   });
+
+  test("a code for the desktop app stays in the address of the bridge page", async () => {
+    const bridge = "http://localhost:5173/auth/desktop-oauth-bridge?code=abc";
+    const app = await openApp(bridge);
+    app.saveCodeVerifier("secret of another sign-in");
+    expect(app.hasAuthLink()).toBe(false);
+    await app.finishAuthLink();
+    expect(app.exchangeCode).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(bridge);
+  });
 });

@@ -1,4 +1,5 @@
 import { EXPIRED_LINK_TEXT } from "@/constants/auth/authErrors";
+import { DESKTOP_OAUTH_BRIDGE_PATH } from "@/constants/routes/authRoutes";
 import { clearCodeVerifier, getCodeVerifier, saveSession } from "@/lib/session";
 import { exchangeCode, refreshSession } from "@/services/auth/authService";
 
@@ -6,7 +7,8 @@ import { exchangeCode, refreshSession } from "@/services/auth/authService";
 function readAuthLink() {
   const url = new URL(window.location.href);
   const hash = new URLSearchParams(url.hash.slice(1));
-  const code = url.searchParams.get("code");
+  // The code on the bridge page is for the desktop app, not for this browser
+  const code = url.pathname === DESKTOP_OAUTH_BRIDGE_PATH ? null : url.searchParams.get("code");
 
   return {
     refreshToken: hash.get("access_token") && hash.get("refresh_token"),

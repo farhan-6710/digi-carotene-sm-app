@@ -1,6 +1,12 @@
 import { lazyPage } from "@/app/lazyPage";
 import { PortalRoute } from "@/components/auth/PortalRoute";
-import { AUTH_PATH, CREATE_ORGANISATION_PATH, OAUTH_CALLBACK_PATH, USER_HOME } from "@/constants/routes/authRoutes";
+import {
+  AUTH_PATH,
+  CREATE_ORGANISATION_PATH,
+  DESKTOP_OAUTH_BRIDGE_PATH,
+  OAUTH_CALLBACK_PATH,
+  USER_HOME,
+} from "@/constants/routes/authRoutes";
 import { RouteErrorPage } from "@/pages/RouteErrorPage";
 
 // Public site, auth, share links and the pages of people without a portal
@@ -16,6 +22,7 @@ export const publicRoutes = [
   },
   { path: AUTH_PATH, element: lazyPage(() => import("@/pages/auth/AuthPage"), "AuthPage") },
   { path: OAUTH_CALLBACK_PATH, element: lazyPage(() => import("@/pages/auth/OAuthCallbackPage"), "OAuthCallbackPage") },
+  { path: DESKTOP_OAUTH_BRIDGE_PATH, element: lazyPage(() => import("@/pages/auth/DesktopOAuthBridgePage"), "DesktopOAuthBridgePage") },
   {
     path: "/share",
     errorElement: <RouteErrorPage />,

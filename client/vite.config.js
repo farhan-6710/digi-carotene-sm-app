@@ -13,6 +13,8 @@ export default defineConfig({
       "@brand": path.resolve(import.meta.dirname, "./brand_manifest.js"),
     },
   },
+  // Cargo writes thousands of files there
+  server: { watch: { ignored: ["**/src-tauri/**"] } },
   test: {
     include: ["test/**/*.test.js"],
   },

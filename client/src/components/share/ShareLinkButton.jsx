@@ -4,6 +4,7 @@ import { Link2 } from "lucide-react";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
 import { copyTextToClipboard } from "@/utils/shared/copyTextToClipboard";
+import { getSiteOrigin } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
 // Copies the link that a guest can open without a login.
@@ -12,7 +13,7 @@ export function ShareLinkButton({ canShare, createShareLink, buildPath }) {
   const copyLink = useMutation({
     mutationFn: async () => {
       const { share_token } = await createShareLink();
-      await copyTextToClipboard(`${window.location.origin}${buildPath(share_token)}`);
+      await copyTextToClipboard(`${getSiteOrigin()}${buildPath(share_token)}`);
     },
     onSuccess: () => showToast("success", "Share link copied."),
     onError: (error) => showToast("error", "Could not copy share link.", { description: error.message }),

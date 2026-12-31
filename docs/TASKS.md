@@ -13,6 +13,7 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] Delete the two old OAuth clients in the Google Cloud project
 - [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Check if the second Vercel project, `digi-carotene`, is still needed: it also deploys on each push to `main`
+- [ ] Desktop app: add its addresses to `CLIENT_ORIGIN` on Render and its redirect address in Supabase, then build and test it on macOS and Windows ([steps](./DEPLOY.md#desktop-app))
 - [ ] Decide who chats with whom
 
 ## Build
@@ -25,7 +26,6 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads
 - [ ] Real-time chat, after the owner's decision
 - [ ] Organisations: payments, a page for the owner of the app, logo upload, deleting one in the app
-- [ ] Desktop app ([steps](./DEPLOY.md#desktop-app-planned))
 
 ## Code
 
