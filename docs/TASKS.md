@@ -18,7 +18,6 @@ Only what is open, the most important first in each section. Delete a line when 
 ## Build
 
 - [ ] Notifications for clients, such as "a plan needs your approval"
-- [ ] Invite emails for team members
 - [ ] Files on tasks: storage with access rules, upload, preview, delete
 - [ ] Update the numbers of Social media and Ads automatically
 - [ ] Send client reports on a schedule, after the automatic numbers

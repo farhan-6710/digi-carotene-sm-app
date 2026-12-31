@@ -75,7 +75,7 @@ export function TeamMemberFormSheet({ member, onClose }) {
         <label className={LABEL_CLASS}>
           <span>Email *</span>
           <Input {...fieldProps("email")} type="email" placeholder="e.g. jane@agency.com" required />
-          <span className="block font-normal">They sign up with exactly this email. There is no invite, so tell them.</span>
+          <span className="block font-normal">They sign in with exactly this email. Send the invite from their page.</span>
         </label>
         <label className={LABEL_CLASS}>
           <span>Mobile number</span>
