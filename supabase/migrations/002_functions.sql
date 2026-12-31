@@ -937,6 +937,51 @@ begin
 end;
 $$;
 
+-- Stop closing a task that waits for an open task or has open subtasks, unless this person may skip them.
+-- Only for dc_task_transition, which has checked who is asking and that the task is theirs
+create or replace function public.dc_check_open_items(p_task_id uuid, p_task_key text, p_override text)
+returns void
+language plpgsql
+set search_path = public
+as $$
+declare
+  v_blockers text;
+  v_subtasks text;
+begin
+  if p_override is not null and p_override not in ('complete_anyway', 'leave_open') then
+    raise exception 'Unknown override.';
+  end if;
+  if p_override = 'complete_anyway' and public.dc_permission('tasks', 'update') is distinct from 'all' then
+    raise exception 'Your role cannot complete a task with open items.';
+  end if;
+  if p_override = 'leave_open' and not public.dc_is_admin() then
+    raise exception 'Only an admin can leave subtasks open.';
+  end if;
+  if p_override = 'complete_anyway' then
+    return;
+  end if;
+
+  select string_agg(t.key, ', ' order by t.key) into v_blockers
+  from public.dc_task_dependencies d
+  join public.dc_tasks t on t.id = d.depends_on_id
+  where d.task_id = p_task_id and t.status not in ('done', 'cancelled');
+  -- "leave_open" skips the subtasks, never the blockers
+  if p_override is null then
+    select string_agg(t.key, ', ' order by t.key) into v_subtasks
+    from public.dc_tasks t
+    where t.parent_id = p_task_id and t.status not in ('done', 'cancelled');
+  end if;
+
+  if v_blockers is not null or v_subtasks is not null then
+    raise exception '%', 'Cannot complete ' || coalesce(p_task_key, 'this task') || ' yet.'
+      || coalesce(' Open blockers: ' || v_blockers || '.', '')
+      || coalesce(' Open subtasks: ' || v_subtasks || '.', '')
+      using detail = trim('open_items' || case when v_blockers is not null then ' blockers' else '' end
+        || case when v_subtasks is not null then ' subtasks' else '' end);
+  end if;
+end;
+$$;
+
 -- Move a task to its next status: who may do it, and what must be done first
 create or replace function public.dc_task_transition(p_task_id uuid, p_action text, p_note text default null, p_reviewer_id uuid default null, p_override text default null)
 returns void
@@ -949,14 +994,12 @@ declare
   v_task public.dc_tasks%rowtype;
   v_note text := nullif(btrim(p_note), '');
   v_reviewer uuid;
-  v_project_manager uuid;
   v_is_manager boolean;
   v_allowed boolean;
   v_from text[];
   v_to text;
+  v_who text;
   v_update text := public.dc_permission('tasks', 'update');
-  v_blockers text;
-  v_subtasks text;
 begin
   if v_actor is null then
     raise exception 'Only team members can update a task.';
@@ -967,25 +1010,8 @@ begin
     raise exception 'Task not found.';
   end if;
 
-  select coalesce(
-    (select manager_id from public.dc_sm_projects where id = v_task.sm_project_id),
-    (select manager_id from public.dc_dev_projects where id = v_task.dev_project_id),
-    (select manager_id from public.dc_other_projects where id = v_task.other_project_id)
-  ) into v_project_manager;
-
-  v_is_manager := coalesce(v_update = 'all' or (v_update = 'own' and v_project_manager = v_actor), false);
-  v_reviewer := coalesce(p_reviewer_id, v_task.reviewer_id);
-
-  select r.from_statuses, r.to_status,
-    v_is_manager or case r.who
-      when 'reviewer' then coalesce(v_task.reviewer_id = v_actor, false)
-      when 'raiser' then v_update is not null and coalesce(v_task.created_by_team_member_id = v_actor, false)
-      else v_update is not null and exists (
-        select 1 from public.dc_task_assignees a
-        where a.task_id = p_task_id and a.team_member_id = v_actor
-      )
-    end
-  into v_from, v_to, v_allowed
+  -- Each action: from which statuses, to which one, and who may do it besides a manager
+  select r.from_statuses, r.to_status, r.who into v_from, v_to, v_who
   from (values
     ('start', array['todo'], 'in_progress', 'assignee'),
     ('send_for_review', array['in_progress'], 'in_review', 'assignee'),
@@ -1006,6 +1032,17 @@ begin
   if not v_task.status = any (v_from) then
     raise exception 'This action is not possible now. Refresh and try again.';
   end if;
+
+  v_is_manager := coalesce(v_update = 'all' or (v_update = 'own'
+    and public.dc_manages_task_project(v_task.sm_project_id, v_task.dev_project_id, v_task.other_project_id)), false);
+  v_allowed := v_is_manager or case v_who
+    when 'reviewer' then coalesce(v_task.reviewer_id = v_actor, false)
+    when 'raiser' then v_update is not null and coalesce(v_task.created_by_team_member_id = v_actor, false)
+    else v_update is not null and exists (
+      select 1 from public.dc_task_assignees a
+      where a.task_id = p_task_id and a.team_member_id = v_actor
+    )
+  end;
   if not v_allowed then
     raise exception 'You are not allowed to do this on this task.';
   end if;
@@ -1013,39 +1050,10 @@ begin
     raise exception 'This task has a reviewer: send it for review.';
   end if;
   if p_action in ('complete', 'approve') then
-    if p_override is not null and p_override not in ('complete_anyway', 'leave_open') then
-      raise exception 'Unknown override.';
-    end if;
-    if p_override = 'complete_anyway' and v_update is distinct from 'all' then
-      raise exception 'Your role cannot complete a task with open items.';
-    end if;
-    if p_override = 'leave_open' and not public.dc_is_admin() then
-      raise exception 'Only an admin can leave subtasks open.';
-    end if;
-
-    select string_agg(t.key, ', ' order by t.key) into v_blockers
-    from public.dc_task_dependencies d
-    join public.dc_tasks t on t.id = d.depends_on_id
-    where d.task_id = p_task_id and t.status not in ('done', 'cancelled');
-    select string_agg(t.key, ', ' order by t.key) into v_subtasks
-    from public.dc_tasks t
-    where t.parent_id = p_task_id and t.status not in ('done', 'cancelled');
-
-    if p_override in ('complete_anyway', 'leave_open') then
-      v_subtasks := null;
-    end if;
-    if p_override = 'complete_anyway' then
-      v_blockers := null;
-    end if;
-
-    if v_blockers is not null or v_subtasks is not null then
-      raise exception '%', 'Cannot complete ' || coalesce(v_task.key, 'this task') || ' yet.'
-        || coalesce(' Open blockers: ' || v_blockers || '.', '')
-        || coalesce(' Open subtasks: ' || v_subtasks || '.', '')
-        using detail = trim('open_items' || case when v_blockers is not null then ' blockers' else '' end
-          || case when v_subtasks is not null then ' subtasks' else '' end);
-    end if;
+    perform public.dc_check_open_items(p_task_id, v_task.key, p_override);
   end if;
+
+  v_reviewer := coalesce(p_reviewer_id, v_task.reviewer_id);
   if p_action = 'send_for_review' and v_reviewer is null then
     raise exception 'Pick a reviewer first.';
   end if;
@@ -1128,10 +1136,10 @@ declare
   v_task public.dc_tasks%rowtype;
   v_old jsonb;
   v_new jsonb;
-  v_rows int;
   v_results jsonb := '[]'::jsonb;
   v_person uuid;
   v_kind text := p_payload->>'kind';
+  v_is_undo boolean := p_action = 'restore';
 begin
   if public.dc_current_team_member_id() is null then
     raise exception 'Only team members can update tasks.';
@@ -1158,8 +1166,18 @@ begin
       if not found then
         raise exception 'Task not found.';
       end if;
-      v_old := null;
-      v_new := case when p_action = 'restore' then p_payload->(v_id::text) else p_payload end;
+
+      -- The new values, named like the answer "previous", so that a change and its undo run the same steps below
+      v_new := case
+        when v_is_undo then p_payload->(v_id::text)
+        when p_action = 'project' then jsonb_build_object(
+          'sm_project_id', case when v_kind = 'sm' then p_payload->>'project_id' end,
+          'dev_project_id', case when v_kind = 'dev' then p_payload->>'project_id' end,
+          'other_project_id', case when v_kind = 'other' then p_payload->>'project_id' end)
+        when p_action = 'assignee' then jsonb_build_object(
+          'team_member_ids', jsonb_build_array(p_payload->>'team_member_id'))
+        else p_payload
+      end;
       if v_new is null then
         raise exception 'Nothing to restore.';
       end if;
@@ -1169,15 +1187,14 @@ begin
           v_id, p_payload->>'action', p_payload->>'note', nullif(p_payload->>'reviewer_id', '')::uuid, null);
       end if;
 
-      if p_action = 'priority' or (p_action = 'restore' and v_new ? 'priority') then
+      if p_action = 'priority' or (v_is_undo and v_new ? 'priority') then
         v_old := jsonb_build_object('priority', v_task.priority);
         update public.dc_tasks set priority = v_new->>'priority' where id = v_id;
-        get diagnostics v_rows = row_count;
-        if v_rows = 0 then raise exception 'Not allowed.'; end if;
+        if not found then raise exception 'Not allowed.'; end if;
       end if;
 
-      if p_action = 'due' or (p_action = 'restore' and v_new ? 'due_at') then
-        v_old := coalesce(v_old, '{}'::jsonb) || jsonb_build_object('due_at', v_task.due_at, 'due_has_time', v_task.due_has_time);
+      if p_action = 'due' or (v_is_undo and v_new ? 'due_at') then
+        v_old := jsonb_build_object('due_at', v_task.due_at, 'due_has_time', v_task.due_has_time);
         if p_action = 'due' and v_task.status in ('done', 'cancelled') then
           raise exception 'This task is closed.';
         end if;
@@ -1193,58 +1210,43 @@ begin
               due_has_time = coalesce((v_new->>'due_has_time')::boolean, false)
           where id = v_id;
         end if;
-        get diagnostics v_rows = row_count;
-        if v_rows = 0 then raise exception 'Not allowed.'; end if;
+        if not found then raise exception 'Not allowed.'; end if;
       end if;
 
-      if p_action = 'reviewer' or (p_action = 'restore' and v_new ? 'reviewer_id') then
-        v_old := coalesce(v_old, '{}'::jsonb) || jsonb_build_object('reviewer_id', v_task.reviewer_id);
+      if p_action = 'reviewer' or (v_is_undo and v_new ? 'reviewer_id') then
+        v_old := jsonb_build_object('reviewer_id', v_task.reviewer_id);
         update public.dc_tasks set reviewer_id = nullif(v_new->>'reviewer_id', '')::uuid where id = v_id;
-        get diagnostics v_rows = row_count;
-        if v_rows = 0 then raise exception 'Not allowed.'; end if;
+        if not found then raise exception 'Not allowed.'; end if;
       end if;
 
-      if p_action = 'project' or (p_action = 'restore' and v_new ? 'sm_project_id') then
+      if p_action = 'project' or (v_is_undo and v_new ? 'sm_project_id') then
         if v_task.parent_id is not null then
           raise exception 'Subtasks have no project of their own.';
         end if;
-        v_old := coalesce(v_old, '{}'::jsonb) || jsonb_build_object(
+        v_old := jsonb_build_object(
           'sm_project_id', v_task.sm_project_id, 'dev_project_id', v_task.dev_project_id,
           'other_project_id', v_task.other_project_id);
-        if p_action = 'project' then
-          v_new := jsonb_build_object(
-            'sm_project_id', case when v_kind = 'sm' then p_payload->>'project_id' end,
-            'dev_project_id', case when v_kind = 'dev' then p_payload->>'project_id' end,
-            'other_project_id', case when v_kind = 'other' then p_payload->>'project_id' end);
-        end if;
         update public.dc_tasks
         set sm_project_id = (v_new->>'sm_project_id')::uuid,
             dev_project_id = (v_new->>'dev_project_id')::uuid,
             other_project_id = (v_new->>'other_project_id')::uuid
         where id = v_id;
-        get diagnostics v_rows = row_count;
-        if v_rows = 0 then raise exception 'Not allowed.'; end if;
+        if not found then raise exception 'Not allowed.'; end if;
       end if;
 
-      if p_action = 'assignee' or (p_action = 'restore' and v_new ? 'team_member_ids') then
+      if p_action = 'assignee' or (v_is_undo and v_new ? 'team_member_ids') then
         if not public.dc_can_manage_task_people(v_id) then
           raise exception 'Not allowed.';
         end if;
-        v_old := coalesce(v_old, '{}'::jsonb) || jsonb_build_object('team_member_ids', (
+        v_old := jsonb_build_object('team_member_ids', (
           select coalesce(jsonb_agg(team_member_id), '[]'::jsonb) from public.dc_task_assignees
           where task_id = v_id));
         -- Who stays on the task is not taken off, so nobody hears again that they got it
-        if p_action = 'restore' or p_payload->>'mode' = 'replace' then
+        if v_is_undo or p_payload->>'mode' = 'replace' then
           delete from public.dc_task_assignees
-          where task_id = v_id
-            and not case when p_action = 'restore' then v_new->'team_member_ids'
-                         else jsonb_build_array(p_payload->>'team_member_id') end ? team_member_id::text;
+          where task_id = v_id and not (v_new->'team_member_ids') ? team_member_id::text;
         end if;
-        for v_person in
-          select value::uuid from jsonb_array_elements_text(
-            case when p_action = 'restore' then v_new->'team_member_ids'
-                 else jsonb_build_array(p_payload->>'team_member_id') end)
-        loop
+        for v_person in select value::uuid from jsonb_array_elements_text(v_new->'team_member_ids') loop
           insert into public.dc_task_assignees (task_id, team_member_id)
           select v_id, v_person
           where not exists (
@@ -1254,7 +1256,7 @@ begin
       end if;
 
       v_results := v_results || jsonb_build_object(
-        'task_id', v_id, 'ok', true, 'error', null, 'previous', case when p_action = 'restore' then null else v_old end);
+        'task_id', v_id, 'ok', true, 'error', null, 'previous', case when v_is_undo then null else v_old end);
     exception when others then
       v_results := v_results || jsonb_build_object('task_id', v_id, 'ok', false, 'error', sqlerrm, 'previous', null);
     end;

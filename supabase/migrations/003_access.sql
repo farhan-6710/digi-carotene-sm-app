@@ -694,6 +694,7 @@ revoke execute on function
   public.dc_can_manage_task_people,
   public.dc_can_see_task,
   public.dc_check_email_is_free,
+  public.dc_check_open_items,
   public.dc_check_post_project,
   public.dc_check_same_organisation,
   public.dc_client_can_access_task,
