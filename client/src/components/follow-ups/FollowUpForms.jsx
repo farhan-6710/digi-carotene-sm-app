@@ -6,10 +6,15 @@ import { LogCallSheet } from "@/components/leads/LogCallSheet";
 import { rescheduleFollowUp } from "@/services/leads/leadActivitiesService";
 import { quickPickValue } from "@/utils/leads/leadFollowUpDates";
 
+// What CloseActivityDialog needs to know about a row of the list
+function getActivityToClose(row) {
+  if (row.kind === "meeting") return { kind: "meeting", id: row.id, label: "Meeting", result: row.result };
+  return { kind: "follow_up", id: row.id, label: "Follow-up", result: row.result };
+}
+
 // The forms of the to-do list. opened: { form: "log" | "done" | "reschedule", row } or null. leadsById: the full leads
 export function FollowUpForms({ opened, leadsById, onClose }) {
   const { form, row } = opened ?? {};
-  const isMeeting = row?.kind === "meeting";
 
   // The follow-up of this row is what gets logged, so the form starts with a new next step
   const lead = row && { id: row.leadId, owner_id: row.ownerId, ...row.lead, ...leadsById.get(row.leadId) };
@@ -30,19 +35,7 @@ export function FollowUpForms({ opened, leadsById, onClose }) {
           />
         ) : null}
       </AnimatePresence>
-      <CloseActivityDialog
-        activity={
-          form === "done"
-            ? {
-                kind: isMeeting ? "meeting" : "follow_up",
-                id: row.id,
-                label: isMeeting ? "Meeting" : "Follow-up",
-                result: row.result,
-              }
-            : null
-        }
-        onClose={onClose}
-      />
+      <CloseActivityDialog activity={form === "done" ? getActivityToClose(row) : null} onClose={onClose} />
     </>
   );
 }

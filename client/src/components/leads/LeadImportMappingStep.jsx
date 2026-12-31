@@ -27,7 +27,7 @@ function FileColumnSelect({ headers, column, onChange }) {
   );
 }
 
-// Pick which file column feeds each lead field (auto-matched first)
+// Pick which file column feeds each lead field (auto-matched first). mapping: the column of each field
 export function LeadImportMappingStep({ headers, mapping, onChange }) {
   return (
     <div className="space-y-3">
@@ -41,7 +41,7 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
             <FileColumnSelect
               headers={headers}
               column={mapping[field]}
-              onChange={(column) => onChange(field, column)}
+              onChange={(column) => onChange({ ...mapping, [field]: column })}
             />
           </label>
         ))}

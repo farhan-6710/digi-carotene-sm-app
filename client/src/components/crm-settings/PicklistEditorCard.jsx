@@ -17,6 +17,12 @@ import { useSaveOrder } from "@/hooks/shared/useSaveOrder";
 import { updatePicklistOrder } from "@/services/crm-settings/crmSettingsService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
+function getEmptyText(search, readOnly) {
+  if (search) return "No value matches this search.";
+  if (readOnly) return "No values yet.";
+  return "No values yet. Add the first one.";
+}
+
 // The values of one picklist, such as the lead sources. A value is switched off, never deleted
 export function PicklistEditorCard({ type, readOnly }) {
   const { picklists } = useCrmSettings();
@@ -28,8 +34,6 @@ export function PicklistEditorCard({ type, readOnly }) {
     queryKey: QUERY_KEYS.CRM_SETTINGS,
   });
   const foundItems = sortedItems.filter((item) => matchesTableSearch(search, [item.label]));
-
-  const emptyText = search ? "No value matches this search." : `No values yet.${readOnly ? "" : " Add the first one."}`;
 
   return (
     <SettingsCard
@@ -43,7 +47,9 @@ export function PicklistEditorCard({ type, readOnly }) {
     >
       {readOnly ? null : <AddPicklistValueForm type={type} />}
 
-      {foundItems.length === 0 ? <p className="py-6 text-center text-muted-foreground">{emptyText}</p> : null}
+      {foundItems.length === 0 ? (
+        <p className="py-6 text-center text-muted-foreground">{getEmptyText(search, readOnly)}</p>
+      ) : null}
       <SortableList
         items={foundItems}
         getLabel={(item) => item.label}

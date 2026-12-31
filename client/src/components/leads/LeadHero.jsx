@@ -13,13 +13,18 @@ import { usePermission } from "@/hooks/shared/usePermission";
 import { isLeadWaitingForMe } from "@/utils/leads/leadNextStep";
 import { daysInStage } from "@/utils/leads/leadStageRules";
 
+function getTimeInStage(days) {
+  if (days === 0) return "since today";
+  if (days === 1) return "for 1 day";
+  return `for ${days} days`;
+}
+
 // The top card of a lead: who it is, how to reach them, the stage, and what to do next.
 // canEdit: may change this lead. nextStep: the last row. onOpen gets the name of the form to open
 export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
   const { teamMemberId } = useAuth();
   const { picklistLabel } = useCrmSettings();
   const { can } = usePermission();
-  const days = daysInStage(lead.stage_changed_at);
 
   // A converted lead can't be merged
   const canMerge = !lead.converted_client_id && can("leads.assign");
@@ -57,9 +62,7 @@ export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
           <ContactButtons phone={lead.phone} email={lead.email} website={lead.website} />
         </div>
         <div className="w-full space-y-1.5 sm:w-72">
-          <p className="text-xs text-muted-foreground">
-            Stage, {days === 0 ? "since today" : `for ${days} day${days === 1 ? "" : "s"}`}
-          </p>
+          <p className="text-xs text-muted-foreground">Stage, {getTimeInStage(daysInStage(lead.stage_changed_at))}</p>
           <LeadStageField lead={lead} canEdit={canEdit} />
         </div>
       </div>

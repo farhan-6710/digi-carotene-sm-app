@@ -1,13 +1,11 @@
-import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 
+import { LeadTimelineItemFooter } from "@/components/leads/LeadTimelineItemFooter";
 import { LeadTimelineNoteEditor } from "@/components/leads/LeadTimelineNoteEditor";
 import { TIMELINE_ICONS } from "@/constants/leads/leadTimeline";
 import { timelineClockLabel } from "@/utils/leads/leadTimelineDays";
 import { timelineTimeLabel } from "@/utils/leads/leadTimeline";
-import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 // A note, call, meeting, task or follow-up on the lead timeline
 export function LeadTimelineItem({
@@ -45,7 +43,8 @@ export function LeadTimelineItem({
 
         {editing ? (
           <LeadTimelineNoteEditor noteId={entry.refId} initial={entry.detail} onDone={() => setEditing(false)} />
-        ) : entry.detail ? (
+        ) : null}
+        {!editing && entry.detail ? (
           <p
             className={cn(
               "text-sm [overflow-wrap:anywhere] whitespace-pre-wrap",
@@ -61,27 +60,16 @@ export function LeadTimelineItem({
           </a>
         ) : null}
 
-        <div className="flex min-h-7 flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            {authorName ? <PersonAvatar name={authorName} className="size-5 text-xs" /> : null}
-            {authorName}
-          </p>
-          {editing ? null : (
-            <div className="flex items-center gap-1">
-              {canClose ? <Button size="sm" variant="outline" onClick={onClose}>Done</Button> : null}
-              {canEditNote ? (
-                <Button size="icon-sm" variant="ghost" aria-label="Edit note" onClick={() => setEditing(true)}>
-                  <Pencil />
-                </Button>
-              ) : null}
-              {canDelete ? (
-                <Button size="icon-sm" variant="ghost" aria-label="Delete entry" className="text-destructive" onClick={onDelete}>
-                  <Trash2 />
-                </Button>
-              ) : null}
-            </div>
-          )}
-        </div>
+        <LeadTimelineItemFooter
+          authorName={authorName}
+          isEditing={editing}
+          canClose={canClose}
+          canEditNote={canEditNote}
+          canDelete={canDelete}
+          onClose={onClose}
+          onEdit={() => setEditing(true)}
+          onDelete={onDelete}
+        />
       </div>
     </li>
   );

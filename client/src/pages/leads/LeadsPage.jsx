@@ -48,6 +48,7 @@ export function LeadsPage() {
 
   const isLoading = leadsQuery.isPending || byHistory.isLoading || config.isLoading;
   const isLoadingTable = isLoading || preferencesQuery.isPending;
+  const isLoadingError = leadsQuery.isLoadingError || byHistory.isLoadingError;
   const error = leadsQuery.error ?? byHistory.error ?? preferencesQuery.error;
 
   function loadAgain() {
@@ -56,6 +57,20 @@ export function LeadsPage() {
     void config.reload();
     byHistory.reload();
   }
+
+  // The search, the filters and the menu above the table. The deleted leads have none
+  const tableTools = showDeleted ? null : (
+    <>
+      <LeadsFilterBar filters={list.filters} onChange={list.setFilters} onClear={list.clearFilters} />
+      <LeadsListMenu
+        list={list}
+        columns={columns}
+        leads={allLeads}
+        matchingLeads={matchingLeads}
+        isLoading={isLoadingTable}
+      />
+    </>
+  );
 
   return (
     <PageLayout
@@ -75,33 +90,18 @@ export function LeadsPage() {
       dialog={form ? <LeadFormSheet lead={form.lead} onClose={() => setForm(null)} /> : null}
     >
       {showDeleted ? <DeletedLeadsNotice onApplyView={list.applyView} /> : null}
-      {leadsQuery.isLoadingError || byHistory.isLoadingError ? null : (
-        <>
-          {showDeleted ? null : <LeadsNumbers leads={leads} list={list} isLoading={isLoading} />}
-          <LeadsTable
-            matchingLeads={matchingLeads}
-            list={list}
-            columns={columns}
-            isLoading={isLoadingTable}
-            showDeleted={showDeleted}
-            tools={
-              showDeleted ? null : (
-                <>
-                  <LeadsFilterBar filters={list.filters} onChange={list.setFilters} onClear={list.clearFilters} />
-                  <LeadsListMenu
-                    list={list}
-                    columns={columns}
-                    leads={allLeads}
-                    matchingLeads={matchingLeads}
-                    isLoading={isLoadingTable}
-                  />
-                </>
-              )
-            }
-            onAdd={() => setForm({ lead: null })}
-            onEdit={(lead) => setForm({ lead })}
-          />
-        </>
+      {isLoadingError || showDeleted ? null : <LeadsNumbers leads={leads} list={list} isLoading={isLoading} />}
+      {isLoadingError ? null : (
+        <LeadsTable
+          matchingLeads={matchingLeads}
+          list={list}
+          columns={columns}
+          isLoading={isLoadingTable}
+          showDeleted={showDeleted}
+          tools={tableTools}
+          onAdd={() => setForm({ lead: null })}
+          onEdit={(lead) => setForm({ lead })}
+        />
       )}
     </PageLayout>
   );

@@ -1,14 +1,13 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadImportFileStep } from "@/components/leads/LeadImportFileStep";
+import { LeadImportLayout } from "@/components/leads/LeadImportLayout";
 import { LeadImportMappingStep } from "@/components/leads/LeadImportMappingStep";
 import { LeadImportPreviewStep } from "@/components/leads/LeadImportPreviewStep";
+import { LeadImportProgressStep } from "@/components/leads/LeadImportProgressStep";
 import { LeadImportSummaryStep } from "@/components/leads/LeadImportSummaryStep";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { saveImportLog } from "@/services/leads/leadFilesService";
@@ -34,7 +33,6 @@ export function LeadImportSheet({ existingLeads, onClose }) {
     () => (file ? buildImportRows(file.rows, mapping, buildPicklistLookup(picklists), existingLeads) : NO_ROWS),
     [file, mapping, picklists, existingLeads],
   );
-  const canPreview = mapping?.name != null && (mapping.phone !== null || mapping.email !== null);
 
   // Write the import in the audit log. The leads are saved by now, so a failure only shows a message
   const logMutation = useMutation({
@@ -55,8 +53,6 @@ export function LeadImportSheet({ existingLeads, onClose }) {
     },
     onError: (error) => showToast("error", error.message),
   });
-  const isImporting = importMutation.isPending;
-  const step = isImporting ? "importing" : importMutation.isSuccess ? "summary" : openStep;
 
   function openFile(readFile) {
     setFile(readFile);
@@ -64,51 +60,55 @@ export function LeadImportSheet({ existingLeads, onClose }) {
     setOpenStep("map");
   }
 
+  if (importMutation.isPending) {
+    return (
+      <LeadImportLayout step="importing" fileName={file.name}>
+        <LeadImportProgressStep done={progress} total={rows.length} />
+      </LeadImportLayout>
+    );
+  }
+
+  if (importMutation.isSuccess) {
+    return (
+      <LeadImportLayout step="summary" fileName={file.name} button={<Button onClick={onClose}>Done</Button>} onClose={onClose}>
+        <LeadImportSummaryStep summary={importMutation.data} headers={file.headers} />
+      </LeadImportLayout>
+    );
+  }
+
+  if (openStep === "preview") {
+    const hasNoValidRow = rows.every((row) => row.errors.length > 0);
+    return (
+      <LeadImportLayout
+        step="preview"
+        fileName={file.name}
+        button={<Button disabled={hasNoValidRow} onClick={() => importMutation.mutate()}>Import</Button>}
+        onBack={() => setOpenStep("map")}
+        onClose={onClose}
+      >
+        <LeadImportPreviewStep rows={rows} duplicateMode={mode} onDuplicateModeChange={setMode} />
+      </LeadImportLayout>
+    );
+  }
+
+  if (openStep === "map") {
+    const canPreview = mapping.name !== null && (mapping.phone !== null || mapping.email !== null);
+    return (
+      <LeadImportLayout
+        step="map"
+        fileName={file.name}
+        button={<Button disabled={!canPreview} onClick={() => setOpenStep("preview")}>Preview</Button>}
+        onBack={() => setOpenStep("file")}
+        onClose={onClose}
+      >
+        <LeadImportMappingStep headers={file.headers} mapping={mapping} onChange={setMapping} />
+      </LeadImportLayout>
+    );
+  }
+
   return (
-    <Sheet open onOpenChange={() => !isImporting && onClose()}>
-      <SheetContent className="data-[side=right]:sm:max-w-2xl">
-        <SheetHeader>
-          <SheetTitle>Import leads</SheetTitle>
-          <SheetDescription>
-            {step === "file"
-              ? `CSV or XLSX, up to ${LEAD_IMPORT_MAX_ROWS} rows. Meta Lead Ads exports are matched automatically.`
-              : file.name}
-          </SheetDescription>
-        </SheetHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
-          {step === "file" ? <LeadImportFileStep onRead={openFile} /> : null}
-          {step === "map" ? (
-            <LeadImportMappingStep
-              headers={file.headers}
-              mapping={mapping}
-              onChange={(field, index) => setMapping({ ...mapping, [field]: index })}
-            />
-          ) : null}
-          {step === "preview" ? <LeadImportPreviewStep rows={rows} duplicateMode={mode} onDuplicateModeChange={setMode} /> : null}
-          {step === "importing" ? (
-            <p className="flex items-center gap-2 text-muted-foreground">
-              <LoadingSpinner size="sm" className="text-current" /> Importing… {progress} of {rows.length} rows are done. Keep this page open.
-            </p>
-          ) : null}
-          {step === "summary" ? <LeadImportSummaryStep summary={importMutation.data} headers={file.headers} /> : null}
-        </div>
-        <SheetFooter>
-          {step === "file" ? <Button variant="outline" onClick={onClose}>Cancel</Button> : null}
-          {step === "map" ? (
-            <>
-              <Button variant="outline" onClick={() => setOpenStep("file")}>Back</Button>
-              <Button disabled={!canPreview} onClick={() => setOpenStep("preview")}>Preview</Button>
-            </>
-          ) : null}
-          {step === "preview" ? (
-            <>
-              <Button variant="outline" onClick={() => setOpenStep("map")}>Back</Button>
-              <Button disabled={rows.every((row) => row.errors.length > 0)} onClick={() => importMutation.mutate()}>Import</Button>
-            </>
-          ) : null}
-          {step === "summary" ? <Button onClick={onClose}>Done</Button> : null}
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
+    <LeadImportLayout step="file" button={<Button variant="outline" onClick={onClose}>Cancel</Button>} onClose={onClose}>
+      <LeadImportFileStep onRead={openFile} />
+    </LeadImportLayout>
   );
 }
