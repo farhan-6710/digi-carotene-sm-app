@@ -13,6 +13,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAccountRefetch } from "@/hooks/results/shared/useAccountRefetch";
+import { useAutomaticUpdate } from "@/hooks/results/shared/useAutomaticUpdate";
 import { useResultsPeriod } from "@/hooks/results/shared/useResultsPeriod";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { useSelectedAdAccount } from "@/hooks/results/shared/useSelectedAdAccount";
@@ -29,6 +30,7 @@ export function AdsPage() {
   const { refetchAd, modalProps } = useAccountRefetch();
   const accounts = useSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
+  const { isUpdating, hasFailed } = useAutomaticUpdate(activeAccount);
   const platform = activeAccount?.platform ?? "meta_ads";
 
   // Fetch the days of all campaigns in the period
@@ -55,7 +57,7 @@ export function AdsPage() {
         <>
           <AskPulseButton />
           {activeAccount ? (
-            <UpdateNumbersButton disabled={modalProps.open} onClick={() => refetchAd(activeAccount)} />
+            <UpdateNumbersButton isUpdating={isUpdating} onClick={() => refetchAd(activeAccount)} />
           ) : null}
         </>
       }
@@ -74,7 +76,8 @@ export function AdsPage() {
               lastSyncedAt={activeAccount.last_synced_at}
               isStale={isSyncStale(activeAccount.last_synced_at)}
               onRefetch={() => refetchAd(activeAccount)}
-              refetchDisabled={modalProps.open}
+              isUpdating={isUpdating}
+              hasFailed={hasFailed}
             />
           </div>
         ) : null

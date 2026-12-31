@@ -19,8 +19,7 @@ Only what is open, the most important first in each section. Delete a line when 
 
 - [ ] Notifications for clients, such as "a plan needs your approval"
 - [ ] Files on tasks: storage with access rules, upload, preview, delete
-- [ ] Update the numbers of Social media and Ads automatically
-- [ ] Send client reports on a schedule, after the automatic numbers
+- [ ] Send client reports on a schedule
 - [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads
 - [ ] Real-time chat, after the owner's decision
 - [ ] Organisations: payments, a page for the owner of the app, logo upload, deleting one in the app

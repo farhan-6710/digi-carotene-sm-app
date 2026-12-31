@@ -10,6 +10,7 @@ import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { FOLLOWER_DAYS_NOTE } from "@/constants/results/accounts/accounts";
 import { useAccountRefetch } from "@/hooks/results/shared/useAccountRefetch";
+import { useAutomaticUpdate } from "@/hooks/results/shared/useAutomaticUpdate";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { useSelectedSocialAccount } from "@/hooks/results/shared/useSelectedSocialAccount";
 import { useSocialMediaPeriod } from "@/hooks/results/social-media/useSocialMediaPeriod";
@@ -23,6 +24,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
   const { refetchOrganic, modalProps } = useAccountRefetch();
   const accounts = useSelectedSocialAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
+  const { isUpdating, hasFailed } = useAutomaticUpdate(activeAccount);
   const isInstagram = activeAccount?.platform === "instagram";
   // Nothing below the controls shows before the accounts have loaded
   const isLoaded = !accounts.isLoading && !accounts.isLoadingError;
@@ -36,7 +38,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
         <>
           <AskPulseButton />
           {isInstagram ? (
-            <UpdateNumbersButton disabled={modalProps.open} onClick={() => refetchOrganic(activeAccount)} />
+            <UpdateNumbersButton isUpdating={isUpdating} onClick={() => refetchOrganic(activeAccount)} />
           ) : null}
         </>
       }
@@ -51,6 +53,8 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
               <NumbersAgeNotice
                 lastSyncedAt={activeAccount.last_synced_at}
                 isStale={isSyncStale(activeAccount.last_synced_at)}
+                isUpdating={isUpdating}
+                hasFailed={hasFailed}
               />
             ) : (
               <p className="text-xs text-muted-foreground">
