@@ -10,11 +10,13 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
-// Run after it, in this order: faster access rules for clients, then for everyone, then the features built since
+// Run after it, in this order: faster access rules for clients, then for everyone, then the three of the next release
 const LATER_SCRIPTS = [
   "client-portal-speed.private.sql",
   "performance.private.sql",
   "live-build-features.private.sql",
+  "live-simplify-tasks.private.sql",
+  "live-unused-setting.private.sql",
 ].map((name) => new URL(name, ROOT));
 
 // The files that made the live database
@@ -22,9 +24,11 @@ const BEFORE = "5806da2b";
 const readOldFile = (name) =>
   execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
+// The one column that is dropped for good. Nothing uses it
+const DROPPED_SETTING = "no_answer_nudge_attempts";
 // What each table gets or loses. Every other table only gets organisation_id
 const CHANGED_COLUMNS = {
-  dc_crm_settings: ["organisation_id", "id", "is_form_on", "form_token"],
+  dc_crm_settings: ["organisation_id", "id", "is_form_on", "form_token", DROPPED_SETTING],
   dc_notifications: ["organisation_id", "recipient_client_id"],
   dc_profiles: ["organisation_id", "is_app_owner"],
 };
@@ -66,6 +70,13 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
     const parts = await describeDatabase(db);
     for (const name of Object.keys(expected)) expect(parts[name], name).toEqual(expected[name]);
     expect(expected.policies.length).toBeGreaterThan(141);
+  });
+
+  test("a second run of the three for the next release changes nothing", async () => {
+    const parts = await describeDatabase(db);
+    for (const laterScript of LATER_SCRIPTS.slice(-3)) await runAsOwner(db, readFileSync(laterScript, "utf8"));
+    expect(await describeDatabase(db)).toEqual(parts);
+    expect(await getAllRows(db, tables)).toEqual(after);
   });
 
   test("loses and changes no row", () => {

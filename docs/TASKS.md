@@ -26,5 +26,3 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Code
 
-- [ ] Simplify the most complex code: `FollowUpsPage`, `MeetingsPage`, `FollowUpsToDo`, `LogCallSheet`, `updateShootBooking`, and the database functions `dc_task_bulk` and `dc_task_transition`
-- [ ] Remove `no_answer_nudge_attempts` from `dc_crm_settings`: nothing uses it
