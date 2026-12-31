@@ -113,7 +113,7 @@ What the table does not say:
 
 - **Clients** read their own client, projects, posts, plans, shoots and connected accounts, and tasks that are "Visible to client". They may change the client approval of a content, comment on those tasks and add files to them, book a shoot, cancel it before it starts, and update the numbers of their accounts.
 - **Rules pick rows, not columns.** The triggers `dc_guard_assigned_work` and `dc_guard_plan_item_approvals` limit the columns that may change.
-- **The server picks the columns that a client sees:** the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list.
+- **The server picks the columns that a client sees:** the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list. Of the team a client gets only names: the admins, and the people of a project by their ids.
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** each is for one team member or one client, who reads only their own ones, without those about something they can't open. Only `read_at` can change.
 - **Profiles:** everyone reads only their own. Only triggers write them.
@@ -122,8 +122,9 @@ What the table does not say:
 ## The server
 
 - `requireUser` checks the login on every route except `/health`, sign-in and `/share`.
+- `requireTeam` lets only the team through on what the client portal does not call: in `app.js` everything below it, and single routes in `routes/`. A new address for the team goes there too.
 - Browsers may call it, and logins may return, only from and to the addresses in `CLIENT_ORIGIN`.
-- Limits for sign-in, share links, the intake form, Pulse, emails and new organisations: `lib/rateLimits.js`.
+- Limits for sign-in, share links, the intake form, Pulse, emails and new organisations: `lib/rateLimits.js`. Without a login they count by the visitor's address in `cf-connecting-ip`, which Cloudflare sets, and wrong passwords also by email.
 - Tokens, passwords and request bodies are never logged.
 - **Pulse** only reads, as the signed-in user.
 - **Emails:** invites and alerts go only to addresses from our database. A client report goes to any address, so it needs `reports.read` and must be a real PDF. An alert never holds the text of a comment or a reason.
