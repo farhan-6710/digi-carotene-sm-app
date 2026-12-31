@@ -29,7 +29,6 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
             <ClientSelect
               value={form.clientId}
               onChange={(clientId) => changeField("clientId", clientId)}
-              placeholder="Select client"
               seedClient={project?.clients}
               disabled={disabled}
             />

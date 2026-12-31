@@ -13,7 +13,6 @@ export function ProductionPlanMainFields({ plan, form, onFieldChange, disabled }
           <ClientSelect
             value={form.clientId}
             onChange={(clientId) => onFieldChange("clientId", clientId)}
-            placeholder="Select client"
             seedClient={plan?.clients}
             disabled={disabled}
           />

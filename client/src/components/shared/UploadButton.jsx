@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 // A button that opens the file picker of the device. onPick gets the chosen files as a list. accept: what may be picked.
 // Other props go to the button
-export function UploadButton({ label, accept, multiple = false, isUploading, onPick, disabled, ...buttonProps }) {
+export function UploadButton({ label, accept, multiple = false, isUploading, onPick, ...buttonProps }) {
   const inputRef = useRef(null);
 
   function pickFiles(event) {
@@ -17,7 +17,7 @@ export function UploadButton({ label, accept, multiple = false, isUploading, onP
 
   return (
     <>
-      <Button type="button" {...buttonProps} disabled={disabled || isUploading} onClick={() => inputRef.current.click()}>
+      <Button type="button" {...buttonProps} disabled={isUploading} onClick={() => inputRef.current.click()}>
         {isUploading ? <LoadingSpinner size="sm" className="text-current" /> : <Upload aria-hidden="true" />}
         {isUploading ? "Uploading…" : label}
       </Button>

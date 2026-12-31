@@ -14,13 +14,7 @@ const toOption = (client) => ({
 });
 
 // Picks an active client. seedClient: the saved client, shown before the list has loaded and when they are inactive
-export function ClientSelect({
-  value,
-  onChange,
-  disabled = false,
-  placeholder = "Search clients...",
-  seedClient = null,
-}) {
+export function ClientSelect({ value, onChange, disabled = false, seedClient = null }) {
   const { items: clients, isLoading, isLoadingError, onOpenChange } = usePickerOptions(QUERY_KEYS.CLIENTS, fetchClients);
 
   const options = useMemo(() => {
@@ -36,7 +30,7 @@ export function ClientSelect({
       options={options}
       isLoading={isLoading}
       disabled={disabled}
-      placeholder={placeholder}
+      placeholder="Select client"
       listTitle="Select client"
       emptyMessage={isLoadingError ? "The clients could not be loaded." : "No clients left to assign."}
       noMatchMessage="No matching clients found."
