@@ -29,4 +29,3 @@ Only what is open, the most important first in each section. Delete a line when 
 
 - [ ] After the release: run `live-clean-up` in the SQL Editor
 - [ ] Follow-ups: the "All" tab loads all activities ever. Send it in pages when it feels slow
-- [ ] `.claude/`: `stop-check.mjs` still handles TypeScript and `_to_delete/`, and `settings.json` names `db:push` and `db:status`, which no longer exist
