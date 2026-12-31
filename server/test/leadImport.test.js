@@ -159,6 +159,6 @@ describe("exporting leads", () => {
     expect((await exportLeads(["all"])).statusCode).toBe(400);
     const calls = fakeSupabase(memberIs("Sales Executive"));
     expect((await exportLeads([makeId(1)])).statusCode).toBe(403);
-    expect(calls).toHaveLength(1);
+    expect(calls.every((call) => call.path.startsWith("/rest/v1/dc_profiles"))).toBe(true);
   });
 });

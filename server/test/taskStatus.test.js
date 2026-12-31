@@ -85,7 +85,7 @@ describe("changing many tasks", () => {
 });
 
 describe("saved views", () => {
-  const PROFILE = { "/rest/v1/dc_profiles": [200, { team_member_id: ME }] };
+  const PROFILE = { "/rest/v1/dc_profiles": [200, { team_member_id: ME, team_members: { id: ME } }] };
 
   test("a view is saved for the signed-in member", async () => {
     const calls = fakeSupabase({ ...PROFILE, [VIEWS]: [201, null] });

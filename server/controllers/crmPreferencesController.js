@@ -10,8 +10,6 @@ const DEFAULTS = { lead_columns: [] };
 // Get the signed-in member's own CRM preferences
 export async function getCrmPreferences(_req, res) {
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.json(DEFAULTS);
-
   const { data } = await res.locals.supabase
     .from(TABLE)
     .select(COLUMNS)
@@ -29,8 +27,6 @@ export async function updateCrmPreferences(req, res) {
   }
 
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.status(403).json({ error: "Only team members can save CRM preferences." });
-
   const { data } = await res.locals.supabase
     .from(TABLE)
     .upsert({ team_member_id: teamMemberId, lead_columns }, { onConflict: "team_member_id" })

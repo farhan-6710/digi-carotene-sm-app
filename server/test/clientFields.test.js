@@ -44,7 +44,7 @@ const CASES = [
     teamOnly: { created_by: ID, updated_at: "x" },
   },
   {
-    urls: [`/team-members/${ID}`, "/team-members", `/team-members?ids=${ID}`],
+    urls: [`/team-members?ids=${ID}`],
     table: "dc_team_members",
     shown: { id: ID, member_name: "Asha" },
     teamOnly: { email: "asha@agency.co", mobile_number: "1", on_leave: true, role: { name: "Writer" } },

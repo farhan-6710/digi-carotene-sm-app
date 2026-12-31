@@ -19,16 +19,14 @@ test("only admins can open the audit log", async () => {
   for (const role of ["Sales Manager", "Sales Executive", "Manager"]) {
     const calls = fakeSupabase(signedInAs(role));
     expect((await open()).statusCode).toBe(403);
-    expect(calls).toHaveLength(1);
+    expect(calls.every((call) => call.path.startsWith(PROFILES))).toBe(true);
   }
-  fakeSupabase({ [PROFILES]: [200, [{ team_members: null }]] });
-  expect((await open()).statusCode).toBe(403);
 });
 
 test("the filters count and load the same rows, and days are days in India", async () => {
   const calls = fakeSupabase({ ...signedInAs("Admin"), ...counted(3), [AUDIT_LOG]: [200, []] });
   await open(`?actor=${ME}&entity=lead&action=stage&from=2026-12-01&to=2026-12-02`);
-  const [, count, rows] = calls;
+  const [count, rows] = calls.slice(-2);
   for (const call of [count, rows]) {
     expect(params(call).get("actor_id")).toBe(`eq.${ME}`);
     expect(params(call).get("entity_type")).toBe("eq.lead");
@@ -65,8 +63,8 @@ describe("the page in the address", () => {
     const calls = fakeSupabase({ ...signedInAs("Admin"), ...counted(total), [AUDIT_LOG]: [200, []] });
     const answer = await open(`?page=${page}`);
     expect(answer.statusCode).toBe(200);
-    expect(params(calls[2]).get("limit")).toBe("25");
-    return { ...answer.json(), offset: params(calls[2]).get("offset") };
+    expect(params(calls.at(-1)).get("limit")).toBe("25");
+    return { ...answer.json(), offset: params(calls.at(-1)).get("offset") };
   };
 
   test("has 25 rows", async () => {

@@ -13,6 +13,7 @@ import { getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadCont
 import { getClientTasks, getMyTasks, getNeedsAttention, getTasks } from "../controllers/tasksController";
 import { checkId } from "../lib/checkId";
 import { readUpload } from "../lib/files/readUpload";
+import { requireTeam } from "../lib/login/requireTeam";
 
 // Addresses for tasks, under /tasks. A subtask is a task too, so /:id also works for one. Fixed words come before an :id
 const router = Router();
@@ -24,8 +25,8 @@ router.delete("/", deleteTasks);
 router.get("/mine", getMyTasks);
 router.get("/needs-attention", getNeedsAttention);
 router.get("/client", getClientTasks);
-router.post("/by-key", findTasksByKey);
-router.post("/unread", getUnreadCounts);
+router.post("/by-key", requireTeam, findTasksByKey);
+router.post("/unread", requireTeam, getUnreadCounts);
 router.put("/bulk", updateTasksInBulk);
 // A key such as DC-12 works here too
 router.get("/:idOrKey", getTask);
@@ -44,7 +45,7 @@ router.post("/:id/files", readUpload(MAX_FILE_BYTES), createTaskFile);
 router.put("/:id/last-read", markCommentsRead);
 router.get("/:id/checklist", getChecklist);
 router.post("/:id/checklist", createChecklistItem);
-router.get("/:id/dependencies", getTaskDependencies);
+router.get("/:id/dependencies", requireTeam, getTaskDependencies);
 router.post("/:id/dependencies", addTaskDependency);
 
 export default router;

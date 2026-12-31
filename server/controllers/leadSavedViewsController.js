@@ -20,8 +20,6 @@ export async function createLeadSavedView(req, res) {
   if (typeof query !== "string") return res.status(400).json({ error: "The filters of this view are not valid." });
 
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.status(403).json({ error: "Only team members can save views." });
-
   await res.locals.supabase.from(TABLE).insert({ team_member_id: teamMemberId, name: name.trim(), query }).throwOnError();
   res.status(201).json({ success: true });
 }

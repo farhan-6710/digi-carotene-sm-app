@@ -31,8 +31,6 @@ function toColumns({ title, description, eta_date, eta_time, status }) {
 // Get the signed-in member's own to-dos, the first deadline on top
 export async function getTodos(_req, res) {
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.json([]);
-
   const query = res.locals.supabase
     .from("dc_team_todos")
     .select(COLUMNS)
@@ -50,8 +48,6 @@ export async function createTodo(req, res) {
   if (problem) return res.status(400).json({ error: problem });
 
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.status(403).json({ error: "Only team members can add to-dos." });
-
   const { data } = await res.locals.supabase
     .from("dc_team_todos")
     .insert({ ...toColumns(req.body), team_member_id: teamMemberId })

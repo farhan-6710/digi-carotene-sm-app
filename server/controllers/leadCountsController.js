@@ -58,8 +58,6 @@ export async function getLeadCounts(req, res) {
 // Count the signed-in member's own follow-ups that are past due, for the badge in the sidebar
 export async function getOverdueFollowUpsCount(_req, res) {
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.json({ count: 0 });
-
   const { count } = await res.locals.supabase
     .from("dc_lead_follow_ups")
     .select("id, lead:dc_leads!inner(id)", { count: "exact", head: true })

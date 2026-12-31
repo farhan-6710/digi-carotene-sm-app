@@ -8,29 +8,23 @@ const ME = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const OTHER = "6f1c1d5e-0000-4000-8000-0000000000a2";
 
 const token = await makeToken();
-const signedInAs = (team_member_id) => ({ [PROFILES]: [200, [{ team_member_id }]] });
+const signedIn = { [PROFILES]: [200, [{ team_member_id: ME, team_members: { id: ME } }]] };
 const save = (body) => send("PUT", "/crm-preferences", { token, body });
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 test("someone who never saved anything gets no columns of their own", async () => {
-  const calls = fakeSupabase({ ...signedInAs(ME), [PREFERENCES]: [200, []] });
+  const calls = fakeSupabase({ ...signedIn, [PREFERENCES]: [200, []] });
   const answer = await send("GET", "/crm-preferences", { token });
   expect(answer.json()).toEqual({ lead_columns: [] });
-  expect(calls[1].path).toContain(`team_member_id=eq.${ME}`);
+  expect(calls.at(-1).path).toContain(`team_member_id=eq.${ME}`);
 });
 
 test("saving sends only the columns, for the signed-in member", async () => {
   const lead_columns = ["name", "stage"];
-  const calls = fakeSupabase({ ...signedInAs(ME), [PREFERENCES]: [200, { lead_columns }] });
+  const calls = fakeSupabase({ ...signedIn, [PREFERENCES]: [200, { lead_columns }] });
   expect((await save({ lead_columns, team_member_id: OTHER, email_reminders: true })).statusCode).toBe(200);
-  expect(calls[1].body).toEqual({ team_member_id: ME, lead_columns });
-});
-
-test("someone who is not in the team saves nothing", async () => {
-  const calls = fakeSupabase(signedInAs(null));
-  expect((await save({ lead_columns: ["name"] })).statusCode).toBe(403);
-  expect(calls).toHaveLength(1);
+  expect(calls.at(-1).body).toEqual({ team_member_id: ME, lead_columns });
 });
 
 test("values that are not valid are refused before asking the database", async () => {

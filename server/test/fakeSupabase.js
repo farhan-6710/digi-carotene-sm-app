@@ -14,6 +14,11 @@ const ORGANISATION = {
   "/rest/v1/dc_organisations?select=organisation_name": { organisation_name: ORGANISATION_NAME },
 };
 
+// Most addresses are only for the team and ask who is there. So a login is in the team, without a role, and that call is
+// not in the calls either, unless a test answers "/rest/v1/dc_profiles" itself
+const PROFILES = "/rest/v1/dc_profiles";
+const TEAM_LOGIN = { team_member_id: null, team_members: { id: USER_ID, role: null } };
+
 // Supabase's signing key, made for this test run
 const { publicKey, privateKey } = await generateKeyPair("ES256");
 const publicJwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "ES256" };
@@ -38,6 +43,10 @@ export function fakeSupabase(answers = {}) {
 
     const path = pathname + search;
     if (path in ORGANISATION && !(path in answers)) return Response.json(ORGANISATION[path]);
+
+    if (path.startsWith(PROFILES) && !Object.keys(answers).some((start) => start.includes(PROFILES))) {
+      return Response.json(TEAM_LOGIN);
+    }
 
     // Everything we send is JSON, except a file
     const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body ?? null);

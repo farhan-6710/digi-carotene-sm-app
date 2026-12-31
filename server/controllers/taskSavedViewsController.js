@@ -25,8 +25,6 @@ export async function createTaskSavedView(req, res) {
   if (typeof query !== "string") return res.status(400).json({ error: "The filters of this view are not valid." });
 
   const teamMemberId = await getTeamMemberId(res.locals);
-  if (!teamMemberId) return res.status(403).json({ error: "Only team members can save views." });
-
   await res.locals.supabase
     .from(TABLE)
     .insert({ team_member_id: teamMemberId, name: name.trim(), query, shared: shared === true })

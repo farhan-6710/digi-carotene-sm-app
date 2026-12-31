@@ -63,7 +63,7 @@ describe("the requests to review", () => {
   });
 
   test("who may not approve posts has none, also not their own requests", async () => {
-    for (const member of [memberWith(ASHA, "SM Executive"), memberWith(ASHA), null]) {
+    for (const member of [memberWith(ASHA, "SM Executive"), memberWith(ASHA)]) {
       const calls = fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: member }]], [REQUESTS]: [200, [ROW]] });
       expect((await send("GET", "/post-approvals", { token })).json()).toEqual([]);
       expect((await send("GET", "/post-approvals/count", { token })).json()).toEqual({ count: 0 });

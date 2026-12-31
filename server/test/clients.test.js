@@ -25,7 +25,6 @@ test("someone without the Clients screen gets only what a list to pick from need
   expect(await open(memberWith(ID, "Admin"))).toEqual([row]);
   expect(await open(role({ clients: { read: "own" } }))).toEqual([row]);
   expect(await open(role({ projects: { read: "own" } }))).toEqual([bloom]);
-  expect(await open(null)).toEqual([bloom]);
 });
 
 describe("saving a client", () => {

@@ -34,21 +34,21 @@ beforeEach(() => {
 
 describe("a live connection", () => {
   test("is for signed-in team members, each in the room of their organisation", async () => {
-    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }] });
+    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }] });
     const join = vi.fn();
     expect(await connectWith({ token }, join)).toBeUndefined();
     expect(join.mock.calls).toEqual([[ORGANISATION_ID]]);
   });
 
   test("is refused without an organisation, and while it is paused", async () => {
-    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], [CURRENT]: [200, null] });
+    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }], [CURRENT]: [200, null] });
     const join = vi.fn();
     expect(await connectWith({ token }, join)).toBe("Live updates are only for the team.");
     expect(join).not.toHaveBeenCalled();
   });
 
   test("is refused without a login, and with one that is false or has ended", async () => {
-    const calls = fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }] });
+    const calls = fakeSupabase({ [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }] });
     const stranger = await generateKeyPair("ES256");
     const old = await makeToken({ expires: new Date(Date.now() - 60_000) });
     for (const bad of [undefined, "nonsense", { a: 1 }, old, await makeToken({ key: stranger.privateKey })]) {
@@ -70,7 +70,7 @@ describe("a live connection", () => {
 
 describe("the live message", () => {
   const OK = {
-    [PROFILES]: [200, { team_member_id: ME }],
+    [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }],
     [TASKS]: [200, [{ id: TASK }]],
     [COMMENTS]: [200, [{ id: TASK }]],
     [BULK]: [200, [{ task_id: TASK, ok: true }, { task_id: OTHER, ok: false, error: "No." }]],
@@ -101,7 +101,7 @@ describe("the live message", () => {
       task_assignees: [{ team_member_id: ME, created_at: "2026-12-01T00:00:00Z" }], sm_project_id: OTHER,
     };
     const answers = {
-      [PROFILES]: [200, { team_member_id: ME }],
+      [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }],
       [`POST ${TASKS}`]: [201, SAVED],
       [`GET ${TASKS}`]: [200, row],
       "/rest/v1/dc_task_checklist_items": [200, { id: ITEM, title: "Call", task: { id: TASK, ...DUE } }],
@@ -225,7 +225,7 @@ describe("the live message", () => {
   });
 
   test("does not go out after a checklist item or a read mark", async () => {
-    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME }], "/rest/v1": [200, [{ id: ITEM }]] });
+    fakeSupabase({ [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }], "/rest/v1": [200, [{ id: ITEM }]] });
     const quiet = [
       ["PUT", `/task-checklist-items/${ITEM}`, { is_done: true }],
       ["PUT", `/tasks/${TASK}/last-read`],

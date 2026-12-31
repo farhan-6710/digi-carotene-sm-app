@@ -51,7 +51,7 @@ describe("reading team members", () => {
   test("come with their role, and with null for a role that is missing or hidden", async () => {
     const role = { id: ROLE, name: "Writer", is_admin: false, permissions: {} };
     const calls = fakeSupabase({
-      "/rest/v1/dc_profiles": [200, [{ team_member_id: CALLER_ID }]],
+      "/rest/v1/dc_profiles": [200, [{ team_member_id: CALLER_ID, team_members: { id: CALLER_ID } }]],
       [MEMBERS]: [200, [{ id: ID, role }, { id: OTHER_ID, role: null }]],
     });
     const members = (await send("GET", "/team-members", { token })).json();

@@ -7,7 +7,7 @@ const [ME, TASK, SUBTASK, ITEM] = ["a1", "b1", "b2", "c1"].map(id);
 
 const ITEMS = "/rest/v1/dc_task_checklist_items";
 const PROFILES = "/rest/v1/dc_profiles";
-const me = { [PROFILES]: [200, { team_member_id: ME }] };
+const me = { [PROFILES]: [200, { team_member_id: ME, team_members: { id: ME } }] };
 const saved = { ...me, [ITEMS]: [200, [{ id: ITEM, sort_order: 3 }]] };
 const nothingChanged = { ...me, [ITEMS]: [200, []] };
 

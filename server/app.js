@@ -3,6 +3,7 @@ import express from "express";
 
 import { CLIENT_ORIGINS } from "./lib/clientOrigins";
 import { handleErrors } from "./lib/handleErrors";
+import { requireTeam } from "./lib/login/requireTeam";
 import { requireUser } from "./lib/login/requireUser";
 import assignmentRules from "./routes/assignmentRules";
 import assistant from "./routes/assistant";
@@ -76,20 +77,26 @@ app.use("/organisations", organisations);
 app.use("/clients", clients);
 app.use("/team-members", teamMembers);
 app.use("/results", results);
-app.use("/roles", roles);
 app.use("/projects/sm", projects);
 app.use("/projects/dev", devProjects);
 app.use("/projects/other", otherProjects);
-app.use("/projects", projectAssignments);
 app.use("/posts", posts);
-app.use("/post-approvals", postApprovals);
 app.use("/production-plans", productionPlans);
 app.use("/shoot-bookings", shootBookings);
 app.use("/notifications", notifications);
+app.use("/assistant", assistant);
+app.use("/task-comments", taskComments);
+app.use("/task-files", taskFiles);
+app.use("/tasks", tasks);
+
+// The client portal calls none of the addresses below
+app.use(requireTeam);
+app.use("/roles", roles);
+app.use("/projects", projectAssignments);
+app.use("/post-approvals", postApprovals);
 app.use("/dashboard", dashboard);
 app.use("/todos", todos);
 app.use("/assignment-rules", assignmentRules);
-app.use("/assistant", assistant);
 app.use("/audit-log", auditLog);
 app.use("/crm-picklists", crmPicklists);
 app.use("/crm-preferences", crmPreferences);
@@ -102,11 +109,8 @@ app.use("/lead-notes", leadNotes);
 app.use("/lead-saved-views", leadSavedViews);
 app.use("/sales-report", salesReport);
 app.use("/task-checklist-items", taskChecklistItems);
-app.use("/task-comments", taskComments);
 app.use("/task-dependencies", taskDependencies);
-app.use("/task-files", taskFiles);
 app.use("/task-saved-views", taskSavedViews);
-app.use("/tasks", tasks);
 app.use("/search", search);
 
 app.use((_req, res) => {

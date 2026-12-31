@@ -66,12 +66,15 @@ export async function getAdminTeamMembers(_req, res) {
 
 // Get one team member
 export async function getTeamMember(req, res) {
-  const [ownId, { data }] = await Promise.all([
-    getTeamMemberId(res.locals),
-    res.locals.supabase.from("dc_team_members").select(COLUMNS).eq("id", req.params.id).maybeSingle().throwOnError(),
-  ]);
+  const { supabase } = res.locals;
+  const { data } = await supabase
+    .from("dc_team_members")
+    .select(COLUMNS)
+    .eq("id", req.params.id)
+    .maybeSingle()
+    .throwOnError();
   if (!data) return res.status(404).json({ error: "Team member not found." });
-  res.json(ownId ? data : pick(data, PORTAL_FIELDS));
+  res.json(data);
 }
 
 // Create a team member, and link the login with the same email

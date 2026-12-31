@@ -86,7 +86,7 @@ export async function updateLeadStar(req, res) {
     getTeamMemberId(res.locals),
     supabase.from("dc_leads").select("id").eq("id", req.params.id).maybeSingle().throwOnError(),
   ]);
-  if (!teamMemberId || !lead) return res.status(404).json({ error: "Lead not found." });
+  if (!lead) return res.status(404).json({ error: "Lead not found." });
 
   const star = { lead_id: lead.id, team_member_id: teamMemberId };
   const stars = supabase.from("dc_lead_stars");

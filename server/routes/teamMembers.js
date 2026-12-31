@@ -12,6 +12,7 @@ import {
   updateTeamMember,
 } from "../controllers/teamMembersController";
 import { checkId } from "../lib/checkId";
+import { requireTeam } from "../lib/login/requireTeam";
 import { emailLimit } from "../lib/rateLimits";
 
 // Addresses for team members, under /team-members
@@ -19,8 +20,13 @@ const router = Router();
 
 router.param("id", checkId);
 
-router.get("/", getTeamMembers);
+// The whole list is for the team. A client asks only for the people of a project: ?ids=a,b
+router.get("/", (req, res, next) => (req.query.ids === undefined ? requireTeam(req, res, next) : next()), getTeamMembers);
 router.get("/admins", getAdminTeamMembers);
+
+// The client portal calls none of the addresses below
+router.use(requireTeam);
+
 router.get("/:id", getTeamMember);
 router.get("/:id/projects", getTeamMemberProjects);
 router.get("/:id/production-plans", getTeamMemberPlans);

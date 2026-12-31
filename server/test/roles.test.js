@@ -37,7 +37,7 @@ test("the list has how many people have each role, with the Admin role first and
 });
 
 test("only an admin may create, change or delete a role", async () => {
-  const others = [memberWith("me", "Manager"), memberWith("me", "Sales Manager"), memberWith("me"), null];
+  const others = [memberWith("me", "Manager"), memberWith("me", "Sales Manager"), memberWith("me")];
   for (const member of others) {
     const calls = fakeSupabase({ "/rest/v1/dc_profiles": [200, [{ team_members: member }]], [ROLES]: [200, [row()]] });
     for (const [method, url, body] of WRITES) {

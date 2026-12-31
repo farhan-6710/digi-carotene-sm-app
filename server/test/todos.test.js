@@ -10,39 +10,27 @@ const ID = "6f1c1d5e-0000-4000-8000-0000000000e1";
 const CALL_BLOOM = { title: " Call Bloom ", description: "  ", eta_date: "2026-01-02", eta_time: "10:00 AM", status: "pending" };
 
 const token = await makeToken();
-const signedInAs = (team_member_id) => ({ [PROFILES]: [200, [{ team_member_id }]] });
+const signedIn = { [PROFILES]: [200, [{ team_member_id: ME, team_members: { id: ME } }]] };
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 describe("the to-do list", () => {
   test("is the signed-in member's own, by date and then time", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ME), [TODOS]: [200, [{ id: ID }]] });
+    const calls = fakeSupabase({ ...signedIn, [TODOS]: [200, [{ id: ID }]] });
     const answer = await send("GET", "/todos", { token });
     expect(answer.json()).toEqual([{ id: ID }]);
-    expect(params(calls[1]).get("team_member_id")).toBe(`eq.${ME}`);
-    expect(params(calls[1]).get("order")).toBe("eta_date.asc,eta_time.asc,id.asc");
-  });
-
-  test("is empty for someone who is not in the team", async () => {
-    const calls = fakeSupabase(signedInAs(null));
-    expect((await send("GET", "/todos", { token })).json()).toEqual([]);
-    expect(calls).toHaveLength(1);
+    expect(params(calls.at(-1)).get("team_member_id")).toBe(`eq.${ME}`);
+    expect(params(calls.at(-1)).get("order")).toBe("eta_date.asc,eta_time.asc,id.asc");
   });
 });
 
 describe("adding a to-do", () => {
   test("trims the title, saves an empty description as null, and takes the member from the login", async () => {
-    const calls = fakeSupabase({ ...signedInAs(ME), [TODOS]: [201, { id: ID }] });
+    const calls = fakeSupabase({ ...signedIn, [TODOS]: [201, { id: ID }] });
     const answer = await send("POST", "/todos", { token, body: { ...CALL_BLOOM, team_member_id: OTHER } });
     expect(answer.statusCode).toBe(201);
-    expect(calls[1].body).toEqual({ ...CALL_BLOOM, title: "Call Bloom", description: null, team_member_id: ME });
-  });
-
-  test("is refused for someone who is not in the team", async () => {
-    const calls = fakeSupabase(signedInAs(null));
-    expect((await send("POST", "/todos", { token, body: CALL_BLOOM })).statusCode).toBe(403);
-    expect(calls).toHaveLength(1);
+    expect(calls.at(-1).body).toEqual({ ...CALL_BLOOM, title: "Call Bloom", description: null, team_member_id: ME });
   });
 
   test("needs a title, a date, a time and a known status", async () => {
