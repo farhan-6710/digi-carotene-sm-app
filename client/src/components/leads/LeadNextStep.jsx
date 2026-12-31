@@ -51,24 +51,31 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
                 {hasFollowUp ? "Reschedule" : "Set follow-up"}
               </Button>
             ) : null}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" size="icon" aria-label="More actions">
-                  <Ellipsis aria-hidden="true" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => onOpen("meeting")}>
-                  <Users aria-hidden="true" /> Plan meeting
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => onOpen("task")}>
-                  <CheckSquare aria-hidden="true" /> Add task
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <LeadMoreActions onOpen={onOpen} />
           </div>
         ) : null}
       </div>
     </section>
+  );
+}
+
+// The menu with what is needed less often
+function LeadMoreActions({ onOpen }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="outline" size="icon" aria-label="More actions">
+          <Ellipsis aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onSelect={() => onOpen("meeting")}>
+          <Users aria-hidden="true" /> Plan meeting
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => onOpen("task")}>
+          <CheckSquare aria-hidden="true" /> Add task
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

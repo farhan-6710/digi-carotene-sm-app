@@ -22,6 +22,15 @@ const CHART_CONFIG = {
   conversions: { label: "Conversions (right)", color: "var(--chart-2)" },
 };
 const AXIS_PROPS = { tickLine: false, axisLine: false, tickMargin: 8, className: "text-muted-foreground font-medium" };
+// The colour below the spend line, which fades out towards the bottom
+const SPEND_FILL = (
+  <defs>
+    <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="5%" stopColor="var(--color-spend)" stopOpacity={0.3} />
+      <stop offset="95%" stopColor="var(--color-spend)" stopOpacity={0} />
+    </linearGradient>
+  </defs>
+);
 
 // What was spent and the conversions it brought, per day, or per month for a long period.
 // days: the stored days, of one or of many campaigns
@@ -42,12 +51,7 @@ export function SpendChart({ days, currencyCode }) {
       <div ref={ref} className="w-full">
         <ChartContainer config={CHART_CONFIG} className="aspect-auto h-60 w-full">
           <ComposedChart data={points} margin={{ left: -4, right: -12, top: 8 }}>
-            <defs>
-              <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--color-spend)" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="var(--color-spend)" stopOpacity={0} />
-              </linearGradient>
-            </defs>
+            {SPEND_FILL}
             <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border/50" />
             <XAxis dataKey="label" ticks={dates} interval={0} minTickGap={8} {...AXIS_PROPS} />
             <YAxis yAxisId="spend" tickFormatter={(value) => formatCompactCurrency(value, currencyCode)} {...AXIS_PROPS} />

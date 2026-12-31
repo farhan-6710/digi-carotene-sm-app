@@ -17,6 +17,20 @@ const UNAVAILABLE = "The assistant is unavailable right now. Try again in a mome
 const OUT_OF_QUOTA = "The assistant has used today's free quota. Try again later.";
 const BLOCKED = "That message was blocked. Try rephrasing it.";
 
+// Reads the parts of the reply as they arrive. `onText` gets each piece of the answer, but not the thoughts
+async function readParts(body, onText) {
+  let parts = [];
+  for await (const { error, promptFeedback, candidates } of readReply(body)) {
+    if (error) throw new Error(`code ${error.code}`);
+    if (promptFeedback?.blockReason) throw providerError(BLOCKED);
+    for (const part of candidates?.[0]?.content?.parts ?? []) {
+      if (part.text && !part.thought) onText(part.text);
+      parts = appendPart(parts, part);
+    }
+  }
+  return parts;
+}
+
 // Sends the chat to Gemini. `onText` gets each piece of the answer. Returns the whole reply for the history,
 // which can also hold questions for our tools. `signal` stops the call
 export async function askGemini({ instructions, contents, signal, onText }) {
@@ -35,16 +49,7 @@ export async function askGemini({ instructions, contents, signal, onText }) {
       throw providerError(response.status === 429 ? OUT_OF_QUOTA : UNAVAILABLE);
     }
 
-    let parts = [];
-    for await (const { error, promptFeedback, candidates } of readReply(response.body)) {
-      if (error) throw new Error(`code ${error.code}`);
-      if (promptFeedback?.blockReason) throw providerError(BLOCKED);
-      for (const part of candidates?.[0]?.content?.parts ?? []) {
-        if (part.text && !part.thought) onText(part.text);
-        parts = appendPart(parts, part);
-      }
-    }
-
+    const parts = await readParts(response.body, onText);
     const kept = parts.filter((part) => part.functionCall || part.thoughtSignature || part.text);
     if (!kept.length) throw new Error("empty answer");
     return { role: "model", parts: kept };

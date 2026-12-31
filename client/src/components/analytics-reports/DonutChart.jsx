@@ -6,33 +6,41 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/
 // A card with a ring chart and its legend
 export function DonutChart({ title, description, data, centerLabel = "Total" }) {
   const total = data.reduce((sum, entry) => sum + entry.value, 0);
-  const config = Object.fromEntries(data.map((entry) => [entry.key, { label: entry.label, color: entry.color }]));
 
   return (
     <ChartCard title={title} description={description} isEmpty={total === 0}>
       <div className="flex h-full flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        <ChartContainer config={config} className="aspect-square h-52">
-          <PieChart>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Pie
-              data={data}
-              dataKey="value"
-              nameKey="label"
-              innerRadius={62}
-              outerRadius={92}
-              strokeWidth={4}
-              paddingAngle={2}
-            >
-              {data.map((entry) => (
-                <Cell key={entry.key} fill={entry.color} stroke="var(--card)" />
-              ))}
-              <Label content={({ viewBox }) => <CenterText viewBox={viewBox} total={total} label={centerLabel} />} />
-            </Pie>
-          </PieChart>
-        </ChartContainer>
+        <Ring data={data} total={total} centerLabel={centerLabel} />
         <LegendDots data={data} />
       </div>
     </ChartCard>
+  );
+}
+
+// The ring itself, one colour for each part
+function Ring({ data, total, centerLabel }) {
+  const config = Object.fromEntries(data.map((entry) => [entry.key, { label: entry.label, color: entry.color }]));
+
+  return (
+    <ChartContainer config={config} className="aspect-square h-52">
+      <PieChart>
+        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+        <Pie
+          data={data}
+          dataKey="value"
+          nameKey="label"
+          innerRadius={62}
+          outerRadius={92}
+          strokeWidth={4}
+          paddingAngle={2}
+        >
+          {data.map((entry) => (
+            <Cell key={entry.key} fill={entry.color} stroke="var(--card)" />
+          ))}
+          <Label content={({ viewBox }) => <CenterText viewBox={viewBox} total={total} label={centerLabel} />} />
+        </Pie>
+      </PieChart>
+    </ChartContainer>
   );
 }
 

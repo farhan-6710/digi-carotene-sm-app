@@ -33,20 +33,27 @@ export function PublicFooter() {
           <a href={companyContact.phoneHref} className={LINK_CLASS}>
             {companyContact.phone}
           </a>
-          <div className="flex gap-2 max-sm:mt-3 max-sm:gap-4">
-            {SOCIAL_PLATFORMS.filter(({ key }) => BRAND.socials[key]).map(({ key, label, Icon }) => (
-              <Button key={key} asChild variant="outline" size="icon-sm">
-                <a href={BRAND.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND.name} on ${label}`}>
-                  <Icon aria-hidden="true" />
-                </a>
-              </Button>
-            ))}
-          </div>
+          <SocialLinks />
         </FadeIn>
       </div>
       <FadeIn as="p" className="mx-auto max-w-6xl px-4 pb-8 text-xs text-muted-foreground sm:px-6">
         &copy; {new Date().getFullYear()} {BRAND.name}
       </FadeIn>
     </footer>
+  );
+}
+
+// One button for each social profile we have
+function SocialLinks() {
+  return (
+    <div className="flex gap-2 max-sm:mt-3 max-sm:gap-4">
+      {SOCIAL_PLATFORMS.filter(({ key }) => BRAND.socials[key]).map(({ key, label, Icon }) => (
+        <Button key={key} asChild variant="outline" size="icon-sm">
+          <a href={BRAND.socials[key]} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND.name} on ${label}`}>
+            <Icon aria-hidden="true" />
+          </a>
+        </Button>
+      ))}
+    </div>
   );
 }

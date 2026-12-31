@@ -72,13 +72,13 @@ export function getWaitingPlanRows(plans, person, now) {
     action: "Open plan",
   }));
 
-  // As one row, all of them stand where the most urgent plan would
   const grouped = groupRows(approveRows, APPROVE_GROUP, now);
-  const isGrouped = grouped !== approveRows;
-  const hasSoon = approveRows.some(isSoon);
-  return {
-    soon: isGrouped ? (hasSoon ? grouped : []) : approveRows.filter(isSoon),
-    later: isGrouped ? (hasSoon ? [] : grouped) : approveRows.filter((row) => !isSoon(row)),
-    rejected: groupRows(rejectedRows, REJECTED_GROUP, now),
-  };
+  const groupedRejected = groupRows(rejectedRows, REJECTED_GROUP, now);
+  if (grouped === approveRows) {
+    return { soon: approveRows.filter(isSoon), later: approveRows.filter((row) => !isSoon(row)), rejected: groupedRejected };
+  }
+
+  // As one row, all of them stand where the most urgent plan would
+  if (approveRows.some(isSoon)) return { soon: grouped, later: [], rejected: groupedRejected };
+  return { soon: [], later: grouped, rejected: groupedRejected };
 }

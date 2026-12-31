@@ -46,21 +46,12 @@ export function Comment({ comment, task, people, tasksByKey }) {
             {comment.edited_at ? " · edited" : null}
           </p>
           {isMine ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={`More for the comment of ${authorName}`}>
-                  <Ellipsis aria-hidden="true" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" onCloseAutoFocus={focusAfterMenu}>
-                <DropdownMenuItem onSelect={() => setIsEditing(true)}>
-                  <Pencil aria-hidden="true" /> Edit
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-destructive" onSelect={() => setIsDeleteOpen(true)}>
-                  <Trash2 aria-hidden="true" /> Delete
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <OwnCommentMenu
+              authorName={authorName}
+              onEdit={() => setIsEditing(true)}
+              onDelete={() => setIsDeleteOpen(true)}
+              onCloseAutoFocus={focusAfterMenu}
+            />
           ) : null}
           {!isMine && managesTask(task) ? (
             <Button
@@ -93,5 +84,26 @@ export function Comment({ comment, task, people, tasksByKey }) {
       </div>
       <DeleteCommentDialog commentId={comment.id} taskId={task.id} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} />
     </div>
+  );
+}
+
+// Edit and Delete for the author of the comment
+function OwnCommentMenu({ authorName, onEdit, onDelete, onCloseAutoFocus }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" aria-label={`More for the comment of ${authorName}`}>
+          <Ellipsis aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" onCloseAutoFocus={onCloseAutoFocus}>
+        <DropdownMenuItem onSelect={onEdit}>
+          <Pencil aria-hidden="true" /> Edit
+        </DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive" onSelect={onDelete}>
+          <Trash2 aria-hidden="true" /> Delete
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

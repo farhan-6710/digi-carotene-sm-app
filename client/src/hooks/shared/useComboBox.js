@@ -30,15 +30,17 @@ export function useComboBox({ value, onChange, options, mode, onOpenChange }) {
     [options, value],
   );
 
-  const filterText = mode === "text" ? value : hasTyped ? query : "";
+  // Before anything is typed, the list shows every option and the field shows the chosen one
+  const isSearching = mode === "text" || hasTyped;
+  const searchText = mode === "text" ? value : query;
+  const filterText = isSearching ? searchText : "";
   const filteredOptions = useMemo(
     () => filterComboBoxOptions(options, filterText, mode),
     [filterText, mode, options],
   );
   const rows = useMemo(() => groupOptionRows(filteredOptions), [filteredOptions]);
 
-  const inputValue =
-    mode === "text" ? value : hasTyped ? query : (selectedOption?.label ?? query);
+  const inputValue = isSearching ? searchText : (selectedOption?.label ?? query);
 
   const handleInputChange = (nextValue) => {
     if (mode === "text") onChange(nextValue);

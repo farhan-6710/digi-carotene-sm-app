@@ -21,13 +21,7 @@ export function DetailHero({ back, picture, eyebrow, title, facts, actions, chil
       <FadeIn className="@container raised-card">
         <div className="space-y-5 p-4 sm:p-5">
           <div className="flex items-start justify-between gap-x-4 gap-y-3">
-            <div className="flex min-w-0 items-start gap-4">
-              {picture ? <span className="shrink-0 max-sm:hidden">{picture}</span> : null}
-              <div className="min-w-0 space-y-1.5">
-                {eyebrow ? <p className="text-xs text-muted-foreground wrap-anywhere">{eyebrow}</p> : null}
-                {typeof title === "string" ? <h1 className="page-title wrap-anywhere">{title}</h1> : title}
-              </div>
-            </div>
+            <DetailHeroTitle picture={picture} eyebrow={eyebrow} title={title} />
             {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
           </div>
           {facts ? <div className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">{facts}</div> : null}
@@ -40,5 +34,18 @@ export function DetailHero({ back, picture, eyebrow, title, facts, actions, chil
         ) : null}
       </FadeIn>
     </header>
+  );
+}
+
+// What the record is: the picture, and the title with the small line above it
+function DetailHeroTitle({ picture, eyebrow, title }) {
+  return (
+    <div className="flex min-w-0 items-start gap-4">
+      {picture ? <span className="shrink-0 max-sm:hidden">{picture}</span> : null}
+      <div className="min-w-0 space-y-1.5">
+        {eyebrow ? <p className="text-xs text-muted-foreground wrap-anywhere">{eyebrow}</p> : null}
+        {typeof title === "string" ? <h1 className="page-title wrap-anywhere">{title}</h1> : title}
+      </div>
+    </div>
   );
 }
