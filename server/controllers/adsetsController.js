@@ -1,6 +1,6 @@
 import { getAllRows } from "../lib/getAllRows";
-import { AD_DAYS, ADSET_DAYS, getDays } from "../lib/resultsDays";
-import { getSpendNeighbors } from "../lib/spendNeighbors";
+import { AD_DAYS, ADSET_DAYS, getDays } from "../lib/results/resultsDays";
+import { getSpendNeighbors } from "../lib/results/spendNeighbors";
 
 const COLUMNS = `adset_id, campaign_id, adset_name, status, performance_goal, location_summary, age_summary,
   custom_targeting_summary, detailed_targeting_summary, placements_summary`;

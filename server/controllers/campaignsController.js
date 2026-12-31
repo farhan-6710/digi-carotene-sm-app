@@ -1,7 +1,7 @@
 import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { ADSET_DAYS, CAMPAIGN_DAYS, getDays } from "../lib/resultsDays";
-import { getSpendNeighbors } from "../lib/spendNeighbors";
+import { ADSET_DAYS, CAMPAIGN_DAYS, getDays } from "../lib/results/resultsDays";
+import { getSpendNeighbors } from "../lib/results/spendNeighbors";
 
 // Get the days of all campaigns of an ad account, oldest first. ?from= and ?to= are days, and both are included
 export async function getCampaigns(req, res) {

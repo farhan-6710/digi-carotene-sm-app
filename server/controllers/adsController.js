@@ -1,5 +1,5 @@
-import { AD_DAYS, getDays } from "../lib/resultsDays";
-import { getSpendNeighbors } from "../lib/spendNeighbors";
+import { AD_DAYS, getDays } from "../lib/results/resultsDays";
+import { getSpendNeighbors } from "../lib/results/spendNeighbors";
 
 const COLUMNS = "ad_id, adset_id, campaign_id, ad_name, status, thumbnail_url, primary_text, headline";
 

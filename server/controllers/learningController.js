@@ -1,5 +1,5 @@
-import { AD_DAYS, ADSET_DAYS, CAMPAIGN_DAYS, getDays } from "../lib/resultsDays";
-import { getSavedLearning } from "../lib/savedLearning";
+import { AD_DAYS, ADSET_DAYS, CAMPAIGN_DAYS, getDays } from "../lib/results/resultsDays";
+import { getSavedLearning } from "../lib/results/savedLearning";
 
 const NEWEST_FIRST = { newestFirst: true };
 

@@ -1,5 +1,5 @@
 import { getAllRows } from "../lib/getAllRows";
-import { AD_DAYS, ADSET_DAYS, getDays } from "../lib/resultsDays";
+import { AD_DAYS, ADSET_DAYS, getDays } from "../lib/results/resultsDays";
 import { findAdProblem, MAX_RESULTS, text, withAdAccount } from "./toolValues";
 import { getDayTotals, getRecentDays } from "./totals";
 

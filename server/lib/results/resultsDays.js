@@ -1,4 +1,4 @@
-import { getAllRows } from "./getAllRows";
+import { getAllRows } from "../getAllRows";
 
 // The stored numbers of each day, and their columns
 const SHARED_COLUMNS = `campaign_id, metric_date, spend, impressions, reach, clicks, cpm, frequency, conversions`;

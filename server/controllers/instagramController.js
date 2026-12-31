@@ -1,7 +1,7 @@
 import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
-import { getFollowers, getPost, getPostIds, getPosts, getProfile } from "../lib/instagramPosts";
+import { getFollowers, getPost, getPostIds, getPosts, getProfile } from "../lib/results/instagramPosts";
 
 // Why this profile or period can't be shown, or null when it can
 function findProblem({ profile_id, from, to }) {

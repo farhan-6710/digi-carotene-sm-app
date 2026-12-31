@@ -1,7 +1,7 @@
 import { toStoredWindow } from "./bestWindows";
-import { cleanText } from "./cleanText";
-import { isCalendarDate } from "./dates";
-import { isFilled } from "./isFilled";
+import { cleanText } from "../cleanText";
+import { isCalendarDate } from "../dates";
+import { isFilled } from "../isFilled";
 import { KPI_NAMES } from "./learningLevels";
 
 const MODES = ["auto", "manual", "client_target"];

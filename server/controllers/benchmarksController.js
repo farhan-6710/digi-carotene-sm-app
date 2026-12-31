@@ -1,9 +1,9 @@
-import { findBenchmarkProblem, toBenchmarkRow } from "../lib/benchmarkRow";
+import { findBenchmarkProblem, toBenchmarkRow } from "../lib/results/benchmarkRow";
 import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
-import { BENCHMARK_COLUMNS, BENCHMARKS, getCampaignId, isLevel, toBenchmark } from "../lib/learningLevels";
-import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
+import { BENCHMARK_COLUMNS, BENCHMARKS, getCampaignId, isLevel, toBenchmark } from "../lib/results/learningLevels";
+import { makeBenchmarkActive } from "../lib/results/makeBenchmarkActive";
 import { can } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 

@@ -1,4 +1,4 @@
-import { getAllRows } from "./getAllRows";
+import { getAllRows } from "../getAllRows";
 
 // Orders the ids by their total spend, highest first, and gives the ones around `currentId`.
 // Equal totals are ordered by id, so going to the next one never skips or repeats

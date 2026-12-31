@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { findSpendNeighbors } from "../lib/spendNeighbors";
+import { findSpendNeighbors } from "../lib/results/spendNeighbors";
 
 const ROWS = [
   { id: "a", spend: 10 },

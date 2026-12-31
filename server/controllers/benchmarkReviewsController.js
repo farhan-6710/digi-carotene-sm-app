@@ -1,6 +1,6 @@
 import { DAY_MS } from "../lib/dates";
-import { BENCHMARKS, isLevel } from "../lib/learningLevels";
-import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
+import { BENCHMARKS, isLevel } from "../lib/results/learningLevels";
+import { makeBenchmarkActive } from "../lib/results/makeBenchmarkActive";
 import { can, NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 

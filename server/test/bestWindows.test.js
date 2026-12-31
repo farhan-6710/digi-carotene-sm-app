@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { readBestWindow, toStoredWindow } from "../lib/bestWindows";
+import { readBestWindow, toStoredWindow } from "../lib/results/bestWindows";
 
 describe("reading a stored best period", () => {
   test("turns a range whose end is not included into a first and a last day", () => {

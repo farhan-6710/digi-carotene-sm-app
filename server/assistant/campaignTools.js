@@ -1,5 +1,5 @@
-import { CAMPAIGN_DAYS, getDays } from "../lib/resultsDays";
-import { getSavedLearning } from "../lib/savedLearning";
+import { CAMPAIGN_DAYS, getDays } from "../lib/results/resultsDays";
+import { getSavedLearning } from "../lib/results/savedLearning";
 import { findAdProblem, matches, MAX_RESULTS, text, withAdAccount } from "./toolValues";
 import { getDayTotals, getRecentDays } from "./totals";
 

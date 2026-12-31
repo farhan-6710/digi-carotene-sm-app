@@ -1,4 +1,4 @@
-import { getAllRows } from "./getAllRows";
+import { getAllRows } from "../getAllRows";
 
 const POSTS = "dc_growth_organic_posts";
 

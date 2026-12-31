@@ -1,6 +1,6 @@
 import { ORGANIC_ACCOUNT_COLUMNS } from "../results/accountColumns";
 import { isId } from "../lib/checkId";
-import { getFollowers, getPost, getPosts, getProfile } from "../lib/instagramPosts";
+import { getFollowers, getPost, getPosts, getProfile } from "../lib/results/instagramPosts";
 import { findPeriodProblem, MAX_POSTS, text, withOrganicAccount } from "./toolValues";
 import { getPostTotals, sum } from "./totals";
 
