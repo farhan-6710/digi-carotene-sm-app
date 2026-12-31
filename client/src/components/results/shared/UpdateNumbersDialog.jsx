@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 
 // The progress window while the numbers of an account are loaded again: how far it is, and what it does now.
 // Only Cancel closes it. footnote: one more line about these numbers
-export function UpdateNumbersModal({ open, percent, label, onCancel, footnote, title = "Updating the numbers" }) {
+export function UpdateNumbersDialog({ open, percent, label, onCancel, footnote, title = "Updating the numbers" }) {
   return (
     <Dialog open={open} onOpenChange={() => undefined}>
       <DialogContent

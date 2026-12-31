@@ -6,7 +6,7 @@ import { AdAccountSelect } from "@/components/results/accounts/AdAccountSelect";
 import { NoAccountsYet } from "@/components/results/accounts/NoAccountsYet";
 import { AdAccountResults } from "@/components/results/campaigns/AdAccountResults";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
-import { UpdateNumbersModal } from "@/components/results/shared/UpdateNumbersModal";
+import { UpdateNumbersDialog } from "@/components/results/shared/UpdateNumbersDialog";
 import { NumbersAgeNotice } from "@/components/results/shared/NumbersAgeNotice";
 import { ResultsTabs } from "@/components/results/shared/ResultsTabs";
 import { PageLayout } from "@/components/layout/PageLayout";
@@ -27,7 +27,7 @@ const NO_ROWS = [];
 export function AdsPage() {
   const { headings, descriptions } = useResultsPortal();
   const { range, periodProps } = useResultsPeriod();
-  const { refetchAd, modalProps } = useAccountRefetch();
+  const { refetchAd, dialogProps } = useAccountRefetch();
   const accounts = useSelectedAdAccount();
   const { accountId, activeAccount, hasAccounts } = accounts;
   const { isUpdating, hasFailed } = useAutomaticUpdate(activeAccount);
@@ -83,7 +83,7 @@ export function AdsPage() {
       }
       error={accounts.error}
       onRetry={accounts.retry}
-      dialog={<UpdateNumbersModal {...modalProps} />}
+      dialog={<UpdateNumbersDialog {...dialogProps} />}
     >
       {campaigns.isError ? (
         <ErrorBanner message={campaigns.error.message} onRetry={() => void campaigns.refetch()} />

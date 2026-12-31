@@ -8,7 +8,7 @@ import { AccountsTable } from "@/components/results/accounts/AccountsTable";
 import { AdAccountFormSheet } from "@/components/results/accounts/AdAccountFormSheet";
 import { ConnectAccountMenu } from "@/components/results/accounts/ConnectAccountMenu";
 import { OrganicAccountFormSheet } from "@/components/results/accounts/OrganicAccountFormSheet";
-import { UpdateNumbersModal } from "@/components/results/shared/UpdateNumbersModal";
+import { UpdateNumbersDialog } from "@/components/results/shared/UpdateNumbersDialog";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { SettingsTabs } from "@/components/settings/SettingsTabs";
 import { StatsCards } from "@/components/shared/StatsCards";
@@ -35,7 +35,7 @@ export function ConnectedAccountsPage() {
   const canConnect = usePermission().can("results.create");
   // The open form: { kind, account, clientName }. No account connects a new one
   const [openForm, setOpenForm] = useState(null);
-  const { refetchOrganic, refetchAd, modalProps } = useAccountRefetch();
+  const { refetchOrganic, refetchAd, dialogProps } = useAccountRefetch();
 
   // Fetch both kinds of accounts, and the clients for their names
   const social = useQuery({ queryKey: QUERY_KEYS.ORGANIC_ACCOUNTS(), queryFn: () => fetchOrganicAccounts() });
@@ -80,7 +80,7 @@ export function ConnectedAccountsPage() {
               <FormSheet account={openForm.account} clientName={openForm.clientName} onClose={() => setOpenForm(null)} />
             ) : null}
           </AnimatePresence>
-          <UpdateNumbersModal {...modalProps} />
+          <UpdateNumbersDialog {...dialogProps} />
         </>
       }
     >

@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/dialog";
 
 // The picture of a post, large
-export function ImagePreviewModal({
+export function ImagePreviewDialog({
   open,
   onOpenChange,
   src,

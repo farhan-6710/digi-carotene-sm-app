@@ -1,7 +1,7 @@
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { NoAccountsYet } from "@/components/results/accounts/NoAccountsYet";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
-import { UpdateNumbersModal } from "@/components/results/shared/UpdateNumbersModal";
+import { UpdateNumbersDialog } from "@/components/results/shared/UpdateNumbersDialog";
 import { NumbersAgeNotice } from "@/components/results/shared/NumbersAgeNotice";
 import { ResultsTabs } from "@/components/results/shared/ResultsTabs";
 import { SocialMediaControls } from "@/components/results/social-media/SocialMediaControls";
@@ -21,7 +21,7 @@ import { isSyncStale } from "@/utils/results/shared/syncAge";
 export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }) {
   const { headings, descriptions } = useResultsPortal();
   const { range, periodProps } = useSocialMediaPeriod();
-  const { refetchOrganic, modalProps } = useAccountRefetch();
+  const { refetchOrganic, dialogProps } = useAccountRefetch();
   const accounts = useSelectedSocialAccount();
   const { activeAccount, activeInstagramProfile, hasAccounts } = accounts;
   const { isUpdating, hasFailed } = useAutomaticUpdate(activeAccount);
@@ -44,7 +44,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
       }
       error={accounts.error}
       onRetry={accounts.retry}
-      dialog={<UpdateNumbersModal {...modalProps} footnote={FOLLOWER_DAYS_NOTE} />}
+      dialog={<UpdateNumbersDialog {...dialogProps} footnote={FOLLOWER_DAYS_NOTE} />}
       controls={
         hasAccounts ? (
           <div className="space-y-3">

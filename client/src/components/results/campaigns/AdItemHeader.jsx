@@ -1,6 +1,6 @@
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
-import { UpdateNumbersModal } from "@/components/results/shared/UpdateNumbersModal";
+import { UpdateNumbersDialog } from "@/components/results/shared/UpdateNumbersDialog";
 import { NumbersAgeNotice } from "@/components/results/shared/NumbersAgeNotice";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -13,7 +13,7 @@ import { isSyncStale } from "@/utils/results/shared/syncAge";
 // The top of a campaign, ad set or ad. It is the same on both tabs, so nothing moves when the other one opens.
 // itemPaths: from useAdItemPaths
 export function AdItemHeader({ name, itemPaths, activeTab, account }) {
-  const { refetchAd, modalProps } = useAccountRefetch();
+  const { refetchAd, dialogProps } = useAccountRefetch();
   const { isUpdating, hasFailed } = useAutomaticUpdate(account);
   const isSamePage = useIsSamePage(name);
 
@@ -49,7 +49,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           hasFailed={hasFailed}
         />
       </FadeIn>
-      <UpdateNumbersModal {...modalProps} />
+      <UpdateNumbersDialog {...dialogProps} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConnectProgressModal } from "@/components/results/accounts/ConnectProgressModal";
+import { ConnectProgressDialog } from "@/components/results/accounts/ConnectProgressDialog";
 import { OrganicAccountFields } from "@/components/results/accounts/OrganicAccountFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { emptyOrganicForm, FOLLOWER_DAYS_NOTE } from "@/constants/results/accounts/accounts";
@@ -54,8 +54,8 @@ export function OrganicAccountFormSheet({ account, clientName, onClose }) {
     onSettled: progress.close,
   });
 
-  if (progress.modalProps.open) {
-    return <ConnectProgressModal modalProps={progress.modalProps} footnote={FOLLOWER_DAYS_NOTE} />;
+  if (progress.dialogProps.open) {
+    return <ConnectProgressDialog dialogProps={progress.dialogProps} footnote={FOLLOWER_DAYS_NOTE} />;
   }
 
   const isSaving = updateMutation.isPending || connectMutation.isPending;

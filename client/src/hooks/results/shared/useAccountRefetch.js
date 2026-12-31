@@ -40,6 +40,6 @@ export function useAccountRefetch() {
   return {
     refetchOrganic,
     refetchAd: (account) => refetchMutation.mutate({ sync: syncAdAccount, account }),
-    modalProps: progress.modalProps,
+    dialogProps: progress.dialogProps,
   };
 }

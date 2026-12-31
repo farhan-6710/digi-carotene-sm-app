@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ImagePreviewModal } from "@/components/results/shared/ImagePreviewModal";
+import { ImagePreviewDialog } from "@/components/results/shared/ImagePreviewDialog";
 import { PostPicture } from "@/components/results/social-media/PostPicture";
 
 const PICTURE_CLASS = "size-32 rounded-xl border sm:size-40 [&_svg]:size-8";
@@ -22,7 +22,7 @@ export function ZoomPicture({ src, alt }) {
       >
         <PostPicture src={src} onBroken={() => setIsBroken(true)} className={PICTURE_CLASS} />
       </button>
-      <ImagePreviewModal open={isLarge} onOpenChange={setIsLarge} src={src} alt={alt} />
+      <ImagePreviewDialog open={isLarge} onOpenChange={setIsLarge} src={src} alt={alt} />
     </>
   );
 }

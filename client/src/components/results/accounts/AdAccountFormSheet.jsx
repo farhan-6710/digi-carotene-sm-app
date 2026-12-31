@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { AdAccountFields } from "@/components/results/accounts/AdAccountFields";
-import { ConnectProgressModal } from "@/components/results/accounts/ConnectProgressModal";
+import { ConnectProgressDialog } from "@/components/results/accounts/ConnectProgressDialog";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { emptyAdForm } from "@/constants/results/accounts/accounts";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -51,7 +51,7 @@ export function AdAccountFormSheet({ account, onClose }) {
     onSettled: progress.close,
   });
 
-  if (progress.modalProps.open) return <ConnectProgressModal modalProps={progress.modalProps} />;
+  if (progress.dialogProps.open) return <ConnectProgressDialog dialogProps={progress.dialogProps} />;
 
   const isSaving = updateMutation.isPending || connectMutation.isPending;
   return (

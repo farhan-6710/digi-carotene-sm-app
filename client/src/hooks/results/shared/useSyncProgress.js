@@ -21,7 +21,7 @@ export function useSyncProgress() {
   return {
     start,
     close: () => setOpen(false),
-    modalProps: {
+    dialogProps: {
       open,
       percent: percentFromStep(step),
       label: step.label,
