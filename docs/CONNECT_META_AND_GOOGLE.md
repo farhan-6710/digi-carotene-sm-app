@@ -202,7 +202,7 @@ The currency is always INR for now. Amounts of an ad account in another currency
 | Facebook Page | the last 90 days, always fresh |
 | Meta Ads and Google Ads | the last 90 days |
 
-Instagram and ads load again by themselves when someone opens the account and its numbers are older than a day. Keep the tab open until it is done. **Update numbers** loads them at any time. An account that nobody opens keeps its old numbers, and after 7 days the list says "Old numbers".
+Instagram and ads load again by themselves when someone who may connect accounts opens the account and its numbers are older than a day. For everyone else, also clients, only the button loads them. Keep the tab open until it is done. **Update numbers** loads them at any time. An account that nobody opens keeps its old numbers, and after 7 days the list says "Old numbers".
 
 ## Look after the keys
 
@@ -302,8 +302,8 @@ For developers. The code is in `server/results/`, the addresses are under `/resu
 
 - A load that fails or is cancelled changes nothing. Once saving has started it is finished.
 - Older days stay until the account is removed. There is no scheduled job.
-- `useAutomaticUpdate` starts the same update when an account with numbers older than a day is opened: once per account and browser tab, and not again after a failure. A failure shows only in the notice above the numbers.
-- When a client updates their numbers, the time of the last update stays: only the team may change an account. So the numbers still count as old, and load again in the client's next visit.
+- `useAutomaticUpdate` starts the same update when someone with `results.create` opens an account with numbers older than a day: once per account and browser tab, and not again after a failure. A failure shows only in the notice above the numbers.
+- When a client updates their numbers, the time of the last update stays: only the team may change an account. So the numbers still count as old, and that is why nothing starts by itself for clients.
 - The ids for Meta and Google come from our own row, never from an update request, because a key can read every client's account.
 - Saving a key checks only its form. Of the Google file only `client_email` and `private_key` are kept. An address in the file could lead anywhere, so none is used.
 - Removing an account removes its numbers. Deleting a client keeps the account, without a client.

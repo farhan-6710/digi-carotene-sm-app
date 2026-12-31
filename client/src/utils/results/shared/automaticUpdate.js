@@ -2,9 +2,10 @@ import { AUTOMATIC_UPDATE_STORAGE_KEY } from "@/constants/results/shared/account
 import { isSyncStale } from "@/utils/results/shared/syncAge";
 
 // True when the old numbers of this account should load without a click. Only the first call in a visit says so,
-// and a visit lasts as long as the browser tab. The numbers of a Facebook Page are always fresh
-export function claimAutomaticUpdate(account) {
-  if (account.platform === "facebook" || !isSyncStale(account.last_synced_at)) return false;
+// and a visit lasts as long as the browser tab. The numbers of a Facebook Page are always fresh.
+// canSaveTime: may this person change the account? Else the time of the update is not saved, and every visit would start it
+export function claimAutomaticUpdate(account, canSaveTime) {
+  if (!canSaveTime || account.platform === "facebook" || !isSyncStale(account.last_synced_at)) return false;
 
   const storageKey = AUTOMATIC_UPDATE_STORAGE_KEY + account.id;
   try {

@@ -20,27 +20,32 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("numbers load without a click", () => {
   test("once in a visit for each account with old numbers", () => {
-    expect(claimAutomaticUpdate(OLD)).toBe(true);
-    expect(claimAutomaticUpdate(OLD)).toBe(false);
-    expect(claimAutomaticUpdate({ ...OLD, id: "b", platform: "instagram" })).toBe(true);
+    expect(claimAutomaticUpdate(OLD, true)).toBe(true);
+    expect(claimAutomaticUpdate(OLD, true)).toBe(false);
+    expect(claimAutomaticUpdate({ ...OLD, id: "b", platform: "instagram" }, true)).toBe(true);
   });
 
   test("when they were never loaded", () => {
-    expect(claimAutomaticUpdate({ ...OLD, last_synced_at: null })).toBe(true);
+    expect(claimAutomaticUpdate({ ...OLD, last_synced_at: null }, true)).toBe(true);
   });
 
   test("not when they are newer than a day, and that does not use up the visit", () => {
-    expect(claimAutomaticUpdate({ ...OLD, last_synced_at: hoursAgo(23) })).toBe(false);
-    expect(claimAutomaticUpdate(OLD)).toBe(true);
+    expect(claimAutomaticUpdate({ ...OLD, last_synced_at: hoursAgo(23) }, true)).toBe(false);
+    expect(claimAutomaticUpdate(OLD, true)).toBe(true);
   });
 
   test("never for a Facebook Page", () => {
-    expect(claimAutomaticUpdate({ ...OLD, platform: "facebook", last_synced_at: null })).toBe(false);
+    expect(claimAutomaticUpdate({ ...OLD, platform: "facebook", last_synced_at: null }, true)).toBe(false);
+  });
+
+  test("only for someone whose update saves its time, and a visit of someone else is not used up", () => {
+    expect(claimAutomaticUpdate(OLD, false)).toBe(false);
+    expect(claimAutomaticUpdate(OLD, true)).toBe(true);
   });
 
   test("not when the browser blocks its storage", () => {
     vi.stubGlobal("sessionStorage", undefined);
-    expect(claimAutomaticUpdate(OLD)).toBe(false);
+    expect(claimAutomaticUpdate(OLD, true)).toBe(false);
   });
 });
 
