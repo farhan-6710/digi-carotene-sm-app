@@ -61,6 +61,15 @@ describe("coming back from Google", () => {
 });
 
 describe("rate limits", () => {
+  test("count each visitor that Cloudflare names, whatever proxies the request came through", async () => {
+    fakeSupabase();
+    const tryLogin = (cloudflare, i) =>
+      send("POST", "/auth/login", { cloudflare, address: `10.1.0.${i}`, forwarded: `10.2.0.${i}`, body: {} });
+    for (let i = 0; i < 100; i += 1) await tryLogin("203.0.113.1", i);
+    expect((await tryLogin("203.0.113.1", 200)).statusCode).toBe(429);
+    expect((await tryLogin("203.0.113.2", 200)).statusCode).toBe(400);
+  });
+
   test("too many sign-in tries never block renewing a login", async () => {
     fakeSupabase({ "/auth/v1/token": [200, { access_token: "a", refresh_token: "b", expires_in: 3600, user: {} }] });
     const office = { address: "10.0.0.9" };

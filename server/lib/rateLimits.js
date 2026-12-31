@@ -1,7 +1,11 @@
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const message = { error: "Too many tries. Wait a few minutes and try again." };
+
+// The address of the visitor. Cloudflare stands in front of our host and always sets this header itself.
+// It is only missing on a developer's computer
+const getVisitorAddress = (req) => ipKeyGenerator(req.headers["cf-connecting-ip"] ?? req.ip);
 
 // Sign-in routes: slows down someone who is guessing passwords. Counted per address
 export const loginLimit = rateLimit({
@@ -9,6 +13,7 @@ export const loginLimit = rateLimit({
   limit: 100,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: getVisitorAddress,
   message,
 });
 
@@ -19,6 +24,7 @@ export const refreshLimit = rateLimit({
   limit: 1000,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: getVisitorAddress,
   message,
 });
 
@@ -28,6 +34,7 @@ export const shareLimit = rateLimit({
   limit: 300,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: getVisitorAddress,
   message,
 });
 
@@ -37,6 +44,7 @@ export const formLimit = rateLimit({
   limit: 10,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: getVisitorAddress,
   message,
 });
 

@@ -48,9 +48,6 @@ import todos from "./routes/todos";
 // The whole server without its port, so the tests use the same one
 export const app = express();
 
-// The host's proxy passes on the visitor's address, which the rate limits count by
-app.set("trust proxy", 1);
-
 // Tells Render and UptimeRobot that the server is awake. It comes first, so no limit or login check can block it
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
