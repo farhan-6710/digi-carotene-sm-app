@@ -5,6 +5,7 @@ export const ORGANISATION_API = {
   CREATE_ORGANISATION: { url: `${BASE}/organisation`, type: REQUEST_TYPE.POST },
   GET_ORGANISATION: { url: `${BASE}/organisation`, type: REQUEST_TYPE.GET },
   UPDATE_ORGANISATION: { url: `${BASE}/organisation`, type: REQUEST_TYPE.PUT },
+  DELETE_ORGANISATION: { url: `${BASE}/organisation`, type: REQUEST_TYPE.DELETE },
   GET_ORGANISATION_KEYS: { url: `${BASE}/organisation/keys`, type: REQUEST_TYPE.GET },
   UPDATE_ORGANISATION_KEYS: { url: `${BASE}/organisation/keys`, type: REQUEST_TYPE.PUT },
 

@@ -24,7 +24,7 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] Send client reports on a schedule, after the automatic numbers
 - [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads
 - [ ] Real-time chat, after the owner's decision
-- [ ] Organisations: payments, logo upload, deleting one in the app
+- [ ] Organisations: payments, logo upload
 - [ ] Desktop app ([steps](./DEPLOY.md#desktop-app-planned))
 
 ## Code

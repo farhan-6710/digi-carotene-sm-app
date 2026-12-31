@@ -10,7 +10,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-// Asks before something that cannot be undone. It stays open while `loading`
+// Asks before something that cannot be undone. It stays open while `loading`. canConfirm: false while something in it
+// is not filled in yet
 export function ConfirmDialog({
   open,
   onOpenChange,
@@ -20,6 +21,7 @@ export function ConfirmDialog({
   cancelLabel = "Cancel",
   confirmVariant = "primary",
   loading = false,
+  canConfirm = true,
   children,
   onConfirm,
 }) {
@@ -41,7 +43,7 @@ export function ConfirmDialog({
               {cancelLabel}
             </Button>
           </DialogClose>
-          <Button type="button" variant={confirmVariant} onClick={() => onConfirm()} disabled={loading}>
+          <Button type="button" variant={confirmVariant} onClick={() => onConfirm()} disabled={loading || !canConfirm}>
             {loading ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {confirmLabel}
           </Button>

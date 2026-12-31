@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { catchMessages } from "./catchMessages";
 import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, ORGANISATION_ID, send } from "./testApp";
 
@@ -24,7 +25,7 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 
 test("every address needs a login", async () => {
   const calls = fakeSupabase();
-  for (const [method, address] of [["POST", "/organisation"], ["GET", "/organisation"], ["PUT", "/organisation"]]) {
+  for (const [method, address] of [["POST", "/organisation"], ["GET", "/organisation"], ["PUT", "/organisation"], ["DELETE", "/organisation"]]) {
     expect((await send(method, address)).statusCode).toBe(401);
   }
   expect(calls).toHaveLength(0);
@@ -118,5 +119,42 @@ describe("the own organisation", () => {
       expect([answer.statusCode, answer.json()]).toEqual([400, { error }]);
     }
     expect(calls.some((call) => call.method === "PATCH")).toBe(false);
+  });
+});
+
+describe("deleting the own organisation", () => {
+  const DELETE = "/rest/v1/rpc/dc_delete_organisation";
+  const remove = (body) => send("DELETE", "/organisation", { token, body });
+
+  test("sends the name as it was typed, and closes the open screens of its people", async () => {
+    const readMessages = catchMessages();
+    const calls = fakeSupabase({ ...signedInAs("Admin"), [DELETE]: [200, null] });
+    const answer = await remove({ organisation_name: " sunrise Media", id: "x" });
+    expect([answer.statusCode, answer.json()]).toEqual([200, { success: true }]);
+    expect(calls.find((call) => call.path === DELETE).body).toEqual({ p_organisation_name: " sunrise Media" });
+    expect(await readMessages()).toEqual([[ORGANISATION_ID, "roles-changed"]]);
+  });
+
+  test("is refused for everyone but an admin, and without a name", async () => {
+    for (const [role, body, status, error] of [
+      ["Manager", { organisation_name: "Sunrise Media" }, 403, "Only an admin can delete the organisation."],
+      [null, { organisation_name: "Sunrise Media" }, 403, "Only an admin can delete the organisation."],
+      ["Admin", {}, 400, "Organisation name is required."],
+      ["Admin", { organisation_name: 5 }, 400, "Organisation name is required."],
+    ]) {
+      const calls = fakeSupabase(signedInAs(role));
+      const answer = await remove(body);
+      expect([answer.statusCode, answer.json()]).toEqual([status, { error }]);
+      expect(calls.some((call) => call.path === DELETE)).toBe(false);
+    }
+  });
+
+  test("passes on why the database refuses, and tells nobody", async () => {
+    const readMessages = catchMessages();
+    const message = "This organisation can't be deleted in the app.";
+    fakeSupabase({ ...signedInAs("Admin"), [DELETE]: [400, { code: "P0001", message, details: null }] });
+    const answer = await remove({ organisation_name: "Sunrise Media" });
+    expect([answer.statusCode, answer.json()]).toEqual([400, { error: message }]);
+    expect(await readMessages()).toEqual([]);
   });
 });

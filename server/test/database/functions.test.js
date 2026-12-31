@@ -30,6 +30,7 @@ const CALLS = {
   dc_crm_find_duplicates: () => [a.lead.phone_e164, a.client.email],
   dc_crm_merge_leads: () => [a.lead.id, a.wonLead.id, {}],
   dc_crm_pick_owner: () => [a.id, "other", "", "", []],
+  dc_delete_organisation: () => ["a"],
   dc_fetch_organisations: () => [],
   dc_fetch_shoot_busy_slots: () => [DAY, DAY],
   dc_is_linked_to_task: () => [a.task.id, a.task.id],

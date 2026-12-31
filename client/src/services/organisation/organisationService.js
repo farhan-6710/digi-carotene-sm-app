@@ -20,6 +20,16 @@ export async function updateOrganisation(data) {
   return res.data;
 }
 
+// Delete the own organisation with everything in it. organisationName: its exact name, as it was typed
+export async function deleteOrganisation(organisationName) {
+  const res = await axios({
+    url: API_URL.DELETE_ORGANISATION.url,
+    method: API_URL.DELETE_ORGANISATION.type,
+    data: { organisation_name: organisationName },
+  });
+  return res.data;
+}
+
 // Get which keys are saved: { has_meta_key, has_google_ads_key }. The keys themselves never come back
 export async function fetchOrganisationKeys() {
   const res = await axios({ url: API_URL.GET_ORGANISATION_KEYS.url, method: API_URL.GET_ORGANISATION_KEYS.type });

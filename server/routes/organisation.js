@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { createOrganisation, getOrganisation, updateOrganisation } from "../controllers/organisationController";
+import { createOrganisation, deleteOrganisation, getOrganisation, updateOrganisation } from "../controllers/organisationController";
 import { getOrganisationKeys, updateOrganisationKeys } from "../controllers/organisationKeysController";
 import { organisationLimit } from "../lib/rateLimits";
 
@@ -10,6 +10,7 @@ const router = Router();
 router.get("/", getOrganisation);
 router.post("/", organisationLimit, createOrganisation);
 router.put("/", updateOrganisation);
+router.delete("/", deleteOrganisation);
 router.get("/keys", getOrganisationKeys);
 router.put("/keys", updateOrganisationKeys);
 
