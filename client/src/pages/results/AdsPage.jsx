@@ -75,7 +75,6 @@ export function AdsPage() {
             <NumbersAgeNotice
               lastSyncedAt={activeAccount.last_synced_at}
               isStale={isSyncStale(activeAccount.last_synced_at)}
-              onRefetch={() => refetchAd(activeAccount)}
               isUpdating={isUpdating}
               hasFailed={hasFailed}
             />

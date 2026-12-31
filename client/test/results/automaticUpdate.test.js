@@ -1,9 +1,13 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { AdItemHeader } from "@/components/results/detail/AdItemHeader";
 import { NumbersAgeNotice } from "@/components/results/shared/NumbersAgeNotice";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
+import { AuthContext } from "@/providers/authContext";
 import { claimAutomaticUpdate } from "@/utils/results/shared/automaticUpdate";
 
 const hoursAgo = (hours) => new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
@@ -62,5 +66,13 @@ describe("what the page shows", () => {
     expect(notice()).toContain("Update them to see the newest.");
     expect(notice({ isUpdating: true })).toContain("The newest are loading now.");
     expect(notice({ hasFailed: true })).toContain("The newest did not load.");
+  });
+
+  test("old numbers of a campaign show one button, the one in the header", () => {
+    const header = createElement(AdItemHeader, { name: "Summer", itemPaths: {}, activeTab: "overview", account: OLD });
+    const page = createElement(QueryClientProvider, { client: new QueryClient() }, createElement(MemoryRouter, null, header));
+    const html = renderToStaticMarkup(createElement(AuthContext.Provider, { value: {} }, page));
+    expect(html).toContain("Update them to see the newest.");
+    expect(html.match(/Update numbers/g)).toHaveLength(1);
   });
 });
