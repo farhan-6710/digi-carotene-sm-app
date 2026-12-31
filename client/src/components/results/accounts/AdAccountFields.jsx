@@ -3,6 +3,7 @@ import { AccountTextField } from "@/components/results/accounts/AccountTextField
 import { AdsPlatformSwitch } from "@/components/results/accounts/AdsPlatformSwitch";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { currencyOptions } from "@/constants/results/accounts/accounts";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 
 // The fields of a Meta or Google ad account. The platform of a saved one can't change
@@ -52,7 +53,7 @@ export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) 
           disabled={disabled}
         />
       ) : null}
-      <label className="block space-y-2 text-xs font-semibold text-muted-foreground">
+      <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
         <span>Currency</span>
         <ComboBox
           value={values.currency_code}

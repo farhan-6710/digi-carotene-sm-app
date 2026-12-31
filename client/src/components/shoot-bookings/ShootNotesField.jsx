@@ -1,9 +1,9 @@
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 
 // The notes of a shoot
 export function ShootNotesField({ value, onChange, disabled }) {
   return (
-    <label className="block text-xs font-semibold text-muted-foreground">
+    <label className={FIELD_LABEL_CLASS}>
       Notes
       <textarea
         value={value}

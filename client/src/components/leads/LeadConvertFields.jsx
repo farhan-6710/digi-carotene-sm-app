@@ -1,6 +1,6 @@
 import { LeadConvertMemberSelect } from "@/components/leads/LeadConvertMemberSelect";
 import { CONVERT_NO_OWNER, CONVERT_PROJECT_TYPES, CONVERT_TEXT_FIELDS } from "@/constants/leads/leadConvert";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -9,7 +9,7 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
   return (
     <>
       {CONVERT_TEXT_FIELDS.map(({ field, label, type }) => (
-        <label key={field} className="block text-xs font-semibold text-muted-foreground">
+        <label key={field} className={FIELD_LABEL_CLASS}>
           {label}
           <input
             type={type}
@@ -50,7 +50,7 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
         Invite to portal
         <span className="text-xs text-muted-foreground">They get an email.</span>
       </label>
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         Account owner
         <LeadConvertMemberSelect
           value={values.ownerId}

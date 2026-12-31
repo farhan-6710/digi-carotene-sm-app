@@ -1,9 +1,10 @@
 import { ClientSelect } from "@/components/clients/ClientSelect";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // The client an account belongs to. clientName: the saved name, shown before the list of clients has loaded
 export function AccountClientField({ clientId, clientName, disabled, onChange }) {
   return (
-    <label className="block space-y-2 text-xs font-semibold text-muted-foreground">
+    <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
       <span>Client *</span>
       <ClientSelect
         value={clientId}

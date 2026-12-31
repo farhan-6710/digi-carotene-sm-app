@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { ProjectManagerSelect } from "@/components/projects/ProjectManagerSelect";
 import { ProjectTeamMembersSelect } from "@/components/projects/ProjectTeamMembersSelect";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
 import { withManager } from "@/utils/projects/projectForm";
@@ -19,7 +20,7 @@ export function ProjectTeamFields({ project, form, onChange, disabled }) {
 
   return (
     <>
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         Manager *
         <div className="mt-2">
           <ProjectManagerSelect

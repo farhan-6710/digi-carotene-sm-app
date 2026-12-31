@@ -1,4 +1,4 @@
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 
 // One field for each chosen platform, for the address of the post there
 export function PostLinkFields({ socials, postLinks, onPostLinksChange, disabled = false }) {
@@ -9,7 +9,7 @@ export function PostLinkFields({ socials, postLinks, onPostLinksChange, disabled
       {socials.map((platform) => {
         const key = platform.toLowerCase();
         return (
-          <label key={platform} className="block text-xs font-semibold text-muted-foreground">
+          <label key={platform} className={FIELD_LABEL_CLASS}>
             {platform} link
             <input
               type="url"

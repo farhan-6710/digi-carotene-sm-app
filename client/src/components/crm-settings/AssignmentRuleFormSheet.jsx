@@ -5,7 +5,7 @@ import { AssignmentRuleConditionFields } from "@/components/crm-settings/Assignm
 import { AssignmentRuleMemberFields } from "@/components/crm-settings/AssignmentRuleMemberFields";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { Switch } from "@/components/ui/switch";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createAssignmentRule, updateAssignmentRule } from "@/services/crm-settings/assignmentRulesService";
 import { emptyRuleFormValues, formValuesToRule, ruleToFormValues } from "@/utils/crm-settings/assignmentRules";
@@ -43,7 +43,7 @@ export function AssignmentRuleFormSheet({ rule, memberOptions, onClose }) {
       onSave={() => saveMutation.mutate()}
       onClose={onClose}
     >
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         Rule name *
         <input
           value={values.name}

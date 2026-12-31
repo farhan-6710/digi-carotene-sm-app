@@ -6,6 +6,7 @@ import { FormSheet } from "@/components/shared/FormSheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SCREENS } from "@/constants/roles/roleScreens";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createRole, updateRole } from "@/services/roles/rolesService";
 import { allowAllScreens, cleanPermissions } from "@/utils/roles/rolePermissions";
@@ -51,7 +52,7 @@ export function RoleFormSheet({ role, onClose }) {
       onSave={() => saveMutation.mutate()}
       onClose={onClose}
     >
-      <label className="block space-y-2 text-xs font-semibold text-muted-foreground">
+      <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
         <span>Role name *</span>
         <Input
           value={form.name}

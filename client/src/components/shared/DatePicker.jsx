@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
 // A button that shows the chosen day and opens a calendar
@@ -73,7 +74,7 @@ export function DatePicker({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="block text-xs font-semibold text-muted-foreground">
+        <span className={FIELD_LABEL_CLASS}>
           {label}
         </span>
         {value && onClear ? (

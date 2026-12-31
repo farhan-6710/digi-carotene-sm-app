@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProductionPlanMultiSelect } from "@/components/production-plans/ProductionPlanMultiSelect";
 import { FormSheet } from "@/components/shared/FormSheet";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createPlanAssignment } from "@/services/production-plans/planAssignmentsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -40,7 +41,7 @@ export function AssignPlansSheet({ member, currentPlanIds, onClose }) {
       onClose={onClose}
     >
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Production plans</span>
+        <span className={FIELD_LABEL_CLASS}>Production plans</span>
         <ProductionPlanMultiSelect
           value={planIds}
           onChange={setPlanIds}

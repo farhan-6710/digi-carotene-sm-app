@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { TimeSelect } from "@/components/shared/TimeSelect";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Button } from "@/components/ui/button";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { formatPostScheduleLabel } from "@/utils/posts/postDateTime";
 import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
@@ -27,7 +28,7 @@ export function DateTimePicker({ label, value, onChange, required = false, disab
     <div role="group" aria-label={label} className="@container space-y-2">
       {label || canClear ? (
         <div className="flex items-center justify-between gap-2">
-          <span className="block text-xs font-semibold text-muted-foreground">{label}</span>
+          <span className={FIELD_LABEL_CLASS}>{label}</span>
           {canClear ? (
             <Button
               type="button"

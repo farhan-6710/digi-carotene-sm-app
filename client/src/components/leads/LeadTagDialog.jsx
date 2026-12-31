@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { countLeads } from "@/utils/leads/leadFormats";
 
 // Asks for a tag to add to the selected leads. Show it only while it is open, so it starts empty
@@ -24,7 +25,7 @@ export function LeadTagDialog({ count, isSaving, onCancel, onConfirm }) {
           <DialogTitle>Add tag to {countLeads(count)}</DialogTitle>
           <DialogDescription>Leads that already have this tag are left as they are.</DialogDescription>
         </DialogHeader>
-        <label className="block text-xs font-semibold text-muted-foreground">
+        <label className={FIELD_LABEL_CLASS}>
           Tag
           <Input className="mt-2" value={tag} onChange={(event) => setTag(event.target.value)} placeholder="diwali-offer" disabled={isSaving} autoFocus />
         </label>

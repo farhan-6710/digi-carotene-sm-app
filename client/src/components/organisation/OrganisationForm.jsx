@@ -5,6 +5,7 @@ import { SettingsCard } from "@/components/settings/SettingsCard";
 import { SaveSettingsButtons } from "@/components/settings/SaveSettingsButtons";
 import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { Input } from "@/components/ui/input";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateOrganisation } from "@/services/organisation/organisationService";
 import { showToast } from "@/utils/shared/showToast";
@@ -57,7 +58,7 @@ export function OrganisationForm({ organisation }) {
     >
       <div className="grid gap-4 py-1 sm:grid-cols-2">
         {FIELDS.map(({ name, label, isWide, ...inputProps }) => (
-          <label key={name} className={`block space-y-2 text-xs font-semibold text-muted-foreground ${isWide ? "sm:col-span-2" : ""}`}>
+          <label key={name} className={`${FIELD_LABEL_CLASS} space-y-2 ${isWide ? "sm:col-span-2" : ""}`}>
             <span>{label}</span>
             <Input
               {...inputProps}

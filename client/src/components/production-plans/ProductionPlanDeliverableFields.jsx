@@ -1,5 +1,5 @@
 import { ProjectFormGroup } from "@/components/projects/ProjectFormGroup";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 
 const FIELDS = [
   { field: "reelsCount", label: "Reels" },
@@ -13,7 +13,7 @@ export function ProductionPlanDeliverableFields({ form, onFieldChange, disabled 
     <ProjectFormGroup title="Deliverables" description="Enter how many of each the client gets from this shoot.">
       <div className="grid grid-cols-3 gap-3">
         {FIELDS.map(({ field, label }) => (
-          <label key={field} className="block text-xs font-semibold text-muted-foreground">
+          <label key={field} className={FIELD_LABEL_CLASS}>
             {label}
             <input
               type="number"

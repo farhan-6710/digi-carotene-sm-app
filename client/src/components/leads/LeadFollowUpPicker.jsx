@@ -4,7 +4,7 @@ import {
   toPickerValue,
 } from "@/utils/leads/leadFollowUpDates";
 import { DateTimePicker } from "@/components/shared/DateTimePicker";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { Button } from "@/components/ui/button";
 
 const QUICK_PICKS = [
@@ -23,7 +23,7 @@ export function LeadFollowUpPicker({
 }) {
   return (
     <div className="space-y-2">
-      <span className="block text-xs font-semibold text-muted-foreground">Next follow-up *</span>
+      <span className={FIELD_LABEL_CLASS}>Next follow-up *</span>
       <div className="flex flex-wrap gap-2 max-sm:*:grow">
         {QUICK_PICKS.map((pick) => (
           <Button
@@ -46,7 +46,7 @@ export function LeadFollowUpPicker({
         disabled={disabled}
       />
       {onNoteChange ? (
-        <label className="block text-xs font-semibold text-muted-foreground">
+        <label className={FIELD_LABEL_CLASS}>
           Follow-up note
           <textarea
             value={note}

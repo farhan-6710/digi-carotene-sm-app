@@ -6,7 +6,7 @@ import { ComboBox } from "@/components/shared/ComboBox";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
 import { OTHER_LOST_REASON } from "@/constants/crm-settings/crmSettings";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { cn } from "@/lib/utils";
 import { lostReasonOptions } from "@/utils/leads/leadStageRules";
@@ -33,7 +33,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
     <>
       <div className="space-y-4 py-2">
         {askLostReason ? (
-          <label className="block text-xs font-semibold text-muted-foreground">
+          <label className={FIELD_LABEL_CLASS}>
             Lost reason *
             <div className="mt-2">
               <ComboBox
@@ -49,7 +49,7 @@ export function LeadStageChangeForm({ stage, askLostReason, askExpectedValue, is
           </label>
         ) : null}
         {askLostReason && lostReason === OTHER_LOST_REASON ? (
-          <label className="block text-xs font-semibold text-muted-foreground">
+          <label className={FIELD_LABEL_CLASS}>
             Lost note
             <textarea
               value={lostNote}

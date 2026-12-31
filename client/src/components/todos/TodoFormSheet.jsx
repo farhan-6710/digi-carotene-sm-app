@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createTodo, updateTodo } from "@/services/todos/todosService";
 import { showToast } from "@/utils/shared/showToast";
@@ -42,7 +42,7 @@ export function TodoFormSheet({ todo, onClose }) {
       onSave={() => saveMutation.mutate()}
       onClose={onClose}
     >
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         To-do name *
         <input
           value={values.title}
@@ -51,7 +51,7 @@ export function TodoFormSheet({ todo, onClose }) {
           className={formFieldClassName}
         />
       </label>
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         Note
         <textarea
           value={values.description}

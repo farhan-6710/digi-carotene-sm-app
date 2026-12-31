@@ -4,6 +4,7 @@ import {
   LEAD_IMPORT_NOT_MAPPED as NOT_MAPPED,
 } from "@/constants/leads/leadImport";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // The columns of the file, to pick the one for a field. column: its place in the file, or null for none
 function FileColumnSelect({ headers, column, onChange }) {
@@ -36,7 +37,7 @@ export function LeadImportMappingStep({ headers, mapping, onChange }) {
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {LEAD_IMPORT_FIELDS.map((field) => (
-          <label key={field} className="block text-xs font-semibold text-muted-foreground">
+          <label key={field} className={FIELD_LABEL_CLASS}>
             {LEAD_IMPORT_FIELD_LABELS[field]}
             <FileColumnSelect
               headers={headers}

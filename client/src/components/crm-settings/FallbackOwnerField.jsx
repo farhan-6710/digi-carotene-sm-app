@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ComboBox } from "@/components/shared/ComboBox";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
@@ -28,7 +29,7 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
 
   return (
     <div className="mb-2 max-w-sm space-y-2 pb-2">
-      <span className="block text-xs font-semibold text-muted-foreground">Fallback owner *</span>
+      <span className={FIELD_LABEL_CLASS}>Fallback owner *</span>
       {readOnly ? (
         <p className="font-medium">{isLoading ? "Loading…" : (ownerName ?? "—")}</p>
       ) : (

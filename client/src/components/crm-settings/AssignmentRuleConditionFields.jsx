@@ -1,5 +1,5 @@
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { MultiSelect } from "@/components/shared/MultiSelect";
 
 // Which leads an assignment rule is for: source, campaign, city and service
@@ -26,7 +26,7 @@ export function AssignmentRuleConditionFields({
         placeholder="Any source"
         disabled={disabled}
       />
-      <label className="block text-xs font-semibold text-muted-foreground">
+      <label className={FIELD_LABEL_CLASS}>
         Campaign contains
         <input
           value={values.campaign}

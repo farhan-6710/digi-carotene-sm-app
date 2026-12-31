@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createTaskSavedView } from "@/services/tasks/taskSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -44,7 +45,7 @@ export function SaveTaskViewDialog({ query, open, onOpenChange }) {
           <DialogTitle>Save this view</DialogTitle>
           <DialogDescription>Save your filters, order, groups and layout to use them again. Your search and dates are not included.</DialogDescription>
         </DialogHeader>
-        <label className="block text-xs font-semibold text-muted-foreground">
+        <label className={FIELD_LABEL_CLASS}>
           View name
           <Input
             className="mt-2"

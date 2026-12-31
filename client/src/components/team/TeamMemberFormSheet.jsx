@@ -6,12 +6,11 @@ import { FormSheet } from "@/components/shared/FormSheet";
 import { TeamMemberRoleField } from "@/components/team/TeamMemberRoleField";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { createTeamMember, updateTeamMember } from "@/services/team/teamMembersService";
 import { showToast } from "@/utils/shared/showToast";
-
-const LABEL_CLASS = "block space-y-2 text-xs font-semibold text-muted-foreground";
 
 // Adds or edits a team member. member: null adds a new one. Asks first when an admin gives themself another role
 export function TeamMemberFormSheet({ member, onClose }) {
@@ -68,16 +67,16 @@ export function TeamMemberFormSheet({ member, onClose }) {
         onSave={() => (isChangingOwnRole ? setIsAskingOwnRole(true) : saveMutation.mutate())}
         onClose={onClose}
       >
-        <label className={LABEL_CLASS}>
+        <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
           <span>Name *</span>
           <Input {...fieldProps("member_name")} placeholder="e.g. Jane Smith" required />
         </label>
-        <label className={LABEL_CLASS}>
+        <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
           <span>Email *</span>
           <Input {...fieldProps("email")} type="email" placeholder="e.g. jane@agency.com" required />
           <span className="block font-normal">They sign in with exactly this email. Send the invite from their page.</span>
         </label>
-        <label className={LABEL_CLASS}>
+        <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
           <span>Mobile number</span>
           <Input {...fieldProps("mobile_number")} type="tel" placeholder="e.g. 98765 43210" />
         </label>

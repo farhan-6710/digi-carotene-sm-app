@@ -1,4 +1,5 @@
 import { ComboBox } from "@/components/shared/ComboBox";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // Label + searchable dropdown used across the composer forms. isLoading: its options are still on their way
 export function SelectField({
@@ -11,7 +12,7 @@ export function SelectField({
   isLoading = false,
 }) {
   return (
-    <div className="block text-xs font-semibold text-muted-foreground">
+    <div className={FIELD_LABEL_CLASS}>
       <span>{label}</span>
       <div className="mt-2">
         <ComboBox

@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { movePlanContentToPost } from "@/services/production-plans/planContentsService";
 import { fetchProjectsByClientId } from "@/services/projects/projectsService";
@@ -79,7 +80,7 @@ export function PlanContentPostDialog({ content, clientId, title, onClose }) {
           <ErrorBanner message={projects.error.message} onRetry={() => void projects.refetch()} />
         ) : (
           <div className="space-y-2">
-            <label htmlFor="plan-post-project" className="block text-xs font-semibold text-muted-foreground">
+            <label htmlFor="plan-post-project" className={FIELD_LABEL_CLASS}>
               Project *
             </label>
             <ComboBox

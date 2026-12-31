@@ -1,6 +1,7 @@
 import { ASSIGNMENT_STRATEGY_OPTIONS } from "@/constants/crm-settings/assignmentRules";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { MultiSelect } from "@/components/shared/MultiSelect";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // How a rule picks somebody: always one member, or several who take turns
 export function AssignmentRuleMemberFields({
@@ -14,7 +15,7 @@ export function AssignmentRuleMemberFields({
   return (
     <>
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Assignment method</span>
+        <span className={FIELD_LABEL_CLASS}>Assignment method</span>
         <ComboBox
           value={values.strategy}
           onChange={(next) => next && onFieldChange("strategy", next)}
@@ -26,7 +27,7 @@ export function AssignmentRuleMemberFields({
 
       {isFixed ? (
         <div className="space-y-2">
-          <span className="block text-xs font-semibold text-muted-foreground">Member *</span>
+          <span className={FIELD_LABEL_CLASS}>Member *</span>
           <ComboBox
             value={values.memberIds[0] ?? ""}
             onChange={(next) => next && onFieldChange("memberIds", [next])}

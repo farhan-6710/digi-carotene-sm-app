@@ -5,6 +5,7 @@ import { ComboBox } from "@/components/shared/ComboBox";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { ShootNotesField } from "@/components/shoot-bookings/ShootNotesField";
 import { ShootSlotPicker } from "@/components/shoot-bookings/ShootSlotPicker";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -55,7 +56,7 @@ export function BookShootFormSheet({ plans, onClose }) {
       <ShootSlotPicker form={form} onFieldChange={changeField} disabled={isSaving} />
       {plans.length > 0 ? (
         <div className="space-y-2">
-          <span className="block text-xs font-semibold text-muted-foreground">Production plan</span>
+          <span className={FIELD_LABEL_CLASS}>Production plan</span>
           <ComboBox
             value={form.planId}
             onChange={(planId) => changeField("planId", planId)}

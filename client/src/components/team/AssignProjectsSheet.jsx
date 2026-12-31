@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { ProjectMultiSelect } from "@/components/projects/ProjectMultiSelect";
 import { FormSheet } from "@/components/shared/FormSheet";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { createProjectAssignment } from "@/services/projects/projectAssignmentsService";
 import { parseProjectKey } from "@/utils/projects/projectKind";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
@@ -42,7 +43,7 @@ export function AssignProjectsSheet({ member, currentProjectKeys, onClose }) {
       onClose={onClose}
     >
       <div className="space-y-2">
-        <span className="block text-xs font-semibold text-muted-foreground">Projects</span>
+        <span className={FIELD_LABEL_CLASS}>Projects</span>
         <ProjectMultiSelect
           value={projectKeys}
           onChange={setProjectKeys}

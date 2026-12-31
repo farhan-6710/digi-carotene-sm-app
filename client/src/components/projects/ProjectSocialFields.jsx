@@ -1,4 +1,4 @@
-import { formFieldClassName } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 
 const SOCIAL_FIELDS = [
   { field: "facebook", label: "Facebook", placeholder: "facebook.com/brand" },
@@ -11,7 +11,7 @@ const SOCIAL_FIELDS = [
 // The addresses of the social profiles
 export function ProjectSocialFields({ form, onChange, disabled }) {
   return SOCIAL_FIELDS.map(({ field, label, placeholder }) => (
-    <label key={field} className="block text-xs font-semibold text-muted-foreground">
+    <label key={field} className={FIELD_LABEL_CLASS}>
       {label}
       <input
         value={form[field]}

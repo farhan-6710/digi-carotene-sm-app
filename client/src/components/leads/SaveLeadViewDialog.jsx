@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createLeadSavedView } from "@/services/leads/leadSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -41,7 +42,7 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
           <DialogTitle>Save view</DialogTitle>
           <DialogDescription>Save your filters and order to use them again.</DialogDescription>
         </DialogHeader>
-        <label className="block text-xs font-semibold text-muted-foreground">
+        <label className={FIELD_LABEL_CLASS}>
           View name
           <Input className="mt-2" value={name} onChange={(event) => setName(event.target.value)} placeholder="Hot Meta leads" disabled={isSaving} autoFocus />
         </label>

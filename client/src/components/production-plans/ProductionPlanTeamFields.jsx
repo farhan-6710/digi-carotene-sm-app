@@ -1,5 +1,6 @@
 import { ProjectFormGroup } from "@/components/projects/ProjectFormGroup";
 import { ComboBox } from "@/components/shared/ComboBox";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePickerOptions } from "@/hooks/shared/usePickerOptions";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
@@ -28,7 +29,7 @@ export function ProductionPlanTeamFields({ plan, form, onFieldChange, disabled }
         // The saved person has a name here before the list is loaded
         const saved = plan?.[savedPerson];
         return (
-          <label key={field} className="block text-xs font-semibold text-muted-foreground">
+          <label key={field} className={FIELD_LABEL_CLASS}>
             {label}
             <div className="mt-2">
               <ComboBox

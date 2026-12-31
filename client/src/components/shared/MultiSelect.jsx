@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { MultiSelectOptionList } from "@/components/shared/MultiSelectOptionList";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 
 // The button shows this many names, then "…"
@@ -71,7 +72,7 @@ export function MultiSelect({
   if (!label) return field;
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-xs font-semibold text-muted-foreground">
+      <label htmlFor={id} className={FIELD_LABEL_CLASS}>
         {label}
       </label>
       {field}
