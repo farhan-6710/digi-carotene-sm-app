@@ -47,7 +47,8 @@ export function OAuthCallbackPage() {
     } else {
       void finishAuthLink().then(({ error }) => {
         if (error) finish(false, error.message);
-        else if (getSession()) finish(true);
+        // No session: nobody was signed in. The window behind the popup then says that Google did not work
+        else finish(getSession() !== null);
       });
     }
 

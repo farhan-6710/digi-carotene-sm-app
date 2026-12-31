@@ -37,6 +37,7 @@ When API addresses change, client and server must go live together. Tabs that we
 ## Client on Vercel
 
 - Root Directory is the project root, not `client`. `vercel.json` holds the build settings, sends every address to `index.html`, and keeps `dev` from deploying.
+- It also sends the security headers of every page. Add no `Cross-Origin-Opener-Policy`: it would break the Google popup.
 - Environment: only `VITE_API_URL=https://digi-carotene-sm-app.onrender.com`, without `/` at the end. Deploy again after changing it.
 - Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it. Nobody can sign in at the `vercel.app` address.
 - Keep the Pro plan: Hobby is for non-commercial use only.
