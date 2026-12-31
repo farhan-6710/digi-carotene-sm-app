@@ -38,9 +38,11 @@ function ordered(tasks, ids, labels, keyOf) {
 
 // By name, A to Z, with the empty group last
 function byName(tasks, namesOf, emptyLabel) {
-  const names = [...new Set(tasks.flatMap(namesOf))].sort((a, b) =>
-    a === emptyLabel ? 1 : b === emptyLabel ? -1 : a.localeCompare(b),
-  );
+  const names = [...new Set(tasks.flatMap(namesOf))].sort((a, b) => {
+    if (a === emptyLabel) return 1;
+    if (b === emptyLabel) return -1;
+    return a.localeCompare(b);
+  });
   return names.map((name) => ({ id: name, label: name, tasks: tasks.filter((task) => namesOf(task).includes(name)) }));
 }
 

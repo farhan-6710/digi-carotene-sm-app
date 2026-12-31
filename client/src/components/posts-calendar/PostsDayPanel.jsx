@@ -12,6 +12,36 @@ import { buildAddPostsPath, buildPostsDayPath } from "@/constants/routes/postsRo
 import { usePermission } from "@/hooks/shared/usePermission";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
+// Such as "1 post" or "3 posts"
+function getDaySummary(posts, isLoading) {
+  if (isLoading) return "Loading…";
+  if (posts.length === 0) return "Nothing planned";
+  if (posts.length === 1) return "1 post";
+  return `${posts.length} posts`;
+}
+
+// The posts of the chosen day, or what to do on a day without posts
+function PostsDayList({ posts, isLoading, canCreate }) {
+  if (isLoading) return <RowsSkeleton rows={4} className="mt-2" />;
+
+  if (posts.length === 0) {
+    return (
+      <div className="mt-4 grid gap-3 px-4 py-6 text-center text-muted-foreground">
+        <Illustration name="free-day" />
+        {canCreate ? "Add a post for this day, or pick another day." : "Pick another day to see its posts."}
+      </div>
+    );
+  }
+
+  return (
+    <ul className="-mx-1 mt-4 grid min-h-0 content-start gap-2.5 overflow-y-auto px-1 pb-1">
+      {posts.map((post) => (
+        <PostsDayPost key={post.id} post={post} />
+      ))}
+    </ul>
+  );
+}
+
 // The chosen day beside the calendar, with all its posts. Another day comes in softly
 export function PostsDayPanel({ day, posts, isLoading }) {
   const [searchParams] = useSearchParams();
@@ -24,7 +54,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
         <FadeInOnChange tab={tab} className="min-w-0">
           <h2 className="text-lg leading-tight">{format(day, "EEEE, d MMM yyyy")}</h2>
           <p className="mt-1 text-muted-foreground">
-            {isLoading ? "Loading…" : posts.length === 0 ? "Nothing planned" : posts.length === 1 ? "1 post" : `${posts.length} posts`}
+            {getDaySummary(posts, isLoading)}
             {posts.length > 0 ? (
               <>
                 {" · "}
@@ -46,20 +76,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
       </div>
 
       <FadeInOnChange tab={tab} className="flex min-h-0 flex-1 flex-col">
-        {isLoading ? (
-          <RowsSkeleton rows={4} className="mt-2" />
-        ) : posts.length === 0 ? (
-          <div className="mt-4 grid gap-3 px-4 py-6 text-center text-muted-foreground">
-            <Illustration name="free-day" />
-            {canCreate ? "Add a post for this day, or pick another day." : "Pick another day to see its posts."}
-          </div>
-        ) : (
-          <ul className="-mx-1 mt-4 grid min-h-0 content-start gap-2.5 overflow-y-auto px-1 pb-1">
-            {posts.map((post) => (
-              <PostsDayPost key={post.id} post={post} />
-            ))}
-          </ul>
-        )}
+        <PostsDayList posts={posts} isLoading={isLoading} canCreate={canCreate} />
       </FadeInOnChange>
     </FadeIn>
   );

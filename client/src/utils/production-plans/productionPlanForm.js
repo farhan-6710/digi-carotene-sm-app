@@ -33,19 +33,20 @@ export function toPlanData(form) {
   };
 }
 
-// Such as "4 reels, 1 image". Empty when nothing is planned.
-// A number and its word stay on one line: \u00a0 is a space that does not break
+// Such as "4 reels" or "1 reel", and null for none. The number and its word stay on one line: \u00a0 is a space that does
+// not break
+function getCountText(count, word) {
+  if (count === 1) return `1\u00a0${word}`;
+  if (count > 1) return `${count}\u00a0${word}s`;
+  return null;
+}
+
+// Such as "4 reels, 1 image". Empty when nothing is planned
 export function formatPlanDeliverables(plan) {
   return [
-    plan.reels_count > 0
-      ? `${plan.reels_count}\u00a0reel${plan.reels_count > 1 ? "s" : ""}`
-      : null,
-    plan.images_count > 0
-      ? `${plan.images_count}\u00a0image${plan.images_count > 1 ? "s" : ""}`
-      : null,
-    plan.carousels_count > 0
-      ? `${plan.carousels_count}\u00a0carousel${plan.carousels_count > 1 ? "s" : ""}`
-      : null,
+    getCountText(plan.reels_count, "reel"),
+    getCountText(plan.images_count, "image"),
+    getCountText(plan.carousels_count, "carousel"),
   ]
     .filter(Boolean)
     .join(", ");

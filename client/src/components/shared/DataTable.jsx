@@ -46,7 +46,8 @@ export function DataTable({
     total: rows.length,
     resetKey: rows.map((row) => row.key).join("\0"),
   });
-  const isPaged = paginated && !isLoading && !isEmpty;
+  const hasRows = !isLoading && !isEmpty;
+  const isPaged = paginated && hasRows;
   const pager =
     footer ??
     (isPaged && pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} /> : null);
@@ -74,13 +75,13 @@ export function DataTable({
           />
 
           <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
-            {isLoading ? (
-              <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} />
-            ) : isEmpty ? (
+            {isLoading ? <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} /> : null}
+            {isEmpty && !isLoading ? (
               <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
-            ) : (
+            ) : null}
+            {hasRows ? (
               <div className="divide-y divide-border/60">{isPaged ? rows.slice(start, end) : rows}</div>
-            )}
+            ) : null}
           </FadeInOnChange>
         </div>
       </div>

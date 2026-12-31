@@ -61,6 +61,7 @@ export function ProductionPlansPage() {
   const isFiltered = searchQuery.trim() !== "" || clientId !== PLANS_ALL_CLIENTS;
   const allEmptyMessage = canCreate ? "No plans yet. Add the first one for a client." : "You are not on a plan yet.";
   const showEmptyMessage = show === "all" ? allEmptyMessage : "Nothing waits for you here.";
+  const showEmptyPicture = show === "all" ? "no-plans" : "all-caught-up";
 
   return (
     <PageLayout
@@ -83,7 +84,7 @@ export function ProductionPlansPage() {
             plans={groups[show]}
             person={person}
             isLoading={plans.isPending}
-            emptyPicture={isFiltered ? "nothing-found" : show === "all" ? "no-plans" : "all-caught-up"}
+            emptyPicture={isFiltered ? "nothing-found" : showEmptyPicture}
             emptyMessage={isFiltered ? "No plans match these filters." : showEmptyMessage}
             emptyAction={canCreate && show === "all" ? { label: "Add plan", onClick: () => setIsFormOpen(true) } : undefined}
             filters={

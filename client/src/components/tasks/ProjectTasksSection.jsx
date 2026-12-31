@@ -46,7 +46,6 @@ export function ProjectTasksSection({ projectId, projectKind }) {
     <>
       <TableFilters
         activeCount={hasStatusFilter ? 1 : 0}
-        className="w-full"
         search={
           <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
         }

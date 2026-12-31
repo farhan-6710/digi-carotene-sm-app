@@ -50,6 +50,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
   const posts = useQuery({ queryKey: QUERY_KEYS.POSTS_LIST(from, to), queryFn: () => fetchPosts({ from, to }) });
   const shownPosts = filterPostsByScope(posts.data ?? [], projects, filters);
   const isLoading = posts.isPending || isLoadingProjects;
+  const canShowPosts = !posts.isLoadingError;
 
   const changeListRange = (range) => {
     const next = new URLSearchParams(searchParams);
@@ -88,7 +89,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
       </FadeIn>
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
-      {posts.isLoadingError ? null : isList ? (
+      {canShowPosts && isList ? (
         <PostsTable
           title="Posts"
           emptyPicture={filters.activeCount > 0 ? "nothing-found" : "no-posts"}
@@ -97,7 +98,8 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
           isLoading={isLoading}
           contentOf={`${from} ${to}`}
         />
-      ) : (
+      ) : null}
+      {canShowPosts && !isList ? (
         <PostsCalendar
           view={view}
           onViewChange={setView}
@@ -106,7 +108,7 @@ export function PostsSchedule({ projects, isLoadingProjects, filters }) {
           posts={shownPosts}
           isLoading={isLoading}
         />
-      )}
+      ) : null}
     </div>
   );
 }
