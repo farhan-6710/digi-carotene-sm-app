@@ -14,7 +14,7 @@ import { useTaskListFilters } from "@/hooks/tasks/useTaskListFilters";
 import { fetchMyTasks, fetchNeedsAttention } from "@/services/tasks/tasksService";
 import { getWaitingTasks } from "@/utils/dashboard/waitingTasks";
 import { withUrlParams } from "@/utils/shared/urlParams";
-import { matchTasks } from "@/utils/tasks/taskPageFilters";
+import { getMyTasksButtons } from "@/utils/tasks/myTasksButtons";
 
 const NO_TASKS = [];
 
@@ -31,8 +31,8 @@ export function MyTasksPage() {
   const teammateId = canViewAs && viewAs && viewAs !== teamMemberId ? viewAs : undefined;
   const personId = teammateId ?? teamMemberId ?? "";
   // What a teammate only follows is not known here
-  const shows = Object.keys(WAITING_TASKS_LABELS).filter((id) => !teammateId || id !== "followed");
-  const show = shows.includes(showParam) ? showParam : "";
+  const waitingIds = Object.keys(WAITING_TASKS_LABELS).filter((id) => !teammateId || id !== "followed");
+  const show = waitingIds.includes(showParam) ? showParam : "";
 
   // Fetch the tasks using the tasks API
   const myTasks = useQuery({
@@ -47,19 +47,14 @@ export function MyTasksPage() {
     enabled: !teammateId,
   });
   const waitingQuery = teammateId ? myTasks : needsAttention;
-  const waitingTasks = getWaitingTasks(waitingQuery.data ?? NO_TASKS, personId, new Date());
+  const waitingTasks = waitingQuery.data ? getWaitingTasks(waitingQuery.data, personId, new Date()) : undefined;
+  const chosenTasks = show ? waitingTasks?.[show] : myTasks.data;
 
-  // Each button says how many tasks it would show with the other filters as they are
-  const openList = { ...list, statusFilter: DEFAULT_TASK_STATUS_FILTER };
-  const countTasks = (query, tasks) =>
-    query.data ? matchTasks(tasks, openList, teamMemberId, new Date()).length : undefined;
+  // With another status than the default, no button is the chosen one
   const isDefaultStatus = list.view === "board" || list.statusFilter === DEFAULT_TASK_STATUS_FILTER;
 
   const quickViews = {
-    items: [
-      { id: "open", label: list.view === "board" ? "All" : "Open", count: countTasks(myTasks, myTasks.data) },
-      ...shows.map((id) => ({ id, label: WAITING_TASKS_LABELS[id], count: countTasks(waitingQuery, waitingTasks[id]) })),
-    ],
+    items: getMyTasksButtons({ tasks: myTasks.data, waitingTasks, waitingIds, list, teamMemberId }, new Date()),
     value: isDefaultStatus ? show || "open" : "",
     onChange: (id) =>
       setSearchParams(
@@ -74,7 +69,7 @@ export function MyTasksPage() {
   return (
     <TasksPageContent
       page="my"
-      tasks={show ? waitingTasks[show] : (myTasks.data ?? NO_TASKS)}
+      tasks={chosenTasks ?? NO_TASKS}
       tasksQuery={show ? waitingQuery : myTasks}
       list={list}
       quickViews={quickViews}
