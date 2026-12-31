@@ -1,4 +1,5 @@
 import { CLOSED_STAGES, DEFAULT_STAGE_CONFIG, LOST_STAGES, VALUE_REQUIRED_STAGES } from "@/constants/leads/leadStages";
+import { DAY_MS } from "@/constants/shared/time";
 
 export function isClosedStage(stage) {
   return CLOSED_STAGES.includes(stage);
@@ -46,7 +47,7 @@ export function completeStageList(saved) {
 // Whole days since the lead entered its current stage
 export function daysInStage(stageChangedAt) {
   const diff = Date.now() - new Date(stageChangedAt).getTime();
-  return Math.max(0, Math.floor(diff / 86_400_000));
+  return Math.max(0, Math.floor(diff / DAY_MS));
 }
 
 // Reasons offered for the target closed stage; uncategorised ones are offered for both
