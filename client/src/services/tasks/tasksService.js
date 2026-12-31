@@ -8,6 +8,16 @@ export async function fetchTasks() {
   return res.data;
 }
 
+// Get the tasks of one project of any kind that the signed-in member may open, without subtasks
+export async function fetchProjectTasks(projectId) {
+  const res = await axios({
+    url: API_URL.GET_TASKS.url,
+    method: API_URL.GET_TASKS.type,
+    params: { project_id: projectId },
+  });
+  return res.data;
+}
+
 // Get the member's own tasks and subtasks. params: { member_id } gets those of a teammate
 export async function fetchMyTasks(params) {
   const res = await axios({ url: API_URL.GET_MY_TASKS.url, method: API_URL.GET_MY_TASKS.type, params });

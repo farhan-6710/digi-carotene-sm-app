@@ -16,16 +16,16 @@ import { DEFAULT_TASK_SORT } from "@/constants/tasks/taskSort";
 import { DEFAULT_TASK_STATUS_FILTER } from "@/constants/tasks/taskFilters";
 import { NO_MATCH_MESSAGE } from "@/constants/tasks/quickViews";
 import { DEFAULT_TASK_COLUMNS } from "@/constants/tasks/taskColumns";
-import { useAllTasks } from "@/hooks/tasks/useAllTasks";
+import { useProjectTasks } from "@/hooks/tasks/useProjectTasks";
 import { useTaskChanges } from "@/hooks/tasks/useTaskChanges";
 import { encodeProjectKey } from "@/utils/projects/projectKind";
 import { filterProjectTasks } from "@/utils/tasks/taskLists";
 
 const NO_TASKS = [];
 
-// The tasks of one project on its page, from the tasks this member works with. Show it only to who may read tasks
+// The tasks of one project on its page. Show it only to who may read tasks
 export function ProjectTasksSection({ projectId, projectKind }) {
-  const tasksQuery = useAllTasks();
+  const tasksQuery = useProjectTasks(projectId);
   const tasks = tasksQuery.data ?? NO_TASKS;
   const changes = useTaskChanges();
   const [form, setForm] = useState(null); // { task } while the form is open, task null for a new one
@@ -34,8 +34,8 @@ export function ProjectTasksSection({ projectId, projectKind }) {
   const [searchQuery, setSearchQuery] = useState("");
 
   const projectTasks = useMemo(
-    () => filterProjectTasks(tasks, { projectKind, projectId, statusFilter, searchQuery, sort }),
-    [tasks, projectKind, projectId, statusFilter, searchQuery, sort],
+    () => filterProjectTasks(tasks, { statusFilter, searchQuery, sort }),
+    [tasks, statusFilter, searchQuery, sort],
   );
 
   const hasStatusFilter = statusFilter !== DEFAULT_TASK_STATUS_FILTER;

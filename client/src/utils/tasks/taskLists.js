@@ -41,12 +41,6 @@ const baseSearchFields = (task) => [
   task.eta_time,
 ];
 
-export function taskMatchesProject(task, projectKind, projectId) {
-  if (projectKind === "sm") return task.sm_project_id === projectId;
-  if (projectKind === "dev") return task.dev_project_id === projectId;
-  return task.other_project_id === projectId;
-}
-
 // Team tasks page: tab → client → project, then status, search and sort
 export function filterTasksList(tasks, filters) {
   const inTab = filterTasksByTab(tasks, filters.tab, filters.teamMemberId);
@@ -61,10 +55,9 @@ export function filterTasksList(tasks, filters) {
   ]);
 }
 
-// Project detail page: tasks on one project
-export function filterProjectTasks(tasks, filters) {
-  const forProject = tasks.filter((task) => taskMatchesProject(task, filters.projectKind, filters.projectId));
-  return applyTaskListView(forProject, filters, (task) => [
+// Project detail page: the tasks of one project
+export function filterProjectTasks(tasks, view) {
+  return applyTaskListView(tasks, view, (task) => [
     ...baseSearchFields(task),
     task.created_by?.member_name,
     task.assigned_to?.member_name,

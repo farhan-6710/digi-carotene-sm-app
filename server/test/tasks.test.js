@@ -46,6 +46,28 @@ describe("all tasks", () => {
     expect(callsTo(calls, TASKS)).toHaveLength(1);
   });
 
+  test("?project_id= asks for the tasks of one project of any kind, still without subtasks", async () => {
+    const calls = fakeSupabase({ ...as("SM Executive"), [TASKS]: [200, [row()]] });
+    expect((await send("GET", `/tasks?project_id=${PROJECT}`, { token })).json()).toHaveLength(1);
+    const [query, ...others] = callsTo(calls, TASKS).map(params);
+    expect(query.get("or")).toBe(`(sm_project_id.eq.${PROJECT},dev_project_id.eq.${PROJECT},other_project_id.eq.${PROJECT})`);
+    expect([query.get("parent_id"), query.get("order")]).toEqual(["is.null", "updated_at.desc,id.asc"]);
+    expect(others).toEqual([]);
+  });
+
+  test("a broken project id is a 400 and asks for no task", async () => {
+    for (const value of ["", "x", `${PROJECT},id.not.is.null`, `${PROJECT}&project_id=${PROJECT}`]) {
+      const calls = fakeSupabase({ ...as("Admin"), [TASKS]: [200, [row()]] });
+      expect((await send("GET", `/tasks?project_id=${value}`, { token })).statusCode, value).toBe(400);
+      expect(callsTo(calls, TASKS)).toEqual([]);
+    }
+  });
+
+  test("a client gets no task of a project here, also when the database gives them some", async () => {
+    fakeSupabase({ [PROFILES]: [200, { team_members: null }], [TASKS]: [200, [row()]] });
+    expect((await send("GET", `/tasks?project_id=${PROJECT}`, { token })).json()).toEqual([]);
+  });
+
   test("more than 1,000 tasks are read page by page", async () => {
     const pages = [Array.from({ length: 1000 }, () => row()), [row({ id: TASK_2 })]];
     fakeSupabase({ ...as("Admin"), [TASKS]: [200, pages[0]] });

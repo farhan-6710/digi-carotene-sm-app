@@ -2,6 +2,7 @@ import { isId } from "../lib/checkId";
 import { getAllRows } from "../lib/getAllRows";
 import { getScope } from "../lib/permissions";
 import { getClientId, getTeamMember } from "../lib/signedInUser";
+import { PROJECT_COLUMNS } from "../lib/tasks/taskColumns";
 import { mergeTasks, selectTasks, TASK_COLUMNS, toClientTask, toTask } from "../lib/tasks/taskRow";
 
 const OPEN_STATUSES = ["todo", "in_progress", "in_review", "waiting_on_client", "blocked"];
@@ -11,12 +12,17 @@ const ASSIGNED = `${TASK_COLUMNS}, mine:dc_task_assignees!inner ( team_member_id
 const FOLLOWED = `${TASK_COLUMNS}, mine:dc_task_followers!inner ( team_member_id )`;
 
 // Get the tasks of the All tasks page, without subtasks. Row level security picks them: every task, or the user's own.
-// Those are what they raised, review, are assigned to or follow, and the tasks of projects they work on
-export async function getTasks(_req, res) {
-  const [member, tasks] = await Promise.all([
-    getTeamMember(res.locals),
-    getAllRows(selectTasks(res.locals.supabase).is("parent_id", null)),
-  ]);
+// Those are what they raised, review, are assigned to or follow, and the tasks of projects they work on.
+// ?project_id= gets those of one project
+export async function getTasks(req, res) {
+  const { project_id } = req.query;
+  if (project_id !== undefined && !isId(project_id)) return res.status(400).json({ error: "The request is not valid." });
+
+  const query = selectTasks(res.locals.supabase).is("parent_id", null);
+  // Each kind of project has its own column, and an id is only in one of them
+  if (project_id) query.or(PROJECT_COLUMNS.map((column) => `${column}.eq.${project_id}`).join());
+
+  const [member, tasks] = await Promise.all([getTeamMember(res.locals), getAllRows(query)]);
   res.json(member ? tasks.map(toTask) : []);
 }
 

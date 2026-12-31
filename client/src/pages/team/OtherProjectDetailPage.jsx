@@ -16,7 +16,7 @@ import { ProjectTasksSection } from "@/components/tasks/ProjectTasksSection";
 import { OTHER_PROJECTS_PATH } from "@/constants/routes/projectsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
-import { useAllTasks } from "@/hooks/tasks/useAllTasks";
+import { useProjectTasks } from "@/hooks/tasks/useProjectTasks";
 import { deleteOtherProject, fetchOtherProject } from "@/services/projects/otherProjectsService";
 import { fetchTeamMembersByIds } from "@/services/team/teamMembersService";
 import { goBack } from "@/utils/shared/goBack";
@@ -37,7 +37,7 @@ export function OtherProjectDetailPage() {
     queryKey: QUERY_KEYS.OTHER_PROJECT(projectId),
     queryFn: () => fetchOtherProject(projectId),
   });
-  const tasks = useAllTasks();
+  const tasks = useProjectTasks(projectId);
   const project = projectQuery.data;
   const teamIds = project?.team_member_ids ?? [];
   const team = useQuery({
@@ -66,7 +66,6 @@ export function OtherProjectDetailPage() {
     <PageContent className="space-y-5">
       <ProjectTasksHero
         project={project}
-        projectKind="other"
         tasks={tasks.data}
         back={back}
         onEdit={() => setIsFormOpen(true)}

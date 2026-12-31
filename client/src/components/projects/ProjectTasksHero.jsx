@@ -18,12 +18,12 @@ import { toIsoDay } from "@/utils/shared/isoDay";
 import { filterProjectTasks } from "@/utils/tasks/taskLists";
 
 // The top card of a development or other project: whose it is, when it is due, how many tasks are open, and the task
-// that is due first. tasks: from useAllTasks, undefined when they did not load.
+// that is due first. tasks: from useProjectTasks, undefined when they did not load.
 // Without access to the tasks only the facts are left
-export function ProjectTasksHero({ project, projectKind, tasks, back, onEdit, onDelete }) {
+export function ProjectTasksHero({ project, tasks, back, onEdit, onDelete }) {
   const { can } = usePermission();
   const canReadTasks = can("tasks.read");
-  const filters = { projectKind, projectId: project.id, statusFilter: "all", searchQuery: "", sort: "eta_asc" };
+  const filters = { statusFilter: "all", searchQuery: "", sort: "eta_asc" };
   const projectTasks = tasks && filterProjectTasks(tasks, filters);
   const nextTask = projectTasks?.find((task) => task.status !== "done" && task.status !== "cancelled");
   const isLate = project.eta_date && project.eta_date < toIsoDay(new Date());
