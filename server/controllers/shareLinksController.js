@@ -4,7 +4,6 @@ import { PLAN_NOT_FOUND } from "../lib/plans/planColumns";
 import { NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
-
 // Give the token of a project's share link, for an admin or its manager
 export async function createProjectShareLink(req, res) {
   await createShareLink("dc_sm_projects", { error: "Project not found." }, req, res);

@@ -8,8 +8,6 @@ import { can, NOT_ALLOWED } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
 import { getTeamMember } from "../lib/signedInUser";
 
-// Connecting can read any account that the key of the organisation may read, so only those with that permission may do it
-
 // Why this ad account can't be connected, or null when it can
 function findAdProblem({ platform, ad_account_id, manager_id, client_id }) {
   if (!AD_PLATFORMS.includes(platform)) return "Pick Meta or Google.";
@@ -31,7 +29,8 @@ function findOrganicProblem({ platform, account_id, client_id }) {
   return null;
 }
 
-// Connect a Meta or Google ad account and load its last 90 days
+// Connect a Meta or Google ad account and load its last 90 days.
+// Connecting can read any account that the key of the organisation may read, so only those with that permission may do it
 export async function connectAdAccount(req, res) {
   const { supabase } = res.locals;
   if (!can(await getTeamMember(res.locals), "results.create")) return res.status(403).json(NOT_ALLOWED);
