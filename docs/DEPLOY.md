@@ -23,10 +23,9 @@ When API addresses change, client and server must go live together. Tabs that we
 | Health Check Path | `/health` |
 | Auto-Deploy | On Commit |
 | Region | Singapore, the nearest to Tokyo. It can't be changed later |
-| Instances | **1.** Live connections, running syncs and email counts are in memory |
+| Instances | **1** ([why](./ARCHITECTURE.md#surprises)) |
 
 - Environment: every "server" value of the [key table](../README.md#keys), and `BUN_VERSION`. `CLIENT_ORIGIN` is `https://digicarotene.in`. Do not set `PORT`.
-- Is it running? `/health` answers `{"status":"ok"}`.
 - A free server sleeps without visits, and the next visitor waits about a minute. That is why UptimeRobot calls it.
 - Free Render gives 750 hours a month for all services together, and this server uses about 744. Add no second free service.
 
@@ -39,8 +38,7 @@ When API addresses change, client and server must go live together. Tabs that we
 
 - Root Directory is the project root, not `client`. `vercel.json` holds the build settings, sends every address to `index.html`, and keeps `dev` from deploying.
 - Environment: only `VITE_API_URL=https://digi-carotene-sm-app.onrender.com`, without `/` at the end. Deploy again after changing it.
-- Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it.
-- Nobody can sign in at the `vercel.app` address: the server accepts only `CLIENT_ORIGIN`.
+- Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it. Nobody can sign in at the `vercel.app` address.
 - Keep the Pro plan: Hobby is for non-commercial use only.
 - After a change of title, description or share picture, send yourself a link in WhatsApp and look at the preview.
 
@@ -55,22 +53,20 @@ DNS is managed at Hostinger. Do not change the nameservers. Two records belong t
 
 ## Database changes
 
-- The four files in `supabase/migrations/` build the whole database: tables and storage buckets, functions and triggers, access rules, starting data. **Run them only on an empty database.**
-- A change goes straight into these files, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same result.
-- Run it **before** the app code that needs it goes live.
-- `001` turns on `btree_gist` for the shoot times, `002` `pg_cron` for the morning job.
+- The four files in `supabase/migrations/` build the whole database. **Run them only on an empty one.**
+- A change goes straight into these files, and the owner runs the same change once on the live database, in the Supabase SQL Editor, **before** the app code that needs it goes live. Both must give the same result.
+- Scripts for the live data are named `*.private.sql`, which Git ignores. Their tests are skipped where the scripts are missing.
 - Older migrations are in Git: `git log --diff-filter=D -- supabase/migrations scripts/migrations`.
-- Scripts for the live data are named `*.private.sql`, which Git ignores. `liveScript.test.js` is skipped where they are missing.
 - The tables from before `dc_` exist only in the owner's backup. Never delete it without asking.
 
 ## New database
 
 1. Run the four files in their order in the SQL Editor.
-2. Authentication → URL Configuration: the address of the app as Site URL, and as redirect addresses `/auth?form-type=login`, `/auth?form-type=reset-password` and `/auth/oauth-callback` under it. The server also accepts only addresses in `CLIENT_ORIGIN`.
+2. Authentication → URL Configuration: the address of the app as Site URL, and as redirect addresses `/auth?form-type=login`, `/auth?form-type=reset-password` and `/auth/oauth-callback` under it.
 3. Authentication → Sign In / Providers: keep **Confirm email** on.
 4. Google sign-in: the redirect address in Google Cloud is `https://<project>.supabase.co/auth/v1/callback`.
 5. Authentication → Emails: the SMTP of Resend.
-6. Sign up in the app and choose "Create organisation". Then fill Settings → Organisation, Team, Clients, Projects, Posts.
+6. Sign up in the app and choose "Create organisation".
 7. Mark the owner of the app, as below.
 
 ## Mark the owner of the app
@@ -82,23 +78,19 @@ update dc_profiles p set is_app_owner = true from auth.users u
 where u.id = p.id and lower(u.email) = lower('the email') returning u.email;
 ```
 
-## Pause an organisation
-
-Only the owner of the app: Organisations in the sidebar, then Pause. Open undoes it, and nothing is lost.
-
 ## Desktop app
 
-The same client in a Tauri window, for macOS and Windows: `client/src-tauri/`. How it works: [ARCHITECTURE](./ARCHITECTURE.md#desktop-app). It is not released yet.
+For macOS and Windows, not released yet. How it works: [ARCHITECTURE](./ARCHITECTURE.md#desktop-app).
 
 **Once, before the first build** (owner):
 
 | Where | What |
 |-------|------|
-| Render, `CLIENT_ORIGIN` | `https://digicarotene.in,tauri://localhost,http://tauri.localhost`. The website stays first: buttons in emails open the first one |
+| Render, `CLIENT_ORIGIN` | `https://digicarotene.in,tauri://localhost,http://tauri.localhost`. The website stays first |
 | Supabase → Authentication → URL Configuration | the redirect address `https://digicarotene.in/auth/desktop-oauth-bridge` |
 | `main` | the client with the page `/auth/desktop-oauth-bridge` is live |
 
-**Build.** It needs [Rust](https://rustup.rs), on the system you build for. On Windows also the Microsoft C++ Build Tools.
+**Build** on the system you build for. It needs [Rust](https://rustup.rs), on Windows also the Microsoft C++ Build Tools.
 
 1. Set the version in `tauri.conf.json`, `Cargo.toml` and `Cargo.lock`.
 2. In `client/` on macOS:

@@ -16,13 +16,12 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 
 ## Organisations
 
-- Everyone with a confirmed email may create one, without approval, and becomes its admin.
-- It starts with six roles, CRM settings and the choices of the lead form. All else is empty.
+- Everyone with a confirmed email may create one, without approval, and becomes its admin. It starts with six roles, CRM settings and the choices of the lead form.
 - One email belongs to one organisation, as a team member or a client.
 - Settings → Organisation (admins): name, contact details that clients see, the logo, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
 - **"Digi Carotene"** with its logo stands on the website, the sign-in page and at the top of both portals, for everyone. **The organisation's name** stands in the small line under it, the browser tab, shared pages, the client report and emails.
-- An admin can delete the organisation in Settings → Organisation, by typing its name. Everything in it is gone for ever, with its files and logo. Its people keep their login and can create or join another one. The organisation of the owner of the app can't be deleted.
-- Only the owner of the app sees the list of all organisations, and can pause or open the others there. People of a paused one see "Your organisation is paused", and nothing is lost.
+- An admin can delete the organisation by typing its name. Everything in it is gone for ever. Its people keep their login and can create or join another one.
+- The owner of the app sees all organisations and can pause them. People of a paused one see "Your organisation is paused", and nothing is lost.
 - Made for India: India time, rupees, Indian phone numbers.
 
 ## Team portal
@@ -37,7 +36,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 | Clients | `clients` | owner, retainer, renewal, portal access, projects and plans |
 | Projects | `projects`, `projects/development`, `projects/other` | social media, development, other |
 | Promised posts | `projects/commitments` | promised per month, done, who is behind |
-| Sales CRM | `follow-ups`, `leads`, `leads/board`, `meetings` | below |
+| Sales CRM | `follow-ups`, `leads`, `leads/board`, `meetings` | [below](#sales-crm) |
 | Social media | `social-media` | results of Instagram and Facebook |
 | Ads | `ads` | results of Meta Ads and Google Ads |
 | Analytics & Reports | `analytics-reports/posts`, `/clients`, `/team`, `/sales`, `/client-report` | agency activity, sales, PDF for a client |
@@ -46,7 +45,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 | Organisations | `organisations` | every agency, pause and open. Only for the owner of the app |
 | Notifications, Account | `notifications`, `account` | |
 
-Everywhere: one search (Ctrl or Cmd + K), "New", and notifications. Everyone sees only what their role allows.
+Everywhere: one search (Ctrl or Cmd + K), "New", and notifications.
 
 ## Client portal
 
@@ -65,11 +64,10 @@ Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for
 - Assignee, due date and time are required. Assignees are team members. A person can't be assignee and follower.
 - List or Board, with filters, grouping, columns, saved views and bulk edit (undo for 10 seconds, except status).
 - Subtasks one level deep, private checklist, blockers, comments with mentions, activity.
-- **Files** on a task or subtask: pictures, PDF, Office, text, CSV, ZIP and video, up to 10 MB each and 20 on a task. Pictures and PDFs open in the app. Who may comment may add files. Who added a file, or manages the task, may delete it.
+- **Files:** pictures, PDF, Office, text, CSV, ZIP and video, up to 10 MB each and 20 on a task. Pictures and PDFs open in the app. Who may comment may add files. Who added a file, or manages the task, may delete it.
 - Status changes only through action buttons. Open blockers or subtasks stop the completion; who may edit all tasks can do it anyway.
 - A new date for a late task needs a reason. A late task in review stands with the reviewer.
 - Clients see a task, with its comments and files, only when "Visible to client" is on. It is off for new tasks.
-- Shortcuts: `?` in the app.
 
 ## Production plans and shoots
 
@@ -85,7 +83,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **Leads:** list and board, own stars, saved views, bulk actions, import, export, restore, merge.
 - **Lead page:** contacts, next step, timeline, notes, deal.
 - **Meetings:** attendees get an email with a calendar file. When done, only the result can change.
-- **Intake form** (Settings → CRM, off at first): one public page for each organisation, `/form/<token>`, with name, phone, email, company and message. What is sent becomes a lead with the source "Website form", an owner by the assignment rules, and the message as a note. A new link makes the old one stop working.
+- **Intake form** (Settings → CRM, off at first): one public page for each organisation, `/form/<token>`. What is sent becomes a lead with the source "Website form", and the message a note. A new link makes the old one stop working.
 - 11 fixed stages, which can be renamed, sorted, hidden and given a win %.
 - New leads without a fitting assignment rule go to the fallback owner, else to the oldest admin.
 - A deal is a monthly retainer or a one-time project. Totals keep them apart.
@@ -93,7 +91,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Social media and Ads
 
-- Numbers of the last 90 days. When someone who may connect accounts opens one whose numbers are older than a day, they load again by themselves, once in a visit. "Update numbers" does it at any time, also for clients. An account that nobody opens keeps its old numbers.
+- Numbers of the last 90 days. [When they load again](./CONNECT_META_AND_GOOGLE.md#what-you-see-then).
 - A period is compared with the same number of days before it.
 - A post is compared with the middle of the other posts of its account, from 3 days after posting and with at least 3 others.
 - **Learning** compares a campaign, ad set or ad with a benchmark: Auto (from its history), Manual or Client target. Up to 10% worse is on track, up to 25% a bit behind, then far behind.
@@ -103,16 +101,14 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - An admin or the manager of a project or plan copies a view-only link.
-- Notifications go only to the people involved, for the team live. The important ones also come by email ([list](./ARCHITECTURE.md#notifications-and-email-alerts)).
-- Clients hear about contents to approve (also by email), changes of their shoots, and comments of the team on their tasks. Their list is new when they open the app or come back to it.
+- Notifications go only to the people involved, the important ones also by email ([list](./ARCHITECTURE.md#notifications-and-email-alerts)).
 
 ## Desktop app
 
-The same app in its own window, for macOS and Windows. It starts with signing in; Google sign-in opens the browser. Built, but not [released](./DEPLOY.md#desktop-app) yet.
+The same app in its own window, for macOS and Windows. Not [released](./DEPLOY.md#desktop-app) yet.
 
 ## Not built
 
 - **CRM:** R2, inbox, booking pages, API, scorecard.
 - **Organisations:** payments, switching, own domains or colours, other countries.
-- **Other:** Facebook login, scheduled emails, new tokens for share links.
-- Planned: chat ([TASKS](./TASKS.md)).
+- **Other:** chat, scheduled reports, Facebook login, new tokens for share links.

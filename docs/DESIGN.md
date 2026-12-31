@@ -1,6 +1,6 @@
 # Design
 
-For every screen of both portals and the website: calm and clean, small text, soft corners, a lot of quiet space.
+Calm and clean, small text, soft corners, a lot of quiet space. For both portals and the website.
 
 ## Colours and type
 
@@ -18,8 +18,7 @@ All colours are tokens in `client/src/index.css`, for light and dark. The logo t
 | `chart-1`, `chart-2` | the main numbers, and what they are compared with |
 
 - About 60% surfaces and text, 30% teal, 10% orange.
-- `primary` is one step darker than the logo, so that white text on it is readable. Text has a contrast of at least 4.5.
-- Never show something by colour alone.
+- `primary` is one step darker than the logo, so that white text on it is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
 - One font, Ovo. Merriweather (`font-logo`) only for the name in the logo. No capital letters for labels.
 
 ## Sizes
@@ -30,13 +29,11 @@ All colours are tokens in `client/src/index.css`, for light and dark. The logo t
 - Corners: `rounded-md` for controls, `rounded-xl` for cards. Only people are round.
 - Raised cards, buttons and popups come from `styles/raised.css`. Never write another shadow.
 - A finger needs 44 px: small controls get `touch-area`.
-- `--spacing` in `index.css` makes the whole app tighter or wider.
 - Everything works from 330 px. Only week views and number tables scroll sideways, inside their card.
 
 ## Logo and pictures
 
-- `client/brand/logo-source.png` is the source. When the logo changes, make every file again that `client/brand_manifest.js` names under `logo` and `seo.image`.
-- In the app take the path from `BRAND.logo`.
+- `client/brand/logo-source.png` is the source. When the logo changes, make every file again that `client/brand_manifest.js` names under `logo` and `seo.image`. In the app take the path from `BRAND.logo`.
 - **Our** logo stands on the website, the sign-in page and in the sidebar of every organisation. **The organisation's** stands on shared pages and in the client report (`OrganisationLogo`). Without one, the first letter of its name replaces it.
 - Pictures for empty and error screens: `public/illustrations/`, 272 × 272 px WebP, transparent.
 
@@ -53,7 +50,7 @@ All colours are tokens in `client/src/index.css`, for light and dark. The logo t
 
 ## Parts
 
-shadcn parts are in `components/ui/`, our own in `components/shared/`. The props are explained above each component. Icons: `lucide-react`.
+shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file explains its props. Icons: `lucide-react`.
 
 | Need | Use |
 |------|-----|
@@ -87,10 +84,11 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. The props
 - Call `onClose` only in `onSuccess`. `FormSheet` asks before unsaved changes are lost; a page with a form uses `AskBeforeLeaving`.
 - A label is one to three words, the same in form, table, filter and message. Explain in the placeholder or a hint.
 - Enter saves, so every other button inside needs `type="button"`.
+- Two fields next to each other use `@container`, so that the width of the form decides.
 
 ### Pages of one record
 
-The first card answers three questions without scrolling: what is this, how is it going, what do I do now? Copy the task page.
+The first card says without scrolling what this is, how it is going and what to do now. Copy the task page.
 
 1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one orange button (`DetailNextStep`).
 2. `DetailColumns`: the work on the left, quiet facts on the right (`DetailsCard`).
@@ -112,16 +110,13 @@ The first card answers three questions without scrolling: what is this, how is i
 ## Patterns
 
 - **Lists that can grow have pages:** 30 rows, 10 in a group of tasks, 5 in a card of the Dashboard. Never "Show more".
-- **Empty with a filter** says that nothing matches. Empty without one says what to do next, with the button.
+- **Empty with a filter** says that nothing matches. Without one it says what to do next, with the button.
 - **Words for a client** come from `clientStatusWords.js`: "Ask for a change" instead of "Reject".
 - **A change** is said in words or with the number before: "32% worse", "14% from 102K".
 - **An email to people outside the team** asks first and lists every address.
-- Two fields next to each other use `@container`, so that the width of the form decides.
 
 ## Motion
 
-- `FadeIn` goes around a whole card or section, once. Shared cards and tables have it already.
-- `FadeInOnChange` goes around what a tab shows. `FadeInOnce` around parts that replace a skeleton.
-- `SlidingTabIndicator` moves the mark of the chosen item.
+- `FadeIn` goes around a whole card or section, once. Shared cards and tables have it already. `FadeInOnChange` goes around what a tab shows, `FadeInOnce` around parts that replace a skeleton. `SlidingTabIndicator` moves the mark of the chosen item.
 - Rows, fields, sheets, skeletons and errors stand still. Typing, filtering and reloading move nothing.
 - With reduced motion nothing moves. An animation in JavaScript asks `REDUCED_MOTION_QUERY`.

@@ -1,6 +1,6 @@
 # Digi Carotene
 
-Team and client portal for digital marketing agencies: content calendar and approvals, projects, tasks, production plans, shoots, a sales CRM, and results of Instagram, Facebook, Meta Ads and Google Ads. Each agency has its own organisation and sees only its own data.
+Team and client portal for digital marketing agencies: content, projects, tasks, shoots, a sales CRM, and results of Instagram, Facebook, Meta Ads and Google Ads. Each agency has its own organisation and sees only its own data.
 
 **Stack:** React 19, Vite, Tailwind 4, shadcn/ui, Express, Supabase, Bun. Plain JavaScript. Live at [digicarotene.in](https://digicarotene.in).
 
@@ -15,21 +15,13 @@ cp server/.env.example server/.env
 Fill in the two Supabase values. The server starts without the others. Then:
 
 ```bash
-bun install --cwd server
-```
-
-```bash
-bun run --cwd server dev
+bun install --cwd server && bun run --cwd server dev
 ```
 
 In a second terminal:
 
 ```bash
-bun install --cwd client
-```
-
-```bash
-bun run --cwd client dev
+bun install --cwd client && bun run --cwd client dev
 ```
 
 Open http://localhost:5173. The server accepts only this address.
@@ -39,7 +31,7 @@ Open http://localhost:5173. The server accepts only this address.
 | Name | Where | For | Get it from | Without it |
 |------|-------|-----|-------------|------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | server | database and login | Supabase → Project Settings → API | the server does not start |
-| `CLIENT_ORIGIN` | server | web addresses that may call the server, split by commas. Buttons in emails open the first | — | only `http://localhost:5173` works |
+| `CLIENT_ORIGIN` | server | web addresses that may call the server, split by commas. The first one is the website: buttons in emails open it | — | only `http://localhost:5173` works |
 | `ORGANISATION_KEYS_SECRET` | server | encrypts the Meta and Google keys of the organisations | `openssl rand -hex 32` ([read this first](docs/DEPLOY.md#the-secret-for-organisation-keys)) | no keys can be saved, no results load |
 | `GEMINI_API_KEY` | server | Pulse, the assistant | [Google AI Studio](https://aistudio.google.com/apikey) | Pulse does not answer |
 | `RESEND_API_KEY` | server | invites, alerts and reports by email | Resend → API Keys, sending access | no emails |
@@ -65,15 +57,6 @@ Open http://localhost:5173. The server accepts only this address.
 
 ## Docs
 
-| File | Read it for |
-|------|-------------|
-| [RULES](docs/RULES.md) | how code is written here |
-| [PRD](docs/PRD.md) | what the product does |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | code layout, data, decisions, surprises |
-| [DESIGN](docs/DESIGN.md) | UI parts and patterns |
-| [SECURITY](docs/SECURITY.md) | organisations, login, roles, access rules |
-| [DEPLOY](docs/DEPLOY.md) | hosting, deploys, migrations |
-| [CONNECT_META_AND_GOOGLE](docs/CONNECT_META_AND_GOOGLE.md) | setup guide for an agency, and how it is built |
-| [TASKS](docs/TASKS.md) | what is open |
+Start with [RULES](docs/RULES.md), how code is written here, and [ARCHITECTURE](docs/ARCHITECTURE.md), how it works. What the others hold: [CLAUDE.md](CLAUDE.md#read-when-needed).
 
 This repository is public: never commit secrets.

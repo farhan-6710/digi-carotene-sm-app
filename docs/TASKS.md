@@ -4,18 +4,20 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Test
 
-- [ ] In the running app: client portal, shoots with two logins, rights of a team member, posts and production plans
+- [ ] In the running app, nobody has tried yet: client notifications, team invites, files on tasks, logo upload, numbers that load by themselves, stars, intake form, Organisations page, deleting an organisation
+- [ ] The changed screens: Follow-ups, Meetings, log a call, task steps and bulk changes, moving a shoot
+- [ ] Client portal, shoots with two logins, rights of a team member, posts and production plans
 - [ ] A second organisation on the live site
 
 ## Owner
 
-- [ ] Before the next release to `main`: run the prepared script for the live database, then [mark the owner of the app](./DEPLOY.md#mark-the-owner-of-the-app)
+- [ ] Before the next release to `main`, in the SQL Editor: run `live-build-features`, `live-simplify-tasks` and `live-unused-setting` in this order, [mark the owner of the app](./DEPLOY.md#mark-the-owner-of-the-app), then compare with `check-live-database`
+- [ ] Desktop app, after that release: the [steps before the first build](./DEPLOY.md#desktop-app), then build and test it on macOS and Windows
+- [ ] Decide who chats with whom
+- [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
 - [ ] Delete the two old OAuth clients in the Google Cloud project
-- [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Check if the second Vercel project, `digi-carotene`, is still needed: it also deploys on each push to `main`
-- [ ] Desktop app: add its addresses to `CLIENT_ORIGIN` on Render and its redirect address in Supabase, then build and test it on macOS and Windows ([steps](./DEPLOY.md#desktop-app))
-- [ ] Decide who chats with whom
 
 ## Build
 
