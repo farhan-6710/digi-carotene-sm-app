@@ -2,7 +2,6 @@
   "permissions": {
     "ask": [
       "Bash(git push:*)",
-      "Bash(bun run db:push:*)",
       "Bash(bunx supabase db push:*)",
       "Bash(bunx supabase functions:*)",
       "Bash(bunx supabase secrets:*)"
@@ -31,8 +30,6 @@
     "excludedCommands": [
       "git push *",
       "gh *",
-      "bun run db:push *",
-      "bun run db:status *",
       "bunx supabase *"
     ]
   },

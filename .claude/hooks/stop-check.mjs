@@ -1,12 +1,12 @@
-// Stop hook: typecheck, lint and the 120-line limit on files changed since the last commit.
+// Stop hook: lint and the 120-line limit on files changed since the last commit.
 // Exit code 2 sends the failures back to Claude.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const MAX_LINES = 120;
-const SOURCE = /\.(ts|tsx|js|jsx|mjs|cjs)$/;
-const EXEMPT = /(^|\/)(src\/(shared|components)\/ui\/[a-z][^/]*\.[jt]sx|[^/]+\.test\.[jt]sx?)$|^_to_delete\//;
+const SOURCE = /\.(js|jsx|mjs|cjs)$/;
+const EXEMPT = /(^|\/)(src\/components\/ui\/[a-z][^/]*\.jsx|[^/]+\.test\.jsx?)$/;
 
 const input = JSON.parse(readFileSync(0, "utf8") || "{}");
 if (input.stop_hook_active) process.exit(0);
@@ -46,13 +46,11 @@ for (const file of changed.filter((name) => !EXEMPT.test(name))) {
   if (lines > MAX_LINES) failures.push(`${file}: ${lines} lines (max ${MAX_LINES})`);
 }
 
-const packages = Map.groupBy(changed.filter((name) => !name.startsWith("_to_delete/")), packageDir);
+const packages = Map.groupBy(changed, packageDir);
 
 for (const [dir, files] of packages) {
-  const manifest = path.join(dir, "package.json");
-  if (!existsSync(manifest) || !isInstalled(dir)) continue;
-  if (JSON.parse(readFileSync(manifest, "utf8")).scripts?.typecheck) run(dir, ["run", "typecheck"]);
-  const lintable = files.filter((name) => /\.[jt]sx?$/.test(name));
+  if (!existsSync(path.join(dir, "package.json")) || !isInstalled(dir)) continue;
+  const lintable = files.filter((name) => /\.jsx?$/.test(name));
   if (lintable.length === 0) continue;
   run(dir, ["x", "eslint", ...lintable.map((name) => path.relative(dir, path.join(root, name)))]);
 }
