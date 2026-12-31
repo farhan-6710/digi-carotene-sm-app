@@ -11,8 +11,7 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Owner
 
-- [ ] Before the next release to `main`, in the SQL Editor: run `live-build-features`, `live-simplify-tasks` and `live-unused-setting` in this order, [mark the owner of the app](./DEPLOY.md#mark-the-owner-of-the-app), then compare with `check-live-database`
-- [ ] Desktop app, after that release: the [steps before the first build](./DEPLOY.md#desktop-app), then build and test it on macOS and Windows
+- [ ] Desktop app: the [steps before the first build](./DEPLOY.md#desktop-app), then build and test it on macOS and Windows
 - [ ] Decide who chats with whom
 - [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
