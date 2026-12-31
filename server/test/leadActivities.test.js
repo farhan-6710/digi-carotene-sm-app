@@ -214,6 +214,17 @@ test("the Work panel gets the tasks, meetings and calls with the name of their l
   expect(answer.json()).toEqual({ tasks: [task], meetings: [], calls: [] });
 });
 
+test("the Work panel leaves out what belongs to a deleted lead", async () => {
+  const calls = fakeSupabase({ "/rest/v1/": [200, []] });
+  await send("GET", "/lead-activities", { token: await makeToken() });
+  expect(calls).toHaveLength(3);
+  for (const { path } of calls) {
+    // Without !inner the row would stay, only without its lead
+    expect(decodeURIComponent(path)).toContain("dc_leads!inner");
+    expect(path).toContain("lead.deleted_at=is.null");
+  }
+});
+
 test.each(["/lead-activities", "/lead-meetings", "/lead-follow-ups"])("%s needs a login", async (address) => {
   expect((await send("GET", address)).statusCode).toBe(401);
 });

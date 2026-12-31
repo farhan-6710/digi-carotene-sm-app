@@ -19,28 +19,31 @@ export function checkKind(_req, res, next, kind) {
   next();
 }
 
-// Get the tasks, meetings and calls of every lead the user may see, for the last tab of Follow-ups
+// Get the tasks, meetings and calls of every lead the user may see, without deleted leads, for the last tab of Follow-ups
 export async function getLeadActivities(_req, res) {
   const { supabase } = res.locals;
   const [tasks, meetings, calls] = await Promise.all([
     getAllRows(
       supabase
         .from("dc_lead_tasks")
-        .select("id, lead_id, title, status, priority, eta_date, eta_time, lead:dc_leads!lead_id ( name )")
+        .select("id, lead_id, title, status, priority, eta_date, eta_time, lead:dc_leads!inner ( name )")
+        .is("lead.deleted_at", null)
         .order("created_at", { ascending: false })
         .order("id"),
     ),
     getAllRows(
       supabase
         .from("dc_lead_meetings")
-        .select("id, lead_id, title, status, venue, from_date, from_time, lead:dc_leads!lead_id ( name )")
+        .select("id, lead_id, title, status, venue, from_date, from_time, lead:dc_leads!inner ( name )")
+        .is("lead.deleted_at", null)
         .order("from_date")
         .order("id"),
     ),
     getAllRows(
       supabase
         .from("dc_lead_calls")
-        .select("id, lead_id, title, status, duration_minutes, start_date, start_time, lead:dc_leads!lead_id ( name )")
+        .select("id, lead_id, title, status, duration_minutes, start_date, start_time, lead:dc_leads!inner ( name )")
+        .is("lead.deleted_at", null)
         .order("start_date")
         .order("id"),
     ),

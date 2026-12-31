@@ -28,6 +28,8 @@ export function describeTaskActivity(entry) {
   const who = entry.actor ?? "Someone";
   const field = FIELD_LABELS[entry.field ?? ""] ?? entry.field ?? "task";
   if (entry.field === "note" || entry.field === "reason") return `${who} added a ${field}: ${entry.new_value}`;
+  // Someone finished the task although a subtask or a blocker was still open
+  if (entry.field === "override") return `${who} completed the task with open items`;
   // Reviewer values are ids, so they are not shown.
   if (entry.field === "reviewer_id" || !entry.new_value) return `${who} changed the ${field}`;
 

@@ -25,4 +25,10 @@ describe("describeTaskActivity", () => {
     expect(describeTaskActivity(entry({ field: "reason", new_value: "client late" }))).toBe("Asha added a reason: client late");
     expect(describeTaskActivity(entry({ field: "reviewer_id", actor: null }))).toBe("Someone changed the reviewer");
   });
+
+  test("says in words that the task was completed with open items", () => {
+    for (const new_value of ["complete_anyway", "leave_open"]) {
+      expect(describeTaskActivity(entry({ field: "override", old_value: null, new_value }))).toBe("Asha completed the task with open items");
+    }
+  });
 });
