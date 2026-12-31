@@ -46,13 +46,20 @@ export function buildSalesKpis(leads, history, period) {
   };
 }
 
-// Leads created in the period that ever reached each funnel step
+// How many percent of the leads of the step before did not get to this one
+function getDropPct(previousCount, count) {
+  if (previousCount === 0) return 0;
+  return ((previousCount - count) / previousCount) * 100;
+}
+
+// Leads created in the period that ever reached each funnel step. The first step has no drop
 export function buildSalesFunnel(cohort, historyByLead) {
+  const countReached = (stage) => cohort.filter((lead) => reachedStage(lead, stage, historyByLead)).length;
+
   return SALES_FUNNEL_STAGES.map((stage, index, stages) => {
-    const count = cohort.filter((lead) => reachedStage(lead, stage, historyByLead)).length;
-    const previous = index === 0 ? null : cohort.filter((l) => reachedStage(l, stages[index - 1], historyByLead)).length;
-    const dropPct = previous === null ? null : previous === 0 ? 0 : ((previous - count) / previous) * 100;
-    return { stage, count, dropPct };
+    const count = countReached(stage);
+    if (index === 0) return { stage, count, dropPct: null };
+    return { stage, count, dropPct: getDropPct(countReached(stages[index - 1]), count) };
   });
 }
 

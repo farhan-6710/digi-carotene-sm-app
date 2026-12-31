@@ -19,10 +19,37 @@ import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchSalesReport } from "@/services/analytics-reports/sales-report/salesReportService";
 
-// Analytics & Reports → Sales: what needs action now, the results of a period, and the reasons behind them
-export function SalesReportPage() {
+// Below the filters: a skeleton, then the numbers, or the first step when there are no leads yet
+function SalesReportContent({ isLoading, report, scope, members }) {
   const navigate = useNavigate();
   const canAddLead = usePermission().can("leads.create");
+
+  if (isLoading) {
+    return (
+      <>
+        <StatsCards cards={[]} isLoading />
+        <ChartSkeleton count={2} />
+      </>
+    );
+  }
+
+  if (report.leads.length === 0) {
+    return (
+      <FadeIn as="section" className="raised-card">
+        <EmptyState
+          picture="no-leads"
+          message={`No leads yet.${canAddLead ? " Add the first one to see sales numbers here." : ""}`}
+          action={canAddLead ? { label: "Add lead", onClick: () => navigate(LEADS_PATH) } : undefined}
+        />
+      </FadeIn>
+    );
+  }
+
+  return <SalesNumbers report={report} scope={scope} members={members} />;
+}
+
+// Analytics & Reports → Sales: what needs action now, the results of a period, and the reasons behind them
+export function SalesReportPage() {
   // The range is null for "All"
   const { range, periodLabel, periodProps } = usePeriod();
   const { filters, canViewTeam } = useSalesReportFilters();
@@ -62,26 +89,17 @@ export function SalesReportPage() {
       onRetry={reload}
     >
       {reportQuery.isLoadingError ? null : (
-        <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
-          {canViewTeam ? "Team numbers" : "Your numbers"} · {periodLabel}
-        </FadeIn>
-      )}
-
-      {reportQuery.isLoadingError ? null : isLoading ? (
         <>
-          <StatsCards cards={[]} isLoading />
-          <ChartSkeleton count={2} />
-        </>
-      ) : reportQuery.data.leads.length === 0 ? (
-        <FadeIn as="section" className="raised-card">
-          <EmptyState
-            picture="no-leads"
-            message={`No leads yet.${canAddLead ? " Add the first one to see sales numbers here." : ""}`}
-            action={canAddLead ? { label: "Add lead", onClick: () => navigate(LEADS_PATH) } : undefined}
+          <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
+            {canViewTeam ? "Team numbers" : "Your numbers"} · {periodLabel}
+          </FadeIn>
+          <SalesReportContent
+            isLoading={isLoading}
+            report={reportQuery.data}
+            scope={{ filters, period: range }}
+            members={members}
           />
-        </FadeIn>
-      ) : (
-        <SalesNumbers report={reportQuery.data} scope={{ filters, period: range }} members={members} />
+        </>
       )}
     </PageLayout>
   );

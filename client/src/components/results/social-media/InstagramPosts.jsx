@@ -23,6 +23,7 @@ export function InstagramPosts({ profile, range }) {
     queryFn: () => fetchInstagramPosts(profile.id, range),
     enabled: Boolean(profile),
   });
+  const isLoaded = !query.isLoading && !query.isLoadingError;
   const posts = (query.data ?? NO_POSTS).map(toPostRow);
 
   return (
@@ -31,22 +32,15 @@ export function InstagramPosts({ profile, range }) {
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
 
       {query.isLoadingError ? null : (
-        <>
-          <StatsCards cards={buildInstagramPostsCards(posts)} isLoading={query.isLoading} />
-          {query.isLoading ? (
-            <ChartSkeleton />
-          ) : (
-            <>
-              <FormatResultsCard posts={posts} />
-              <PostsNumbersTable
-                posts={posts}
-                numbers={INSTAGRAM_POST_NUMBERS}
-                gridClass={INSTAGRAM_POSTS_GRID}
-              />
-            </>
-          )}
-        </>
+        <StatsCards cards={buildInstagramPostsCards(posts)} isLoading={query.isLoading} />
       )}
+      {query.isLoading ? <ChartSkeleton /> : null}
+      {isLoaded ? (
+        <>
+          <FormatResultsCard posts={posts} />
+          <PostsNumbersTable posts={posts} numbers={INSTAGRAM_POST_NUMBERS} gridClass={INSTAGRAM_POSTS_GRID} />
+        </>
+      ) : null}
     </Fragment>
   );
 }

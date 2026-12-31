@@ -20,6 +20,22 @@ import { buildReportClients } from "@/utils/analytics-reports/client-report/repo
 import { findPeriodProblem } from "@/utils/analytics-reports/client-report/reportPeriod";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
+// Next to the choices: why there is no report, a skeleton, or the preview of the report
+function ClientReportContent({ isLoading, organisation, client, accounts, from, to }) {
+  const periodProblem = findPeriodProblem(from, to);
+
+  if (periodProblem) return <ErrorBanner message={periodProblem} />;
+  if (isLoading) {
+    return (
+      <div className="raised-card px-4 sm:px-5">
+        <RowsSkeleton rows={6} />
+      </div>
+    );
+  }
+  if (!client || client.accounts.length === 0) return <ReportEmpty client={client} />;
+  return <ReportPreview organisation={organisation} client={client} accounts={accounts} from={from} to={to} />;
+}
+
 // Analytics & Reports → Client report: choose a client, see what is in the report, then download it as a PDF or send it by email.
 // The address holds the client
 export function ClientReportPdfPage() {
@@ -44,7 +60,6 @@ export function ClientReportPdfPage() {
   const chosenId = searchParams.get("client") ?? (withAccounts.length === 1 ? withAccounts[0].id : null);
   const client = clients.find((one) => one.id === chosenId);
   const accounts = client?.accounts.filter((account) => !leftOutIds.includes(account.id)) ?? [];
-  const periodProblem = findPeriodProblem(from, to);
 
   const changeClient = (id) => {
     setLeftOutIds([]);
@@ -71,17 +86,14 @@ export function ClientReportPdfPage() {
             onClientChange={changeClient}
             onLeftOutChange={setLeftOutIds}
           />
-          {periodProblem ? (
-            <ErrorBanner message={periodProblem} />
-          ) : !isLoaded && chosenId ? (
-            <div className="raised-card px-4 sm:px-5">
-              <RowsSkeleton rows={6} />
-            </div>
-          ) : client?.accounts.length > 0 ? (
-            <ReportPreview organisation={organisationQuery.data} client={client} accounts={accounts} from={from} to={to} />
-          ) : (
-            <ReportEmpty client={client} />
-          )}
+          <ClientReportContent
+            isLoading={!isLoaded && Boolean(chosenId)}
+            organisation={organisationQuery.data}
+            client={client}
+            accounts={accounts}
+            from={from}
+            to={to}
+          />
         </div>
       )}
     </PageLayout>

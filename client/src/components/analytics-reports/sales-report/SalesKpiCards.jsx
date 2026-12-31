@@ -11,14 +11,19 @@ import {
 import { buildSalesLeadsLink } from "@/utils/analytics-reports/sales-report/salesLeadLinks";
 import { formatInr } from "@/utils/shared/formatInr";
 
+// Whether the first contact is fast enough. Null when nobody was contacted yet
+function getSpeedChange(hours) {
+  if (hours === null) return null;
+  const isFast = hours < SPEED_TO_LEAD_TARGET_HOURS;
+  return { text: isFast ? "On target" : "Too slow", isGood: isFast };
+}
+
 // The results of the period: leads, wins, value and speed. A click opens the list of these leads
 export function SalesKpiCards({ metrics, scope }) {
   const { kpis } = metrics;
   const delta = formatDelta(kpis.newLeads, kpis.previousNewLeads);
   const createdLink = buildSalesLeadsLink(scope, { createdInPeriod: true });
   const wonLink = buildSalesLeadsLink(scope, { becameInPeriod: ["won"] });
-  const speed = kpis.speedToLeadHours;
-  const isFast = speed !== null && speed < SPEED_TO_LEAD_TARGET_HOURS;
 
   const cards = [
     {
@@ -51,8 +56,8 @@ export function SalesKpiCards({ metrics, scope }) {
       id: "speed",
       icon: Timer,
       label: "Lead response time",
-      value: formatHours(speed),
-      change: speed === null ? null : { text: isFast ? "On target" : "Too slow", isGood: isFast },
+      value: formatHours(kpis.speedToLeadHours),
+      change: getSpeedChange(kpis.speedToLeadHours),
       description: `Typical time to first contact. Aim for under ${SPEED_TO_LEAD_TARGET_HOURS} h`,
       href: createdLink,
     },

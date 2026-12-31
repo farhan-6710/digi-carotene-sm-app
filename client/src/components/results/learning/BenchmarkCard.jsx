@@ -16,6 +16,17 @@ function getNoBenchmarkText({ benchmarkIsDefault, daysOfData }, canEdit) {
   return canEdit ? `${reason} You can already type in a benchmark.` : reason;
 }
 
+// Where the benchmark comes from, why it was set and since when
+function BenchmarkFacts({ benchmark }) {
+  return (
+    <>
+      <p>{benchmarkSourceText(benchmark)}</p>
+      {benchmark.reason ? <p className="text-muted-foreground wrap-anywhere">{benchmark.reason}</p> : null}
+      <p className="text-xs text-muted-foreground">Benchmark since {formatDay(benchmark.created_at.slice(0, 10))}</p>
+    </>
+  );
+}
+
 // What the numbers are compared with, where it comes from, and the buttons to change it.
 // onEdit: undefined for an ad, which has no benchmarks of its own
 export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
@@ -26,11 +37,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
       <h2 className="section-title">Benchmark</h2>
 
       {benchmark ? (
-        <>
-          <p>{benchmarkSourceText(benchmark)}</p>
-          {benchmark.reason ? <p className="text-muted-foreground wrap-anywhere">{benchmark.reason}</p> : null}
-          <p className="text-xs text-muted-foreground">Benchmark since {formatDay(benchmark.created_at.slice(0, 10))}</p>
-        </>
+        <BenchmarkFacts benchmark={benchmark} />
       ) : (
         <p>{getNoBenchmarkText(view, Boolean(onEdit))}</p>
       )}
