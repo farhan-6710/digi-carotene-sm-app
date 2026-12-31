@@ -1,9 +1,11 @@
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/emailAndPhone";
+import { removeAllLeftoverFiles } from "../lib/files/taskFiles";
 import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
+import { LOGO_BUCKET } from "./organisationLogoController";
 
 const TABLE = "dc_organisations";
 const COLUMNS = "id, organisation_name, email, phone, whatsapp, address, working_hours, logo_url";
@@ -62,8 +64,9 @@ export async function updateOrganisation(req, res) {
   res.json(data);
 }
 
-// Delete the organisation with everything in it, only as an admin: { organisation_name }. One database function does it
-// all, and checks the name, which must be exactly the same
+// Delete the organisation with everything in it, only as an admin: { organisation_name }. Both database functions check
+// the name, which must be exactly the same, so a wrong one stops before any file is gone. The files go first, because
+// afterwards nobody belongs to the organisation and may remove them
 export async function deleteOrganisation(req, res) {
   if (!(await isAdmin(res.locals))) {
     return res.status(403).json({ error: "Only an admin can delete the organisation." });
@@ -74,6 +77,16 @@ export async function deleteOrganisation(req, res) {
   const { supabase } = res.locals;
   // Read now: afterwards nobody has this organisation, and its open screens still have to close
   res.locals.organisationId = await getOrganisationId(supabase);
+  await supabase.rpc("dc_delete_organisation_files", { p_organisation_name: organisation_name }).throwOnError();
+  try {
+    await removeAllLeftoverFiles(supabase);
+    const { error } = await supabase.storage.from(LOGO_BUCKET).remove([res.locals.organisationId]);
+    if (error) throw error;
+  } catch (error) {
+    console.error(`The files of an organisation were not deleted: ${error.message}`);
+    return res.status(502).json({ error: "Not all files could be deleted, so the organisation is still here. Try again." });
+  }
+
   await supabase.rpc("dc_delete_organisation", { p_organisation_name: organisation_name }).throwOnError();
   tellOrganisation(res.locals, "roles-changed");
   res.json({ success: true });

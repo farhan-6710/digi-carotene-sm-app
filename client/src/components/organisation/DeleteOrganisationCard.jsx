@@ -50,7 +50,7 @@ export function DeleteOrganisationCard({ organisation }) {
         open={isOpen}
         onOpenChange={setIsOpen}
         title="Delete this organisation?"
-        description="You lose the team, clients, projects, tasks, posts, plans, shoots, leads, results, history, settings and keys. Share links stop working. Nobody can bring any of it back."
+        description="You lose the team, clients, projects, tasks, files, posts, plans, shoots, leads, results, history, settings and keys. Share links stop working. Nobody can bring any of it back."
         confirmLabel="Delete for ever"
         confirmVariant="destructive"
         canConfirm={typedName === name}

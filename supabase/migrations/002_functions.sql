@@ -746,10 +746,9 @@ begin
 end;
 $$;
 
--- Delete the own organisation with everything in it, only as its admin and with its exact name. Its people keep their
--- login. A new table with organisation_id needs a line here, else a test fails
-create or replace function public.dc_delete_organisation(p_organisation_name text)
-returns void
+-- The id of the own organisation, when the one who asks may delete it: its admin, with its exact name. Else it stops
+create or replace function public.dc_organisation_to_delete(p_organisation_name text)
+returns uuid
 language plpgsql
 security definer
 set search_path = public
@@ -775,7 +774,37 @@ begin
   if public.dc_has_app_owner(v_id) or not exists (select 1 from public.dc_profiles where is_app_owner) then
     raise exception 'This organisation can''t be deleted in the app.';
   end if;
+  return v_id;
+end;
+$$;
 
+-- The first step of deleting the own organisation: the rows of all its files on tasks. Storage only lets go of a file
+-- without a row, and only for someone of the organisation. So the server removes the files after this and before the next
+create or replace function public.dc_delete_organisation_files(p_organisation_name text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid := public.dc_organisation_to_delete(p_organisation_name);
+begin
+  delete from public.dc_task_files f using public.dc_tasks t
+  where t.id = f.task_id and t.organisation_id = v_id;
+end;
+$$;
+
+-- Delete the own organisation with everything in it, only as its admin and with its exact name. Its people keep their
+-- login. A new table with organisation_id needs a line here, else a test fails
+create or replace function public.dc_delete_organisation(p_organisation_name text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid := public.dc_organisation_to_delete(p_organisation_name);
+begin
   -- What names something comes before what it names. Rows without organisation_id go with the row they belong to
   delete from public.dc_shoot_bookings where organisation_id = v_id;
   delete from public.dc_production_plans where organisation_id = v_id;

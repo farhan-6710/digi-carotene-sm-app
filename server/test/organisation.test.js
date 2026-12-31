@@ -124,11 +124,18 @@ describe("the own organisation", () => {
 
 describe("deleting the own organisation", () => {
   const DELETE = "/rest/v1/rpc/dc_delete_organisation";
+  const DELETE_FILES = "/rest/v1/rpc/dc_delete_organisation_files";
+  const LEFTOVERS = "/rest/v1/rpc/dc_leftover_task_files";
+  const TASK_FILES = "DELETE /storage/v1/object/task-files";
+  const LOGO = "DELETE /storage/v1/object/organisation-logos";
+  const STORAGE_DOWN = [500, { statusCode: "500", message: "raw storage text" }];
+  const NO_FILES = { [DELETE_FILES]: [200, null], [LEFTOVERS]: [200, []], [LOGO]: [200, []] };
   const remove = (body) => send("DELETE", "/organisation", { token, body });
+  const getChanges = (calls) => calls.filter(({ method }) => method !== "GET").map(({ path }) => path);
 
   test("sends the name as it was typed, and closes the open screens of its people", async () => {
     const readMessages = catchMessages();
-    const calls = fakeSupabase({ ...signedInAs("Admin"), [DELETE]: [200, null] });
+    const calls = fakeSupabase({ ...signedInAs("Admin"), ...NO_FILES, [DELETE]: [200, null] });
     const answer = await remove({ organisation_name: " sunrise Media", id: "x" });
     expect([answer.statusCode, answer.json()]).toEqual([200, { success: true }]);
     expect(calls.find((call) => call.path === DELETE).body).toEqual({ p_organisation_name: " sunrise Media" });
@@ -152,9 +159,42 @@ describe("deleting the own organisation", () => {
   test("passes on why the database refuses, and tells nobody", async () => {
     const readMessages = catchMessages();
     const message = "This organisation can't be deleted in the app.";
-    fakeSupabase({ ...signedInAs("Admin"), [DELETE]: [400, { code: "P0001", message, details: null }] });
+    const calls = fakeSupabase({ ...signedInAs("Admin"), [DELETE_FILES]: [400, { code: "P0001", message, details: null }] });
     const answer = await remove({ organisation_name: "Sunrise Media" });
     expect([answer.statusCode, answer.json()]).toEqual([400, { error: message }]);
+    expect(getChanges(calls)).toEqual([DELETE_FILES]); // no file is touched
+    expect(await readMessages()).toEqual([]);
+  });
+
+  test("removes all files and the logo before the organisation", async () => {
+    const path = `${ORGANISATION_ID}/f1`;
+    const answers = { ...signedInAs("Admin"), ...NO_FILES, [TASK_FILES]: [200, [{ name: path }]], [DELETE]: [200, null] };
+    // Two times there are files, then none
+    let batches = 2;
+    Object.defineProperty(answers, LEFTOVERS, { enumerable: true, get: () => [200, batches-- > 0 ? [path] : []] });
+    const calls = fakeSupabase(answers);
+    expect((await remove({ organisation_name: "Sunrise Media" })).statusCode).toBe(200);
+
+    const storage = "/storage/v1/object";
+    expect(getChanges(calls)).toEqual([
+      DELETE_FILES, LEFTOVERS, `${storage}/task-files`, LEFTOVERS, `${storage}/task-files`, LEFTOVERS, `${storage}/organisation-logos`, DELETE]);
+    expect(calls.find((call) => call.path === `${storage}/organisation-logos`).body).toEqual({ prefixes: [ORGANISATION_ID] });
+  });
+
+  test("keeps the organisation when storage fails or removes nothing", async () => {
+    const readMessages = catchMessages();
+    const withFile = { [LEFTOVERS]: [200, [`${ORGANISATION_ID}/f1`]] };
+    for (const problem of [
+      { ...withFile, [TASK_FILES]: STORAGE_DOWN },
+      { ...withFile, [TASK_FILES]: [200, []] },
+      { [LOGO]: STORAGE_DOWN },
+    ]) {
+      const calls = fakeSupabase({ ...signedInAs("Admin"), ...NO_FILES, [DELETE]: [200, null], ...problem });
+      const answer = await remove({ organisation_name: "Sunrise Media" });
+      expect([answer.statusCode, answer.json()]).toEqual([
+        502, { error: "Not all files could be deleted, so the organisation is still here. Try again." }]);
+      expect(getChanges(calls)).not.toContain(DELETE);
+    }
     expect(await readMessages()).toEqual([]);
   });
 });

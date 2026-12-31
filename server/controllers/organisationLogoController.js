@@ -4,7 +4,7 @@ import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
 
 export const MAX_LOGO_BYTES = MB;
-const BUCKET = "organisation-logos";
+export const LOGO_BUCKET = "organisation-logos";
 const ONLY_ADMINS = { error: "Only an admin can change the logo." };
 
 // Answers { logo_url }, or null when nothing was saved
@@ -33,7 +33,7 @@ export async function updateOrganisationLogo(req, res) {
 
   const { supabase } = res.locals;
   const organisationId = await getOrganisationId(supabase);
-  const bucket = supabase.storage.from(BUCKET);
+  const bucket = supabase.storage.from(LOGO_BUCKET);
   const { error } = await bucket.upload(organisationId, req.body, { contentType, upsert: true });
   if (error) return answerStorageError(res, error);
 
@@ -50,7 +50,7 @@ export async function deleteOrganisationLogo(_req, res) {
 
   const { supabase } = res.locals;
   const organisationId = await getOrganisationId(supabase);
-  const { error } = await supabase.storage.from(BUCKET).remove([organisationId]);
+  const { error } = await supabase.storage.from(LOGO_BUCKET).remove([organisationId]);
   if (error) return answerStorageError(res, error);
 
   const saved = await saveLogoUrl(supabase, organisationId, null);

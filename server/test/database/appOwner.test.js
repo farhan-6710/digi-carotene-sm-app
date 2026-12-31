@@ -8,6 +8,7 @@ const tables = await getTables(db);
 const LIST = "select * from public.dc_fetch_organisations()";
 const PAUSE = "select public.dc_set_organisation_active($1, $2) as saved";
 const DELETE = "select public.dc_delete_organisation($1)";
+const DELETE_FILES = "select public.dc_delete_organisation_files($1)";
 const NOT_ALLOWED = "42501";
 const ONLY_ADMINS = "Only an admin can delete the organisation.";
 const WRONG_NAME = "The name is not the same. Type the exact name of your organisation.";
@@ -75,7 +76,7 @@ describe("the mark of the owner of the app", () => {
       "select proname from pg_proc where pronamespace = 'public'::regnamespace and prosrc like '%is_app_owner%' order by 1");
     // Who adds one here: it must not write the mark
     expect(rows.map(({ proname }) => proname)).toEqual([
-      "dc_delete_organisation", "dc_fetch_organisations", "dc_has_app_owner", "dc_is_app_owner", "dc_set_organisation_active"]);
+      "dc_fetch_organisations", "dc_has_app_owner", "dc_is_app_owner", "dc_organisation_to_delete", "dc_set_organisation_active"]);
   });
 
   test("of someone else is not shown", async () => {
@@ -83,7 +84,7 @@ describe("the mark of the owner of the app", () => {
   });
 
   test("has helpers that nobody can call", async () => {
-    for (const sql of ["select public.dc_is_app_owner()", `select public.dc_has_app_owner('${own.id}')`]) {
+    for (const sql of ["select public.dc_is_app_owner()", `select public.dc_has_app_owner('${own.id}')`, "select public.dc_organisation_to_delete('a')"]) {
       for (const login of [null, a.admin, own.admin]) expect((await tryAs(db, login, sql)).error.code).toBe(NOT_ALLOWED);
     }
   });
@@ -210,6 +211,34 @@ describe("deleting an organisation", () => {
   test("is refused for all while no owner of the app is marked", async () => {
     await setMark(own.admin, false);
     await expect(remove(a.admin, `a${number}`)).rejects.toThrow(NOT_IN_THE_APP);
+  });
+
+  test("takes the rows of its files first, so storage lets its admin remove the files and nobody else's", async () => {
+    const paths = {};
+    for (const [organisation, login] of [[a, a.admin], [b, b.admin]]) {
+      paths[organisation.id] = `${organisation.id}/${organisation.file.id}`;
+      await runAs(db, login, (tx) => tx.query(
+        "insert into storage.objects (bucket_id, name, owner_id) values ('task-files', $1, auth.uid()::text)", [paths[organisation.id]]));
+    }
+    const removeObjects = "delete from storage.objects returning name";
+    expect((await tryAs(db, a.admin, removeObjects)).rows).toEqual([]);
+    const countFiles = () => getOne(db, "select count(*)::int as n from public.dc_task_files");
+    const { n: before } = await countFiles();
+
+    // A refused deletion takes no row, so the files stay too
+    for (const [login, name, message] of [
+      [a.admin, `b${number}`, WRONG_NAME],
+      [a.memberLogin, `a${number}`, ONLY_ADMINS],
+      [a.clientLogin, `a${number}`, ONLY_ADMINS],
+      [own.admin, `own${number}`, NOT_IN_THE_APP],
+    ]) await expect(runAs(db, login, (tx) => tx.query(DELETE_FILES, [name]))).rejects.toThrow(message);
+    expect((await tryAs(db, null, DELETE_FILES, [`a${number}`])).error.code).toBe(NOT_ALLOWED);
+    expect(await countFiles()).toEqual({ n: before });
+
+    await runAs(db, a.admin, (tx) => tx.query(DELETE_FILES, [`a${number}`]));
+    expect(await countFiles()).toEqual({ n: before - 2 });
+    expect((await tryAs(db, a.admin, removeObjects)).rows).toEqual([{ name: paths[a.id] }]);
+    expect((await tryAs(db, b.admin, removeObjects)).rows).toEqual([]);
   });
 
   test("is refused while it is paused", async () => {
