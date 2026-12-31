@@ -19,8 +19,10 @@ const isReady = [...SCRIPTS, LIVE_CHECK].every((url) => existsSync(url));
 const read = (url) => readFileSync(url, "utf8");
 // The files that the live database is like before them
 const BEFORE = "7051f4d9";
-const readOldFile = (name) =>
-  execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
+// The files right after these scripts. Later scripts change more
+const AFTER = "a8f3ed22";
+const readOldFile = (commit, name) =>
+  execFileSync("git", ["show", `${commit}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
 // The new columns, with their value in the rows of today. Each organisation gets a form_token of its own
 const NEW_COLUMNS = {
@@ -57,7 +59,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
   const secondQuestion = liveCheck.indexOf("-- ========== QUESTION 2");
   const getDifferences = async (db) => (await query(db, liveCheck.slice(secondQuestion))).filter(({ answer }) => answer !== "same");
 
-  const oldFiles = FILES.map(readOldFile);
+  const oldFiles = FILES.map((name) => readOldFile(BEFORE, name));
   const db = await makeDatabase(oldFiles);
   await makeOrganisation(db, "one");
   await makeOrganisation(db, "two");
@@ -67,7 +69,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
   await runAll(db, SCRIPTS);
   const after = await getAllRows(db, tables);
   const parts = await describeDatabase(db);
-  const expected = await describeDatabase(await makeDatabase());
+  const expected = await describeDatabase(await makeDatabase(FILES.map((name) => readOldFile(AFTER, name))));
   const checked = await query(db, check);
 
   test("makes the same database as the four files", () => {
