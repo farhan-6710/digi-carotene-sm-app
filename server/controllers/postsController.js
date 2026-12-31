@@ -2,7 +2,8 @@ import { isId } from "../lib/checkId";
 import { isDate } from "../lib/dates";
 import { getAllRows } from "../lib/getAllRows";
 import { findContentOfPost } from "../lib/plans/planContentColumns";
-import { isPostStatus, POST_COLUMNS, POST_NOT_FOUND, toPost } from "../lib/postColumns";
+import { isPostStatus, POST_COLUMNS, POST_NOT_FOUND, toClientPost, toPost } from "../lib/postColumns";
+import { getTeamMember } from "../lib/signedInUser";
 
 // True when the filters in the address can be used
 function areValidFilters({ from, to, project_id, client_id, status }) {
@@ -36,20 +37,19 @@ export async function getPosts(req, res) {
   if (to) query.lte("to_be_posted_date", to);
   if (status) query.eq("status", status);
 
-  const rows = await getAllRows(query);
-  res.json(rows.map(({ client_project: _project, ...row }) => toPost(row)));
+  const [member, rows] = await Promise.all([getTeamMember(res.locals), getAllRows(query)]);
+  res.json(rows.map(({ client_project: _project, ...row }) => (member ? toPost(row) : toClientPost(row))));
 }
 
-// Get one post, with the production plan content it was made from as plan_content
+// Get one post. The team also gets the production plan content it was made from, as plan_content
 export async function getPost(req, res) {
   const { supabase } = res.locals;
-  const { data } = await supabase
-    .from("dc_posts")
-    .select(POST_COLUMNS)
-    .eq("id", req.params.id)
-    .maybeSingle()
-    .throwOnError();
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    supabase.from("dc_posts").select(POST_COLUMNS).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json(POST_NOT_FOUND);
+  if (!member) return res.json(toClientPost(data));
   res.json({ ...toPost(data), plan_content: await findContentOfPost(supabase, data) });
 }
 

@@ -1,7 +1,9 @@
 import { isId } from "../lib/checkId";
+import { toClientProject } from "../lib/projects/clientProject";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
 import { findSmProjectProblem, findSocialsProblem, toSmProjectColumns, toSocials } from "../lib/projects/smProjectColumns";
+import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_sm_project_team_members";
@@ -21,22 +23,29 @@ export async function getProjects(req, res) {
   const { client_id, all } = req.query;
   if (client_id !== undefined && !isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
 
-  const { supabase } = res.locals;
-  const query = selectProjects(supabase).order("project_name");
+  const query = selectProjects(res.locals.supabase).order("project_name");
   if (client_id) query.eq("client_id", client_id);
-  if (!client_id && all !== "true") {
-    const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
-    if (ids) query.in("id", ids);
+  if (client_id || all === "true") {
+    const [member, { data }] = await Promise.all([getTeamMember(res.locals), query.throwOnError()]);
+    const projects = data.map(withTeamMemberIds);
+    return res.json(member ? projects : projects.map(toClientProject));
   }
+
+  const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
+  if (ids) query.in("id", ids);
   const { data } = await query.throwOnError();
   res.json(data.map(withTeamMemberIds));
 }
 
 // Get one project
 export async function getProject(req, res) {
-  const { data } = await selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError();
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json(NOT_FOUND);
-  res.json(withTeamMemberIds(data));
+  const project = withTeamMemberIds(data);
+  res.json(member ? project : toClientProject(project));
 }
 
 // Create a project, then its team

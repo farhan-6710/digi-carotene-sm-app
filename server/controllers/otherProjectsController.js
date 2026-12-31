@@ -1,8 +1,10 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { toClientProject } from "../lib/projects/clientProject";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_other_project_team_members";
@@ -39,8 +41,11 @@ export async function getOtherProjects(req, res) {
 
   if (client_id !== undefined) {
     if (!isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
-    const { data } = await query.eq("client_id", client_id).order("project_name").throwOnError();
-    return res.json(data.map(withTeamMemberIds));
+    const [member, { data }] = await Promise.all([
+      getTeamMember(res.locals),
+      query.eq("client_id", client_id).order("project_name").throwOnError(),
+    ]);
+    return res.json(data.map(member ? withTeamMemberIds : toClientProject));
   }
 
   const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
@@ -52,9 +57,12 @@ export async function getOtherProjects(req, res) {
 
 // Get one project
 export async function getOtherProject(req, res) {
-  const { data } = await selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError();
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json(NOT_FOUND);
-  res.json(withTeamMemberIds(data));
+  res.json(member ? withTeamMemberIds(data) : toClientProject(data));
 }
 
 // Create a project, then its team

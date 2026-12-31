@@ -1,12 +1,16 @@
 import { findClientProblem, toClientColumns } from "../lib/clientColumns";
 import { linkLogin } from "../lib/login/linkLogin";
 import { can } from "../lib/permissions";
+import { pick } from "../lib/pick";
 import { getTeamMember } from "../lib/signedInUser";
 
 const COLUMNS = `id, client_name, email, primary_contact_name, mobile_number, secondary_contact_name,
   secondary_mobile_number, website_name, is_active, account_owner_id, source_lead_id, services, retainer_monthly,
   contract_start, renewal_date, lifecycle, created_by, created_at, updated_at,
   account_owner:dc_team_members!account_owner_id ( id, member_name ), source_lead:dc_leads!source_lead_id ( id, name )`;
+
+// What the client portal shows of a client
+const PORTAL_FIELDS = ["id", "client_name", "primary_contact_name", "mobile_number", "website_name", "account_owner"];
 
 const HISTORY_COLUMNS = `id, entity_type, entity_id, field, old_value, new_value, actor_id, created_at,
   actor:dc_team_members!actor_id ( id, member_name )`;
@@ -28,16 +32,14 @@ export async function getClients(_req, res) {
   res.json(data.map(({ id, client_name, is_active }) => ({ id, client_name, is_active })));
 }
 
-// Get one client
+// Get one client. A client login gets only what the client portal shows
 export async function getClient(req, res) {
-  const { data } = await res.locals.supabase
-    .from("dc_clients")
-    .select(COLUMNS)
-    .eq("id", req.params.id)
-    .maybeSingle()
-    .throwOnError();
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    res.locals.supabase.from("dc_clients").select(COLUMNS).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json({ error: "Client not found." });
-  res.json(data);
+  res.json(member ? data : pick(data, PORTAL_FIELDS));
 }
 
 // Get who changed what on a client, newest first

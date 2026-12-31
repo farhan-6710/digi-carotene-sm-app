@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const id = (end) => `6f1c1d5e-0000-4000-8000-0000000000${end}`;
@@ -8,6 +9,7 @@ const SM = "/rest/v1/dc_sm_projects";
 const FORM = { project_name: "Launch", client_id: CLIENT, manager_id: MANAGER, team_member_ids: [], socials: {} };
 
 const token = await makeToken();
+const signedIn = { "/rest/v1/dc_profiles": [200, [{ team_members: memberWith(ASHA, "Manager") }]] };
 const found = { [SM]: [200, [{ id: PROJECT }]], "/rest/v1/": [200, []] };
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
@@ -65,14 +67,17 @@ describe("social links", () => {
   });
 });
 
-test("?all=true gives every social media project that row level security allows, without asking who it is", async () => {
-  const calls = fakeSupabase({ [SM]: [200, [{ id: PROJECT, team: [] }]] });
+test("?all=true gives every social media project that row level security allows, without asking for the own ones", async () => {
+  const calls = fakeSupabase({ ...signedIn, [SM]: [200, [{ id: PROJECT, team: [] }]] });
   expect((await send("GET", "/projects/sm?all=true", { token })).json()).toEqual([{ id: PROJECT, team_member_ids: [] }]);
-  expect(calls).toHaveLength(1);
+  expect(calls.some((call) => call.path.includes("/rpc/"))).toBe(false);
 });
 
 test("a development project is active only with the status active", async () => {
-  fakeSupabase({ "/rest/v1/dc_dev_projects": [200, [{ status: "active", team: [] }, { status: "completed", team: [] }]] });
+  fakeSupabase({
+    ...signedIn,
+    "/rest/v1/dc_dev_projects": [200, [{ status: "active", team: [] }, { status: "completed", team: [] }]],
+  });
   const projects = (await send("GET", `/projects/dev?client_id=${CLIENT}`, { token })).json();
   expect(projects.map((project) => project.is_active)).toEqual([true, false]);
 });

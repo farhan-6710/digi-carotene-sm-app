@@ -84,9 +84,10 @@ describe.each(KINDS)("$kind projects", ({ kind, table, team, open, closed }) => 
   test("the projects of a client come as row level security allows, by name", async () => {
     const calls = fakeSupabase({ [rest]: [200, rows] });
     expect((await send("GET", `${url}?client_id=${CLIENT}`, { token })).json()).toHaveLength(2);
-    expect(calls).toHaveLength(1);
-    expect(calls[0].path).toContain(`client_id=eq.${CLIENT}`);
-    expect(calls[0].path).toContain("order=project_name.asc");
+    const asked = calls.filter((call) => call.path.startsWith(rest));
+    expect(asked).toHaveLength(1);
+    expect(asked[0].path).toContain(`client_id=eq.${CLIENT}`);
+    expect(asked[0].path).toContain("order=project_name.asc");
     expect((await send("GET", `${url}?client_id=abc`, { token })).statusCode).toBe(400);
   });
 

@@ -44,12 +44,13 @@ afterEach(() => vi.useRealTimers());
 
 describe("the list of posts", () => {
   test("is what row level security allows, with the names of project and client", async () => {
-    const calls = fakeSupabase({ [POSTS]: [200, [{ ...ROW, created_by: ASHA }]] });
+    const calls = fakeSupabase({ ...signedInAs(ASHA, "Manager"), [POSTS]: [200, [{ ...ROW, created_by: ASHA }]] });
     const posts = (await send("GET", "/posts?from=2026-12-01&to=2026-12-31", { token })).json();
     expect(posts).toEqual([{ id: POST, project_id: PROJECT, created_by: ASHA, project_name: "Skin", client_name: "Acme" }]);
 
-    expect(calls).toHaveLength(1);
-    const query = params(calls[0]);
+    const asked = callsTo(calls, POSTS);
+    expect(asked).toHaveLength(1);
+    const query = params(asked[0]);
     expect(query.has("project_id")).toBe(false);
     expect(query.get("select")).toContain("created_by");
     expect(query.getAll("to_be_posted_date")).toEqual(["gte.2026-12-01", "lte.2026-12-31"]);
@@ -61,17 +62,21 @@ describe("the list of posts", () => {
       [`/posts?project_id=${PROJECT}`, "project_id", `eq.${PROJECT}`],
       [`/posts?client_id=${CLIENT}`, "client_project.client_id", `eq.${CLIENT}`],
     ]) {
-      const calls = fakeSupabase({ [POSTS]: [200, [{ ...ROW, client_project: { id: PROJECT } }]] });
+      const calls = fakeSupabase({
+        ...signedInAs(ASHA, "Manager"),
+        [POSTS]: [200, [{ ...ROW, client_project: { id: PROJECT } }]],
+      });
       expect((await send("GET", address, { token })).json()[0]).not.toHaveProperty("client_project");
-      expect(calls).toHaveLength(1);
-      expect(params(calls[0]).get(column)).toBe(wanted);
+      const asked = callsTo(calls, POSTS);
+      expect(asked).toHaveLength(1);
+      expect(params(asked[0]).get(column)).toBe(wanted);
     }
   });
 
   test("of a client leaves out the posts of all other projects", async () => {
     const calls = fakeSupabase({ [POSTS]: [200, []] });
     await send("GET", `/posts?client_id=${CLIENT}`, { token });
-    expect(params(calls[0]).get("select")).toContain("client_project:dc_sm_projects!inner");
+    expect(params(callsTo(calls, POSTS)[0]).get("select")).toContain("client_project:dc_sm_projects!inner");
   });
 
   test("goes on past 1,000 rows", async () => {
@@ -83,7 +88,7 @@ describe("the list of posts", () => {
       return String(input).includes("offset=2000") ? Response.json([ROW]) : answer;
     });
     expect((await send("GET", "/posts", { token })).json()).toHaveLength(2001);
-    expect(calls.map((call) => params(call).get("offset"))).toEqual(["0", "1000", "2000"]);
+    expect(callsTo(calls, POSTS).map((call) => params(call).get("offset"))).toEqual(["0", "1000", "2000"]);
   });
 
   test("refuses broken filters", async () => {

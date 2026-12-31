@@ -106,6 +106,7 @@ What the table does not say:
 
 - **Clients** read their own client, projects, posts, plans, shoots and connected accounts, and tasks that are "Visible to client". They may change the client approval of a content, comment on those tasks, book a shoot, cancel it before it starts, and update the numbers of their accounts.
 - **Rules pick rows, not columns.** The triggers `dc_guard_assigned_work` and `dc_guard_plan_item_approvals` limit the columns.
+- **The server picks the columns.** A row with fields for the team only is cut to what the client portal shows: the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list.
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** only the own ones, and only `read_at` can change.
 - **Profiles:** nobody writes them from outside.

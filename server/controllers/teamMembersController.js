@@ -3,12 +3,16 @@ import { isId } from "../lib/checkId";
 import { cleanEmail, cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
 import { linkLogin } from "../lib/login/linkLogin";
-import { isAdmin } from "../lib/signedInUser";
+import { pick } from "../lib/pick";
+import { getTeamMemberId, isAdmin } from "../lib/signedInUser";
 import { getOrganisationId } from "../lib/organisation";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const COLUMNS = `id, member_name, email, mobile_number, on_leave, created_at, updated_at,
   role:dc_roles ( id, name, is_admin, permissions )`;
+
+// A client gets only the names
+const PORTAL_FIELDS = ["id", "member_name"];
 
 const NOT_ALLOWED = { error: "Only an admin can add or change team members." };
 const PICK_A_ROLE = "Pick a role from the list.";
@@ -51,8 +55,8 @@ export async function getTeamMembers(req, res) {
     query.in("id", ids);
   }
 
-  const { data } = await query.throwOnError();
-  res.json(data);
+  const [ownId, { data }] = await Promise.all([getTeamMemberId(res.locals), query.throwOnError()]);
+  res.json(ownId ? data : data.map((member) => pick(member, PORTAL_FIELDS)));
 }
 
 // Get the names of the admins. Clients use this too, so it sends no emails or phone numbers
@@ -62,14 +66,12 @@ export async function getAdminTeamMembers(_req, res) {
 
 // Get one team member
 export async function getTeamMember(req, res) {
-  const { data } = await res.locals.supabase
-    .from("dc_team_members")
-    .select(COLUMNS)
-    .eq("id", req.params.id)
-    .maybeSingle()
-    .throwOnError();
+  const [ownId, { data }] = await Promise.all([
+    getTeamMemberId(res.locals),
+    res.locals.supabase.from("dc_team_members").select(COLUMNS).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json({ error: "Team member not found." });
-  res.json(data);
+  res.json(ownId ? data : pick(data, PORTAL_FIELDS));
 }
 
 // Create a team member, and link the login with the same email

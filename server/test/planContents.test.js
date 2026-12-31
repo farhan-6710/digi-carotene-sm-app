@@ -214,7 +214,8 @@ describe("the content a post was made from", () => {
       [post, [{ id: ITEM }], { id: ITEM }],
       [post, [], null],
     ]) {
-      fakeSupabase({ [POSTS]: [200, [row]], [ITEMS]: [200, answer] });
+      const team_members = memberWith(MANAGER, "Manager");
+      fakeSupabase({ [PROFILES]: [200, [{ team_members }]], [POSTS]: [200, [row]], [ITEMS]: [200, answer] });
       expect((await send("GET", `/posts/${POST}`, { token })).json().plan_content).toEqual(wanted);
     }
   });

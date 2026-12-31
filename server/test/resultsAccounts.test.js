@@ -1,11 +1,13 @@
 import { describe, expect, test } from "vitest";
 
+import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
 const ID = "6f1c1d5e-0000-4000-8000-0000000000a1";
 const CLIENT_ID = "6f1c1d5e-0000-4000-8000-0000000000c1";
 const token = await makeToken();
 const params = (call) => new URL(call.path, "http://supabase").searchParams;
+const accountsQuery = (calls) => params(calls.find((call) => call.path.startsWith("/rest/v1/dc_growth_")));
 const sentBody = (calls) => calls.find((call) => call.method === "PATCH").body;
 
 const ORGANIC = { platform: "instagram", account_name: " Shop ", account_id: " 178 ", client_id: CLIENT_ID };
@@ -29,14 +31,14 @@ describe.each(["organic-accounts", "ad-accounts"])("%s", (path) => {
   test("lists what the database lets this user see, oldest first", async () => {
     const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, [{ id: ID }]] });
     expect((await send("GET", `/results/${path}`, { token })).json()).toMatchObject([{ id: ID }]);
-    expect(params(calls[0]).get("order")).toBe("created_at.asc,id.asc");
-    expect(params(calls[0]).has("client_id")).toBe(false);
+    expect(accountsQuery(calls).get("order")).toBe("created_at.asc,id.asc");
+    expect(accountsQuery(calls).has("client_id")).toBe(false);
   });
 
   test("a client in the address only narrows the list", async () => {
     const calls = fakeSupabase({ "/rest/v1/dc_growth_": [200, []] });
     await send("GET", `/results/${path}?client_id=${CLIENT_ID}`, { token });
-    expect(params(calls[0]).get("client_id")).toBe(`eq.${CLIENT_ID}`);
+    expect(accountsQuery(calls).get("client_id")).toBe(`eq.${CLIENT_ID}`);
     expect((await send("GET", `/results/${path}?client_id=mine`, { token })).statusCode).toBe(400);
   });
 
@@ -112,7 +114,10 @@ describe("changing an ad account", () => {
     expect(answer.json()).toEqual({ id: ID, client_id: CLIENT_ID, client_name: "Acme" });
     expect(sentBody(calls)).not.toHaveProperty("client_name");
 
-    fakeSupabase({ "GET /rest/v1/dc_growth_": [200, [{ id: ID, client_id: null, client: null }]] });
+    fakeSupabase({
+      "/rest/v1/dc_profiles": [200, [{ team_members: memberWith(ID, "Manager") }]],
+      "GET /rest/v1/dc_growth_": [200, [{ id: ID, client_id: null, client: null }]],
+    });
     const list = await send("GET", "/results/ad-accounts", { token });
     expect(list.json()).toEqual([{ id: ID, client_id: null, client_name: "" }]);
   });

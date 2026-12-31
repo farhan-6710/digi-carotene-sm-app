@@ -3,12 +3,19 @@ import { cleanText } from "./cleanText";
 import { isDate } from "./dates";
 import { isTime } from "./indiaTime";
 import { isCodeLink } from "./isCodeLink";
+import { pick } from "./pick";
 
 // What the app shows of a post
 export const POST_COLUMNS = `id, project_id, post_title, post_type, socials, post_links, to_be_posted_date,
   to_be_posted_time, posted_date, posted_time, status, content_pillar, context_description, script, reference_link,
   shoot_date, shoot_notes, source_production_plan_item_id, created_by, created_at,
   projects:dc_sm_projects ( project_name, clients:dc_clients ( client_name ) )`;
+
+// What the client portal shows of a post
+const PORTAL_FIELDS = [
+  "id", "project_name", "post_title", "post_type", "socials", "post_links", "to_be_posted_date", "to_be_posted_time",
+  "posted_date", "posted_time", "status",
+];
 
 export const POST_NOT_FOUND = { error: "Post not found." };
 
@@ -86,3 +93,6 @@ export function toNewPostColumns(post) {
 export function toPost({ projects, ...post }) {
   return { ...post, project_name: projects?.project_name, client_name: projects?.clients?.client_name };
 }
+
+// A post as a client gets it. Everything else stays with the team
+export const toClientPost = (row) => pick(toPost(row), PORTAL_FIELDS);

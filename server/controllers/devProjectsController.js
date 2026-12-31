@@ -1,9 +1,9 @@
 import { isId } from "../lib/checkId";
-import { cleanText } from "../lib/cleanText";
-import { isCodeLink } from "../lib/isCodeLink";
+import { toClientProject } from "../lib/projects/clientProject";
+import { findDevProjectProblem, toDevProjectColumns } from "../lib/projects/devProjectColumns";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
-import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
+import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_dev_project_team_members";
@@ -11,7 +11,6 @@ const COLUMNS = `id, project_name, client_id, manager_id, description, repo_url,
   start_date, eta_date, status, created_by, created_at, updated_at, clients:dc_clients ( id, client_name ),
   team_members:manager_id ( id, member_name ), team:${TEAM_TABLE} ( member_id )`;
 
-const STATUSES = ["active", "inactive", "completed"];
 const NOT_FOUND = { error: "Project not found." };
 
 // Projects with their active team
@@ -19,24 +18,6 @@ const selectProjects = (supabase) => supabase.from("dc_dev_projects").select(COL
 
 // Development projects have a status. is_active says the same as for the other kinds
 const toProject = (row) => ({ ...withTeamMemberIds(row), is_active: row.status === "active" });
-
-// Why this project can't be saved, or null when it can
-function findProblem(body) {
-  const { status, repo_url, staging_url, production_url } = body;
-  if (!STATUSES.includes(status)) return "Pick a status from the list.";
-  if ([repo_url, staging_url, production_url].some(isCodeLink)) return "Enter a valid web address.";
-  return findProjectProblem(body);
-}
-
-// The columns to save
-const toColumns = (body) => ({
-  ...toProjectColumns(body),
-  description: cleanText(body.description),
-  repo_url: cleanText(body.repo_url),
-  staging_url: cleanText(body.staging_url),
-  production_url: cleanText(body.production_url),
-  status: body.status,
-});
 
 // Get the user's own projects: every one for who may read all, the last changed on top, else those they manage,
 // work on or created, by name.
@@ -48,8 +29,11 @@ export async function getDevProjects(req, res) {
 
   if (client_id !== undefined) {
     if (!isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
-    const { data } = await query.eq("client_id", client_id).order("project_name").throwOnError();
-    return res.json(data.map(toProject));
+    const [member, { data }] = await Promise.all([
+      getTeamMember(res.locals),
+      query.eq("client_id", client_id).order("project_name").throwOnError(),
+    ]);
+    return res.json(data.map(member ? toProject : toClientProject));
   }
 
   const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
@@ -61,20 +45,23 @@ export async function getDevProjects(req, res) {
 
 // Get one project
 export async function getDevProject(req, res) {
-  const { data } = await selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError();
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    selectProjects(res.locals.supabase).eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
   if (!data) return res.status(404).json(NOT_FOUND);
-  res.json(toProject(data));
+  res.json(member ? toProject(data) : toClientProject(data));
 }
 
 // Create a project, then its team
 export async function createDevProject(req, res) {
-  const problem = findProblem(req.body);
+  const problem = findDevProjectProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
   const { data } = await supabase
     .from("dc_dev_projects")
-    .insert(toColumns(req.body))
+    .insert(toDevProjectColumns(req.body))
     .select("id")
     .single()
     .throwOnError();
@@ -84,7 +71,7 @@ export async function createDevProject(req, res) {
 
 // Update a project. The team comes first: a manager who hands the project over may not change it afterwards
 export async function updateDevProject(req, res) {
-  const problem = findProblem(req.body);
+  const problem = findDevProjectProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
   const { supabase } = res.locals;
@@ -98,7 +85,7 @@ export async function updateDevProject(req, res) {
   // The answer holds no project, because the old manager may no longer see it
   const { data } = await supabase
     .from("dc_dev_projects")
-    .update(toColumns(req.body))
+    .update(toDevProjectColumns(req.body))
     .eq("id", id)
     .select("id")
     .throwOnError();

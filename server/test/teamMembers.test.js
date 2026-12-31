@@ -37,6 +37,7 @@ const assignee = (task_id, ids) => ({
   created_at: SINCE,
   task: { assignees: ids.map((team_member_id) => ({ team_member_id })) },
 });
+const membersCall = (calls) => calls.find((call) => call.path.startsWith(MEMBERS));
 const isWrite = (call) => call.method !== "GET" && !call.path.startsWith(ADMINS);
 // Such as "PATCH dc_leads owner_id"
 const toStep = ({ method, path }) => {
@@ -49,19 +50,23 @@ beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}));
 describe("reading team members", () => {
   test("come with their role, and with null for a role that is missing or hidden", async () => {
     const role = { id: ROLE, name: "Writer", is_admin: false, permissions: {} };
-    const calls = fakeSupabase({ [MEMBERS]: [200, [{ id: ID, role }, { id: OTHER_ID, role: null }]] });
+    const calls = fakeSupabase({
+      "/rest/v1/dc_profiles": [200, [{ team_member_id: CALLER_ID }]],
+      [MEMBERS]: [200, [{ id: ID, role }, { id: OTHER_ID, role: null }]],
+    });
     const members = (await send("GET", "/team-members", { token })).json();
     expect(members.map((member) => member.role)).toEqual([role, null]);
-    const select = new URL(calls[0].path, "http://supabase").searchParams.get("select");
+    const select = new URL(membersCall(calls).path, "http://supabase").searchParams.get("select");
     expect(select).toContain("role:dc_roles(id,name,is_admin,permissions)");
   });
 
   test("can be limited to some ids, which must be ids", async () => {
     const calls = fakeSupabase({ [MEMBERS]: [200, []] });
     await send("GET", `/team-members?ids=${ID},${OTHER_ID}`, { token });
-    expect(decodeURIComponent(calls[0].path)).toContain(`id=in.(${ID},${OTHER_ID})`);
+    expect(decodeURIComponent(membersCall(calls).path)).toContain(`id=in.(${ID},${OTHER_ID})`);
+    const asked = calls.length;
     expect((await send("GET", "/team-members?ids=abc", { token })).statusCode).toBe(400);
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(asked);
   });
 
   test("the admins come with their name only", async () => {

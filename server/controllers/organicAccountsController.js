@@ -1,7 +1,14 @@
-import { ALREADY_CONNECTED, ORGANIC_ACCOUNT_COLUMNS as COLUMNS, ORGANIC_PLATFORMS } from "../results/accountColumns";
+import {
+  ALREADY_CONNECTED,
+  ORGANIC_ACCOUNT_COLUMNS as COLUMNS,
+  ORGANIC_ACCOUNT_PORTAL_FIELDS as PORTAL_FIELDS,
+  ORGANIC_PLATFORMS,
+} from "../results/accountColumns";
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
+import { pick } from "../lib/pick";
+import { getTeamMember } from "../lib/signedInUser";
 
 // Why this account can't be saved, or null when it can
 function findProblem({ platform, account_name, account_id, client_id }) {
@@ -18,8 +25,11 @@ export async function getOrganicAccounts(req, res) {
 
   const query = res.locals.supabase.from("dc_growth_organic_accounts").select(COLUMNS);
   if (client_id) query.eq("client_id", client_id);
-  const { data } = await query.order("created_at").order("id").throwOnError();
-  res.json(data);
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    query.order("created_at").order("id").throwOnError(),
+  ]);
+  res.json(member ? data : data.map((account) => pick(account, PORTAL_FIELDS)));
 }
 
 // Change an account

@@ -1,3 +1,4 @@
+import { pick } from "../lib/pick";
 import { guestSupabase } from "../lib/supabase";
 
 // The fields that the shared pages show
@@ -17,8 +18,6 @@ const CONTENT_FIELDS = [
 const ORGANISATION_FIELDS = ["organisation_name", "email", "logo_url"];
 
 const INVALID_LINK = { error: "This share link is invalid." };
-
-const pick = (row, fields) => Object.fromEntries(fields.map((field) => [field, row[field]]));
 
 // Null when there is no client or no such person. The database then gives null, or a person without an id
 const toClient = (client) => (client?.id ? pick(client, ["id", "client_name"]) : null);

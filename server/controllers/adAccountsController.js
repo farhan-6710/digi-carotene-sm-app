@@ -1,8 +1,16 @@
-import { AD_PLATFORMS, ALREADY_CONNECTED, AD_ACCOUNT_COLUMNS as COLUMNS, toAdAccount } from "../results/accountColumns";
+import {
+  AD_ACCOUNT_COLUMNS as COLUMNS,
+  AD_ACCOUNT_PORTAL_FIELDS as PORTAL_FIELDS,
+  AD_PLATFORMS,
+  ALREADY_CONNECTED,
+  toAdAccount,
+} from "../results/accountColumns";
 import { cleanGoogleId, cleanMetaId } from "../results/accountIds";
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { isFilled } from "../lib/isFilled";
+import { pick } from "../lib/pick";
+import { getTeamMember } from "../lib/signedInUser";
 
 const DEFAULT_CURRENCY = "INR";
 
@@ -22,8 +30,12 @@ export async function getAdAccounts(req, res) {
 
   const query = res.locals.supabase.from("dc_growth_ad_accounts").select(COLUMNS);
   if (client_id) query.eq("client_id", client_id);
-  const { data } = await query.order("created_at").order("id").throwOnError();
-  res.json(data.map(toAdAccount));
+  const [member, { data }] = await Promise.all([
+    getTeamMember(res.locals),
+    query.order("created_at").order("id").throwOnError(),
+  ]);
+  const accounts = data.map(toAdAccount);
+  res.json(member ? accounts : accounts.map((account) => pick(account, PORTAL_FIELDS)));
 }
 
 // Change an ad account
