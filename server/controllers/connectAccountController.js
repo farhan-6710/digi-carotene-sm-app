@@ -4,12 +4,11 @@ import { connectAd, connectOrganic, findConnected } from "../results/connectAcco
 import { readKey } from "../results/readKey";
 import { isId } from "../lib/checkId";
 import { isFilled } from "../lib/isFilled";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
 import { getTeamMember } from "../lib/signedInUser";
 
 // Connecting can read any account that the key of the organisation may read, so only those with that permission may do it
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Why this ad account can't be connected, or null when it can
 function findAdProblem({ platform, ad_account_id, manager_id, client_id }) {

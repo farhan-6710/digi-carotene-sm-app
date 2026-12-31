@@ -1,6 +1,6 @@
 import { isOwnAddress } from "../lib/clientOrigins";
 import { getOrganisationId } from "../lib/organisation";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { sendPortalInvite } from "../lib/emails/sendPortalInvite";
 import { getTeamMember } from "../lib/signedInUser";
 
@@ -20,7 +20,7 @@ export async function inviteClient(req, res) {
   // Only who may change this client
   const member = await getTeamMember(res.locals);
   if (!can(member, "clients.update", client)) {
-    return res.status(403).json({ error: "You don't have permission to do that." });
+    return res.status(403).json(NOT_ALLOWED);
   }
   if (!client.is_active) return res.status(409).json({ error: "This client is inactive. Make it active first." });
   if (!client.email) return res.status(409).json({ error: "Add a portal email to this client first." });

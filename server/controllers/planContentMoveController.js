@@ -2,10 +2,10 @@ import { isId } from "../lib/checkId";
 import { findPostProject } from "../lib/projects/ownProjects";
 import { CONTENT_COLUMNS, CONTENT_NOT_FOUND, CONTENT_TABLE, findShootCompletedProblem } from "../lib/plans/planContentColumns";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
+import { NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
 const DEFAULT_POST_TYPE = "single_post";
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const ALREADY_MOVED = { error: "This content was already moved to Posts." };
 const WRONG_PROJECT = { error: "Please select a valid project or create one first." };
 

@@ -4,7 +4,7 @@ import { answerQuestion } from "../assistant/answerQuestion";
 import { buildInstructions } from "../assistant/buildInstructions";
 import { findQuestionProblem, toContents } from "../assistant/readQuestion";
 import { getOrganisationName } from "../lib/organisation";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { sendSteps } from "../lib/sendSteps";
 import { getClientId, getTeamMember } from "../lib/signedInUser";
 
@@ -26,7 +26,7 @@ export async function askAssistant(req, res) {
   const { supabase, token } = res.locals;
   const [member, clientId] = await Promise.all([getTeamMember(res.locals), getClientId(res.locals)]);
   const isTeam = can(member, "results.read");
-  if (!isTeam && !clientId) return res.status(403).json({ error: "You don't have permission to do that." });
+  if (!isTeam && !clientId) return res.status(403).json(NOT_ALLOWED);
 
   const problem = findQuestionProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });

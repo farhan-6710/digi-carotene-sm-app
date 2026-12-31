@@ -378,8 +378,6 @@ create table public.dc_tasks (
   client_visible boolean not null default false,
   started_at timestamptz,
   completed_at timestamptz,
-  cancelled_at timestamptz,
-  reopened_count integer not null default 0,
   version integer not null default 1,
   organisation_id uuid not null default public.dc_current_organisation_id() references public.dc_organisations (id),
   check (num_nonnulls(sm_project_id, dev_project_id, other_project_id) = 1),
@@ -539,12 +537,10 @@ create table public.dc_leads (
   phone_e164 text,
   first_contacted_at timestamptz,
   converted_client_id uuid references public.dc_clients (id) on delete set null,
-  converted_at timestamptz,
   created_by uuid references public.dc_team_members (id) on delete set null,
   stage_changed_at timestamptz not null default now(),
   last_activity_at timestamptz,
   deleted_at timestamptz,
-  deleted_by uuid references public.dc_team_members (id) on delete set null,
   website text,
   deal_type text not null default 'retainer' check (deal_type in ('retainer', 'one_time')),
   source_detail text
@@ -868,8 +864,6 @@ create table public.dc_growth_benchmarks (
   lookback_days integer,
   min_results integer,
   "values" jsonb not null default '{}',
-  locked_kpis text[] not null default '{}',
-  edited_kpis text[] not null default '{}',
   best_windows daterange[] not null default '{}',
   reason text,
   agreed_with text,
@@ -1051,7 +1045,6 @@ create index on public.dc_leads (owner_id, stage);
 create index on public.dc_leads (phone_e164);
 create index on public.dc_leads (created_at desc) where (source_detail is not null);
 create index on public.dc_lead_notes (lead_id, created_at);
-create index on public.dc_lead_follow_ups (follow_up_date);
 create index on public.dc_lead_follow_ups (status, due_at);
 create index on public.dc_lead_follow_ups (lead_id);
 create index on public.dc_lead_tasks (lead_id);

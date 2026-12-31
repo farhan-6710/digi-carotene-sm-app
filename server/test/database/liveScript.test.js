@@ -21,8 +21,10 @@ const LATER_SCRIPTS = [
 
 // The files that made the live database
 const BEFORE = "5806da2b";
-const readOldFile = (name) =>
-  execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
+// The files right after the last of these scripts
+const AFTER = "a8f3ed22";
+const readOldFile = (commit, name) =>
+  execFileSync("git", ["show", `${commit}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
 // The one column that is dropped for good. Nothing uses it
 const DROPPED_SETTING = "no_answer_nudge_attempts";
@@ -49,7 +51,7 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const script = readFileSync(SCRIPT, "utf8");
 
   // The database as it is today, with data and the first admin as in docs/DEPLOY.md
-  const db = await makeDatabase(FILES.map(readOldFile));
+  const db = await makeDatabase(FILES.map((name) => readOldFile(BEFORE, name)));
   await db.query("insert into public.dc_team_members (member_name, email, role_id) select 'Admin of live', 'admin@live.test', id from public.dc_roles where is_admin");
   const live = await fillOrganisation(db, "live", await signUp(db, "admin@live.test"));
   // The newest task is gone, but its key was given
@@ -61,9 +63,9 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const { rows: checked } = await db.query(readFileSync(CHECK, "utf8"));
   for (const laterScript of LATER_SCRIPTS) await runAsOwner(db, readFileSync(laterScript, "utf8"));
   const after = await getAllRows(db, tables);
-  const expected = await describeDatabase(await makeDatabase());
+  const expected = await describeDatabase(await makeDatabase(FILES.map((name) => readOldFile(AFTER, name))));
   // Another one, that is not as expected
-  const other = await makeDatabase(FILES.map(readOldFile));
+  const other = await makeDatabase(FILES.map((name) => readOldFile(BEFORE, name)));
   await other.exec("drop index public.dc_roles_lower_idx");
 
   test("makes the same database as the four files", async () => {

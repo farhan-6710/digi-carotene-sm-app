@@ -1,21 +1,22 @@
 import { isId } from "./checkId";
 import { cleanEmail, cleanText } from "./cleanText";
 import { isDate } from "./dates";
+import { isEmail } from "./emailAndPhone";
 import { isFilled, isTextList } from "./isFilled";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIFECYCLES = ["onboarding", "active", "at_risk", "paused", "churned"];
 
 const isAmount = (value) => Number.isFinite(value) && value >= 0;
 
 // Why this client can't be saved, or null when it can. The form shows this text in a toast.
-// `!= null` skips a value that is empty or was not sent
-export function findClientProblem(body) {
+// `!= null` skips a value that is empty or was not sent.
+// The form always sends the email, so the saved one is not checked again: an old address must not block other changes
+export function findClientProblem(body, savedEmail) {
   const { email, account_owner_id, services, retainer_monthly, contract_start, renewal_date, lifecycle, is_active } =
     body;
 
   if (!isFilled(body.client_name)) return "Client name is required.";
-  if (isFilled(email) && !EMAIL_PATTERN.test(cleanEmail(email))) return "Enter a valid portal user email.";
+  if (isFilled(email) && email !== savedEmail && !isEmail(email)) return "Enter a valid portal user email.";
   if (account_owner_id != null && !isId(account_owner_id)) return "Pick an account owner from the list.";
   if (services !== undefined && !isTextList(services)) return "Pick services from the list.";
   if (retainer_monthly != null && !isAmount(retainer_monthly)) return "Monthly retainer must be a positive amount.";

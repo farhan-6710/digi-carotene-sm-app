@@ -1,13 +1,12 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { findSlotProblem, getBusySlots, hasShootStarted, isSlotTaken, SLOT_TAKEN, toClock } from "../lib/shootSlots";
 import { getClientId, getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_shoot_bookings";
 
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_FOUND = { error: "Shoot not found." };
 const NO_SLOT = { error: "Pick a date, start time and end time." };
 

@@ -2,7 +2,7 @@ import { cleanEmail } from "../lib/cleanText";
 import { formatDay, isCalendarDate } from "../lib/dates";
 import { isEmail } from "../lib/emailAndPhone";
 import { getOrganisationId, getOrganisationName } from "../lib/organisation";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { buildReportEmailHtml } from "../lib/emails/reportEmailHtml";
 import { sendEmail } from "../lib/emails/sendEmail";
 import { getTeamMember } from "../lib/signedInUser";
@@ -34,7 +34,7 @@ const readForm = (req) =>
 // account_count and the file pdf. Only for who may open Reports. Everyone in `to` sees the other addresses
 export async function emailReport(req, res) {
   if (!can(await getTeamMember(res.locals), "reports.read")) {
-    return res.status(403).json({ error: "You don't have permission to do that." });
+    return res.status(403).json(NOT_ALLOWED);
   }
   const form = await readForm(req);
   if (!form) return res.status(400).json({ error: "The request is not valid." });

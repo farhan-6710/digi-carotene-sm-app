@@ -1231,9 +1231,7 @@ begin
       reviewer_id = case when p_action = 'send_for_review' then v_reviewer else reviewer_id end,
       blocked_reason = case when p_action = 'block' then v_note end,
       waiting_note = case when p_action = 'wait_on_client' then v_note end,
-      started_at = case when v_to = 'in_progress' then coalesce(started_at, now()) else started_at end,
-      cancelled_at = case when p_action = 'cancel' then now() else cancelled_at end,
-      reopened_count = reopened_count + case when p_action = 'reopen' then 1 else 0 end
+      started_at = case when v_to = 'in_progress' then coalesce(started_at, now()) else started_at end
   where id = p_task_id;
 
   insert into public.dc_task_activity (task_id, actor_id, action, field, old_value, new_value)
@@ -1504,11 +1502,9 @@ set search_path = public
 as $$
 begin
   if current_user = 'authenticated' and public.dc_permission('tasks', 'update') is distinct from 'all' and (
-    (old.status, old.reviewer_id, old.reopened_count, old.completed_at, old.cancelled_at,
-      old.created_by_team_member_id)
+    (old.status, old.reviewer_id, old.completed_at, old.created_by_team_member_id)
     is distinct from
-    (new.status, new.reviewer_id, new.reopened_count, new.completed_at, new.cancelled_at,
-      new.created_by_team_member_id)
+    (new.status, new.reviewer_id, new.completed_at, new.created_by_team_member_id)
   ) then
     raise exception 'Use the task action buttons to change this.';
   end if;
@@ -1813,8 +1809,7 @@ begin
   select p_survivor_id, team_member_id from public.dc_lead_stars where lead_id = p_other_id
   on conflict do nothing;
 
-  update public.dc_leads set deleted_at = now(), deleted_by = public.dc_current_team_member_id()
-  where id = p_other_id;
+  update public.dc_leads set deleted_at = now() where id = p_other_id;
 
   perform public.dc_crm_audit(public.dc_current_organisation_id(), 'lead', p_survivor_id, 'merged', p_other_id::text, p_survivor_id::text);
 end;
@@ -1864,8 +1859,7 @@ begin
       raise exception 'Your role cannot delete or restore leads.';
     end if;
     update public.dc_leads
-    set deleted_at = case when p_action = 'delete' then now() end,
-        deleted_by = case when p_action = 'delete' then v_actor end
+    set deleted_at = case when p_action = 'delete' then now() end
     where id = any(p_ids)
       and (case when p_action = 'delete' then deleted_at is null else deleted_at is not null end);
     get diagnostics v_count = row_count;
@@ -1967,7 +1961,7 @@ begin
     end if;
   end if;
 
-  update public.dc_leads set converted_client_id = v_client_id, converted_at = now() where id = p_lead_id;
+  update public.dc_leads set converted_client_id = v_client_id where id = p_lead_id;
   perform public.dc_crm_audit(v_lead.organisation_id, 'lead', p_lead_id, 'converted', null, v_client_id::text);
   return v_client_id;
 end;
@@ -2201,7 +2195,7 @@ as $$
 declare
   v_actor uuid := public.dc_current_team_member_id();
   v_stage_changed boolean := true;
-  v_delete_fields text[] := array['deleted_at', 'deleted_by', 'updated_at'];
+  v_delete_fields text[] := array['deleted_at', 'updated_at'];
 begin
   if tg_op = 'UPDATE' then
     v_stage_changed := new.stage is distinct from old.stage;
@@ -3164,7 +3158,6 @@ create trigger check_same_organisation after insert or update on public.dc_leads
   for each row execute function public.dc_check_same_organisation(
     'owner_id', 'dc_team_members',
     'created_by', 'dc_team_members',
-    'deleted_by', 'dc_team_members',
     'converted_client_id', 'dc_clients');
 create trigger check_same_organisation after insert or update on public.dc_lead_notes
   for each row execute function public.dc_check_same_organisation(

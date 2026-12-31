@@ -1,11 +1,10 @@
+import { DAY_MS } from "../lib/dates";
 import { dateInIndia } from "../lib/indiaTime";
 
 // The periods we ask Meta and Google for. A day is text such as "2026-12-31", as the team in India sees it
 const HISTORY_DAYS = 90;
 const FOLLOWER_DAYS = 30; // Meta keeps no more
 const PART_DAYS = 28; // Meta refuses more than 30 at a time
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const addDays = (day, count) => new Date(Date.parse(day) + count * DAY_MS).toISOString().slice(0, 10);
 
