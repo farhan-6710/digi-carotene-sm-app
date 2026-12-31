@@ -4,7 +4,7 @@ Live at [digicarotene.in](https://digicarotene.in). Work happens on `dev`. **Onl
 
 | Part | Service and account | Name or address | After a push to `main` |
 |------|---------------------|-----------------|------------------------|
-| Client | Vercel, Hobby, info@digicarotene.com | `digi-carotene-sm-app` | deploys by itself |
+| Client | Vercel, Pro, info@digicarotene.com | `digi-carotene-sm-app` | deploys by itself |
 | Server | Render, Free, info@digicarotene.com | https://digi-carotene-sm-app.onrender.com | deploys when `server/` changed |
 | Database, logins | Supabase, Farhan's account | project `zobqjcjljathvastszep`, Tokyo | **nothing: run changes by hand first** |
 | Keeps the server awake | UptimeRobot, free, info@digicarotene.com | checks `/health` every 5 minutes | — |
@@ -41,7 +41,7 @@ When API addresses change, client and server must go live together. Tabs that we
 - Environment: only `VITE_API_URL=https://digi-carotene-sm-app.onrender.com`, without `/` at the end. Deploy again after changing it.
 - Domains: `digicarotene.in`, and `www.digicarotene.in`, which redirects to it.
 - Nobody can sign in at the `vercel.app` address: the server accepts only `CLIENT_ORIGIN`.
-- The Hobby plan is for non-commercial use only ([to do](./TASKS.md)).
+- Keep the Pro plan: Hobby is for non-commercial use only.
 - After a change of title, description or share picture, send yourself a link in WhatsApp and look at the preview.
 
 ## Domain

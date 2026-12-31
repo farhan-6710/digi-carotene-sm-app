@@ -1,22 +1,33 @@
 # Tasks
 
-Only what is open. Delete a line when it is done.
-
-## Owner
-
-- [ ] Move the Vercel project to Pro: Hobby is for non-commercial use only
-- [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
-- [ ] Delete the two old OAuth clients in the Google Cloud project
-- [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
-- [ ] Decide who chats with whom
+Only what is open, the most important first in each section. Delete a line when it is done.
 
 ## Test
 
+- [ ] In the running app: client portal, shoots with two logins, rights of a team member, posts and production plans
 - [ ] A second organisation on the live site
-- [ ] In the running app: client portal, shoots, rights of a team member, posts and production plans
+
+## Owner
+
+- [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
+- [ ] Delete the two old OAuth clients in the Google Cloud project
+- [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
+- [ ] Check if the second Vercel project, `digi-carotene`, is still needed: it also deploys on each push to `main`
+- [ ] Decide who chats with whom
 
 ## Build
 
-- [ ] Real-time chat, after the owner's decision
+- [ ] Notifications for clients, such as "a plan needs your approval"
+- [ ] Invite emails for team members
 - [ ] Files on tasks: storage with access rules, upload, preview, delete
+- [ ] Update the numbers of Social media and Ads automatically
+- [ ] Send client reports on a schedule, after the automatic numbers
+- [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads
+- [ ] Real-time chat, after the owner's decision
+- [ ] Organisations: payments, a page for the owner of the app, logo upload, deleting one in the app
 - [ ] Desktop app ([steps](./DEPLOY.md#desktop-app-planned))
+
+## Code
+
+- [ ] Simplify the most complex code: `FollowUpsPage`, `MeetingsPage`, `FollowUpsToDo`, `LogCallSheet`, `updateShootBooking`, and the database functions `dc_task_bulk` and `dc_task_transition`
+- [ ] Remove `no_answer_nudge_attempts` from `dc_crm_settings`: nothing uses it
