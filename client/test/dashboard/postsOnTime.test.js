@@ -52,6 +52,9 @@ describe("the lines of the two months", () => {
   test("this month is compared with the same days, a past month with the whole one", () => {
     const comparePosts = [posted("2026-01-05"), posted("2026-01-20")];
     expect(build({ comparePosts })).toMatchObject({ compareTotal: 1, comparedDays: "day 1 to 10" });
+    expect(
+      buildPostsOnTime({ primary: { year: 2026, month: 12 }, compare: { year: 2026, month: 11 }, primaryPosts: [], comparePosts: [] }, new Date(2026, 11, 31)),
+    ).toMatchObject({ comparedDays: "day 1 to 30" });
     expect(build({ primary: { year: 2025, month: 12 }, comparePosts })).toMatchObject({
       compareTotal: 2,
       comparedDays: "the whole month",

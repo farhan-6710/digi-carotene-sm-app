@@ -52,7 +52,7 @@ describe("sales dashboard → leads list links", () => {
     expect(filterLeads(leads, filters, null).map((lead) => lead.id)).toEqual(["none"]);
   });
 
-  test("a lead that was lost later stays in the lists of Qualified and Won, as in the numbers", () => {
+  test("a lead that was lost later stays in the list of Qualified but not in that of Won, as in the numbers", () => {
     const at = (month, day) => new Date(2026, month, day).toISOString();
     const lead = (id, stage) => makeTestLead({ id, stage, created_at: at(9, 5) });
     const leads = [lead("lost-after-qualified", "lost"), lead("lost-after-won", "lost"), lead("lost-early", "lost"), lead("won-later", "won")];
@@ -68,6 +68,6 @@ describe("sales dashboard → leads list links", () => {
       return filterLeads(filterLeadsByHistory(leads, history, filters), filters, null).map(({ id }) => id);
     };
     expect(idsOf({ reached: "qualified", createdInPeriod: true })).toEqual(["lost-after-qualified", "lost-after-won", "won-later"]);
-    expect(idsOf({ becameInPeriod: ["won"] })).toEqual(["lost-after-won"]);
+    expect(idsOf({ stages: ["won"], becameInPeriod: ["won"] })).toEqual([]);
   });
 });

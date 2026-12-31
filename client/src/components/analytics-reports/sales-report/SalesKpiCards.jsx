@@ -23,7 +23,7 @@ export function SalesKpiCards({ metrics, scope }) {
   const { kpis } = metrics;
   const delta = formatDelta(kpis.newLeads, kpis.previousNewLeads);
   const createdLink = buildSalesLeadsLink(scope, { createdInPeriod: true });
-  const wonLink = buildSalesLeadsLink(scope, { becameInPeriod: ["won"] });
+  const wonLink = buildSalesLeadsLink(scope, { stages: ["won"], becameInPeriod: ["won"] });
 
   const cards = [
     {
@@ -35,14 +35,14 @@ export function SalesKpiCards({ metrics, scope }) {
       description: delta?.note ?? "Created in the period",
       href: createdLink,
     },
-    { id: "won", icon: Trophy, label: "Won", value: kpis.won, description: "Moved to Won in the period", href: wonLink },
+    { id: "won", icon: Trophy, label: "Won", value: kpis.won, description: "Won in the period", href: wonLink },
     {
       id: "win-rate",
       icon: Percent,
       label: "Win rate",
       value: formatRatio(kpis.winRate),
       description: `${kpis.won} won, ${kpis.lost} lost`,
-      href: buildSalesLeadsLink(scope, { becameInPeriod: ["won", "lost"] }),
+      href: buildSalesLeadsLink(scope, { stages: ["won", "lost"], becameInPeriod: ["won", "lost"] }),
     },
     {
       id: "won-value",

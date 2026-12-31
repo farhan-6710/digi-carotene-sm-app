@@ -1,9 +1,8 @@
-import { useNavigate } from "react-router";
-
 import { LeadsBoardMoveMenu } from "@/components/leads/LeadsBoardMoveMenu";
 import { LeadNextFollowUp } from "@/components/leads/LeadNextFollowUp";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { useRowLink } from "@/hooks/shared/useRowLink";
 import { cn } from "@/lib/utils";
 import { formatDealValue } from "@/utils/leads/leadFormats";
 import { daysInStage } from "@/utils/leads/leadStageRules";
@@ -16,14 +15,12 @@ function getTimeInStage(days) {
 
 // One lead on the board. It opens its page, and moves by dragging or with its Move button
 export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
-  const navigate = useNavigate();
-  const open = () => navigate(buildLeadDetailPath(lead.id));
+  const cardLink = useRowLink(buildLeadDetailPath(lead.id));
   const dealValue = formatDealValue(lead);
 
   return (
     <div
-      role="link"
-      tabIndex={0}
+      {...cardLink}
       draggable={canMove}
       onDragStart={(event) => {
         event.dataTransfer.setData("text/plain", lead.id);
@@ -31,8 +28,6 @@ export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
         onDraggingChange(true);
       }}
       onDragEnd={() => onDraggingChange(false)}
-      onClick={open}
-      onKeyDown={(event) => event.key === "Enter" && event.target === event.currentTarget && open()}
       className={cn(
         "space-y-3 raised-card rounded-lg p-3 transition-colors hover:border-primary",
         canMove && "md:cursor-grab md:active:cursor-grabbing",

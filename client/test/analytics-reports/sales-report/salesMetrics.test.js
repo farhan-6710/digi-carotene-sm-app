@@ -73,8 +73,8 @@ describe("KPIs", () => {
     expect(kpis.previousNewLeads).toBe(2);
   });
 
-  test("won = stage-history rows to won in period; win rate = won / (won + lost)", () => {
-    const kpis = buildSalesKpis(leads, history, DEC);
+  test("won = leads moved to won in the period that are still won, each once; win rate = won / (won + lost)", () => {
+    const kpis = buildSalesKpis(leads, [...history, change("d", "won", "2026-12-02T10:00:00Z"), change("a", "won", "2026-12-05T10:00:00Z")], DEC);
     expect(kpis.won).toBe(2);
     expect(kpis.lost).toBe(1);
     expect(kpis.winRate).toBeCloseTo(2 / 3);

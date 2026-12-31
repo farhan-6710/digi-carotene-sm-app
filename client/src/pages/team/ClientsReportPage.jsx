@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 
-import { getPeriodRange } from "@/utils/shared/periods";
+import { formatDateRange, getPeriodRange } from "@/utils/shared/periods";
+import { DEFAULT_PERIOD } from "@/constants/shared/periods";
 import { REPORT_PRESETS } from "@/constants/analytics-reports/client-report/clientReport";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
 import { ReportCharts } from "@/components/analytics-reports/ReportCharts";
@@ -20,28 +21,30 @@ import {
   withReportRange,
   withReportStatuses,
 } from "@/utils/analytics-reports/clientsReportFilters";
-import { formatReportRange } from "@/utils/analytics-reports/clientsReportFormat";
 import { buildReportStatCards } from "@/utils/analytics-reports/clientsReportCards";
 import { buildClientReportSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
-// Analytics & Reports → Clients: the posts per client for a date range, and the charts about clients below them. The address holds the range and the statuses, so a report can be shared
+// Analytics & Reports → Clients: the posts per client for a date range, and the charts about clients below them.
+// The address holds the range and the statuses, so a report can be shared. Without a range it shows this month
 export function ClientsReportPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const range = readReportRange(searchParams);
+  const chosenRange = readReportRange(searchParams);
+  const period = chosenRange ? { mode: "range", ...chosenRange } : DEFAULT_PERIOD;
+  const range = getPeriodRange(period);
+  const periodLabel = formatDateRange(range);
   const statuses = readReportStatuses(searchParams);
-  const from = range && toIsoDay(range.from);
-  const to = range && toIsoDay(range.to);
+  const from = toIsoDay(range.from);
+  const to = toIsoDay(range.to);
 
-  // Fetch every post of these days using the posts API. Without a range there is nothing to load
+  // Fetch every post of these days using the posts API.
   const posts = useQuery({
     queryKey: QUERY_KEYS.REPORT_POSTS(from, to),
     queryFn: () => fetchPosts({ from, to }),
-    enabled: Boolean(range),
   });
 
-  const applyPeriod = (period) => {
-    const newRange = getPeriodRange(period);
+  const applyPeriod = (newPeriod) => {
+    const newRange = getPeriodRange(newPeriod);
     setSearchParams((current) => withReportRange(current, newRange), { replace: true });
     // The same days again: load them once more
     if (toIsoDay(newRange.from) === from && toIsoDay(newRange.to) === to) void posts.refetch();
@@ -49,7 +52,7 @@ export function ClientsReportPage() {
   const changeStatuses = (newStatuses) =>
     setSearchParams((current) => withReportStatuses(current, newStatuses), { replace: true });
 
-  // The charts have a period of their own, because they also show without a date range
+  // The charts have a period of their own, which the address does not hold
   const charts = usePeriod();
 
   const shownPosts = posts.data?.filter((post) => statuses.length === 0 || statuses.includes(post.status));
@@ -61,10 +64,10 @@ export function ClientsReportPage() {
       description="Compare how many posts your clients get."
       tabs={<AnalyticsReportsTabs activeId="clients" />}
       wideAction={
-        <PeriodPicker size="default" value={range && { mode: "range", ...range }} onChange={applyPeriod} presets={REPORT_PRESETS} />
+        <PeriodPicker size="default" value={period} onChange={applyPeriod} presets={REPORT_PRESETS} />
       }
     >
-      <StatsCards cards={buildReportStatCards(summaries, formatReportRange(range))} isLoading={posts.isLoading} />
+      <StatsCards cards={buildReportStatCards(summaries, periodLabel)} isLoading={posts.isLoading} />
 
       {posts.error ? <ErrorBanner message={posts.error.message} onRetry={() => void posts.refetch()} /> : null}
 
@@ -72,8 +75,7 @@ export function ClientsReportPage() {
         <ClientsReportTable
           summaries={summaries ?? []}
           isLoading={posts.isLoading}
-          hasRange={Boolean(range)}
-          periodLabel={formatReportRange(range)}
+          periodLabel={periodLabel}
           statuses={statuses}
           onStatusesChange={changeStatuses}
         />

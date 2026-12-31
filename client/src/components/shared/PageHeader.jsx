@@ -1,12 +1,17 @@
 import { BackLink } from "@/components/shared/BackLink";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { cn } from "@/lib/utils";
 
 // The top of a page: a link back, the one main title with the actions beside it, a line of text below, then the tabs.
 // back: { to, label }. actions: buttons, inputs or a PeriodPicker. tabs: the parts of the page, such as TasksTabs.
 // oneSmallAction: the actions are only icons on a phone, so they stay beside the first line of a long title
 export function PageHeader({ heading, description, back, actions, tabs, oneSmallAction = false }) {
+  const { organisation_name } = useOrganisation();
+  usePageInfo(heading, { siteName: organisation_name });
+
   // With another tab of the same page the title is already there, so it stands still
   // The link back stays where the page of one record had it while it was loading
   const isSameBackLink = useIsSamePage(back?.label);

@@ -1,6 +1,8 @@
 import { BackLink } from "@/components/shared/BackLink";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { cn } from "@/lib/utils";
 
 // The top card of the page of one record. From top to bottom: what it is, how far it is, and what to do next.
@@ -8,6 +10,9 @@ import { cn } from "@/lib/utils";
 // title: a text, or a heading of its own. facts: a line of DetailFact below the title. actions: Edit, Share and More.
 // children: how far it is, such as StepsBar or DetailNumbers. nextStep: the last row, which is orange when needsYou
 export function DetailHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
+  const { organisation_name } = useOrganisation();
+  usePageInfo(typeof title === "string" ? title : null, { siteName: organisation_name });
+
   // The link back is there already while the record loads
   const isSameBackLink = useIsSamePage(back?.label);
 

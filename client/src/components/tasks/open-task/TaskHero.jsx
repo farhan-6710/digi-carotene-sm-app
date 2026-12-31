@@ -14,12 +14,17 @@ import { TaskTitle } from "@/components/tasks/open-task/TaskTitle";
 import { Button } from "@/components/ui/button";
 import { TASK_STATUS_LABELS } from "@/constants/tasks/taskStatuses";
 import { TASK_STEP_NAMES, TASK_STEPS } from "@/constants/tasks/taskSteps";
+import { useOrganisation } from "@/hooks/organisation/useOrganisation";
+import { usePageInfo } from "@/hooks/site/usePageInfo";
 import { useQuickTaskEdit } from "@/hooks/tasks/useQuickTaskEdit";
 import { useTaskAccess } from "@/hooks/tasks/useTaskAccess";
 import { isReviewer } from "@/utils/dashboard/waitingTasks";
 
 // The top card of an open task or subtask: what it is, who does it until when, how far it is and what comes next
 export function TaskHero({ task, isDrawer, reviewerName, buildPath, onEdit, onDeleted }) {
+  const { organisation_name } = useOrganisation();
+  usePageInfo(task.title, { siteName: organisation_name });
+
   const { teamMemberId, canEditTask } = useTaskAccess();
   const canEdit = canEditTask(task);
   const quickEdit = useQuickTaskEdit(task);

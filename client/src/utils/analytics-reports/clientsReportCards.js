@@ -2,7 +2,7 @@ import { CalendarClock, CircleCheck, FileText, Users } from "lucide-react";
 
 import { buildReportStatsFromSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
 
-// The number cards of a report. Without summaries there is no report: the cards show "—", never 0
+// The number cards of a report. While the posts did not load, the cards show "—", never 0
 export function buildReportStatCards(summaries, periodLabel) {
   const totals = summaries ? buildReportStatsFromSummaries(summaries) : null;
 
@@ -12,7 +12,7 @@ export function buildReportStatCards(summaries, periodLabel) {
       icon: Users,
       label: "Clients in range",
       value: totals?.clients ?? "—",
-      description: totals ? periodLabel : "Select a date range",
+      description: periodLabel,
     },
     {
       id: "total",

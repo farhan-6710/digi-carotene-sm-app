@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { m } from "framer-motion";
 import { Outlet } from "react-router";
 
@@ -6,9 +6,7 @@ import { AppBottomNav } from "@/components/layout/AppBottomNav";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AppMobileSidebar } from "@/components/layout/AppMobileSidebar";
 import { AppSidebar } from "@/components/layout/AppSidebar";
-import { BRAND } from "@brand";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
-import { useOrganisation } from "@/hooks/organisation/useOrganisation";
 import { getBottomNavLinks } from "@/utils/layout/sidebarLinks";
 import { startsWithCompactSidebar } from "@/utils/settings/compactSidebar";
 
@@ -19,16 +17,7 @@ export function AppLayout({ homePath, portalName, sidebar, hasNewMenu = false, h
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(startsWithCompactSidebar);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const scrollPosition = useScrollPosition();
-  const { organisation_name } = useOrganisation();
   const sidebarProps = { homePath, portalName, accountPath: header.accountPath, sidebar };
-
-  // In a portal the browser tab has the name of the organisation
-  useEffect(() => {
-    if (organisation_name) document.title = organisation_name;
-    return () => {
-      document.title = BRAND.name;
-    };
-  }, [organisation_name]);
 
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-foreground">

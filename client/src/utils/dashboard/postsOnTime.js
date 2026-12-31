@@ -35,6 +35,7 @@ export function buildPostsOnTime({ primary, compare, primaryPosts, comparePosts 
   const isThisMonth = isSameMonth(primaryDate, now);
   const dayCount = Math.max(getDaysInMonth(primaryDate), getDaysInMonth(compareDate));
   const lastDay = isThisMonth ? now.getDate() : dayCount;
+  const comparedDay = Math.min(lastDay, getDaysInMonth(compareDate));
   const hasStarted = primaryDate <= startOfMonth(now);
 
   const points = Array.from({ length: dayCount }, (_, index) => index + 1).map((day) => ({
@@ -49,7 +50,7 @@ export function buildPostsOnTime({ primary, compare, primaryPosts, comparePosts 
     compareLabel: format(compareDate, "MMM yyyy"),
     primaryTotal: countPostedUntil(primaryPosts, dayCount),
     compareTotal: countPostedUntil(comparePosts, lastDay),
-    comparedDays: isThisMonth ? `day 1 to ${lastDay}` : "the whole month",
+    comparedDays: isThisMonth ? `day 1 to ${comparedDay}` : "the whole month",
     onTimePercent: getOnTimePercent(primaryPosts, now),
   };
 }

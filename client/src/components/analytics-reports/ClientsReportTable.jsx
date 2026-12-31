@@ -9,8 +9,8 @@ import { cutSummaries } from "@/utils/analytics-reports/cutSummaries";
 
 const STATUS_OPTIONS = statusOptions.map((status) => ({ value: status, label: statusLabels[status] }));
 
-// The posts of the report, grouped by client, with 30 posts on a page. Without a range it asks for one
-export function ClientsReportTable({ summaries, isLoading, hasRange, periodLabel, statuses, onStatusesChange }) {
+// The posts of the report, grouped by client, with 30 posts on a page.
+export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses, onStatusesChange }) {
   const { page, pageCount, setPage, start, end } = useTablePagination({
     total: summaries.reduce((sum, summary) => sum + summary.posts.length, 0),
     resetKey: `${periodLabel} ${statuses.join()}`,
@@ -19,19 +19,11 @@ export function ClientsReportTable({ summaries, isLoading, hasRange, periodLabel
   return (
     <DataTable
       title={CLIENTS_REPORT_TABLE.title}
-      description={
-        hasRange
-          ? `Posts planned for ${periodLabel}. The clients with the most posts out come first.`
-          : null
-      }
+      description={`Posts planned for ${periodLabel}. The clients with the most posts out come first.`}
       gridClass={CLIENTS_REPORT_TABLE.gridClass}
       columns={CLIENTS_REPORT_TABLE.columns}
       emptyPicture="no-results"
-      emptyMessage={
-        hasRange
-          ? "No posts match this period and status."
-          : "Choose a period above to see the posts of your clients."
-      }
+      emptyMessage="No posts match this period and status."
       isLoading={isLoading}
       contentOf={`${periodLabel} ${page}`}
       isEmpty={summaries.length === 0}

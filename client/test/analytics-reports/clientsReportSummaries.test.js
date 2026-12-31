@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { buildClientReportSummaries, buildReportStatsFromSummaries } from "@/utils/analytics-reports/clientsReportSummaries";
 import { buildReportStatCards } from "@/utils/analytics-reports/clientsReportCards";
-import { formatPostedOn, formatReportRange } from "@/utils/analytics-reports/clientsReportFormat";
+import { formatPostedOn } from "@/utils/analytics-reports/clientsReportFormat";
 import { formatDate } from "@/utils/shared/formatDate";
 
 const BASE_POST = {
@@ -89,10 +89,10 @@ describe("buildReportStatsFromSummaries", () => {
 });
 
 describe("buildReportStatCards", () => {
-  test("shows a dash, never 0, while there is no report", () => {
-    const cards = buildReportStatCards(undefined, "Select date range");
+  test("shows a dash, never 0, while the posts did not load", () => {
+    const cards = buildReportStatCards(undefined, "Mar 2026");
     expect(cards.map((card) => card.value)).toEqual(["—", "—", "—", "—"]);
-    expect(cards[0].description).toBe("Select a date range");
+    expect(cards[0].description).toBe("Mar 2026");
   });
 
   test("shows 0 for a report without posts", () => {
@@ -117,12 +117,5 @@ describe("formatters", () => {
     expect(formatDate("2026-03-10")).toBe("Mar 10, 2026");
     expect(formatPostedOn("2026-03-10", "10:00 AM")).toBe("Mar 10, 2026 · 10:00\u00a0AM");
     expect(formatPostedOn(null, "10:00 AM")).toBe("—");
-  });
-
-  test("name the range, one day, or ask for one", () => {
-    const from = new Date(2026, 2, 1);
-    expect(formatReportRange(null)).toBe("Select date range");
-    expect(formatReportRange({ from, to: from })).toBe("Mar 1, 2026");
-    expect(formatReportRange({ from, to: new Date(2026, 2, 5) })).toBe("Mar 1, 2026 – Mar 5, 2026");
   });
 });

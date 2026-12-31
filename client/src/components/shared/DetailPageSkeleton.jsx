@@ -39,7 +39,7 @@ export function DetailPageSkeleton({ back, hasPicture = false }) {
           <DetailHero
             picture={hasPicture ? <span className="block size-13" /> : null}
             eyebrow="Where it belongs"
-            title="The name of the record"
+            title={<h1 className="page-title">The name of the record</h1>}
             facts="A line with a few facts"
           >
             <StepsBar names={STEPS} done={1} />

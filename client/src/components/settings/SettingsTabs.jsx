@@ -20,6 +20,7 @@ export function SettingsTabs({ activeId }) {
     {
       id: "connected-accounts",
       label: "Connected accounts",
+      phoneLabel: "Accounts",
       to: CONNECTED_ACCOUNTS_PATH,
       isShown: can("results.read"),
     },

@@ -12,18 +12,19 @@ import {
   reachedStage,
 } from "@/utils/analytics-reports/sales-report/salesPeriod";
 
-// Stage-history rows moving a scoped lead into `stage` during the period
-function changesInPeriod(history, leads, stage, period) {
-  const ids = new Set(leads.map((lead) => lead.id));
-  return history.filter((c) => c.to_stage === stage && ids.has(c.lead_id) && isInPeriod(c.changed_at, period));
+// When each lead moved to `stage` in the period, by lead id. Only leads that are still there count, as on the Leads page
+function getMoves(history, leads, stage, period) {
+  const ids = new Set(leads.filter((lead) => lead.stage === stage).map((lead) => lead.id));
+  const moves = history.filter((c) => c.to_stage === stage && ids.has(c.lead_id) && isInPeriod(c.changed_at, period));
+  return new Map(moves.map((c) => [c.lead_id, c.changed_at]));
 }
 
 // The six numbers at the top of the sales report. Null means there is nothing to count from
 export function buildSalesKpis(leads, history, period) {
   const created = leads.filter((lead) => isInPeriod(lead.created_at, period));
-  const wonRows = changesInPeriod(history, leads, "won", period);
-  const lost = changesInPeriod(history, leads, "lost", period).length;
-  const wonAt = new Map(wonRows.map((row) => [row.lead_id, row.changed_at]));
+  const wonAt = getMoves(history, leads, "won", period);
+  const won = wonAt.size;
+  const lost = getMoves(history, leads, "lost", period).size;
   const wonLeads = leads.filter((lead) => wonAt.has(lead.id));
   const speeds = created
     .filter((lead) => lead.first_contacted_at)
@@ -37,9 +38,9 @@ export function buildSalesKpis(leads, history, period) {
     previousNewLeads: period
       ? leads.filter((lead) => isInPeriod(lead.created_at, previousPeriod(period))).length
       : null,
-    won: wonRows.length,
+    won,
     lost,
-    winRate: wonRows.length + lost > 0 ? wonRows.length / (wonRows.length + lost) : null,
+    winRate: won + lost > 0 ? won / (won + lost) : null,
     wonValue: sumDealValues(wonLeads),
     speedToLeadHours: medianOrNull(speeds),
     salesCycleDays: medianOrNull(cycles),
@@ -86,10 +87,10 @@ export function buildSourcePerformance(cohort, historyByLead) {
 
 // Lost reasons of leads lost in the period (and still Lost)
 export function buildLostReasons(leads, history, period) {
-  const lostIds = new Set(changesInPeriod(history, leads, "lost", period).map((c) => c.lead_id));
+  const lostAt = getMoves(history, leads, "lost", period);
   const counts = new Map();
   for (const lead of leads) {
-    if (!lostIds.has(lead.id) || lead.stage !== "lost") continue;
+    if (!lostAt.has(lead.id)) continue;
     const reason = lead.lost_reason ?? UNSPECIFIED_LOST_REASON;
     counts.set(reason, (counts.get(reason) ?? 0) + 1);
   }

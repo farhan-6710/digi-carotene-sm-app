@@ -21,8 +21,12 @@ export function activityTrend(data, grain, count, now = new Date()) {
       const day = istDateString(new Date(iso));
       return day >= start && (end === null || day < end);
     };
-    const moved = (stage) =>
-      data.history.filter((row) => row.to_stage === stage && inside(row.changed_at)).length;
+    const rowsTo = (stage) => data.history.filter((row) => row.to_stage === stage && inside(row.changed_at));
+    // Won and lost leads count only while they still are, as in the numbers at the top
+    const stillIn = (stage) => {
+      const ids = new Set(data.leads.filter((lead) => lead.stage === stage).map((lead) => lead.id));
+      return new Set(rowsTo(stage).map((row) => row.lead_id).filter((id) => ids.has(id))).size;
+    };
     const done = (kind) =>
       data.activities.filter((row) => row.kind === kind && inside(row.at)).length;
 
@@ -31,9 +35,9 @@ export function activityTrend(data, grain, count, now = new Date()) {
       newLeads: data.leads.filter((lead) => inside(lead.created_at)).length,
       calls: done("call"),
       meetings: done("meeting"),
-      proposals: moved("proposal_sent"),
-      won: moved("won"),
-      lost: moved("lost"),
+      proposals: rowsTo("proposal_sent").length,
+      won: stillIn("won"),
+      lost: stillIn("lost"),
     };
   });
 }
