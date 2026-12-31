@@ -7,5 +7,5 @@ export const AUTH_FORM_TYPES = {
   resetPassword: "reset-password",
 };
 
-// Supabase minimum; used for signup validation.
+// The shortest password that Supabase accepts
 export const MIN_AUTH_PASSWORD_LENGTH = 6;

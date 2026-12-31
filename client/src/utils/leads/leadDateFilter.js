@@ -1,11 +1,10 @@
 import { endOfDay, format, isThisYear, isValid, parseISO } from "date-fns";
 
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
+import { DAY_MS } from "@/constants/shared/time";
 import { istDateString, weekdayOfDate } from "@/utils/leads/istDate";
 import { addDays } from "@/utils/shared/isoDay";
 import { formatDateRange } from "@/utils/shared/periods";
-
-const DAY_MS = 86_400_000;
 
 const toText = (date) => format(date, "yyyy-MM-dd");
 

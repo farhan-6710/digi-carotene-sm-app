@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { ACCOUNT_PASSWORD_MIN_LENGTH, validateNewPassword } from "@/utils/account/newPassword";
+import { MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
+import { validateNewPassword } from "@/utils/account/newPassword";
 
 describe("validateNewPassword", () => {
-  const ok = "x".repeat(ACCOUNT_PASSWORD_MIN_LENGTH);
+  const ok = "x".repeat(MIN_AUTH_PASSWORD_LENGTH);
 
   test("rejects a short password", () => {
     expect(validateNewPassword("x", "x")).toContain("at least");

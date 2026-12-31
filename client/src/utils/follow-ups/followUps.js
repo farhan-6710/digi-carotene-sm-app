@@ -1,9 +1,8 @@
+import { DAY_MS } from "@/constants/shared/time";
 import { istDateString, istDueAt } from "@/utils/leads/istDate";
 import { formatIstDateTime, isPastDue } from "@/utils/leads/leadFormats";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
-
-const DAY_MS = 86_400_000;
 
 const lastContact = (lead) => lead.last_activity_at ?? lead.created_at;
 const timeOf = (iso) => new Date(iso).getTime();

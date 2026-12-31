@@ -5,8 +5,8 @@ import { useNavigate } from "react-router";
 import { AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
-import { ACCOUNT_PASSWORD_MIN_LENGTH, validateNewPassword } from "@/utils/account/newPassword";
-import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
+import { validateNewPassword } from "@/utils/account/newPassword";
+import { AUTH_FORM_TYPES, MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
@@ -57,7 +57,7 @@ export function ResetPasswordForm() {
         <AuthPasswordField
           id="reset-password"
           label="New password"
-          hint={`At least ${ACCOUNT_PASSWORD_MIN_LENGTH} characters.`}
+          hint={`At least ${MIN_AUTH_PASSWORD_LENGTH} characters.`}
           autoComplete="new-password"
           value={password}
           onChange={setPassword}

@@ -14,7 +14,6 @@ export const SALES_FUNNEL_STAGES = [
 export const SPEED_TO_LEAD_TARGET_HOURS = 2;
 
 export const HOUR_MS = 3_600_000;
-export const DAY_MS = 86_400_000;
 
 // Lost reason bucket for leads lost without a reason (older data)
 export const UNSPECIFIED_LOST_REASON = "unspecified";

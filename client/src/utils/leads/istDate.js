@@ -1,6 +1,5 @@
 import { BUSINESS_TIMEZONE } from "@/constants/crm-settings/crmSettings";
-
-const IST_OFFSET_MS = 330 * 60_000;
+import { IST_OFFSET_MS } from "@/constants/shared/time";
 
 const dateFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: BUSINESS_TIMEZONE });
 

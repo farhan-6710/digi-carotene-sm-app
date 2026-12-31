@@ -1,8 +1,7 @@
 import { OLD_NUMBERS_DAYS } from "@/constants/results/accounts/accounts";
+import { DAY_MS } from "@/constants/shared/time";
 import { formatCompact } from "@/utils/results/shared/formatters";
 import { formatSyncAge } from "@/utils/results/shared/syncAge";
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 // An account with an own name and id, the same for social media and ads. kind: "social" or "ads".
 // clientNames: a Map from the id of a client to its name. Someone who may not open that client has no name for it

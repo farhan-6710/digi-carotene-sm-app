@@ -1,9 +1,9 @@
 import {
-  DAY_MS,
   HOUR_MS,
   SALES_FUNNEL_STAGES,
   UNSPECIFIED_LOST_REASON,
 } from "@/constants/analytics-reports/sales-report/salesReport";
+import { DAY_MS } from "@/constants/shared/time";
 import { sumDealValues } from "@/utils/leads/leadTotals";
 import {
   isInPeriod,

@@ -4,7 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Label } from "@/components/ui/label";
-import { ACCOUNT_PASSWORD_MIN_LENGTH, validateNewPassword } from "@/utils/account/newPassword";
+import { MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
+import { validateNewPassword } from "@/utils/account/newPassword";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { saveUser } from "@/lib/session";
 import { updatePassword } from "@/services/account/accountService";
@@ -54,7 +55,7 @@ export function PasswordFormSheet({ title, onClose }) {
           disabled={saveMutation.isPending}
         />
         <p id="account-password-help" className="text-xs text-muted-foreground">
-          At least {ACCOUNT_PASSWORD_MIN_LENGTH} characters.
+          At least {MIN_AUTH_PASSWORD_LENGTH} characters.
         </p>
       </div>
       <div className="space-y-2">

@@ -1,10 +1,9 @@
+import { DAY_MS, IST_OFFSET_MS } from "@/constants/shared/time";
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { addDays } from "@/utils/shared/isoDay";
 
 // A task stores one `due_at` timestamp. Forms and lists use a day in India such as "2026-12-20" and a time such as "5:00 PM"
 
-const IST_OFFSET_MS = 330 * 60_000;
-const DAY_MS = 86_400_000;
 const LAST_MINUTE = "11:59 PM";
 
 const pad = (value) => String(value).padStart(2, "0");
