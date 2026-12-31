@@ -8,7 +8,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { INSTAGRAM_CHART_NUMBERS } from "@/constants/results/social-media/socialMedia";
 import { useInstagramNumbers } from "@/hooks/results/social-media/useInstagramNumbers";
 import { countFollowers, toPostRow } from "@/utils/results/social-media/instagramPostMetrics";
-import { countFollowersBefore, getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
+import { countFollowersBefore, getPeriodBefore, hasNumbersIn } from "@/utils/results/social-media/comparePeriods";
 import { sumInstagram, toInstagramChartRows } from "@/utils/results/social-media/overviewNumbers";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
@@ -45,6 +45,7 @@ export function InstagramOverview({ account, profile, range }) {
           now={sumInstagram(now.posts, now.followerDays)}
           before={beforeNumbers}
           periodBefore={periodBefore}
+          hasNumbers={hasNumbersIn(range, lastDay)}
           reachLabel="Reach"
           isLoading={now.isLoading}
         />

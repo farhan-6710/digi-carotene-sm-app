@@ -3,6 +3,9 @@ import { differenceInCalendarDays } from "date-fns";
 import { STORED_DAYS } from "@/constants/results/social-media/socialMedia";
 import { addDays, parseIsoDay } from "@/utils/shared/isoDay";
 
+// False when the whole period is after the last day with numbers, such as a new month before its first update
+export const hasNumbersIn = ({ from }, lastDay) => Boolean(lastDay) && (!from || from <= lastDay);
+
 // The days right before the period, as many as the period has numbers for: { from, to, days }. lastDay: the last day
 // with numbers, so December until the 23rd is compared with 23 days and not with a whole month.
 // Null when there is nothing fair to compare with: "All", or days we never loaded

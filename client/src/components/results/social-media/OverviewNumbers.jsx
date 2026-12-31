@@ -5,7 +5,8 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { dayLabel, formatCompact } from "@/utils/results/shared/formatters";
 
-function getComparedText(periodBefore) {
+function getComparedText(hasNumbers, periodBefore) {
+  if (!hasNumbers) return "There are no numbers for these days yet. Choose an older period.";
   if (!periodBefore) {
     return "Nothing to compare with: the numbers go back about 90 days. Choose a shorter or newer period.";
   }
@@ -16,15 +17,16 @@ function getComparedText(periodBefore) {
 
 // The four numbers of the overview, each next to the one of the period before.
 // now, before: see sumInstagram. before is undefined while it loads and when there is nothing to compare with.
-// periodBefore: see getPeriodBefore
-export function OverviewNumbers({ followers, now, before, periodBefore, reachLabel, isLoading }) {
+// periodBefore: see getPeriodBefore. hasNumbers: false shows "—" in place of 0, see hasNumbersIn
+export function OverviewNumbers({ followers, now, before, periodBefore, hasNumbers, reachLabel, isLoading }) {
+  const shown = hasNumbers ? now : undefined;
   const toCard = (id, icon, label) => ({
     id,
     icon,
     label,
-    value: now?.[id] === undefined ? "—" : formatCompact(now[id]),
+    value: shown?.[id] === undefined ? "—" : formatCompact(shown[id]),
     description:
-      now?.[id] === undefined || before?.[id] === undefined ? null : <ChangeText now={now[id]} before={before[id]} />,
+      shown?.[id] === undefined || before?.[id] === undefined ? null : <ChangeText now={shown[id]} before={before[id]} />,
   });
 
   const cards = [
@@ -38,7 +40,7 @@ export function OverviewNumbers({ followers, now, before, periodBefore, reachLab
     <div className="space-y-2.5">
       <StatsCards cards={cards} isLoading={isLoading} />
       <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
-        {getComparedText(periodBefore)}
+        {getComparedText(hasNumbers, periodBefore)}
       </FadeIn>
     </div>
   );

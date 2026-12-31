@@ -10,7 +10,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FACEBOOK_CHART_NUMBERS } from "@/constants/results/social-media/socialMedia";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchFacebookNumbers } from "@/services/results/liveNumbersService";
-import { getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
+import { getPeriodBefore, hasNumbersIn } from "@/utils/results/social-media/comparePeriods";
 import { sumFacebook, toFacebookChartRows } from "@/utils/results/social-media/overviewNumbers";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
@@ -47,6 +47,7 @@ export function FacebookOverview({ account, range }) {
           now={query.data ? sumFacebook(query.data) : undefined}
           before={periodBefore && beforeQuery.data ? sumFacebook(beforeQuery.data) : undefined}
           periodBefore={periodBefore}
+          hasNumbers={hasNumbersIn(range, lastDay)}
           reachLabel="Views"
           isLoading={query.isPending}
         />

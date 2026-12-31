@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { DEFAULT_PERIOD } from "@/constants/shared/periods";
-import { countFollowersBefore, getChangePercent, getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
+import { countFollowersBefore, getChangePercent, getPeriodBefore, hasNumbersIn } from "@/utils/results/social-media/comparePeriods";
 import { readPeriodParam, toPeriodParam } from "@/utils/results/social-media/periodParam";
 
 describe("the period in the address", () => {
@@ -32,6 +32,14 @@ describe("the period before", () => {
     expect(getPeriodBefore({ from: "2026-12-24", to: "2026-12-31" }, "2026-12-23")).toBeNull();
     expect(getPeriodBefore({ from: "2026-10-01", to: "2026-12-31" }, "2026-12-23")).toBeNull();
   });
+});
+
+test("a period has no numbers when it starts after the last day with numbers, or without any update", () => {
+  const JANUARY = { from: "2027-01-01", to: "2027-01-31" };
+  expect(hasNumbersIn(JANUARY, "2026-12-31")).toBe(false);
+  expect(hasNumbersIn(JANUARY, "2027-01-01")).toBe(true);
+  expect(hasNumbersIn({ from: null, to: null }, "2026-12-31")).toBe(true);
+  expect(hasNumbersIn(JANUARY, null)).toBe(false);
 });
 
 describe("the change", () => {
