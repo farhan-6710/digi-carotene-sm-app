@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { catchMessages } from "./catchMessages";
 import { memberWith } from "./roles";
 import { fakeSupabase, makeToken, send } from "./testApp";
 
@@ -161,9 +162,11 @@ describe("the status of a shoot", () => {
   });
 });
 
-test("a delete that removed nothing is not a success", async () => {
+test("a delete that removed nothing is not a success, and open pages are not told", async () => {
+  const readMessages = catchMessages();
   fakeSupabase({ [SHOOTS]: [200, []] });
   expect((await send("DELETE", SHOOT_ADDRESS, { token })).statusCode).toBe(404);
+  expect(await readMessages()).toEqual([]);
   fakeSupabase({ [SHOOTS]: [200, [{ id: SHOOT }]] });
   expect((await send("DELETE", SHOOT_ADDRESS, { token })).statusCode).toBe(200);
 });

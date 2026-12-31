@@ -43,6 +43,7 @@ afterEach(() => {
 });
 
 const TASKS = { queryKey: QUERY_KEYS.TASKS };
+const SHOOTS = { queryKey: QUERY_KEYS.SHOOT_BOOKINGS };
 const PROFILE = { queryKey: QUERY_KEYS.PROFILE };
 const NOTIFICATIONS = { queryKey: QUERY_KEYS.NOTIFICATIONS };
 const reloads = () => reload.mock.calls.map(([filter]) => filter);
@@ -62,6 +63,16 @@ test("many changes at once load the tasks and the notifications again once", () 
   expect(reload).not.toHaveBeenCalled();
   vi.advanceTimersByTime(500);
   expect(reloads()).toEqual([TASKS, NOTIFICATIONS]);
+});
+
+test("a changed shoot loads the Shoots page, the shoots on the Dashboard and the notifications again", () => {
+  open();
+  socket.receive("shoots-changed");
+  vi.advanceTimersByTime(500);
+  expect(reloads()).toEqual([SHOOTS, NOTIFICATIONS]);
+  for (const key of [QUERY_KEYS.TEAM_SHOOTS({ show: "booked" }, 1), QUERY_KEYS.TODAYS_SHOOTS("2026-03-10")]) {
+    expect(key.slice(0, SHOOTS.queryKey.length)).toEqual(SHOOTS.queryKey);
+  }
 });
 
 test("leads that got an owner load only the notifications again", () => {
@@ -97,7 +108,7 @@ test("everything loads again once after a lost connection, and not after the fir
   socket.receive("disconnect");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reloads()).toEqual([PROFILE, TASKS, NOTIFICATIONS]);
+  expect(reloads()).toEqual([PROFILE, TASKS, SHOOTS, NOTIFICATIONS]);
 });
 
 test("everything loads again once when the first connection only worked after a failure", () => {
@@ -106,7 +117,7 @@ test("everything loads again once when the first connection only worked after a 
   socket.receive("connect_error");
   socket.receive("connect");
   vi.advanceTimersByTime(1000);
-  expect(reloads()).toEqual([PROFILE, TASKS, NOTIFICATIONS]);
+  expect(reloads()).toEqual([PROFILE, TASKS, SHOOTS, NOTIFICATIONS]);
 });
 
 test("nothing loads after the team portal is closed", () => {

@@ -24,6 +24,7 @@ const socket = io(BASE, {
 // What each message loads again
 const PROFILE = { queryKey: QUERY_KEYS.PROFILE };
 const TASKS = { queryKey: QUERY_KEYS.TASKS };
+const SHOOTS = { queryKey: QUERY_KEYS.SHOOT_BOOKINGS };
 const NOTIFICATIONS = { queryKey: QUERY_KEYS.NOTIFICATIONS };
 // Without the profile, which was loaded just before, and the chats with Pulse, which only this browser has
 const EVERYTHING_ELSE = {
@@ -45,8 +46,9 @@ function reloadSoon(...reloads) {
   }, RELOAD_DELAY_MS);
 }
 
-// A change of a task or comment can also bring someone a notification
+// A change of a task, comment or shoot can also bring someone a notification
 socket.on("tasks-changed", () => reloadSoon(TASKS, NOTIFICATIONS));
+socket.on("shoots-changed", () => reloadSoon(SHOOTS, NOTIFICATIONS));
 socket.on("notifications-changed", () => reloadSoon(NOTIFICATIONS));
 
 // A role changed, or someone got another one. The profile comes first: it closes what the role no longer opens, so
@@ -61,7 +63,7 @@ socket.on("disconnect", () => {
   hasMissedChanges = true;
 });
 socket.on("connect", () => {
-  if (hasMissedChanges) reloadSoon(PROFILE, TASKS, NOTIFICATIONS);
+  if (hasMissedChanges) reloadSoon(PROFILE, TASKS, SHOOTS, NOTIFICATIONS);
   hasMissedChanges = false;
 });
 

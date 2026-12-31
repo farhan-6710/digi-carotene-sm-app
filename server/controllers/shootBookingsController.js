@@ -57,7 +57,7 @@ export async function updateShootBookingStatus(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(409).json({ error: "This shoot is already completed or cancelled." });
-  tellOrganisation(res.locals, "notifications-changed");
+  tellOrganisation(res.locals, "shoots-changed");
   res.json({ success: true });
 }
 
@@ -74,5 +74,6 @@ export async function deleteShootBooking(req, res) {
       .status(404)
       .json({ error: "This shoot could not be deleted. It may already be gone, or you may not have access." });
   }
+  tellOrganisation(res.locals, "shoots-changed");
   res.json({ success: true });
 }

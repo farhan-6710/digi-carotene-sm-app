@@ -79,7 +79,8 @@ After a change the server sends a short message without content to the team of t
 | Message | After | Loads again |
 |---------|-------|-------------|
 | `tasks-changed` | a task or comment changes | tasks, notifications |
-| `notifications-changed` | leads get an owner; a plan, its content or a shoot changes | notifications |
+| `shoots-changed` | a shoot is booked, changed, completed, cancelled or deleted | shoots (also on the Dashboard), notifications |
+| `notifications-changed` | leads get an owner; a plan or its content changes | notifications |
 | `roles-changed` | a role, or someone's role, changes | the profile first, then everything |
 
 - Send it with `tellOrganisation(res.locals, "tasks-changed")`. Never use `io` in a controller: it reaches every organisation, and a test fails.

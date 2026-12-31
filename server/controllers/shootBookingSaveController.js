@@ -47,7 +47,7 @@ export async function createShootBooking(req, res) {
   });
   if (isSlotTaken(error)) return res.status(409).json(SLOT_TAKEN);
   if (error) throw error;
-  tellOrganisation(res.locals, "notifications-changed");
+  tellOrganisation(res.locals, "shoots-changed");
   res.status(201).json({ success: true });
 }
 
@@ -88,6 +88,6 @@ export async function updateShootBooking(req, res) {
   if (isSlotTaken(error)) return res.status(409).json(SLOT_TAKEN);
   if (error) throw error;
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  tellOrganisation(res.locals, "notifications-changed");
+  tellOrganisation(res.locals, "shoots-changed");
   res.json({ success: true });
 }

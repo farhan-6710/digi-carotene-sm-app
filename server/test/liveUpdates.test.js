@@ -15,6 +15,7 @@ const BULK = "/rest/v1/rpc/dc_task_bulk";
 const CURRENT = "/rest/v1/rpc/dc_current_organisation_id";
 const TASKS_CHANGED = [[ORGANISATION_ID, "tasks-changed"]];
 const NOTIFICATIONS_CHANGED = [[ORGANISATION_ID, "notifications-changed"]];
+const SHOOTS_CHANGED = [[ORGANISATION_ID, "shoots-changed"]];
 const token = await makeToken();
 
 // The error a browser gets when it connects, or undefined when it may
@@ -187,7 +188,7 @@ describe("the live message", () => {
     }
   });
 
-  test("tells open pages about new notifications after a change of a plan, its content or a shoot", async () => {
+  test("tells open pages about new notifications after a change of a plan or its content, and about every changed shoot", async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-03-10T03:40:00Z") });
     const slot = { shoot_date: "2026-03-11", start_time: "10:00", end_time: "11:00" };
     const saved = { id: ITEM, ...slot, status: "booked", manager_id: ME, shoot_incharge_id: ME, team: [] };
@@ -202,6 +203,8 @@ describe("the live message", () => {
       ["POST", "/shoot-bookings", slot],
       ["PUT", `/shoot-bookings/${ITEM}`, { ...slot, notes: "Lights" }],
       ["PUT", `/shoot-bookings/${ITEM}/status`, { status: "cancelled" }],
+      ["PUT", `/shoot-bookings/${ITEM}/status`, { status: "completed" }],
+      ["DELETE", `/shoot-bookings/${ITEM}`],
     ];
     for (const [method, address, body] of changesOfPlans) {
       const isClient = method === "POST" && address === "/shoot-bookings";
@@ -216,7 +219,7 @@ describe("the live message", () => {
       });
       const answer = await send(method, address, { token: lasting, body });
       expect(answer.statusCode, `${address} ${answer.body}`).toBeLessThan(300);
-      expect(await readMessages(), address).toEqual(NOTIFICATIONS_CHANGED);
+      expect(await readMessages(), address).toEqual(address.startsWith("/shoot-bookings") ? SHOOTS_CHANGED : NOTIFICATIONS_CHANGED);
     }
     vi.useRealTimers();
   });
