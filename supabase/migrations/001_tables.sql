@@ -643,6 +643,15 @@ create table public.dc_lead_stage_history (
 );
 alter table public.dc_lead_stage_history enable row level security;
 
+-- The leads that a team member marked with a star, for themselves only
+create table public.dc_lead_stars (
+  lead_id uuid not null references public.dc_leads (id) on delete cascade,
+  team_member_id uuid not null references public.dc_team_members (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (lead_id, team_member_id)
+);
+alter table public.dc_lead_stars enable row level security;
+
 -- Who gets a new lead. The first active rule that fits decides
 create table public.dc_assignment_rules (
   id uuid primary key default gen_random_uuid(),

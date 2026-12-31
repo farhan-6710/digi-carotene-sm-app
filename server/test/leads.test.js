@@ -252,3 +252,30 @@ test("gives a lead another owner", async () => {
   fakeSupabase({ [LEADS]: [200, []] });
   expect((await change({ owner_id: OWNER_ID })).statusCode).toBe(404);
 });
+
+describe("the star of a lead", () => {
+  const STARS = "/rest/v1/dc_lead_stars";
+  const signedInAs = (team_member_id) => ({ "/rest/v1/dc_profiles": [200, [{ team_member_id }]] });
+  const star = (body) => send("PUT", `/leads/${LEAD_ID}/star`, { token, body });
+  const writes = (calls) => calls.filter((call) => call.method !== "GET");
+
+  test("is added and taken away for the signed-in member only", async () => {
+    const calls = fakeSupabase({ ...signedInAs(OWNER_ID), [LEADS]: [200, [{ id: LEAD_ID }]], [STARS]: [200, []] });
+    expect((await star({ is_starred: true, team_member_id: "other" })).statusCode).toBe(200);
+    expect((await star({ is_starred: false })).statusCode).toBe(200);
+    const [added, removed] = writes(calls);
+    expect([added.method, added.body]).toEqual(["POST", { lead_id: LEAD_ID, team_member_id: OWNER_ID }]);
+    expect(removed.method).toBe("DELETE");
+    expect(params(removed).get("lead_id")).toBe(`eq.${LEAD_ID}`);
+    expect(params(removed).get("team_member_id")).toBe(`eq.${OWNER_ID}`);
+  });
+
+  test("needs a true or false, a lead they may see, and someone of the team", async () => {
+    const calls = fakeSupabase({ ...signedInAs(OWNER_ID), [LEADS]: [200, []] });
+    expect((await star({})).statusCode).toBe(400);
+    expect((await star({ is_starred: true })).statusCode).toBe(404);
+    const clientCalls = fakeSupabase({ ...signedInAs(null), [LEADS]: [200, [{ id: LEAD_ID }]] });
+    expect((await star({ is_starred: true })).statusCode).toBe(404);
+    expect(writes([...calls, ...clientCalls])).toEqual([]);
+  });
+});

@@ -21,7 +21,7 @@ export const CRM_API = {
   GET_CRM_PREFERENCES: { url: `${BASE}/crm-preferences`, type: REQUEST_TYPE.GET },
   UPDATE_CRM_PREFERENCES: { url: `${BASE}/crm-preferences`, type: REQUEST_TYPE.PUT },
 
-  // Leads. One lead is at /leads/:id, with its stage at /stage and its owner at /owner
+  // Leads. One lead is at /leads/:id, with its stage at /stage, its owner at /owner and the own star at /star
   GET_LEADS: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
   GET_LEAD: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
   GET_LEAD_HISTORY: { url: `${BASE}/leads`, type: REQUEST_TYPE.GET },
@@ -29,6 +29,7 @@ export const CRM_API = {
   UPDATE_LEAD: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEAD_STAGE: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEAD_OWNER: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
+  UPDATE_LEAD_STAR: { url: `${BASE}/leads`, type: REQUEST_TYPE.PUT },
   UPDATE_LEADS_IN_BULK: { url: `${BASE}/leads/bulk`, type: REQUEST_TYPE.PUT },
   FIND_LEAD_DUPLICATES: { url: `${BASE}/leads/duplicates`, type: REQUEST_TYPE.POST },
   MERGE_LEADS: { url: `${BASE}/leads/merge`, type: REQUEST_TYPE.POST },

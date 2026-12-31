@@ -11,7 +11,7 @@ import { importLeads, saveImportLog } from "../controllers/leadImportController"
 import { createLeadNote } from "../controllers/leadNotesController";
 import { getLead, getLeadHistory } from "../controllers/leadPageController";
 import { createLead, updateLead } from "../controllers/leadSaveController";
-import { getLeads, updateLeadOwner, updateLeadStage } from "../controllers/leadsController";
+import { getLeads, updateLeadOwner, updateLeadStage, updateLeadStar } from "../controllers/leadsController";
 import { checkId } from "../lib/checkId";
 import { emailLimit } from "../lib/rateLimits";
 
@@ -33,6 +33,7 @@ router.get("/:id", getLead);
 router.put("/:id", updateLead);
 router.put("/:id/stage", updateLeadStage);
 router.put("/:id/owner", updateLeadOwner);
+router.put("/:id/star", updateLeadStar);
 router.put("/:id/follow-up", updateNextFollowUp);
 router.post("/:id/notes", createLeadNote);
 router.post("/:id/calls", createLeadCall);

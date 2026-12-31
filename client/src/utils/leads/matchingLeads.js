@@ -41,6 +41,7 @@ export function filterLeads(leads, filters, meId, now = new Date()) {
       matchesDate(lead.created_at, filters.created, now) &&
       matchesDate(lead.stage_changed_at, filters.moved, now) &&
       matchesFollowUp(lead, filters.followUp, now) &&
+      (!filters.starred || lead.stars.length > 0) &&
       matchesTableSearch(filters.q, [
         lead.name,
         lead.company,

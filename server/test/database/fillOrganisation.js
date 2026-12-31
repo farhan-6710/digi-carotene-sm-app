@@ -65,7 +65,7 @@ async function addWork(tx, name, { adminMember, member, client }) {
   return { smProject, devProject, otherProject, plan, item, post, task, devTask, comment };
 }
 
-async function addLeads(tx, name, { member, client }) {
+async function addLeads(tx, name, { adminMember, member, client }) {
   const rule = await insert(tx, "dc_assignment_rules", { name: "All leads", strategy: "round_robin", member_ids: [member.id] });
   const contact = { phone: "9000000001", phone_e164: "+919000000001" };
   // Without an owner, so the rule gives it to the member
@@ -74,6 +74,7 @@ async function addLeads(tx, name, { member, client }) {
   await tx.query("update public.dc_leads set converted_client_id = $1 where id = $2", [client.id, wonLead.id]);
   const about = { lead_id: lead.id };
   await insert(tx, "dc_lead_notes", { ...about, body: "Note" });
+  await insert(tx, "dc_lead_stars", { ...about, team_member_id: adminMember.id });
   await insert(tx, "dc_lead_follow_ups", { ...about, follow_up_date: "2030-01-01", follow_up_time: "10:00 AM" });
   await insert(tx, "dc_lead_tasks", { ...about, title: "Send offer", priority: "low", eta_date: "2030-01-01", eta_time: "10:00" });
   await insert(tx, "dc_lead_meetings", {

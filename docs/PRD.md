@@ -79,7 +79,7 @@ Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for
 Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%20-%20Developer%20Spec%20v1.pdf). R1a and R1b are built.
 
 - **Follow-ups:** what to do, last contact, tasks, calls and meetings.
-- **Leads:** list and board, saved views, bulk actions, import, export, restore, merge.
+- **Leads:** list and board, own stars, saved views, bulk actions, import, export, restore, merge.
 - **Lead page:** contacts, next step, timeline, notes, deal.
 - **Meetings:** attendees get an email with a calendar file. When done, only the result can change.
 - 11 fixed stages, which can be renamed, sorted, hidden and given a win %.
@@ -103,7 +103,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Not built
 
-- **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
+- **CRM:** R2, inbox, booking pages, intake forms or API, scorecard.
 - **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
 - Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).

@@ -1641,6 +1641,10 @@ begin
   update public.dc_lead_calls set lead_id = p_survivor_id where lead_id = p_other_id;
   update public.dc_lead_follow_ups set lead_id = p_survivor_id where lead_id = p_other_id;
   update public.dc_lead_stage_history set lead_id = p_survivor_id where lead_id = p_other_id;
+  -- Someone may have a star on both, so their stars are copied
+  insert into public.dc_lead_stars (lead_id, team_member_id)
+  select p_survivor_id, team_member_id from public.dc_lead_stars where lead_id = p_other_id
+  on conflict do nothing;
 
   update public.dc_leads set deleted_at = now(), deleted_by = public.dc_current_team_member_id()
   where id = p_other_id;

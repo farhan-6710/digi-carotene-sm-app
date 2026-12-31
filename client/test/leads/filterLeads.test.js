@@ -49,6 +49,11 @@ describe("filterLeads", () => {
     expect(ids(filterLeads(leads, filters({ created: "today" }), null, NOW))).toEqual(["a"]);
   });
 
+  test("only leads with a star", () => {
+    const starred = makeTestLead({ id: "e", stars: [{ lead_id: "e" }] });
+    expect(ids(filterLeads([...leads, starred], filters({ starred: true }), null, NOW))).toEqual(["e"]);
+  });
+
   test("follow-up buckets", () => {
     expect(ids(filterLeads(leads, filters({ followUp: "overdue" }), null, NOW))).toEqual(["c"]);
     expect(ids(filterLeads(leads, filters({ followUp: "today" }), null, NOW))).toEqual(["d"]);

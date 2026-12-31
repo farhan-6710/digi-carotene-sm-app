@@ -24,6 +24,7 @@ export function makeTestLead(overrides = {}) {
     source_url: null,
     campaign: null,
     tags: [],
+    stars: [],
     first_contacted_at: null,
     converted_client_id: null,
     converted_at: null,

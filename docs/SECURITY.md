@@ -91,7 +91,7 @@ What the table does not say:
 - `leads.read` also reads client rows, to match a lead with a client. The Clients screen stays closed.
 - A report needs `reports.read` and the `read` of what it counts.
 - A project manager needs a role with `projects.update`, a lead owner one with `leads.read`.
-- A checklist item is seen only by who added it, admins included.
+- A checklist item is seen only by who added it, admins included. So is the star of a lead.
 - Rows from before the roles have no `created_by`, so nobody "created" them.
 
 ### Add a screen or an action

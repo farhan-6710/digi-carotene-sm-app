@@ -1,6 +1,7 @@
 import { Combine, History, Pencil, Trash2 } from "lucide-react";
 
 import { LeadStageField } from "@/components/leads/LeadStageField";
+import { LeadStarButton } from "@/components/leads/LeadStarButton";
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
@@ -38,6 +39,7 @@ export function LeadHero({ lead, canEdit, nextStep, back, onOpen }) {
       title={lead.name}
       actions={
         <>
+          <LeadStarButton lead={lead} variant="outline" size="icon" />
           {canEdit ? (
             <Button type="button" variant="outline" onClick={() => onOpen("edit")}>
               <Pencil aria-hidden="true" />

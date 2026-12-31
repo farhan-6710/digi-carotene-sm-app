@@ -55,6 +55,6 @@ export const LEAD_COLUMN_TRACKS = {
 export const LEAD_COLUMN_CHOICES = LEAD_COLUMN_IDS.filter((id) => id !== "name");
 
 export const LEAD_SELECT_TRACK = "2.5rem";
-export const LEAD_ACTIONS_TRACK = "3rem";
+export const LEAD_ACTIONS_TRACK = "5rem";
 // Table needs this width per visible column before it scrolls sideways
 export const LEAD_COLUMN_MIN_PX = 120;

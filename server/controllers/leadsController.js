@@ -5,13 +5,14 @@ import { isFilled } from "../lib/isFilled";
 import { findDealProblem } from "../lib/leads/leadColumns";
 import { emailNewOwner, getLeadBefore } from "../lib/emails/leadEmails";
 import { isLostStage, LEAD_STAGES } from "../lib/leads/leadStages";
+import { getTeamMemberId } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
-// What the list, the board and the edit form show
+// What the list, the board and the edit form show. The database gives only the star of the person who asks
 const COLUMNS = `id, name, company, email, phone, phone_e164, website, industry, city, source, campaign, tags,
   stage, stage_changed_at, owner_id, next_follow_up_at, last_activity_at, lost_reason, lost_note,
   service_interest, expected_value_monthly, deal_type, converted_client_id, created_at, deleted_at,
-  owner:dc_team_members!owner_id ( id, member_name )`;
+  owner:dc_team_members!owner_id ( id, member_name ), stars:dc_lead_stars ( lead_id )`;
 
 const NOT_FOUND = { error: "This lead was not found, or you can't change it." };
 
@@ -72,5 +73,25 @@ export async function updateLeadOwner(req, res) {
   if (!data.length) return res.status(404).json(NOT_FOUND);
   tellOrganisation(res.locals, "notifications-changed");
   if (before && before.owner_id !== owner_id) emailNewOwner(res.locals, owner_id, before);
+  res.json({ success: true });
+}
+
+// Give a lead a star, or take it away: { is_starred }. Everyone stars leads only for themselves
+export async function updateLeadStar(req, res) {
+  const { is_starred } = req.body;
+  if (typeof is_starred !== "boolean") return res.status(400).json({ error: "Say if the lead has a star." });
+
+  const { supabase } = res.locals;
+  const [teamMemberId, { data: lead }] = await Promise.all([
+    getTeamMemberId(res.locals),
+    supabase.from("dc_leads").select("id").eq("id", req.params.id).maybeSingle().throwOnError(),
+  ]);
+  if (!teamMemberId || !lead) return res.status(404).json({ error: "Lead not found." });
+
+  const star = { lead_id: lead.id, team_member_id: teamMemberId };
+  const stars = supabase.from("dc_lead_stars");
+  // ignoreDuplicates: a second click on a star that is there already is fine
+  if (is_starred) await stars.upsert(star, { ignoreDuplicates: true }).throwOnError();
+  else await stars.delete().match(star).throwOnError();
   res.json({ success: true });
 }
