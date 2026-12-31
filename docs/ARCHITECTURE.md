@@ -17,6 +17,7 @@ client/
   brand_manifest.js   our name, contact, social links, logo files, SEO
   src/
     app/routes/   one table of pages for each portal
+    pages/        one folder per portal (team/, client/), plus results/ (both portals), auth/, share/, site/ and user/
     components/   one folder per area, plus shared/, layout/ (the frame of every page) and ui/ (shadcn)
     services/     the API calls, one function per endpoint
     constants/    API.js, api-addresses/, routes/, query keys, options, texts
@@ -24,7 +25,7 @@ client/
 server/
   app.js          the checks for every request, and which address belongs to which route file
   routes/ controllers/   the addresses, and what each one does
-  lib/            what the controllers share
+  lib/            what the controllers share, with a folder for each larger area
   results/        Meta and Google calls, and the sync
   assistant/      Pulse: what it is told, its tools, the call to Gemini
   test/           database/ runs the migration files in a Postgres in memory
@@ -68,7 +69,7 @@ The same client in a Tauri window. Building and testing it: [DEPLOY](./DEPLOY.md
 ## Data on the screen
 
 - A query key starts with its area, so refreshing `["tasks"]` refreshes every list, page and number of tasks. Areas that hang together have one refresh function in `utils/`.
-- Lists load everything once and filter in the browser, with the filters in the address. A list that someone groups, sorts by any column, adds up, exports or picks from needs all its rows.
+- Lists load everything once and filter in the browser, with the filters in the address. The page of a project loads only its own tasks: `GET /tasks?project_id=`. A list that someone groups, sorts by any column, adds up, exports or picks from needs all its rows.
 - The audit log, Shoots and Meetings grow without end, so the server sends them in pages: `?page=` (the first is 0) with the filters, answered with `{ rows, total, page, page_count }`. `counts` holds the numbers of the choices above the list. Use `lib/getPage.js`, `useServerPage` and `ServerTablePagination`.
 - The database returns at most 1,000 rows without saying so. Read longer lists with `getAllRows`.
 - Two reads that do not need each other's answer run at the same time (`Promise.all`), also the one that asks who is signed in.

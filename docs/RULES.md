@@ -94,7 +94,7 @@ const deleteMutation = useMutation({
 - Query only through `res.locals.supabase`, which carries the caller's login, so the database decides who may do it. **Never add the service role key.**
 - The server checks every value and answers `{ error: "clear message" }`. The form only checks required fields.
 - One or two checks stand in the controller. More go into `findProblem(values)`: the first problem as text, or `null`.
-- Missing or not allowed is a 404. An update or delete that changed no row is not a success.
+- A row that is missing or hidden is a 404, a missing permission is a 403. An update or delete that changed no row is not a success.
 - Send only the columns the screen needs. Log raw errors, never send them.
 - Addresses are nouns: `GET /clients`, `PUT /clients/:id`. At most one level below that: `/tasks/:id/comments`.
 - New endpoint: controller, route, `constants/api-addresses/`, service.
