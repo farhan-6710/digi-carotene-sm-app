@@ -22,7 +22,7 @@ Nobody sees or changes anything of another organisation.
   - They see the page Organisations: name, contact email, date, status, and how many team members and clients. Nothing else of another organisation.
   - They pause and open organisations there, but never the one they belong to.
   - For everyone else that page and its addresses do not exist.
-- **Deleting an organisation:** only its admin, by typing its exact name. Nobody can delete the organisation of the owner of the app, and none at all until an owner is marked. All its rows go, its people keep their login and land on "Access pending".
+- **Deleting an organisation:** only its admin, by typing its exact name. Nobody can delete the organisation of the owner of the app, and none at all until an owner is marked. All its rows, files and its logo go, its people keep their login and land on "Access pending".
 
 **A `security definer` function skips the access rules.** So each one must:
 

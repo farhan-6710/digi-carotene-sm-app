@@ -115,7 +115,7 @@ $env:VITE_API_URL="https://digi-carotene-sm-app.onrender.com"; bun run tauri:bui
 
 The installers are in `client/src-tauri/target/release/bundle/`.
 
-- When the address of the server changes, change it in the `csp` of `tauri.conf.json` too (`https` and `wss`), and build again. An installed app keeps the old one.
+- When the address of the server changes, change it in the `csp` of `tauri.conf.json` too (`https` and `wss`), and build again. An installed app keeps the old one. The same goes for the Supabase project: `frame-src`, and `STORAGE_HOST` in `main.rs`.
 - Local: `bun run tauri:dev` in `client/`, with the server running. Signing in with Google works only in an installed app, because the system must know the `digicarotene://` links.
 - New icons: `bunx tauri icon public/icons/icon-512.png`, then keep only the three files that `tauri.conf.json` names.
 - The app is not signed, so both systems warn on the first open. It does not update itself.

@@ -23,7 +23,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' data: ipc: http://ipc.localhost https://digi-carotene-sm-app.onrender.com wss://digi-carotene-sm-app.onrender.com; img-src 'self' data: blob: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; connect-src 'self' data: ipc: http://ipc.localhost https://digi-carotene-sm-app.onrender.com wss://digi-carotene-sm-app.onrender.com; img-src 'self' data: blob: https:; frame-src https://zobqjcjljathvastszep.supabase.co; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; object-src 'none'; base-uri 'none'"
     }
   },
   "bundle": {

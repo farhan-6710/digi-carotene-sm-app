@@ -13,6 +13,16 @@ fn is_outside_link(url: &Url) -> bool {
     }
 }
 
+// Where the files on tasks are. The csp in tauri.conf.json allows the same address
+const STORAGE_HOST: &str = "zobqjcjljathvastszep.supabase.co";
+
+// True for the preview of a file, which macOS asks about like a link. A download has "download" in its address
+fn is_file_preview(url: &Url) -> bool {
+    url.scheme() == "https"
+        && url.host_str() == Some(STORAGE_HOST)
+        && !url.query_pairs().any(|(name, _)| name == "download")
+}
+
 // Opens the link in the app that the computer uses for it
 fn open_outside(app: &AppHandle, url: &Url) {
     if let Err(error) = app.opener().open_url(url.as_str(), None::<&str>) {
@@ -41,7 +51,7 @@ fn main() {
 
             WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?
                 .on_navigation(move |url| {
-                    let is_outside = is_outside_link(url);
+                    let is_outside = is_outside_link(url) && !is_file_preview(url);
                     if is_outside {
                         open_outside(&links_app, url);
                     }

@@ -21,7 +21,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 - One email belongs to one organisation, as a team member or a client.
 - Settings → Organisation (admins): name, contact details that clients see, the logo, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
 - **"Digi Carotene"** with its logo stands on the website, the sign-in page and at the top of both portals, for everyone. **The organisation's name** stands in the small line under it, the browser tab, shared pages, the client report and emails.
-- An admin can delete the organisation in Settings → Organisation, by typing its name. Everything in it is gone for ever. Its people keep their login and can create or join another one. The organisation of the owner of the app can't be deleted.
+- An admin can delete the organisation in Settings → Organisation, by typing its name. Everything in it is gone for ever, with its files and logo. Its people keep their login and can create or join another one. The organisation of the owner of the app can't be deleted.
 - Only the owner of the app sees the list of all organisations, and can pause or open the others there. People of a paused one see "Your organisation is paused", and nothing is lost.
 - Made for India: India time, rupees, Indian phone numbers.
 
@@ -93,7 +93,7 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 
 ## Social media and Ads
 
-- Numbers of the last 90 days. When someone opens an account whose numbers are older than a day, they load again by themselves, once in a visit. "Update numbers" does it at any time. An account that nobody opens keeps its old numbers.
+- Numbers of the last 90 days. When someone who may connect accounts opens one whose numbers are older than a day, they load again by themselves, once in a visit. "Update numbers" does it at any time, also for clients. An account that nobody opens keeps its old numbers.
 - A period is compared with the same number of days before it.
 - A post is compared with the middle of the other posts of its account, from 3 days after posting and with at least 3 others.
 - **Learning** compares a campaign, ad set or ad with a benchmark: Auto (from its history), Manual or Client target. Up to 10% worse is on track, up to 25% a bit behind, then far behind.

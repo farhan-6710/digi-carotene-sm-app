@@ -49,7 +49,7 @@ supabase/migrations/   the four files that build the database
 
 - Every agency is a row in `dc_organisations`, with its own team, clients, roles, settings, keys and data.
 - Creating one runs in one transaction (`dc_create_organisation`): the organisation, its first roles, CRM settings and picklists, and the person as admin.
-- Deleting one runs in one transaction too (`dc_delete_organisation`), and it names every table. **A new table with `organisation_id` needs a line there**, before the tables it points to. A test fails without it.
+- Deleting one has two steps, and both check the admin and the name first. `dc_delete_organisation_files` deletes the rows of its files, and the server removes the files and the logo from storage. Then `dc_delete_organisation` deletes the rest in one transaction, and it names every table. When storage fails, the organisation stays without its files, and trying again finishes it. **A new table with `organisation_id` needs a line there**, before the tables it points to. A test fails without it.
 - **Queries need no filter by organisation.** The database shows only own rows, and fills `organisation_id` of a new row by itself.
 - `useOrganisation()` gives its id, name and logo. Which name shows where: [PRD](./PRD.md#organisations).
 - Task keys count per organisation: `DC-` at Digi Carotene, `TASK-` everywhere else. In comments only these two become links.
@@ -70,7 +70,7 @@ The same client in a Tauri window. Building and testing it: [DEPLOY](./DEPLOY.md
 - `isDesktopApp()` in `utils/shared/platform.js` tells the two apart. The website never downloads the code for the desktop.
 - **Google sign-in** happens in the browser, because Google refuses app windows. The app keeps a secret and opens the browser. Google returns to `/auth/desktop-oauth-bridge` on the website, which opens `digicarotene://auth/callback?code=…`. The app trades the code and its secret for a session (`utils/auth/desktopSignIn.js`). The code works once and is useless without the secret. Never put a token into that link.
 - **A link that others open** starts with `getSiteOrigin()`, never with `window.location.origin`: the address of the window works only inside the app.
-- `main.rs` opens links to other sites, emails and phone numbers outside the app, and allows downloads, which macOS drops otherwise.
+- `main.rs` opens links to other sites, emails and phone numbers outside the app, and allows downloads, which macOS drops otherwise. Only the preview of a file on a task stays inside: `STORAGE_HOST` and the `frame-src` of the `csp` name its address.
 - The window may call only what `capabilities/default.json` lists, and load only what the `csp` in `tauri.conf.json` allows. A new outside address needs an entry there.
 - Closing the window does not ask about unsaved changes, as a browser tab does.
 

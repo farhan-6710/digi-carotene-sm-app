@@ -11,6 +11,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { updateCrmSettings } from "@/services/crm-settings/crmSettingsService";
 import { copyTextToClipboard } from "@/utils/shared/copyTextToClipboard";
+import { getSiteOrigin } from "@/utils/shared/platform";
 import { showToast } from "@/utils/shared/showToast";
 
 // The public form of the organisation: on or off, and its link
@@ -18,7 +19,7 @@ export function IntakeFormCard({ readOnly }) {
   const queryClient = useQueryClient();
   const { settings } = useCrmSettings();
   const [isAskingNewLink, setIsAskingNewLink] = useState(false);
-  const link = `${window.location.origin}${buildIntakeFormPath(settings.form_token)}`;
+  const link = `${getSiteOrigin()}${buildIntakeFormPath(settings.form_token)}`;
 
   // Switch the form on or off using the CRM settings API
   const switchMutation = useMutation({
