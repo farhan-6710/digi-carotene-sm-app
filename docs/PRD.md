@@ -79,7 +79,7 @@ Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for
 
 Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%20-%20Developer%20Spec%20v1.pdf). R1a and R1b are built.
 
-- **Follow-ups:** what to do, last contact, tasks, calls and meetings.
+- **Follow-ups:** what to do, last contact, tasks, calls and meetings. It starts with the leads of everyone, or only the own ones when the role may not see more.
 - **Leads:** list and board, own stars, saved views, bulk actions, import, export, restore, merge.
 - **Lead page:** contacts, next step, timeline, notes, deal.
 - **Meetings:** attendees get an email with a calendar file. When done, only the result can change.

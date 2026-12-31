@@ -25,10 +25,10 @@ const LEADS = [{ id: "l1", owner_id: "me-id" }, { id: "l2", owner_id: "asha" }, 
 beforeEach(() => vi.clearAllMocks());
 
 // Whose leads the page shows, and the choices of the picker
-function openPage(address, { access = ADMIN, fallbackOwner = null } = {}) {
+function openPage(address, { access = ADMIN } = {}) {
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
   client.setQueryData(QUERY_KEYS.TEAM_MEMBERS, [member("me-id", "Farah"), member("asha", "Asha")]);
-  client.setQueryData(QUERY_KEYS.CRM_SETTINGS, { settings: { fallback_owner_id: fallbackOwner }, picklists: [] });
+  client.setQueryData(QUERY_KEYS.CRM_SETTINGS, { settings: {}, picklists: [] });
   client.setQueryData(QUERY_KEYS.LEADS_LIST, LEADS);
   const page = createElement(MemoryRouter, { initialEntries: [`/follow-ups${address}`] }, createElement(FollowUpsPage));
   const auth = createElement(AuthContext.Provider, { value: { teamMemberId: "me-id", access } }, page);
@@ -45,24 +45,23 @@ function openPage(address, { access = ADMIN, fallbackOwner = null } = {}) {
   };
 }
 
-const MINE = { scope: "me", ownerId: "me-id", leads: ["l1"], picked: "me", choices: ["Me", "Everyone", "Asha"] };
+const MINE = { scope: "me", ownerId: "me-id", leads: ["l1"], picked: "me", choices: ["Everyone", "Me", "Asha"] };
 const OF_ASHA = { ...MINE, scope: "asha", ownerId: "asha", leads: ["l2"], picked: "asha" };
+const OF_EVERYONE = { ...MINE, scope: "all", ownerId: null, leads: ["l1", "l2", "l3"], picked: "all" };
 
 test.each([
-  ["the own leads when nobody is picked", "", {}, MINE],
-  ["the fallback owner of the CRM settings when nobody is picked", "", { fallbackOwner: "asha" }, OF_ASHA],
-  ["the picked person rather than the fallback owner", "?owner=me", { fallbackOwner: "asha" }, MINE],
-  ["the own id in the address as Me", "?owner=me-id", {}, MINE],
-  ["the own id in the settings as Me", "", { fallbackOwner: "me-id" }, MINE],
-  ["the leads of everyone, also those without an owner", "?owner=all", {},
-    { ...MINE, scope: "all", ownerId: null, leads: ["l1", "l2", "l3"], picked: "all" }],
-  ["someone who left the team as an extra choice", "?owner=gone", {},
-    { scope: "gone", ownerId: "gone", leads: [], picked: "gone", choices: ["Me", "Everyone", "Asha", "Unknown"] }],
-])("the page shows %s", (_name, address, settings, wanted) => {
-  expect(openPage(address, settings)).toEqual(wanted);
+  ["the leads of everyone when nobody is picked, also those without an owner", "", OF_EVERYONE],
+  ["the leads of everyone for an older link", "?owner=all", OF_EVERYONE],
+  ["the own leads", "?owner=me", MINE],
+  ["the own id in the address as Me", "?owner=me-id", MINE],
+  ["the leads of the picked person", "?owner=asha", OF_ASHA],
+  ["someone who left the team as an extra choice", "?owner=gone",
+    { scope: "gone", ownerId: "gone", leads: [], picked: "gone", choices: ["Everyone", "Me", "Asha", "Unknown"] }],
+])("the page shows %s", (_name, address, wanted) => {
+  expect(openPage(address)).toEqual(wanted);
 });
 
-test("who may read only their own leads sees those and no picker, whatever the address and the settings say", () => {
-  const { scope, ownerId, leads, picked } = openPage("?owner=asha", { access: ONLY_OWN, fallbackOwner: "asha" });
+test("who may read only their own leads sees those and no picker, whatever the address says", () => {
+  const { scope, ownerId, leads, picked } = openPage("?owner=asha", { access: ONLY_OWN });
   expect({ scope, ownerId, leads, picked }).toEqual({ scope: "me", ownerId: "me-id", leads: ["l1"], picked: undefined });
 });

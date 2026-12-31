@@ -71,7 +71,7 @@ describe("Needs attention", () => {
   test("a kind that did not load is left out, and the others stay grouped", () => {
     const followUps = ["Ravi", "Mia", "Tom", "Eva"].map((name, i) => ({ id: name, due_at: `2026-12-2${i}T06:00:00Z`, lead: { name } }));
     expect(getNeedsAttentionRows({ posts: undefined, followUps }, MANAGER, NOW)).toMatchObject([
-      { title: "4 late follow-ups", detail: "Ravi, Mia and 2 more", since: "Oldest from Dec 20", to: "/team-portal/follow-ups?owner=all" },
+      { title: "4 late follow-ups", detail: "Ravi, Mia and 2 more", since: "Oldest from Dec 20", to: "/team-portal/follow-ups" },
     ]);
   });
 

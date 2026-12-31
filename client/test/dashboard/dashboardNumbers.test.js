@@ -42,6 +42,11 @@ describe("the number cards of the Dashboard", () => {
     expect(valuesOf({}).every((value) => value === "—")).toBe(true);
   });
 
+  test("open the page that shows the same leads: new leads the list, late follow-ups the follow-ups of everyone", () => {
+    const { newLeads, lateFollowUps } = numbersOf(LISTS);
+    expect([newLeads.href, lateFollowUps.href]).toEqual(["/team-portal/leads", "/team-portal/follow-ups"]);
+  });
+
   test("say what is new this month, and not when only an inactive client is new", () => {
     const { teamMembers: team, clients } = numbersOf(LISTS);
     expect(team).toMatchObject({ change: { text: "1 new", isGood: true }, description: "this month" });

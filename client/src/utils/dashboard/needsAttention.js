@@ -1,5 +1,5 @@
 import { NEEDS_YOU_AREAS } from "@/constants/dashboard/dashboard";
-import { ALL_FOLLOW_UPS_PATH, buildLeadDetailPath } from "@/constants/routes/crmRoutes";
+import { buildLeadDetailPath, FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { toIsoDay } from "@/utils/shared/isoDay";
@@ -84,7 +84,7 @@ export function getNeedsAttentionRows({ approvals = [], tasks = [], posts = [], 
   const postRows = getPostRows(posts, person, now);
 
   const approvalsGroup = { id: "approvals", kind: "approval", title: "posts to approve", to: NOTIFICATIONS_PATH, action: "Open approvals", sinceWords: "First planned for" };
-  const followUpsGroup = { id: "follow-ups", kind: "followUp", title: "late follow-ups", to: ALL_FOLLOW_UPS_PATH, action: "Open follow-ups", isLate: true };
+  const followUpsGroup = { id: "follow-ups", kind: "followUp", title: "late follow-ups", to: FOLLOW_UPS_PATH, action: "Open follow-ups", isLate: true };
 
   return [
     ...inArea("posts", groupRows(approvals.map(toApprovalRow), approvalsGroup, now)),

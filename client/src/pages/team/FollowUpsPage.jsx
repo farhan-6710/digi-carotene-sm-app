@@ -18,11 +18,10 @@ import { fetchLeads } from "@/services/leads/leadsService";
 
 const TAB_IDS = FOLLOW_UPS_TABS.map((item) => item.id);
 
-// Whose leads the page shows. Until someone is picked, those of the fallback owner of the CRM settings, else the own ones
-function getScope({ canViewAll, pickedScope, fallbackOwnerId, teamMemberId }) {
-  if (!canViewAll) return SCOPE_ME;
-  const scope = pickedScope || fallbackOwnerId || SCOPE_ME;
-  return scope === teamMemberId ? SCOPE_ME : scope;
+// Whose leads the page shows: those of the picked person, or only the own ones when the role may not see more
+function getScope({ canViewAll, pickedScope, teamMemberId }) {
+  if (!canViewAll || pickedScope === teamMemberId) return SCOPE_ME;
+  return pickedScope;
 }
 
 // The first page of the CRM: who to contact today, and which leads go quiet
@@ -32,9 +31,9 @@ export function FollowUpsPage() {
   const members = useCrmMembers();
   const canViewAll = usePermission().getScope("leads.read") === "all";
   const [tab] = useUrlParam(FOLLOW_UPS_TAB_PARAM, "todo", TAB_IDS);
-  const [pickedScope, setScope] = useUrlParam(FOLLOW_UPS_OWNER_PARAM, ""); // me, all or the id of a member
+  const [pickedScope, setScope] = useUrlParam(FOLLOW_UPS_OWNER_PARAM, SCOPE_ALL); // me, all or the id of a member
 
-  const scope = getScope({ canViewAll, pickedScope, fallbackOwnerId: config.settings.fallback_owner_id, teamMemberId });
+  const scope = getScope({ canViewAll, pickedScope, teamMemberId });
   const memberId = scope === SCOPE_ME ? teamMemberId : scope;
   const ownerId = scope === SCOPE_ALL ? null : memberId;
 
@@ -44,7 +43,7 @@ export function FollowUpsPage() {
   const leads = ownerId ? allLeads?.filter((lead) => lead.owner_id === ownerId) : allLeads;
 
   // The tabs keep the chosen person
-  const ownerQuery = pickedScope ? `&${FOLLOW_UPS_OWNER_PARAM}=${pickedScope}` : "";
+  const ownerQuery = pickedScope === SCOPE_ALL ? "" : `&${FOLLOW_UPS_OWNER_PARAM}=${pickedScope}`;
   const tabs = FOLLOW_UPS_TABS.map((item) => ({ ...item, to: `?${FOLLOW_UPS_TAB_PARAM}=${item.id}${ownerQuery}` }));
 
   return (
@@ -60,7 +59,7 @@ export function FollowUpsPage() {
       }}
       wideAction={
         canViewAll && tab !== "all" ? (
-          <FollowUpsOwnerFilter scope={scope} onChange={setScope} disabled={config.isLoading} />
+          <FollowUpsOwnerFilter scope={scope} onChange={setScope} />
         ) : null
       }
     >

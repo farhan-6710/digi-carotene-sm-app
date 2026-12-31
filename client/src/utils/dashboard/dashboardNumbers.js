@@ -2,7 +2,7 @@ import { Building2, CalendarClock, Camera, ClipboardCheck, ListTodo, Sun, UserPl
 
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
-import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
+import { FOLLOW_UPS_PATH, LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
@@ -90,7 +90,7 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
     ),
     newLeads: card(
       "new-leads", UserPlus, "New leads",
-      leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), FOLLOW_UPS_PATH,
+      leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), LEADS_PATH,
     ),
     lateFollowUps: card(
       "late-follow-ups", CalendarClock, "Late follow-ups",
