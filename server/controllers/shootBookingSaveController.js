@@ -51,6 +51,17 @@ export async function createShootBooking(req, res) {
   res.status(201).json({ success: true });
 }
 
+// Why a saved shoot can't move to this time: { status, error }, or null when it can
+async function findMoveProblem(supabase, saved, own, wanted) {
+  if (saved.status !== "booked" || hasShootStarted(own.date, own.start)) {
+    return { status: 400, error: "Only the time of an upcoming shoot can be changed." };
+  }
+  // Its own time is free for this shoot
+  const busy = (await getBusySlots(supabase)).filter((slot) => slot.date !== own.date || slot.start !== own.start);
+  const error = findSlotProblem(wanted, busy);
+  return error ? { status: 409, error } : null;
+}
+
 // Change the notes of a shoot, and its time while it has not started: { shoot_date, start_time, end_time, notes }
 export async function updateShootBooking(req, res) {
   const { shoot_date, start_time, end_time, notes } = req.body;
@@ -68,18 +79,14 @@ export async function updateShootBooking(req, res) {
   if (!saved) return res.status(404).json(NOT_FOUND);
 
   const own = { date: saved.shoot_date, start: toClock(saved.start_time), end: toClock(saved.end_time) };
-  const isSameTime = own.date === shoot_date && own.start === start_time && own.end === end_time;
-  if (!isSameTime) {
-    if (saved.status !== "booked" || hasShootStarted(own.date, own.start)) {
-      return res.status(400).json({ error: "Only the time of an upcoming shoot can be changed." });
-    }
-    // Its own time is free for this shoot
-    const busy = (await getBusySlots(supabase)).filter((slot) => slot.date !== own.date || slot.start !== own.start);
-    const problem = findSlotProblem({ date: shoot_date, start: start_time, end: end_time }, busy);
-    if (problem) return res.status(409).json({ error: problem });
+  const hasNewTime = own.date !== shoot_date || own.start !== start_time || own.end !== end_time;
+  if (hasNewTime) {
+    const wanted = { date: shoot_date, start: start_time, end: end_time };
+    const problem = await findMoveProblem(supabase, saved, own, wanted);
+    if (problem) return res.status(problem.status).json({ error: problem.error });
   }
 
-  const time = isSameTime ? {} : { shoot_date, start_time, end_time };
+  const time = hasNewTime ? { shoot_date, start_time, end_time } : {};
   const { data, error } = await supabase
     .from(TABLE)
     .update({ notes: cleanText(notes), ...time })
