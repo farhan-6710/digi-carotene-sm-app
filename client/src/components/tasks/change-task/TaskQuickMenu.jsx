@@ -64,9 +64,9 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
               {action.label}
             </DropdownMenuItem>
           ))}
+          {canMove && actions.length ? <DropdownMenuSeparator /> : null}
           {canMove ? (
             <>
-              {actions.length ? <DropdownMenuSeparator /> : null}
               <DropdownMenuLabel>Move to</DropdownMenuLabel>
               <div className="flex">
                 {getQuickDays(new Date()).map((day) => (
@@ -82,7 +82,8 @@ export function TaskQuickMenu({ task, changes, onEdit }) {
           ) : null}
           {canEdit ? (
             <>
-              {actions.length || canMove ? <DropdownMenuSeparator /> : null}
+              {/* Something always stands above it: "Edit" alone is a button and not a menu */}
+              <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => onEdit(task)}>
                 <Pencil aria-hidden="true" /> Edit task
               </DropdownMenuItem>

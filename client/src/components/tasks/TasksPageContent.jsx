@@ -36,6 +36,8 @@ export function TasksPageContent({ page, tasks, tasksQuery, list, quickViews, de
   // Filter in the browser
   const shownTasks = useMemo(() => matchTasks(tasks, list, teamMemberId, new Date()), [tasks, list, teamMemberId]);
   const hiddenLateTasks = getLateTasksOutsideDates(tasks, list, teamMemberId, new Date());
+  const canShowTasks = !tasksQuery.isLoadingError;
+  const isBoard = list.view === "board";
   const hasFilters = Boolean(list.searchQuery.trim()) || countTaskFilters(list) > quickViews.filterCount;
 
   // The list is named after the chosen button, or after its status
@@ -91,11 +93,10 @@ export function TasksPageContent({ page, tasks, tasksQuery, list, quickViews, de
     >
       <div className="space-y-6">
         <LateTasksNotice count={hiddenLateTasks.length} onShowAllDates={list.showAllDates} />
-        {tasksQuery.isLoadingError ? null : list.view === "board" ? (
-          <TaskBoard {...viewProps} />
-        ) : (
+        {canShowTasks && isBoard ? <TaskBoard {...viewProps} /> : null}
+        {canShowTasks && !isBoard ? (
           <TasksListView {...viewProps} title={title} layout={layout} filterKey={JSON.stringify([quickViews.value, list])} />
-        )}
+        ) : null}
       </div>
     </PageLayout>
   );

@@ -34,6 +34,8 @@ const MISSING_MESSAGES = {
 export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) {
   const [state, setState] = useState(EMPTY_PICK_STATE);
   const picksPerson = kind === "assignee" || kind === "reviewer";
+  const picksDate = kind === "due" && state.dueMode === "set";
+  const picksDays = kind === "due" && state.dueMode === "shift";
 
   const patch = (next) => setState((current) => ({ ...current, ...next }));
   const values = toBulkValues(kind, state);
@@ -61,14 +63,11 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       ) : null}
       {kind === "project" ? <TaskProjectSelect value={state.projectKey} onChange={(projectKey) => patch({ projectKey })} /> : null}
       {kind === "due" ? (
-        <>
-          <ViewSwitch label="Date change" items={DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
-          {state.dueMode === "set" ? (
-            <DatePicker value={state.date} onChange={(date) => patch({ date })} disabled={isSaving} />
-          ) : (
-            <Input aria-label="Days" inputMode="numeric" placeholder="Days, such as +3 or -2" value={state.shift} onChange={(event) => patch({ shift: event.target.value })} />
-          )}
-        </>
+        <ViewSwitch label="Date change" items={DUE_MODES} value={state.dueMode} onChange={(dueMode) => patch({ dueMode })} />
+      ) : null}
+      {picksDate ? <DatePicker value={state.date} onChange={(date) => patch({ date })} disabled={isSaving} /> : null}
+      {picksDays ? (
+        <Input aria-label="Days" inputMode="numeric" placeholder="Days, such as +3 or -2" value={state.shift} onChange={(event) => patch({ shift: event.target.value })} />
       ) : null}
     </ConfirmDialog>
   );

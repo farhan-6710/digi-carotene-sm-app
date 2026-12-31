@@ -25,6 +25,7 @@ export function PostsPage() {
   // Fetch the projects for the filters
   const canReadProjects = can("projects.read");
   const projects = useQuery({ queryKey: QUERY_KEYS.SM_PROJECTS, queryFn: fetchProjects, enabled: canReadProjects });
+  const canShowPosts = !projects.isLoadingError;
   const listProps = { projects: projects.data ?? [], isLoadingProjects: projects.isLoading, filters };
 
   return (
@@ -44,11 +45,8 @@ export function PostsPage() {
       }
     >
       <div>
-        {projects.isLoadingError ? null : show ? (
-          <WaitingPostsTable key={show} show={show} {...listProps} />
-        ) : (
-          <PostsSchedule {...listProps} />
-        )}
+        {canShowPosts && show ? <WaitingPostsTable key={show} show={show} {...listProps} /> : null}
+        {canShowPosts && !show ? <PostsSchedule {...listProps} /> : null}
       </div>
     </PageLayout>
   );

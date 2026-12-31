@@ -3,6 +3,13 @@ import { cn } from "@/lib/utils";
 
 const ROWS = 10;
 
+// A text about as long as the real one. Before the name stands only the checkbox
+function getCellText(index, nameIndex) {
+  if (index < nameIndex) return "···";
+  if (index === nameIndex) return "The name of the row";
+  return "Some text";
+}
+
 // The rows of a table while it loads, in the same columns as its real rows
 export function TableRowsSkeleton({ columns, gridClass, gridStyle }) {
   const nameIndex = columns[0].id === "bulk" ? 1 : 0;
@@ -18,7 +25,7 @@ export function TableRowsSkeleton({ columns, gridClass, gridStyle }) {
           >
             {columns.map((column, index) => (
               <div key={column.id ?? index} className="min-w-0 space-y-2">
-                <p className="truncate">{index < nameIndex ? "···" : index === nameIndex ? "The name of the row" : "Some text"}</p>
+                <p className="truncate">{getCellText(index, nameIndex)}</p>
                 {index === nameIndex ? <p className="truncate">A line below it</p> : null}
               </div>
             ))}

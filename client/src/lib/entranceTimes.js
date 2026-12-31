@@ -18,7 +18,8 @@ export function getEntranceDelay(kind, box) {
   const before = last[lane];
   const isSameGroup = before?.kind === kind && (kind !== "card" || before.box === box);
 
-  const earliest = before ? before.start + (isSameGroup ? NEXT_MS[kind] : NEXT_GROUP_MS) : now;
+  const wait = isSameGroup ? NEXT_MS[kind] : NEXT_GROUP_MS;
+  const earliest = before ? before.start + wait : now;
   const start = Math.min(Math.max(now, earliest), now + LONGEST_WAIT_MS);
 
   last[lane] = { kind, box, start };
