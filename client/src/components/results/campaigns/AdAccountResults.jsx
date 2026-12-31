@@ -1,7 +1,7 @@
 import { Fragment, useMemo } from "react";
 
-import { SpendChart } from "@/components/results/charts/SpendChart";
-import { CampaignsTable } from "@/components/results/tables/CampaignsTable";
+import { SpendChart } from "@/components/results/campaigns/SpendChart";
+import { CampaignsTable } from "@/components/results/campaigns/CampaignsTable";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { useCampaignFilters } from "@/hooks/results/campaigns/useCampaignFilters";

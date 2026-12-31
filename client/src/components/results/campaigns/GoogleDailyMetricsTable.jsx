@@ -1,4 +1,4 @@
-import { MetricsTable } from "@/components/results/tables/MetricsTable";
+import { MetricsTable } from "@/components/results/campaigns/MetricsTable";
 import { useGoogleDailyColumns } from "@/hooks/results/campaigns/useGoogleDailyColumns";
 import {
   buildGoogleKpiValues,

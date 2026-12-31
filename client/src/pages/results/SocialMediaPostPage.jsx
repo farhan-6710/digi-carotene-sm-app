@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation, useParams } from "react-router";
 
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
-import { ItemNotLoaded } from "@/components/results/detail/ItemNotLoaded";
-import { PreviousNextButtons } from "@/components/results/detail/PreviousNextButtons";
+import { ItemNotLoaded } from "@/components/results/shared/ItemNotLoaded";
+import { PreviousNextButtons } from "@/components/results/shared/PreviousNextButtons";
 import { PostResults } from "@/components/results/social-media/PostResults";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";

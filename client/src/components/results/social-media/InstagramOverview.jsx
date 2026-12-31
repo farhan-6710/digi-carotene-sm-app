@@ -7,7 +7,7 @@ import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { INSTAGRAM_CHART_NUMBERS } from "@/constants/results/social-media/socialMedia";
 import { useInstagramNumbers } from "@/hooks/results/social-media/useInstagramNumbers";
-import { countFollowers, toPostRow } from "@/utils/results/content/instagramPostMetrics";
+import { countFollowers, toPostRow } from "@/utils/results/social-media/instagramPostMetrics";
 import { countFollowersBefore, getPeriodBefore } from "@/utils/results/social-media/comparePeriods";
 import { sumInstagram, toInstagramChartRows } from "@/utils/results/social-media/overviewNumbers";
 import { toIsoDay } from "@/utils/shared/isoDay";

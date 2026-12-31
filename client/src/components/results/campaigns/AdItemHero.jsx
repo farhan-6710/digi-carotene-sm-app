@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 
-import { AdItemComparison } from "@/components/results/detail/AdItemComparison";
-import { ZoomPicture } from "@/components/results/detail/ZoomPicture";
+import { AdItemComparison } from "@/components/results/campaigns/AdItemComparison";
+import { ZoomPicture } from "@/components/results/shared/ZoomPicture";
 import { AdStatusLabel } from "@/components/results/shared/AdStatusLabel";
 import { DetailFact } from "@/components/shared/DetailFact";
 import { DetailHero } from "@/components/shared/DetailHero";

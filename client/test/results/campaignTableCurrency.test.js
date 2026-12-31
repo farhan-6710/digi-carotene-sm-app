@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { expect, test } from "vitest";
 
-import { CampaignsTableRow } from "@/components/results/tables/CampaignsTableRow";
+import { CampaignsTableRow } from "@/components/results/campaigns/CampaignsTableRow";
 import { AuthContext } from "@/providers/authContext";
 
 const CAMPAIGN = {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { BreakdownSelect } from "@/components/results/tables/BreakdownSelect";
-import { MetricsTable } from "@/components/results/tables/MetricsTable";
+import { BreakdownSelect } from "@/components/results/campaigns/BreakdownSelect";
+import { MetricsTable } from "@/components/results/campaigns/MetricsTable";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { useAdBreakdown } from "@/hooks/results/campaigns/useAdBreakdown";
 import { formatAdMetric, getBreakdownTableMode } from "@/utils/results/campaigns/metricsTable";

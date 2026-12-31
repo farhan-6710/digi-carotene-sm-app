@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ImagePreviewModal } from "@/components/results/detail/ImagePreviewModal";
+import { ImagePreviewModal } from "@/components/results/shared/ImagePreviewModal";
 import { PostPicture } from "@/components/results/social-media/PostPicture";
 
 const PICTURE_CLASS = "size-32 rounded-xl border sm:size-40 [&_svg]:size-8";

@@ -1,4 +1,4 @@
-import { CampaignsTableRow } from "@/components/results/tables/CampaignsTableRow";
+import { CampaignsTableRow } from "@/components/results/campaigns/CampaignsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";

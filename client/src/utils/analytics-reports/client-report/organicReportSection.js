@@ -4,7 +4,7 @@ import {
   sumFollowersGained,
   sumPostInteractionTotals,
   toPostRow,
-} from "@/utils/results/content/instagramPostMetrics";
+} from "@/utils/results/social-media/instagramPostMetrics";
 import { toPdfText } from "@/utils/analytics-reports/client-report/pdfText";
 import { firstLoadedDay, getOldDataNotes } from "@/utils/analytics-reports/client-report/reportNotes";
 import { formatReportDay } from "@/utils/analytics-reports/client-report/reportPeriod";

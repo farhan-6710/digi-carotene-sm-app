@@ -9,7 +9,7 @@ import { StatsCards } from "@/components/shared/StatsCards";
 import { INSTAGRAM_POST_NUMBERS, INSTAGRAM_POSTS_GRID } from "@/constants/results/social-media/postsList";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchInstagramPosts } from "@/services/results/instagramService";
-import { toPostRow } from "@/utils/results/content/instagramPostMetrics";
+import { toPostRow } from "@/utils/results/social-media/instagramPostMetrics";
 import { buildInstagramPostsCards } from "@/utils/results/social-media/postsNumbers";
 
 const NO_POSTS = [];

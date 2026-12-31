@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { AdItemHeader } from "@/components/results/detail/AdItemHeader";
+import { AdItemHeader } from "@/components/results/campaigns/AdItemHeader";
 import { NumbersAgeNotice } from "@/components/results/shared/NumbersAgeNotice";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
 import { AuthContext } from "@/providers/authContext";

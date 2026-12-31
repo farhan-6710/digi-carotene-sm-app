@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import { CalendarCheck } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
-import { ZoomPicture } from "@/components/results/detail/ZoomPicture";
+import { ZoomPicture } from "@/components/results/shared/ZoomPicture";
 import { UsualText } from "@/components/results/social-media/UsualText";
 import { DetailFact } from "@/components/shared/DetailFact";
 import { DetailHero } from "@/components/shared/DetailHero";

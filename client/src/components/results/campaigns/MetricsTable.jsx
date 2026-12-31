@@ -1,4 +1,4 @@
-import { MetricsTableRow } from "@/components/results/tables/MetricsTableRow";
+import { MetricsTableRow } from "@/components/results/campaigns/MetricsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterMenu } from "@/components/shared/FilterMenu";
 import { metricsGridLayout } from "@/utils/results/campaigns/metricsTable";

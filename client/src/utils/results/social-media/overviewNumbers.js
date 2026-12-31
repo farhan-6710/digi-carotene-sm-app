@@ -1,4 +1,4 @@
-import { sumFollowersGained } from "@/utils/results/content/instagramPostMetrics";
+import { sumFollowersGained } from "@/utils/results/social-media/instagramPostMetrics";
 
 const countInteractions = (post) => post.likes + post.comments + post.saves + post.shares + post.reposts;
 const sum = (rows, getValue) => rows.reduce((total, row) => total + getValue(row), 0);

@@ -6,7 +6,7 @@ import {
   sumFollowersGained,
   sumPostInteractionTotals,
   toPostRow,
-} from "@/utils/results/content/instagramPostMetrics";
+} from "@/utils/results/social-media/instagramPostMetrics";
 
 const POST = {
   id: 7, media_type: "VIDEO", caption: "Hello", created_at: "2026-12-01T23:30:00Z", post_thumbnail: null,

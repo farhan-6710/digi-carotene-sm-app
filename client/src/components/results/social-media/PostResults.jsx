@@ -8,7 +8,7 @@ import { DetailColumns } from "@/components/shared/DetailColumns";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchInstagramPosts } from "@/services/results/instagramService";
-import { toPostRow } from "@/utils/results/content/instagramPostMetrics";
+import { toPostRow } from "@/utils/results/social-media/instagramPostMetrics";
 import { getPostVerdict, getUsualPost } from "@/utils/results/social-media/usualPost";
 
 // One Instagram post: how it did next to the other posts of the account, then every number and the caption

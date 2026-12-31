@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { AdItemHeader } from "@/components/results/detail/AdItemHeader";
-import { AdItemHero } from "@/components/results/detail/AdItemHero";
-import { AdItemResults } from "@/components/results/detail/AdItemResults";
-import { ItemNotLoaded } from "@/components/results/detail/ItemNotLoaded";
-import { PreviousNextButtons } from "@/components/results/detail/PreviousNextButtons";
+import { AdItemHeader } from "@/components/results/campaigns/AdItemHeader";
+import { AdItemHero } from "@/components/results/campaigns/AdItemHero";
+import { AdItemResults } from "@/components/results/campaigns/AdItemResults";
+import { ItemNotLoaded } from "@/components/results/shared/ItemNotLoaded";
+import { PreviousNextButtons } from "@/components/results/shared/PreviousNextButtons";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";

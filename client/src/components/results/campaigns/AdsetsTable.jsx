@@ -1,5 +1,5 @@
 import { AdStatusLabel } from "@/components/results/shared/AdStatusLabel";
-import { MetricsTable } from "@/components/results/tables/MetricsTable";
+import { MetricsTable } from "@/components/results/campaigns/MetricsTable";
 import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
 import { formatAdMetric } from "@/utils/results/campaigns/metricsTable";
 

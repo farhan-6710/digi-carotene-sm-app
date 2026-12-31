@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { AdItemHeader } from "@/components/results/detail/AdItemHeader";
-import { ItemNotLoaded } from "@/components/results/detail/ItemNotLoaded";
+import { AdItemHeader } from "@/components/results/campaigns/AdItemHeader";
+import { ItemNotLoaded } from "@/components/results/shared/ItemNotLoaded";
 import { LearningResults } from "@/components/results/learning/LearningResults";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
