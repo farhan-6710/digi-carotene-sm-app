@@ -135,11 +135,31 @@ describe("saving a plan", () => {
 });
 
 describe("deleting plans", () => {
-  test("deletes one, or several in one query", async () => {
+  const deleteSeveral = (ids) => send("DELETE", "/production-plans", { token, body: { ids } });
+
+  test("deletes one", async () => {
     const calls = fakeSupabase({ [PLANS]: [200, [{ id: PLAN }]] });
     expect((await send("DELETE", `/production-plans/${PLAN}`, { token })).statusCode).toBe(200);
-    await send("DELETE", "/production-plans", { token, body: { ids: [PLAN, OTHER_PLAN] } });
-    expect(calls.map((call) => params(call).get("id"))).toEqual([`in.(${PLAN})`, `in.(${PLAN},${OTHER_PLAN})`]);
+    expect(calls.map((call) => params(call).get("id"))).toEqual([`eq.${PLAN}`]);
+  });
+
+  test("deletes several in one query, each only once", async () => {
+    const calls = fakeSupabase({ [PLANS]: [200, [{ id: PLAN }, { id: OTHER_PLAN }]] });
+    expect((await deleteSeveral([PLAN, OTHER_PLAN, PLAN])).statusCode).toBe(200);
+    expect(calls.map((call) => params(call).get("id"))).toEqual([`in.(${PLAN},${OTHER_PLAN})`]);
+  });
+
+  test("more than 200 go in groups", async () => {
+    const ids = Array.from({ length: 201 }, (_, index) => `6f1c1d5e-0000-4000-8000-${String(index).padStart(12, "0")}`);
+    const calls = fakeSupabase({ get [PLANS]() { return [200, ids.slice(0, calls.length === 1 ? 200 : 1).map((id) => ({ id }))]; } });
+    expect((await deleteSeveral(ids)).statusCode).toBe(200);
+    expect(calls).toHaveLength(2);
+  });
+
+  test("when only some were deleted, the answer says so and is no success", async () => {
+    fakeSupabase({ [PLANS]: [200, [{ id: PLAN }]] });
+    const answer = await deleteSeveral([PLAN, OTHER_PLAN]);
+    expect([answer.statusCode, answer.json().error]).toEqual([404, expect.stringContaining("Some plans were not deleted")]);
   });
 
   test("nothing deleted is a 404", async () => {

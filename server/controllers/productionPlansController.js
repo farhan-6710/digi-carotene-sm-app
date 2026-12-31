@@ -4,8 +4,10 @@ import { saveAdminsOnPlan } from "../lib/plans/planAdmins";
 import { findPlanProblem, PLAN_COLUMNS, PLAN_NOT_FOUND, toPlanColumns } from "../lib/plans/planColumns";
 import { CONTENT_COLUMNS, CONTENT_TABLE } from "../lib/plans/planContentColumns";
 import { tellOrganisation } from "../lib/tellOrganisation";
+import { toGroups } from "../lib/toGroups";
 
 const TABLE = "dc_production_plans";
+const SOME_NOT_DELETED = "Some plans were not deleted: they are already gone, or you may not delete them.";
 
 // How far each content is, for the progress in the list
 const PROGRESS_COLUMNS =
@@ -74,20 +76,23 @@ export async function updateProductionPlan(req, res) {
 
 // Delete a plan with its contents and team. Its shoots and the posts made from it stay
 export async function deleteProductionPlan(req, res) {
-  await deleteByIds([req.params.id], res);
+  const { data } = await res.locals.supabase.from(TABLE).delete().eq("id", req.params.id).select("id").throwOnError();
+  if (!data.length) return res.status(404).json(PLAN_NOT_FOUND);
+  res.json({ success: true });
 }
 
-// Delete several plans at once: { ids }
+// Delete several plans at once: { ids }. The database skips those the user may not delete, and then the answer says so
 export async function deleteProductionPlans(req, res) {
-  const { ids } = req.body;
-  if (!isIdList(ids) || !ids.length) {
+  if (!isIdList(req.body.ids) || !req.body.ids.length) {
     return res.status(400).json({ error: "Pick plans from the list." });
   }
-  await deleteByIds(ids, res);
-}
 
-async function deleteByIds(ids, res) {
-  const { data } = await res.locals.supabase.from(TABLE).delete().in("id", ids).select("id").throwOnError();
-  if (!data.length) return res.status(404).json(PLAN_NOT_FOUND);
+  const ids = [...new Set(req.body.ids)];
+  let deleted = 0;
+  for (const group of toGroups(ids)) {
+    const { data } = await res.locals.supabase.from(TABLE).delete().in("id", group).select("id").throwOnError();
+    deleted += data.length;
+  }
+  if (deleted < ids.length) return res.status(404).json({ error: SOME_NOT_DELETED });
   res.json({ success: true });
 }
