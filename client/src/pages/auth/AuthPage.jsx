@@ -16,7 +16,6 @@ import { getPageAfterSignIn } from "@/utils/auth/pageAfterSignIn";
 export function AuthPage() {
   const {
     user,
-    loading,
     profile,
     homePath,
     isTeam,
@@ -46,7 +45,7 @@ export function AuthPage() {
 
   // Keep the form on screen while nobody is signed in (BUG-6).
   // Only hold for a user we already know about, until their profile arrives.
-  if (user && (loading || !profile) && !isPasswordRecovery) {
+  if (user && !profile && !isPasswordRecovery) {
     return <FullPageSpinner />;
   }
 
@@ -58,8 +57,8 @@ export function AuthPage() {
     return <Navigate to={page} replace />;
   }
 
-  // Reset link without an active recovery session — send them to forgot-password.
-  if (formType === AUTH_FORM_TYPES.resetPassword && !isPasswordRecovery && !user) {
+  // Signed out, nobody can set a new password: send them to forgot-password.
+  if (formType === AUTH_FORM_TYPES.resetPassword && !user) {
     return <Navigate to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword)} replace />;
   }
 
