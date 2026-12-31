@@ -1,12 +1,11 @@
 import { getAllRows } from "../lib/getAllRows";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { SHOOT_COLUMNS, toShootBooking } from "../lib/shootRow";
 import { getBusySlots, hasShootStarted, toClock } from "../lib/shootSlots";
 import { getTeamMember } from "../lib/signedInUser";
 import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_shoot_bookings";
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Get every shoot, latest first, for the client portal. Row level security picks them: for a client their own
 export async function getShootBookings(_req, res) {

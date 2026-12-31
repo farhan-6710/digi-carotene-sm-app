@@ -10,10 +10,9 @@ import {
   toPost,
   toPostColumns,
 } from "../lib/postColumns";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const WRONG_PROJECT = { error: "Please select a valid project or create one first." };
 
 // What is kept of a post that waits for approval. The names are those of the requests already in the database

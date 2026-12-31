@@ -3,7 +3,7 @@ import { cleanText } from "../lib/cleanText";
 import { sendInBackground } from "../lib/emails/emailTeam";
 import { getAllRows } from "../lib/getAllRows";
 import { getMemberWithProjectIds, getReachableProjectIds } from "../lib/projects/ownProjects";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { findPostProblem, toNewPostColumns } from "../lib/postColumns";
 import { getTeamMember } from "../lib/signedInUser";
 
@@ -14,7 +14,6 @@ const COLUMNS = `id, project_id, post_payload, created_at, requested_by_team_mem
   projects:dc_sm_projects!inner ( project_name, clients:dc_clients ( client_name ) ),
   requester:dc_team_members!requested_by_team_member_id ( member_name )`;
 
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_PENDING = { error: "Approval request is no longer pending." };
 
 // Keep only the requests that wait for a review, on these projects. Null means every project. Row level security also

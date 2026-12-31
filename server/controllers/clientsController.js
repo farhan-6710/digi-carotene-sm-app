@@ -72,10 +72,18 @@ export async function createClient(req, res) {
 
 // Update a client, and link the login with the same email
 export async function updateClient(req, res) {
-  const problem = findClientProblem(req.body);
+  const { supabase } = res.locals;
+  const { data: saved } = await supabase
+    .from("dc_clients")
+    .select("email")
+    .eq("id", req.params.id)
+    .maybeSingle()
+    .throwOnError();
+  if (!saved) return res.status(404).json({ error: "Client not found." });
+
+  const problem = findClientProblem(req.body, saved.email);
   if (problem) return res.status(400).json({ error: problem });
 
-  const { supabase } = res.locals;
   const columns = toClientColumns(req.body);
 
   const { data, error } = await supabase

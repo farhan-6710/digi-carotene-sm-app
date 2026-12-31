@@ -1,3 +1,5 @@
+import { NOT_ALLOWED } from "./permissions";
+
 // What people see for a database error, by its Postgres code: [status, text]
 const MISSING_DETAILS = [400, "Some details are missing or not valid."];
 const ANSWERS = {
@@ -10,7 +12,7 @@ const ANSWERS = {
   23514: MISSING_DETAILS, // a value the column does not allow
   23503: [409, "This is still linked to other records, so it can't be changed or removed."],
   23505: [409, "This already exists."],
-  42501: [403, "You don't have permission to do that."],
+  42501: [403, NOT_ALLOWED.error],
 };
 
 // Our own rules in the database (raise exception) write their messages for people

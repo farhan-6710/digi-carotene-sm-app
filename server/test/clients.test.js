@@ -49,9 +49,9 @@ describe("saving a client", () => {
     const calls = fakeSupabase({ [CLIENTS]: [200, [{ id: ID, email: null }]] });
     const body = { client_name: "Bloom", lifecycle: "paused", retainer_monthly: null, is_active: false, source_lead_id: ID };
     await send("PUT", `/clients/${ID}`, { token, body });
-    expect(calls[0].body).toMatchObject({ lifecycle: "paused", retainer_monthly: null, is_active: false });
-    expect(calls[0].body).not.toHaveProperty("services");
-    expect(calls[0].body).not.toHaveProperty("source_lead_id");
+    expect(saved(calls)).toMatchObject({ lifecycle: "paused", retainer_monthly: null, is_active: false });
+    expect(saved(calls)).not.toHaveProperty("services");
+    expect(saved(calls)).not.toHaveProperty("source_lead_id");
     expect(linkedEmails(calls)).toEqual([]);
   });
 
@@ -86,6 +86,19 @@ describe("saving a client", () => {
     expect(calls).toHaveLength(0);
   });
 
+  test("a new email needs a real ending, but an odd one that was saved before does not block other changes", async () => {
+    const calls = fakeSupabase({ [CLIENTS]: [200, [{ id: ID, email: "old@site.x" }]] });
+    const save = async (email) => {
+      const answer = await send("PUT", `/clients/${ID}`, { token, body: { client_name: "Bloom", email } });
+      return [answer.statusCode, answer.json().error];
+    };
+    expect(await save("new@site.x")).toEqual([400, "Enter a valid portal user email."]);
+    expect(saved(calls)).toBeUndefined();
+    expect(await save("old@site.x")).toEqual([200, undefined]);
+    expect(saved(calls)).toMatchObject({ client_name: "Bloom", email: "old@site.x" });
+    expect(await save("new@site.co")).toEqual([200, undefined]);
+  });
+
   test("says that an email is taken, without saying where", async () => {
     const error = "This email is already in use. Use another one.";
     // The check of the database refuses it, or, when two people save it at once, its unique index
@@ -95,7 +108,7 @@ describe("saving a client", () => {
     ];
     for (const [method, address] of [["POST", "/clients"], ["PUT", `/clients/${ID}`]]) {
       for (const [status, refusal] of refusals) {
-        fakeSupabase({ [CLIENTS]: [400, refusal] });
+        fakeSupabase({ [`GET ${CLIENTS}`]: [200, [{ email: null }]], [CLIENTS]: [400, refusal] });
         const answer = await send(method, address, { token, body: BLOOM });
         expect([answer.statusCode, answer.json()]).toEqual([status, { error }]);
       }

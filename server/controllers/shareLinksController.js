@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 
 import { PLAN_NOT_FOUND } from "../lib/plans/planColumns";
+import { NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 
 // Give the token of a project's share link, for an admin or its manager
 export async function createProjectShareLink(req, res) {

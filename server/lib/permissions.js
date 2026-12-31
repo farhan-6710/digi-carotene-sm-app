@@ -1,3 +1,6 @@
+// The answer to someone whose role does not allow it, always with status 403
+export const NOT_ALLOWED = { error: "You don't have permission to do that." };
+
 // The column that says whose a record is, for "own". Every other screen uses created_by
 const OWNER_COLUMNS = { leads: "owner_id" };
 

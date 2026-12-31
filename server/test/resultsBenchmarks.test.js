@@ -88,8 +88,8 @@ describe("saving a benchmark", () => {
     const calls = fakeSupabase({ ...asRole("SM Executive"), ...saved });
     await create({ ...manual, campaign_id: "other" });
     expect(callsTo(calls, "POST")[0].body).toMatchObject({
-      ad_account_id: ACCOUNT, level: "campaign", item_id: "c1", campaign_id: "c1", method: null, locked_kpis: [],
-      edited_kpis: [], auto_advance: false, suggest_updates: true, reason: "Best month",
+      ad_account_id: ACCOUNT, level: "campaign", item_id: "c1", campaign_id: "c1", method: null,
+      auto_advance: false, suggest_updates: true, reason: "Best month",
     });
   });
 

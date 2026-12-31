@@ -52,8 +52,6 @@ export function toBenchmarkRow(body) {
     lookback_days: body.lookback_days ?? null,
     min_results: body.min_results ?? null,
     values: body.values,
-    locked_kpis: [],
-    edited_kpis: [],
     best_windows: (body.best_windows ?? []).map(toStoredWindow),
     reason: cleanText(body.reason),
     agreed_with: cleanText(body.agreed_with),

@@ -1,13 +1,12 @@
+import { DAY_MS } from "../lib/dates";
 import { BENCHMARKS, isLevel } from "../lib/learningLevels";
 import { makeBenchmarkActive } from "../lib/makeBenchmarkActive";
-import { can } from "../lib/permissions";
+import { can, NOT_ALLOWED } from "../lib/permissions";
 import { getTeamMember } from "../lib/signedInUser";
 
 const DISMISS_DAYS = 14;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const NOT_VALID = { error: "The request is not valid." };
-const NOT_ALLOWED = { error: "You don't have permission to do that." };
 const NOT_FOUND = { error: "Benchmark not found." };
 const NOT_WAITING = { error: "This benchmark is no longer waiting for approval." };
 
