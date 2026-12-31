@@ -9,20 +9,18 @@ import { FILES, getOne, makeDatabase, runAsOwner } from "./testDatabase";
 // Each of these tests makes a database of its own
 const SLOW_MS = 30_000;
 
-// The three scripts that the live database needs before the next release, in this order. They are never in Git, and
+// The scripts of this release, in this order: three before the new server is live, and the clean-up after it. They are never in Git, and
 // neither is the check that compares the live database with the files. Where one is missing, there is nothing to test
 const ROOT = new URL("../../../", import.meta.url);
-const [FEATURES, TASKS, SETTING] = ["build-features", "simplify-tasks", "unused-setting"].map((name) => new URL(`live-${name}.private.sql`, ROOT));
-const SCRIPTS = [FEATURES, TASKS, SETTING];
+const [FEATURES, TASKS, SETTING, CLEAN_UP] = ["build-features", "simplify-tasks", "unused-setting", "clean-up"].map((name) => new URL(`live-${name}.private.sql`, ROOT));
+const SCRIPTS = [FEATURES, TASKS, SETTING, CLEAN_UP];
 const LIVE_CHECK = new URL("check-live-database.private.sql", ROOT);
 const isReady = [...SCRIPTS, LIVE_CHECK].every((url) => existsSync(url));
 const read = (url) => readFileSync(url, "utf8");
 // The files that the live database is like before them
 const BEFORE = "7051f4d9";
-// The files right after these scripts. Later scripts change more
-const AFTER = "a8f3ed22";
-const readOldFile = (commit, name) =>
-  execFileSync("git", ["show", `${commit}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
+const readOldFile = (name) =>
+  execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
 // The new columns, with their value in the rows of today. Each organisation gets a form_token of its own
 const NEW_COLUMNS = {
@@ -31,8 +29,14 @@ const NEW_COLUMNS = {
   dc_profiles: { is_app_owner: false },
 };
 
-// The one column that is dropped, with its value
+// The columns that are dropped, with their values
 const DROPPED_SETTING = "no_answer_nudge_attempts";
+const DROPPED_COLUMNS = {
+  dc_crm_settings: [DROPPED_SETTING],
+  dc_growth_benchmarks: ["locked_kpis", "edited_kpis"],
+  dc_tasks: ["cancelled_at", "reopened_count"],
+  dc_leads: ["converted_at", "deleted_by"],
+};
 
 async function getAllRows(db, tables) {
   const all = {};
@@ -59,7 +63,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
   const secondQuestion = liveCheck.indexOf("-- ========== QUESTION 2");
   const getDifferences = async (db) => (await query(db, liveCheck.slice(secondQuestion))).filter(({ answer }) => answer !== "same");
 
-  const oldFiles = FILES.map((name) => readOldFile(BEFORE, name));
+  const oldFiles = FILES.map(readOldFile);
   const db = await makeDatabase(oldFiles);
   await makeOrganisation(db, "one");
   await makeOrganisation(db, "two");
@@ -69,7 +73,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
   await runAll(db, SCRIPTS);
   const after = await getAllRows(db, tables);
   const parts = await describeDatabase(db);
-  const expected = await describeDatabase(await makeDatabase(FILES.map((name) => readOldFile(AFTER, name))));
+  const expected = await describeDatabase(await makeDatabase());
   const checked = await query(db, check);
 
   test("makes the same database as the four files", () => {
@@ -83,7 +87,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
       const added = NEW_COLUMNS[table] ?? {};
       const withoutNew = after[table].map((row) => Object.fromEntries(Object.entries(row).filter(([name]) => !(name in added))));
       const withoutDropped = before[table].map((row) =>
-        Object.fromEntries(Object.entries(row).filter(([name]) => table !== "dc_crm_settings" || name !== DROPPED_SETTING)));
+        Object.fromEntries(Object.entries(row).filter(([name]) => !DROPPED_COLUMNS[table]?.includes(name))));
       expect(sortRows(withoutNew), table).toEqual(sortRows(withoutDropped));
       for (const row of after[table]) expect(row, table).toMatchObject(added);
     }
@@ -119,6 +123,7 @@ describe.skipIf(!isReady)("the scripts for the next release", async () => {
     [FEATURES, "storage", "bucket task-files", "missing live"],
     [TASKS, "functions", "dc_check_open_items(p_task_id uuid, p_task_key text, p_override text)", "missing live"],
     [SETTING, "columns", `dc_crm_settings.${DROPPED_SETTING}`, "only live"],
+    [CLEAN_UP, "columns", "dc_leads.deleted_by", "only live"],
   ])("the check of the live database names what is wrong without %s", async (missing, kind, name, answer) => {
     const other = await makeDatabase(oldFiles);
     await runAll(other, SCRIPTS.filter((script) => script !== missing));

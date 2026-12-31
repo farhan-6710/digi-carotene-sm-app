@@ -10,29 +10,29 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
-// Run after it, in this order: faster access rules for clients, then for everyone, then the three of the next release
+// Run after it, in this order: faster access rules for clients, then for everyone, then those of the next release
 const LATER_SCRIPTS = [
   "client-portal-speed.private.sql",
   "performance.private.sql",
   "live-build-features.private.sql",
   "live-simplify-tasks.private.sql",
   "live-unused-setting.private.sql",
+  "live-clean-up.private.sql",
 ].map((name) => new URL(name, ROOT));
 
 // The files that made the live database
 const BEFORE = "5806da2b";
-// The files right after the last of these scripts
-const AFTER = "a8f3ed22";
-const readOldFile = (commit, name) =>
-  execFileSync("git", ["show", `${commit}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
+const readOldFile = (name) =>
+  execFileSync("git", ["show", `${BEFORE}:supabase/migrations/${name}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1e7 });
 
-// The one column that is dropped for good. Nothing uses it
-const DROPPED_SETTING = "no_answer_nudge_attempts";
 // What each table gets or loses. Every other table only gets organisation_id
 const CHANGED_COLUMNS = {
-  dc_crm_settings: ["organisation_id", "id", "is_form_on", "form_token", DROPPED_SETTING],
+  dc_crm_settings: ["organisation_id", "id", "is_form_on", "form_token", "no_answer_nudge_attempts"],
+  dc_growth_benchmarks: ["organisation_id", "locked_kpis", "edited_kpis"],
+  dc_leads: ["organisation_id", "converted_at", "deleted_by"],
   dc_notifications: ["organisation_id", "recipient_client_id"],
   dc_profiles: ["organisation_id", "is_app_owner"],
+  dc_tasks: ["organisation_id", "cancelled_at", "reopened_count"],
 };
 
 // All rows without what the scripts add or take away
@@ -51,7 +51,7 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const script = readFileSync(SCRIPT, "utf8");
 
   // The database as it is today, with data and the first admin as in docs/DEPLOY.md
-  const db = await makeDatabase(FILES.map((name) => readOldFile(BEFORE, name)));
+  const db = await makeDatabase(FILES.map(readOldFile));
   await db.query("insert into public.dc_team_members (member_name, email, role_id) select 'Admin of live', 'admin@live.test', id from public.dc_roles where is_admin");
   const live = await fillOrganisation(db, "live", await signUp(db, "admin@live.test"));
   // The newest task is gone, but its key was given
@@ -63,9 +63,9 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   const { rows: checked } = await db.query(readFileSync(CHECK, "utf8"));
   for (const laterScript of LATER_SCRIPTS) await runAsOwner(db, readFileSync(laterScript, "utf8"));
   const after = await getAllRows(db, tables);
-  const expected = await describeDatabase(await makeDatabase(FILES.map((name) => readOldFile(AFTER, name))));
+  const expected = await describeDatabase(await makeDatabase());
   // Another one, that is not as expected
-  const other = await makeDatabase(FILES.map((name) => readOldFile(BEFORE, name)));
+  const other = await makeDatabase(FILES.map(readOldFile));
   await other.exec("drop index public.dc_roles_lower_idx");
 
   test("makes the same database as the four files", async () => {
@@ -74,9 +74,9 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
     expect(expected.policies.length).toBeGreaterThan(141);
   });
 
-  test("a second run of the three for the next release changes nothing", async () => {
+  test("a second run of the four for the next release changes nothing", async () => {
     const parts = await describeDatabase(db);
-    for (const laterScript of LATER_SCRIPTS.slice(-3)) await runAsOwner(db, readFileSync(laterScript, "utf8"));
+    for (const laterScript of LATER_SCRIPTS.slice(-4)) await runAsOwner(db, readFileSync(laterScript, "utf8"));
     expect(await describeDatabase(db)).toEqual(parts);
     expect(await getAllRows(db, tables)).toEqual(after);
   });
