@@ -1,4 +1,5 @@
 import { isIdList } from "../lib/checkId";
+import { finishTaskDelete } from "../lib/files/taskFiles";
 import { insertTask, saveTaskPeople } from "../lib/tasks/saveTask";
 import { getTeamMemberId } from "../lib/signedInUser";
 import {
@@ -93,7 +94,7 @@ export async function updateTask(req, res) {
 export async function deleteTask(req, res) {
   const { data } = await res.locals.supabase.from("dc_tasks").delete().eq("id", req.params.id).select("id").throwOnError();
   if (!data.length) return res.status(404).json({ error: DELETE_DENIED });
-  tellOrganisation(res.locals, "tasks-changed");
+  finishTaskDelete(res.locals);
   res.json({ success: true });
 }
 
@@ -109,7 +110,7 @@ export async function deleteTasks(req, res) {
     const { data } = await res.locals.supabase.from("dc_tasks").delete().in("id", group).select("id").throwOnError();
     deleted += data.length;
   }
-  if (deleted) tellOrganisation(res.locals, "tasks-changed");
+  if (deleted) finishTaskDelete(res.locals);
   if (deleted < ids.length) return res.status(404).json({ error: DELETE_DENIED });
   res.json({ success: true });
 }

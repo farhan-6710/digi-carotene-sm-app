@@ -4,7 +4,7 @@ How it works, and what the code alone does not tell you. Who may do what: [SECUR
 
 ```
 Browser (React on Vercel)
-  └─► Express server on Render ─┬─► Supabase: login and Postgres, always as the signed-in user
+  └─► Express server on Render ─┬─► Supabase: login, Postgres and files, always as the signed-in user
                                 ├─► Meta and Google Ads: results
                                 ├─► Gemini: Pulse, the assistant
                                 └─► Resend: emails
@@ -78,7 +78,7 @@ After a change the server sends a short message without content to the team of t
 
 | Message | After | Loads again |
 |---------|-------|-------------|
-| `tasks-changed` | a task or comment changes | tasks, notifications |
+| `tasks-changed` | a task, comment or file changes | tasks, notifications |
 | `shoots-changed` | a shoot is booked, changed, completed, cancelled or deleted | shoots (also on the Dashboard), notifications |
 | `notifications-changed` | leads get an owner; a plan or its content changes | notifications |
 | `roles-changed` | a role, or someone's role, changes | the profile first, then everything |
@@ -104,6 +104,15 @@ After a change the server sends a short message without content to the team of t
 - An edit sends the `version` it opened. Answer 409 means that someone saved in between, or with a `code`, which open items stop the completion.
 - Status changes only through `dc_task_transition`, which holds who may do which step.
 - A deleted comment stays without its text while it has replies.
+- A copy of a task has no files.
+
+## Files
+
+- A file goes through the server, which holds it in memory while it is saved. So it takes 5 at the same time (`lib/files/readUpload.js`), and the client sends one after the other. Opening one does not go through the server: it gives a signed link.
+- Limits and types stand only on the server (`taskFilesController.js`, `fileTypes.js`). The screen gets them together with the files.
+- **Adding:** first the row in `dc_task_files`, then the file in storage, named `<organisation id>/<id of the row>`. When storage fails, the row is deleted again. When the server stops in between, the list shows a file that does not open: delete it and add it again.
+- **Deleting:** only the row, also when the whole task or project is deleted. Nobody can open the file from then on. Then the server removes every file of the organisation without a row (`dc_leftover_task_files`), at most 1,000 at a time. When that fails it is only logged, and the next delete of a file, task or project tries again.
+- Deleting a task or project in SQL leaves its files until that next delete. An organisation deleted in SQL leaves them for good: empty its folder in the bucket `task-files` in the Supabase dashboard.
 
 ## CRM
 
@@ -176,7 +185,7 @@ auth.users → profiles → team_members → roles, or clients
 clients
   ├── sm_projects, dev_projects, other_projects   (+ <kind>_project_team_members)
   │     ├── posts, post_approval_requests         (sm only)
-  │     └── tasks                                 (exactly one project)
+  │     └── tasks → comments, files, …            (exactly one project)
   ├── production_plans → production_plan_items, production_plan_team_members
   ├── shoot_bookings
   └── growth_organic_accounts, growth_ad_accounts → numbers, benchmarks
@@ -209,6 +218,7 @@ UI parts: [DESIGN](./DESIGN.md#parts). Each file explains its own use.
 | Clean text; dates in India | `cleanText.js`; `dates.js`, `indiaTime.js` |
 | An error whose text people may read | `providerError` |
 | A job that takes minutes | `sendSteps` |
+| Get an uploaded file; after a delete that takes tasks with it | `files/readUpload.js`; `finishTaskDelete` |
 | Send an email | `sendEmail`, with typed text through `escapeHtml` |
 | Test without database, Meta or email | the `fake…` files in `server/test/` |
 

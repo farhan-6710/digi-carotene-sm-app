@@ -4,7 +4,7 @@ Change anything here only with the owner's approval.
 
 **The database decides.** The server checks too, to answer with a clear message. The app only shows or hides.
 
-- The browser talks only to our server. It has no Supabase address or key.
+- The browser talks only to our server. It has no Supabase key. Only files open from Supabase, through [links](#files) that our server gives.
 - The server queries Supabase with the login of the person who asks. It has no service role key.
 - No policy for something means that nobody may do it. A new table needs its own policies, in `supabase/migrations/003_access.sql`.
 
@@ -104,9 +104,10 @@ What the table does not say:
 
 ## What the database allows
 
-- **Clients** read their own client, projects, posts, plans, shoots and connected accounts, and tasks that are "Visible to client". They may change the client approval of a content, comment on those tasks, book a shoot, cancel it before it starts, and update the numbers of their accounts.
+- **Clients** read their own client, projects, posts, plans, shoots and connected accounts, and tasks that are "Visible to client". They may change the client approval of a content, comment on those tasks and add files to them, book a shoot, cancel it before it starts, and update the numbers of their accounts.
 - **Rules pick rows, not columns.** The triggers `dc_guard_assigned_work` and `dc_guard_plan_item_approvals` limit the columns.
 - **The server picks the columns.** A row with fields for the team only is cut to what the client portal shows: the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list.
+- **Files on tasks:** the row in `dc_task_files` decides. Who may read a task may read its files, and storage takes a file only from the person in its row. Nobody can replace one, and only a file without a row can be removed from storage.
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** only the own ones, and only `read_at` can change.
 - **Profiles:** nobody writes them from outside.
@@ -122,6 +123,17 @@ What the table does not say:
 - **Emails:** invites and alerts go only to addresses from our database. A client report goes to any address, so it needs `reports.read` and must be a real PDF. An alert never holds the text of a comment or a reason.
 - **Share links** are view-only and show only named fields. An admin or the manager of the project or plan gets the link.
 - **The live connection** takes only team members, and each hears only their own organisation.
+
+## Files
+
+One storage bucket. Its rules stand in `003_access.sql`, on `storage.objects`, and the server uses storage with the login of the person.
+
+| Bucket | Read | Write |
+|--------|------|-------|
+| `task-files`, private | through a signed link that works for 10 minutes, also for whoever gets the link | who may add files to the task |
+
+- The server checks size and type, and sets the type itself. HTML and SVG are refused. Files open from the address of Supabase, never from ours, so nothing in them runs in our app.
+- The browser gets links, never a key.
 
 ## Secrets
 

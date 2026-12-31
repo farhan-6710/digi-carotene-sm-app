@@ -6,7 +6,7 @@ import { btree_gist } from "@electric-sql/pglite/contrib/btree_gist";
 export const FILES = ["001_tables.sql", "002_functions.sql", "003_access.sql", "004_starting_data.sql"];
 const readFile = (name) => readFileSync(new URL(`../../../supabase/migrations/${name}`, import.meta.url), "utf8");
 
-// What Supabase brings along: the roles, the logins, the timed jobs, and full rights on everything that is new.
+// What Supabase brings along: the roles, the logins, the storage, the timed jobs, and full rights on everything that is new.
 // Those rights matter: a forgotten "revoke" in our files must fail a test. The SQL Editor and the files run as an owner
 // who skips the access rules but is no superuser, so what Supabase would refuse fails here too
 const SUPABASE = `
@@ -32,6 +32,16 @@ const SUPABASE = `
   $$;
 
   grant select, references, trigger on auth.users to owner;
+
+  -- Storage keeps a row for each file. Its real tables have more columns, and checks of their own
+  create schema storage;
+  grant usage on schema storage to anon, authenticated, owner;
+  create table storage.buckets (id text primary key, name text not null, public boolean);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets, name text, owner_id text);
+  alter table storage.objects enable row level security;
+  alter table storage.objects owner to owner;
+  grant all on storage.buckets to owner;
+  grant all on storage.objects to anon, authenticated;
 
   create schema cron;
   grant usage on schema cron to owner;

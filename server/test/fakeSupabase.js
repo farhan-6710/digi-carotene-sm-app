@@ -39,10 +39,12 @@ export function fakeSupabase(answers = {}) {
     const path = pathname + search;
     if (path in ORGANISATION && !(path in answers)) return Response.json(ORGANISATION[path]);
 
-    calls.push({ method: options.method, path, body: options.body ? JSON.parse(options.body) : null });
+    // Everything we send is JSON, except a file
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body ?? null);
+    calls.push({ method: options.method, path, body, headers: new Headers(options.headers) });
     const isMatch = (start) => path.startsWith(start) || `${options.method} ${path}`.startsWith(start);
-    const [status, body, headers] = answers[Object.keys(answers).find(isMatch)] ?? [200, {}];
-    return Response.json(body, { status, headers });
+    const [status, answer, headers] = answers[Object.keys(answers).find(isMatch)] ?? [200, {}];
+    return Response.json(answer, { status, headers });
   });
   return calls;
 }

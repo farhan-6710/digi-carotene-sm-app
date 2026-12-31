@@ -59,10 +59,11 @@ async function addWork(tx, name, { adminMember, member, client }) {
   await insert(tx, "dc_task_checklist_items", { task_id: task.id, title: "Step", created_by: adminMember.id, done_by: adminMember.id });
   const comment = await insert(tx, "dc_task_comments", {
     task_id: task.id, author_team_member_id: adminMember.id, body: "Hello", mentioned_team_member_ids: [member.id] });
+  const file = await insert(tx, "dc_task_files", { task_id: task.id, author_team_member_id: adminMember.id, file_name: "a.png", size_bytes: 1 });
   await insert(tx, "dc_task_comment_reads", { task_id: task.id, team_member_id: adminMember.id });
   await insert(tx, "dc_task_saved_views", { team_member_id: adminMember.id, name: "Late", shared: true });
   await insert(tx, "dc_team_todos", { team_member_id: adminMember.id, title: "To-do", eta_date: "2030-01-01", eta_time: "10:00" });
-  return { smProject, devProject, otherProject, plan, item, post, task, devTask, comment };
+  return { smProject, devProject, otherProject, plan, item, post, task, devTask, comment, file };
 }
 
 async function addLeads(tx, name, { member, client }) {
@@ -115,12 +116,13 @@ export async function fillOrganisation(db, name, admin) {
   });
 
   // What only a client does. Every organisation books the same time
-  const { shoot, answer } = await runAs(db, clientLogin, async (tx) => ({
+  const { shoot, answer, clientFile } = await runAs(db, clientLogin, async (tx) => ({
     shoot: await insert(tx, "dc_shoot_bookings", { client_id: client.id, ...SHOOT }),
     answer: await insert(tx, "dc_task_comments", {
       task_id: rows.task.id, author_client_id: client.id, body: "Thanks", mentioned_client_ids: [client.id], parent_comment_id: rows.comment.id }),
+    clientFile: await insert(tx, "dc_task_files", { task_id: rows.task.id, author_client_id: client.id, file_name: "b.pdf", size_bytes: 1 }),
   }));
-  return { name, admin, ...people, ...rows, shoot, answer };
+  return { name, admin, ...people, ...rows, shoot, answer, clientFile };
 }
 
 // Register an organisation and fill it

@@ -10,6 +10,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
+import { TaskFiles } from "@/components/tasks/files/TaskFiles";
 import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskComments } from "@/components/tasks/comments/TaskComments";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
@@ -20,7 +21,7 @@ import { fetchTask } from "@/services/tasks/taskPageService";
 
 const back = { to: CLIENT_TASKS_PATH, label: "Back to tasks" };
 
-// One task in the client portal, view only, with its comments and subtasks
+// One task in the client portal, view only, with its subtasks, files and comments
 export function ClientTaskDetailPage() {
   const { taskId } = useParams();
   const commentsRef = useRef(null);
@@ -72,6 +73,9 @@ export function ClientTaskDetailPage() {
             parentTask={task}
             buildPath={(subtask) => buildClientSubtaskDetailPath(task.id, subtask.id)}
           />
+        </FadeIn>
+        <FadeIn>
+          <TaskFiles task={task} />
         </FadeIn>
         <div ref={commentsRef} className="scroll-mt-5">
           <FadeIn>

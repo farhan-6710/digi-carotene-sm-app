@@ -398,6 +398,25 @@ create policy "Team delete task comments" on public.dc_task_comments for delete 
   using (public.dc_can_see_task(task_id)
     and (author_team_member_id = (select public.dc_current_team_member_id()) or (select public.dc_permission('tasks', 'delete')) = 'all'));
 
+-- dc_task_files. Who may comment on a task may add files. Who added a file or manages the task may delete it
+create policy "Read the files of readable tasks" on public.dc_task_files for select to authenticated
+  using (task_id in (select id from public.dc_tasks));
+create policy "Clients add own task files" on public.dc_task_files for insert to authenticated
+  with check (author_client_id = (select public.dc_current_profile_client_id())
+    and public.dc_client_can_access_task(task_id));
+create policy "Team add own task files" on public.dc_task_files for insert to authenticated
+  with check (author_team_member_id = (select public.dc_current_team_member_id())
+    and public.dc_can_see_task(task_id));
+create policy "Clients delete own task files" on public.dc_task_files for delete to authenticated
+  using (author_client_id = (select public.dc_current_profile_client_id())
+    and public.dc_client_can_access_task(task_id));
+create policy "Team delete task files" on public.dc_task_files for delete to authenticated
+  using (public.dc_can_see_task(task_id)
+    and (author_team_member_id = (select public.dc_current_team_member_id())
+      or (select public.dc_permission('tasks', 'update')) = 'all'
+      or ((select public.dc_permission('tasks', 'update')) = 'own' and exists (select 1 from public.dc_tasks t
+        where t.id = task_id and public.dc_manages_task_project(t.sm_project_id, t.dev_project_id, t.other_project_id)))));
+
 -- dc_task_comment_reads
 create policy "Team manage own comment reads" on public.dc_task_comment_reads for all to authenticated
   using ((select public.dc_is_team_profile())
@@ -625,6 +644,20 @@ create policy "Team insert own audit rows" on public.dc_audit_log for insert to 
     and actor_id = (select public.dc_current_team_member_id())
     and entity_type in ('lead_import', 'lead_export', 'lead_bulk'));
 
+-- storage.objects: the files themselves. Nothing here lets anyone replace the file of a task.
+-- The row in dc_task_files comes first, so its rules also decide who may read and upload the file
+create policy "Read task files" on storage.objects for select to authenticated
+  using (bucket_id = 'task-files' and (
+    name in (select (select public.dc_current_organisation_id()) || '/' || f.id from public.dc_task_files f)
+    or name in (select public.dc_leftover_task_files())));
+create policy "Upload own task files" on storage.objects for insert to authenticated
+  with check (bucket_id = 'task-files'
+    and name in (select (select public.dc_current_organisation_id()) || '/' || f.id from public.dc_task_files f
+      where f.author_team_member_id = (select public.dc_current_team_member_id())
+        or f.author_client_id = (select public.dc_current_profile_client_id())));
+create policy "Remove leftover task files" on storage.objects for delete to authenticated
+  using (bucket_id = 'task-files' and name in (select public.dc_leftover_task_files()));
+
 -- The policies above decide per row. This lets a signed-in person reach the tables at all
 grant select, insert, update, delete on
   public.dc_roles,
@@ -649,6 +682,7 @@ grant select, insert, update, delete on
   public.dc_task_dependencies,
   public.dc_task_checklist_items,
   public.dc_task_comments,
+  public.dc_task_files,
   public.dc_task_comment_reads,
   public.dc_task_activity,
   public.dc_task_saved_views,
@@ -741,6 +775,7 @@ revoke execute on function
   public.dc_lead_follow_ups_sync_lead,
   public.dc_leads_after_write,
   public.dc_leads_before_write,
+  public.dc_leftover_task_files,
   public.dc_link_profile_by_email,
   public.dc_log_task_field_changes,
   public.dc_manages_task_project,
@@ -808,6 +843,7 @@ grant execute on function
   public.dc_is_organisation_paused,
   public.dc_is_task_assignee,
   public.dc_is_team_profile,
+  public.dc_leftover_task_files,
   public.dc_link_profile_by_email,
   public.dc_manages_task_project,
   public.dc_meeting_starts_at,

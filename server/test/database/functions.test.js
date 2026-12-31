@@ -33,6 +33,7 @@ const CALLS = {
   dc_fetch_shoot_busy_slots: () => [DAY, DAY],
   dc_is_linked_to_task: () => [a.task.id, a.task.id],
   dc_is_task_assignee: () => [a.task.id],
+  dc_leftover_task_files: () => [],
   dc_link_profile_by_email: () => [a.member.email],
   dc_manages_task_project: () => [a.smProject.id, a.devProject.id, a.otherProject.id],
   dc_my_client_ids: () => [],

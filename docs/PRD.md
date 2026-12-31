@@ -63,9 +63,10 @@ Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for
 - Assignee, due date and time are required. Assignees are team members. A person can't be assignee and follower.
 - List or Board, with filters, grouping, columns, saved views and bulk edit (undo for 10 seconds, except status).
 - Subtasks one level deep, private checklist, blockers, comments with mentions, activity.
+- **Files** on a task or subtask: pictures, PDF, Office, text, CSV, ZIP and video, up to 10 MB each and 20 on a task. Pictures and PDFs open in the app. Who may comment may add files. Who added a file, or manages the task, may delete it.
 - Status changes only through action buttons. Open blockers or subtasks stop the completion; who may edit all tasks can do it anyway.
 - A new date for a late task needs a reason. A late task in review stands with the reviewer.
-- Clients see a task only when "Visible to client" is on. It is off for new tasks.
+- Clients see a task, with its comments and files, only when "Visible to client" is on. It is off for new tasks.
 - Shortcuts: `?` in the app.
 
 ## Production plans and shoots
@@ -106,4 +107,4 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 - **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
 - **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
-- Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).
+- Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat ([TASKS](./TASKS.md)).

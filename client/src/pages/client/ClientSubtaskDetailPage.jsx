@@ -9,13 +9,14 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
+import { TaskFiles } from "@/components/tasks/files/TaskFiles";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { Button } from "@/components/ui/button";
 import { buildClientTaskDetailPath } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTask } from "@/services/tasks/taskPageService";
 
-// One subtask in the client portal, view only
+// One subtask in the client portal, view only, with its files
 export function ClientSubtaskDetailPage() {
   const { taskId, subtaskId } = useParams();
   const back = { to: buildClientTaskDetailPath(taskId), label: "Back to task" };
@@ -36,8 +37,6 @@ export function ClientSubtaskDetailPage() {
       </PageContent>
     );
   }
-
-  const facts = <ClientTaskFacts task={subtask} />;
 
   return (
     <PageContent className="space-y-5">
@@ -60,15 +59,14 @@ export function ClientSubtaskDetailPage() {
         }
       />
       {error ? <ErrorBanner message={error} onRetry={reload} /> : null}
-      {subtask.description ? (
-        <DetailColumns side={facts}>
-          <FadeIn>
-            <TaskDescription description={subtask.description} />
-          </FadeIn>
-        </DetailColumns>
-      ) : (
-        facts
-      )}
+      <DetailColumns side={<ClientTaskFacts task={subtask} />}>
+        <FadeIn className="empty:hidden">
+          <TaskDescription description={subtask.description} />
+        </FadeIn>
+        <FadeIn>
+          <TaskFiles task={subtask} />
+        </FadeIn>
+      </DetailColumns>
     </PageContent>
   );
 }

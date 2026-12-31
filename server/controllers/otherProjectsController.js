@@ -1,11 +1,11 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
+import { finishTaskDelete } from "../lib/files/taskFiles";
 import { toClientProject } from "../lib/projects/clientProject";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
 import { getTeamMember } from "../lib/signedInUser";
-import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TEAM_TABLE = "dc_other_project_team_members";
 const COLUMNS = `id, project_name, client_id, manager_id, description, start_date, eta_date, is_active,
@@ -114,6 +114,6 @@ export async function deleteOtherProject(req, res) {
     .select("id")
     .throwOnError();
   if (!data.length) return res.status(404).json(NOT_FOUND);
-  tellOrganisation(res.locals, "tasks-changed"); // the tasks of the project go with it
+  finishTaskDelete(res.locals); // the tasks of the project go with it
   res.json({ success: true });
 }

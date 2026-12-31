@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import { FadeIn } from "@/components/shared/FadeIn";
 import { DetailColumns } from "@/components/shared/DetailColumns";
+import { TaskFiles } from "@/components/tasks/files/TaskFiles";
 import { TaskActivityList } from "@/components/tasks/open-task/TaskActivityList";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/open-task/TaskDetailsCard";
@@ -20,6 +21,9 @@ export function SubtaskView({ task: subtask, isDrawer, buildPath, onOpenForm, on
       {/* A part that shows nothing leaves no gap */}
       <FadeIn className="empty:hidden">
         <TaskDescription description={subtask.description} canEdit={canEdit} onEdit={openEditForm} />
+      </FadeIn>
+      <FadeIn>
+        <TaskFiles task={subtask} />
       </FadeIn>
       <FadeIn as="section" className="space-y-2">
         <h2 className="section-title">Activity</h2>
