@@ -917,16 +917,16 @@ alter table public.dc_growth_organic_daily_followers enable row level security;
 
 -- Notifications
 
--- What is new for a team member: one row for each event and person. Triggers write them (file 2).
+-- What is new for a team member or a client: one row for each event and person. Triggers write them (file 2).
 -- Without an actor nobody did it, such as a lead from the website. The text of a comment is read from the comment
 create table public.dc_notifications (
   id uuid primary key default gen_random_uuid(),
-  recipient_id uuid not null references public.dc_team_members (id) on delete cascade,
+  recipient_id uuid references public.dc_team_members (id) on delete cascade,
   type text not null
     check (type in (
       'mention', 'reply', 'task_assigned', 'review_requested', 'changes_requested', 'task_blocked',
       'task_unblocked', 'task_due', 'lead_assigned', 'plan_assigned', 'plan_approved', 'content_rejected',
-      'shoot_booked', 'shoot_moved', 'shoot_cancelled')),
+      'shoot_booked', 'shoot_moved', 'shoot_cancelled', 'shoot_completed', 'approval_needed', 'comment')),
   actor_team_member_id uuid references public.dc_team_members (id) on delete cascade,
   actor_client_id uuid references public.dc_clients (id) on delete cascade,
   task_id uuid references public.dc_tasks (id) on delete cascade,
@@ -938,8 +938,11 @@ create table public.dc_notifications (
   created_at timestamptz not null default now(),
   production_plan_id uuid references public.dc_production_plans (id) on delete cascade,
   shoot_booking_id uuid references public.dc_shoot_bookings (id) on delete cascade,
+  recipient_client_id uuid references public.dc_clients (id) on delete cascade,
   -- Each is about one thing. Only many leads at once name none
   check (num_nonnulls(task_id, lead_id, production_plan_id, shoot_booking_id) = 1 or (type = 'lead_assigned' and task_id is null)),
+  -- For one team member or one client
+  check (num_nonnulls(recipient_id, recipient_client_id) = 1),
   -- Nobody hears twice about one comment, or about one change of a task
   unique (comment_id, recipient_id),
   unique (recipient_id, type, task_id, created_at)
@@ -1044,6 +1047,7 @@ create unique index on public.dc_growth_organic_accounts (organisation_id, platf
 create index on public.dc_growth_organic_posts (account_id, created_at desc);
 create index on public.dc_notifications (recipient_id, created_at desc);
 create index on public.dc_notifications (recipient_id) where (read_at is null);
+create index on public.dc_notifications (recipient_client_id, created_at desc);
 create index on public.dc_audit_log (actor_id, created_at desc);
 create index on public.dc_audit_log (created_at desc);
 create index on public.dc_audit_log (entity_type, entity_id, created_at desc);

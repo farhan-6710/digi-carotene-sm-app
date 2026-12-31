@@ -5,6 +5,7 @@ export const CLIENT_PLANS_PATH = `${CLIENT_PORTAL_BASE_PATH}/plans`;
 export const CLIENT_SHOOTS_PATH = `${CLIENT_PORTAL_BASE_PATH}/shoots`;
 export const CLIENT_PROJECTS_PATH = `${CLIENT_PORTAL_BASE_PATH}/projects`;
 export const CLIENT_TASKS_PATH = `${CLIENT_PORTAL_BASE_PATH}/tasks`;
+export const CLIENT_NOTIFICATIONS_PATH = `${CLIENT_PORTAL_BASE_PATH}/notifications`;
 export const CLIENT_ACCOUNT_PATH = `${CLIENT_PORTAL_BASE_PATH}/account`;
 
 // Results: how the client's social media and ads do

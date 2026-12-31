@@ -18,7 +18,6 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Build
 
-- [ ] Notifications for clients, such as "a plan needs your approval"
 - [ ] Files on tasks: storage with access rules, upload, preview, delete
 - [ ] Send client reports on a schedule
 - [ ] CRM: intake forms, booking pages, inbox, scorecard, starred leads

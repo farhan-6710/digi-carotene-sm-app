@@ -48,7 +48,7 @@ Everywhere: one search (Ctrl or Cmd + K), "New", and notifications. Everyone see
 
 ## Client portal
 
-Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for a change), `shoots` (book and cancel), `projects`, `tasks`, `results`, `account`.
+Under `/client-portal`: `home`, `posts` (read-only), `plans` (approve or ask for a change), `shoots` (book and cancel), `projects`, `tasks`, `results`, `notifications`, `account`.
 
 ## Projects and posts
 
@@ -99,7 +99,8 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Share links and notifications
 
 - An admin or the manager of a project or plan copies a view-only link.
-- Notifications go only to the people involved, live. The important ones also come by email ([list](./ARCHITECTURE.md#notifications-and-email-alerts)).
+- Notifications go only to the people involved, for the team live. The important ones also come by email ([list](./ARCHITECTURE.md#notifications-and-email-alerts)).
+- Clients hear about contents to approve (also by email), changes of their shoots, and comments of the team on their tasks. Their list is new when they open the app or come back to it.
 
 ## Desktop app
 

@@ -3,14 +3,14 @@ import { Bell } from "lucide-react";
 import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
-import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchUnreadNotificationsCount } from "@/services/notifications/notificationsService";
 import { fetchPostApprovalsCount } from "@/services/posts/postApprovalsService";
 
-// The bell in the header. Its number is the unread notifications and the posts that wait for this member's approval
-export function AppHeaderNotifications() {
+// The bell in the header of both portals. Its number is the unread notifications and, for the team, the posts that wait
+// for this member's approval. path: the Notifications page
+export function AppHeaderNotifications({ path }) {
   const canApprovePosts = usePermission().can("posts.approve");
 
   // Fetch the unread notifications, and again when the person comes back: there may have been no live connection
@@ -38,7 +38,7 @@ export function AppHeaderNotifications() {
       title="Notifications"
       aria-label={count > 0 ? `Open notifications, ${count} new` : "Open notifications"}
     >
-      <Link to={NOTIFICATIONS_PATH}>
+      <Link to={path}>
         <Bell className="size-4" aria-hidden="true" />
         {count > 0 ? (
           <span className="absolute -right-1 -top-2 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full raised-icon [--face:var(--primary)] px-1 text-xs leading-none font-semibold text-primary-foreground">

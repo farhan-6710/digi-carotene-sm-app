@@ -108,7 +108,7 @@ What the table does not say:
 - **Rules pick rows, not columns.** The triggers `dc_guard_assigned_work` and `dc_guard_plan_item_approvals` limit the columns.
 - **The server picks the columns.** A row with fields for the team only is cut to what the client portal shows: the `PORTAL_FIELDS` lists, and `toClientTask` for tasks. A new field for clients goes into its list.
 - **Task status** changes only through `dc_task_transition`.
-- **Notifications:** only the own ones, and only `read_at` can change.
+- **Notifications:** each is for one team member or one client, who reads only their own ones, without those about something they can't open. Only `read_at` can change.
 - **Profiles:** nobody writes them from outside.
 - **Guests** reach no table, only the two share functions and `submit_website_lead`.
 

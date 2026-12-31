@@ -1,6 +1,6 @@
 import { BASE, REQUEST_TYPE } from "@/constants/apiBase";
 
-// Addresses for the member's own notifications. One of them is at /notifications/:id
+// Addresses for one's own notifications. One of them is at /notifications/:id
 export const NOTIFICATIONS_API = {
   GET_NOTIFICATIONS: { url: `${BASE}/notifications`, type: REQUEST_TYPE.GET },
   GET_UNREAD_NOTIFICATIONS_COUNT: { url: `${BASE}/notifications/unread/count`, type: REQUEST_TYPE.GET },

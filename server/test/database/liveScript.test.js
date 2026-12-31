@@ -10,8 +10,12 @@ import { FILES, getOne, insert, makeDatabase, runAs, runAsOwner, signUp } from "
 const ROOT = new URL("../../../", import.meta.url);
 const SCRIPT = new URL("organisations-live.private.sql", ROOT);
 const CHECK = new URL("organisations-check.private.sql", ROOT);
-// Run after it, in this order: faster access rules for clients, then for everyone
-const SPEED_SCRIPTS = ["client-portal-speed.private.sql", "performance.private.sql"].map((name) => new URL(name, ROOT));
+// Run after it, in this order: faster access rules for clients, then for everyone, then the notifications of clients
+const LATER_SCRIPTS = [
+  "client-portal-speed.private.sql",
+  "performance.private.sql",
+  "live-client-notifications.private.sql",
+].map((name) => new URL(name, ROOT));
 
 // The files that made the live database
 const BEFORE = "5806da2b";
@@ -44,7 +48,7 @@ describe.skipIf(!existsSync(SCRIPT))("the script for the live database", async (
   await runAsOwner(db, script);
   // The check belongs to this script. It does not know the functions that the next ones add
   const { rows: checked } = await db.query(readFileSync(CHECK, "utf8"));
-  for (const speedScript of SPEED_SCRIPTS) await runAsOwner(db, readFileSync(speedScript, "utf8"));
+  for (const laterScript of LATER_SCRIPTS) await runAsOwner(db, readFileSync(laterScript, "utf8"));
   const after = await getAllRows(db, tables);
 
   test("makes the same database as the four files", async () => {

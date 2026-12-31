@@ -10,8 +10,9 @@ import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Button } from "@/components/ui/button";
-import { NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";
+import { CLIENT_NOTIFICATION_TAB_IDS, NOTIFICATION_TABS } from "@/constants/notifications/notificationTypes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchNotifications, markAllNotificationsRead } from "@/services/notifications/notificationsService";
 import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationList";
@@ -19,9 +20,10 @@ import { showToast } from "@/utils/shared/showToast";
 
 const NONE = [];
 
-// Mentions, tasks, plans, shoots and leads that are new for this member, by day
+// What is new for this team member or client, by day
 export function NotificationsList() {
   const queryClient = useQueryClient();
+  const { isClient } = useAuth();
   const { can } = usePermission();
   const [tab, setTab] = useState("all");
 
@@ -40,8 +42,9 @@ export function NotificationsList() {
     onError: (error) => showToast("error", error.message),
   });
 
-  // Each tab with its number of unread ones. Plans and leads are only for those who may see them
-  const tabs = NOTIFICATION_TABS.filter(({ needs }) => !needs || can(needs)).map((item) => ({
+  // Each tab with its number of unread ones. In the team, plans and leads are only for those who may see them
+  const isShown = ({ id, needs }) => (isClient ? CLIENT_NOTIFICATION_TAB_IDS.includes(id) : !needs || can(needs));
+  const tabs = NOTIFICATION_TABS.filter(isShown).map((item) => ({
     ...item,
     count: countUnread(filterByTab(notifications, item.id)) || undefined,
   }));

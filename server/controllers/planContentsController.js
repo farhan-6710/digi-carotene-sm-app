@@ -1,4 +1,5 @@
 import { emailPlanApprovals } from "../lib/emails/approvalEmails";
+import { emailClientApproval } from "../lib/emails/clientEmails";
 import { isId, isIdList } from "../lib/checkId";
 import { sendInBackground } from "../lib/emails/emailTeam";
 import { PLAN_NOT_FOUND } from "../lib/plans/planColumns";
@@ -30,6 +31,7 @@ export async function createPlanContent(req, res) {
     .select(CONTENT_COLUMNS)
     .single()
     .throwOnError();
+  sendInBackground(() => emailClientApproval(res.locals, null, data));
   res.status(201).json(data);
 }
 
@@ -61,6 +63,7 @@ export async function updatePlanContent(req, res) {
   if (!data) return res.status(404).json(CONTENT_NOT_FOUND);
   tellOrganisation(res.locals, "notifications-changed");
   sendInBackground(() => emailPlanApprovals(res.locals, saved, data));
+  sendInBackground(() => emailClientApproval(res.locals, saved, data));
   res.json(data);
 }
 

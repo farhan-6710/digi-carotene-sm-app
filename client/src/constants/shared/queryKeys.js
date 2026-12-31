@@ -72,7 +72,7 @@ export const QUERY_KEYS = {
   SHARED_PROJECT: (token) => ["shared", "project", token],
   SHARED_PLAN: (token) => ["shared", "plan", token],
 
-  // The member's notifications. The bell shows both counts, this one and the one of the approvals, as one number
+  // One's own notifications. The bell shows both counts, this one and the one of the approvals, as one number
   NOTIFICATIONS: ["notifications"],
   NOTIFICATIONS_LIST: ["notifications", "list"],
   NOTIFICATIONS_COUNT: ["notifications", "count"],

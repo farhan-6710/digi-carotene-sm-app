@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { countUnread, filterByTab, groupByDay } from "@/utils/notifications/notificationList";
-import { getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationTarget";
+import { getClientTargetPath, getSentText, getTargetName, getTargetPath, getTargetPermission } from "@/utils/notifications/notificationTarget";
 
 const NOW = new Date(2026, 11, 24, 10, 0);
 const at = (id, type, day, hour, read_at = null) => ({ id, type, read_at, created_at: new Date(2026, 11, day, hour).toISOString() });
@@ -29,6 +29,19 @@ test("many leads at once are one notification with their number", () => {
 test("a shoot is named after its client, day and time", () => {
   const target = { type: "shoot", label: "Acme", shoot_date: `${new Date().getFullYear()}-12-28`, start_time: "10:00" };
   expect(getTargetName({ target, count: 1 })).toMatch(/^Acme, \w{3}, Dec 28, 10:00 AM$/);
+});
+
+test("a client reads how many contents wait, and a shoot without their own name", () => {
+  const plan = { type: "plan", id: "p1", label: "July" };
+  expect(getTargetName({ type: "approval_needed", target: plan, count: 1 }, true)).toBe("1 content in July");
+  expect(getTargetName({ type: "approval_needed", target: plan, count: 3 }, true)).toBe("3 contents in July");
+  const shoot = { type: "shoot", label: "Acme", shoot_date: `${new Date().getFullYear()}-12-28`, start_time: "10:00" };
+  expect(getTargetName({ type: "shoot_moved", target: shoot, count: 1 }, true)).toMatch(/^\w{3}, Dec 28, 10:00 AM$/);
+});
+
+test("for a client it opens the page in the client portal", () => {
+  const pathsOf = (types) => types.map((type) => getClientTargetPath({ target: { type, id: "x1", key: "DC-12" } }));
+  expect(pathsOf(["plan", "shoot", "task"])).toEqual(["/client-portal/plans/x1", "/client-portal/shoots", "/client-portal/tasks/x1"]);
 });
 
 test("a notification opens its task, at the comments for a mention or reply, its lead or plan, or the list of shoots or leads", () => {

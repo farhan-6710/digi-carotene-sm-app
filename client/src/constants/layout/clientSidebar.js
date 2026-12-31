@@ -1,8 +1,9 @@
-import { CalendarDays, Camera, ChartColumn, Clapperboard, FolderKanban, House, ListTodo, UserRound } from "lucide-react";
+import { Bell, CalendarDays, Camera, ChartColumn, Clapperboard, FolderKanban, House, ListTodo, UserRound } from "lucide-react";
 
 import { CLIENT_HOME } from "@/constants/routes/authRoutes";
 import {
   CLIENT_ACCOUNT_PATH,
+  CLIENT_NOTIFICATIONS_PATH,
   CLIENT_PLANS_PATH,
   CLIENT_POSTS_PATH,
   CLIENT_PROJECTS_PATH,
@@ -27,5 +28,8 @@ export const CLIENT_SIDEBAR = [
   },
 ];
 
-// In the menu of the picture in the header, so only the search finds it
-export const CLIENT_ACCOUNT_PAGE = { label: "Account", to: CLIENT_ACCOUNT_PATH, Icon: UserRound, words: "profile password" };
+// These are in the header, so only the search finds them
+export const CLIENT_HEADER_PAGES = [
+  { label: "Notifications", to: CLIENT_NOTIFICATIONS_PATH, Icon: Bell },
+  { label: "Account", to: CLIENT_ACCOUNT_PATH, Icon: UserRound, words: "profile password" },
+];
