@@ -1,5 +1,6 @@
 import { cleanText } from "../lib/cleanText";
 import { isDate } from "../lib/dates";
+import { getAllRows } from "../lib/getAllRows";
 import { isFilled } from "../lib/isFilled";
 import { getTeamMemberId } from "../lib/signedInUser";
 
@@ -32,14 +33,14 @@ export async function getTodos(_req, res) {
   const teamMemberId = await getTeamMemberId(res.locals);
   if (!teamMemberId) return res.json([]);
 
-  const { data } = await res.locals.supabase
+  const query = res.locals.supabase
     .from("dc_team_todos")
     .select(COLUMNS)
     .eq("team_member_id", teamMemberId)
     .order("eta_date")
     .order("eta_time")
-    .throwOnError();
-  res.json(data);
+    .order("id");
+  res.json(await getAllRows(query));
 }
 
 // Create a to-do for the signed-in member

@@ -21,7 +21,7 @@ describe("the to-do list", () => {
     const answer = await send("GET", "/todos", { token });
     expect(answer.json()).toEqual([{ id: ID }]);
     expect(params(calls[1]).get("team_member_id")).toBe(`eq.${ME}`);
-    expect(params(calls[1]).get("order")).toBe("eta_date.asc,eta_time.asc");
+    expect(params(calls[1]).get("order")).toBe("eta_date.asc,eta_time.asc,id.asc");
   });
 
   test("is empty for someone who is not in the team", async () => {

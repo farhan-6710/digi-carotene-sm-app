@@ -1,5 +1,6 @@
 import { isId } from "../lib/checkId";
 import { finishTaskDelete } from "../lib/files/taskFiles";
+import { getAllRows } from "../lib/getAllRows";
 import { toClientProject } from "../lib/projects/clientProject";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { endProjectTeam, saveProjectTeam, withTeamMemberIds } from "../lib/projects/projectTeam";
@@ -23,18 +24,18 @@ export async function getProjects(req, res) {
   const { client_id, all } = req.query;
   if (client_id !== undefined && !isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
 
-  const query = selectProjects(res.locals.supabase).order("project_name");
+  const query = selectProjects(res.locals.supabase).order("project_name").order("id");
   if (client_id) query.eq("client_id", client_id);
   if (client_id || all === "true") {
-    const [member, { data }] = await Promise.all([getTeamMember(res.locals), query.throwOnError()]);
-    const projects = data.map(withTeamMemberIds);
+    const [member, rows] = await Promise.all([getTeamMember(res.locals), getAllRows(query)]);
+    const projects = rows.map(withTeamMemberIds);
     return res.json(member ? projects : projects.map(toClientProject));
   }
 
   const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
   if (ids) query.in("id", ids);
-  const { data } = await query.throwOnError();
-  res.json(data.map(withTeamMemberIds));
+  const rows = await getAllRows(query);
+  res.json(rows.map(withTeamMemberIds));
 }
 
 // Get one project

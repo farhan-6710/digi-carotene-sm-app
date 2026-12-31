@@ -1,6 +1,7 @@
 import { isId } from "../lib/checkId";
 import { cleanText } from "../lib/cleanText";
 import { finishTaskDelete } from "../lib/files/taskFiles";
+import { getAllRows } from "../lib/getAllRows";
 import { toClientProject } from "../lib/projects/clientProject";
 import { getMemberWithProjectIds } from "../lib/projects/ownProjects";
 import { findProjectProblem, toProjectColumns } from "../lib/projects/projectColumns";
@@ -41,18 +42,18 @@ export async function getOtherProjects(req, res) {
 
   if (client_id !== undefined) {
     if (!isId(client_id)) return res.status(400).json({ error: "The request is not valid." });
-    const [member, { data }] = await Promise.all([
+    const [member, rows] = await Promise.all([
       getTeamMember(res.locals),
-      query.eq("client_id", client_id).order("project_name").throwOnError(),
+      getAllRows(query.eq("client_id", client_id).order("project_name").order("id")),
     ]);
-    return res.json(data.map(member ? withTeamMemberIds : toClientProject));
+    return res.json(rows.map(member ? withTeamMemberIds : toClientProject));
   }
 
   const { projectIds: ids } = await getMemberWithProjectIds(res.locals, "projects.read");
   if (ids) query.in("id", ids).order("project_name");
   else query.order("updated_at", { ascending: false });
-  const { data } = await query.throwOnError();
-  res.json(data.map(withTeamMemberIds));
+  const rows = await getAllRows(query.order("id"));
+  res.json(rows.map(withTeamMemberIds));
 }
 
 // Get one project
