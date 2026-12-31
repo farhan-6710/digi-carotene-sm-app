@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 import { AuthField, AuthFormError, AuthPasswordField, AuthSubmitButton } from "@/components/auth/AuthFormFields";
 import { AuthFormHeading } from "@/components/auth/AuthFormHeading";
@@ -16,6 +16,7 @@ import { buildAuthUrl } from "@/utils/auth/authUrlParams";
 // The sign-in form with email and password. It starts with an error when a link from an email did not work
 export function LoginForm() {
   const { linkError } = useAuth();
+  const [searchParams] = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(linkError);
@@ -56,7 +57,7 @@ export function LoginForm() {
           disabled={isSubmitting}
           labelAction={
             <Button asChild variant="link" size="inline">
-              <Link to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword)}>Forgot password?</Link>
+              <Link to={buildAuthUrl(AUTH_FORM_TYPES.forgotPassword, searchParams.get("next"))}>Forgot password?</Link>
             </Button>
           }
         />
