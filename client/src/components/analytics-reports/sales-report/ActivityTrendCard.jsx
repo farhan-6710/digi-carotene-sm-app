@@ -77,11 +77,10 @@ export function ActivityTrendCard({ filters }) {
       ) : null}
 
       <FadeInOnChange tab={grain}>
-        {reportQuery.isLoadingError ? null : reportQuery.isPending ? (
-          <RowsSkeleton rows={4} />
-        ) : (
+        {reportQuery.isPending ? <RowsSkeleton rows={4} /> : null}
+        {reportQuery.data ? (
           <TrendTable rows={scopedActivityTrend(reportQuery.data, filters, grain, ACTIVITY_BUCKET_COUNT)} grain={grain} />
-        )}
+        ) : null}
       </FadeInOnChange>
     </FadeIn>
   );

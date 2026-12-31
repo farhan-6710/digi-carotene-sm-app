@@ -8,6 +8,13 @@ import { STATUS_TEXT } from "@/constants/assistant/assistantChat";
 import { getPlainAnswer } from "@/utils/assistant/answerBlocks";
 import { hasReply } from "@/utils/assistant/assistantChat";
 
+// What a screen reader hears: that Pulse is thinking, then the whole answer once, not every piece of it
+function getSpokenText(chat) {
+  if (chat.status !== "idle") return STATUS_TEXT.thinking;
+  if (chat.error || chat.isStopped || !hasReply(chat)) return null;
+  return getPlainAnswer(chat.messages.at(-1).text);
+}
+
 // The chat so far. The last question stands at the top, so its answer is read from its first line
 export function AssistantMessages({ chat, onAskAgain, onNavigate }) {
   const lastQuestionRef = useRef(null);
@@ -51,9 +58,8 @@ export function AssistantMessages({ chat, onAskAgain, onNavigate }) {
           </div>
         ) : null}
       </div>
-      {/* Screen readers hear the whole answer once, not every piece of it */}
       <p role="status" className="sr-only">
-        {isBusy ? STATUS_TEXT.thinking : hasReply(chat) && !error && !isStopped ? getPlainAnswer(messages.at(-1).text) : null}
+        {getSpokenText(chat)}
       </p>
     </div>
   );

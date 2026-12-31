@@ -111,6 +111,12 @@ describe("funnel and sources", () => {
     expect(funnel[1].dropPct).toBe(25);
   });
 
+  test("a step after an empty step has no drop", () => {
+    const drops = buildSalesFunnel([lead("a")], new Map()).map((step) => step.dropPct);
+    expect(drops).toEqual([null, 100, 0, 0, 0, 0, 0, 0]);
+    expect(buildSalesFunnel([], new Map())[1]).toEqual({ stage: "attempting", count: 0, dropPct: 0 });
+  });
+
   test("source table sorted by won value", () => {
     const rows = buildSourcePerformance(cohort, historyByLead);
     expect(rows[0]).toEqual({ source: "meta_ads", leads: 2, qualified: 1, won: 1, winRate: 1, wonValue: { monthly: 10000, oneTime: 0 } });

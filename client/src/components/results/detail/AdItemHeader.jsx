@@ -16,7 +16,6 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
   const { refetchAd, modalProps } = useAccountRefetch();
   const { isUpdating, hasFailed } = useAutomaticUpdate(account);
   const isSamePage = useIsSamePage(name);
-  const refetch = () => refetchAd(account);
 
   return (
     <>
@@ -28,7 +27,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           // One item, so the two icons stay side by side next to a long name
           <div className="flex gap-2">
             <AskPulseButton />
-            <UpdateNumbersButton isUpdating={isUpdating} onClick={refetch} />
+            <UpdateNumbersButton isUpdating={isUpdating} onClick={() => refetchAd(account)} />
           </div>
         }
         tabs={
@@ -46,7 +45,6 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
         <NumbersAgeNotice
           lastSyncedAt={account.last_synced_at}
           isStale={isSyncStale(account.last_synced_at)}
-          onRefetch={refetch}
           isUpdating={isUpdating}
           hasFailed={hasFailed}
         />

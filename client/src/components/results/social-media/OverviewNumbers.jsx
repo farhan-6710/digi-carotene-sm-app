@@ -5,6 +5,15 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { dayLabel, formatCompact } from "@/utils/results/shared/formatters";
 
+function getComparedText(periodBefore) {
+  if (!periodBefore) {
+    return "Nothing to compare with: the numbers go back about 90 days. Choose a shorter or newer period.";
+  }
+  const { days, from, to } = periodBefore;
+  const length = days === 1 ? "day" : `${days} days`;
+  return `Compared with the ${length} before: ${dayLabel(from)} – ${dayLabel(to)}.`;
+}
+
 // The four numbers of the overview, each next to the one of the period before.
 // now, before: see sumInstagram. before is undefined while it loads and when there is nothing to compare with.
 // periodBefore: see getPeriodBefore
@@ -29,9 +38,7 @@ export function OverviewNumbers({ followers, now, before, periodBefore, reachLab
     <div className="space-y-2.5">
       <StatsCards cards={cards} isLoading={isLoading} />
       <FadeIn as="p" kind="heading" className="text-xs text-muted-foreground">
-        {periodBefore
-          ? `Compared with the ${periodBefore.days === 1 ? "day" : `${periodBefore.days} days`} before: ${dayLabel(periodBefore.from)} – ${dayLabel(periodBefore.to)}.`
-          : "Nothing to compare with: the numbers go back about 90 days. Choose a shorter or newer period."}
+        {getComparedText(periodBefore)}
       </FadeIn>
     </div>
   );

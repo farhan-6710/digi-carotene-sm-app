@@ -18,6 +18,21 @@ function PreviewStats({ stats }) {
   );
 }
 
+// What is missing and why, the numbers, and the name of the table that is only in the PDF
+function PreviewContent({ notes, stats, table }) {
+  return (
+    <>
+      {notes.map((note) => (
+        <p key={note.text} className="rounded-md border bg-background px-3 py-2 text-sm">
+          {note.text} {note.hint ? <span className="text-muted-foreground">{note.hint}</span> : null}
+        </p>
+      ))}
+      {stats.length > 0 ? <PreviewStats stats={stats} /> : null}
+      {table ? <p className="text-xs text-muted-foreground">Also in the PDF, as a table: {table.title}</p> : null}
+    </>
+  );
+}
+
 // One account in the preview: its numbers, the table that is only in the PDF, and what is missing and why.
 // part: the query that loads it
 export function ReportPreviewAccount({ account, part }) {
@@ -35,19 +50,7 @@ export function ReportPreviewAccount({ account, part }) {
         </LoadingSkeleton>
       ) : null}
 
-      {part.data ? (
-        <>
-          {part.data.notes.map((note) => (
-            <p key={note.text} className="rounded-md border bg-background px-3 py-2 text-sm">
-              {note.text} {note.hint ? <span className="text-muted-foreground">{note.hint}</span> : null}
-            </p>
-          ))}
-          {part.data.stats.length > 0 ? <PreviewStats stats={part.data.stats} /> : null}
-          {part.data.table ? (
-            <p className="text-xs text-muted-foreground">Also in the PDF, as a table: {part.data.table.title}</p>
-          ) : null}
-        </>
-      ) : null}
+      {part.data ? <PreviewContent notes={part.data.notes} stats={part.data.stats} table={part.data.table} /> : null}
     </div>
   );
 }

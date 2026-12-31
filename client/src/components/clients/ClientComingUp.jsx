@@ -9,6 +9,22 @@ import { getComingUp } from "@/utils/clients/clientComingUp";
 import { POSTS_CLIENTS_PARAM } from "@/utils/posts/postsUrlParams";
 import { toIsoDay } from "@/utils/shared/isoDay";
 
+// The next posts and shoots. When the posts did not load, the error stands above the shoots
+function ComingUpList({ postsQuery, items, today }) {
+  return (
+    <>
+      {postsQuery.isError ? (
+        <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
+      ) : null}
+      <ul className="divide-y">
+        {items.map((item) => (
+          <ClientComingUpRow key={`${item.kind}-${item.id}`} item={item} today={today} />
+        ))}
+      </ul>
+    </>
+  );
+}
+
 // "Coming up" on the client page: the next posts and shoots. postsQuery: the posts of the client.
 // A client who never had a post or shoot does not see it
 export function ClientComingUp({ clientId, postsQuery, plans }) {
@@ -30,16 +46,7 @@ export function ClientComingUp({ clientId, postsQuery, plans }) {
         }
       >
         {postsQuery.isError || items.length > 0 ? (
-          <>
-            {postsQuery.isError ? (
-              <ErrorBanner message={postsQuery.error.message} onRetry={() => void postsQuery.refetch()} />
-            ) : null}
-            <ul className="divide-y">
-              {items.map((item) => (
-                <ClientComingUpRow key={`${item.kind}-${item.id}`} item={item} today={today} />
-              ))}
-            </ul>
-          </>
+          <ComingUpList postsQuery={postsQuery} items={items} today={today} />
         ) : null}
       </SectionCard>
     </FadeIn>

@@ -17,6 +17,12 @@ function googleCampaignDetails(view) {
   }));
 }
 
+// The ID of an ad set or ad
+function getItemId(level, view, isGoogle) {
+  if (level === "adset") return { label: isGoogle ? "Ad group ID" : "Ad set ID", value: view.adset_id };
+  return { label: "Ad ID", value: view.ad_id };
+}
+
 // The facts in the Details card of a campaign, ad set or ad: { label, value }
 export function buildAdItemDetails(level, view, isGoogle) {
   const account = { label: "Ad account", value: view.account_name };
@@ -31,9 +37,5 @@ export function buildAdItemDetails(level, view, isGoogle) {
   }
 
   const reach = isGoogle ? [] : [{ label: "Reach", value: `${formatCompact(view.reach)} people` }];
-  const id =
-    level === "adset"
-      ? { label: isGoogle ? "Ad group ID" : "Ad set ID", value: view.adset_id }
-      : { label: "Ad ID", value: view.ad_id };
-  return [...reach, account, id];
+  return [...reach, account, getItemId(level, view, isGoogle)];
 }

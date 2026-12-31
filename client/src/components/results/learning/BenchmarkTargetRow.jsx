@@ -16,7 +16,6 @@ import { targetText } from "@/utils/results/learning/learningWords";
 export function BenchmarkTargetRow({ kpiKey, isMain, targets, lastWeek, currencyCode, onChange, disabled }) {
   const label = kpiLabel(kpiKey);
   const { current, gap } = benchmarkPreviewRow(kpiKey, lastWeek, targets, kpiDirection(kpiKey));
-  const isFrequency = kpiKey === "frequency";
 
   const field = (name, value, update) => (
     <Input
@@ -32,6 +31,30 @@ export function BenchmarkTargetRow({ kpiKey, isMain, targets, lastWeek, currency
     />
   );
 
+  // The target as text, or the fields to change it
+  const showTarget = () => {
+    if (!onChange) {
+      return (
+        <span className="shrink-0 text-right tabular-nums">{targetText(kpiKey, targets, currencyCode) ?? "—"}</span>
+      );
+    }
+    if (kpiKey === "frequency") {
+      return (
+        <div className="flex shrink-0 items-center gap-2">
+          {field(`${label}, lowest`, targets.frequency_min, withFrequencyMin)}
+          to
+          {field(`${label}, highest`, targets.frequency_max, withFrequencyMax)}
+        </div>
+      );
+    }
+    return (
+      <div className="flex shrink-0 items-center gap-2">
+        {field(label, typedTarget(targets, kpiKey), (prev, text) => withTypedTarget(prev, kpiKey, text))}
+        <span className="w-8 text-muted-foreground">{kpiUnit(kpiKey, currencyCode)}</span>
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-1 py-3">
       <div className="flex min-h-10 items-center justify-between gap-3">
@@ -39,20 +62,7 @@ export function BenchmarkTargetRow({ kpiKey, isMain, targets, lastWeek, currency
           {label}
           {isMain ? <span className="block text-xs font-normal text-muted-foreground">key metric</span> : null}
         </p>
-        {!onChange ? (
-          <span className="shrink-0 text-right tabular-nums">{targetText(kpiKey, targets, currencyCode) ?? "—"}</span>
-        ) : isFrequency ? (
-          <div className="flex shrink-0 items-center gap-2">
-            {field(`${label}, lowest`, targets.frequency_min, withFrequencyMin)}
-            to
-            {field(`${label}, highest`, targets.frequency_max, withFrequencyMax)}
-          </div>
-        ) : (
-          <div className="flex shrink-0 items-center gap-2">
-            {field(label, typedTarget(targets, kpiKey), (prev, text) => withTypedTarget(prev, kpiKey, text))}
-            <span className="w-8 text-muted-foreground">{kpiUnit(kpiKey, currencyCode)}</span>
-          </div>
-        )}
+        {showTarget()}
       </div>
       <p className="text-xs text-muted-foreground">{KPI_EXPLANATIONS[kpiKey]}</p>
       <p className="text-xs">
