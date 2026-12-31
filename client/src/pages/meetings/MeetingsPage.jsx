@@ -4,25 +4,16 @@ import { Plus } from "lucide-react";
 
 import { MeetingForms } from "@/components/meetings/MeetingForms";
 import { MeetingsFilters } from "@/components/meetings/MeetingsFilters";
-import { MeetingsTableRow } from "@/components/meetings/MeetingsTableRow";
+import { MeetingsTable } from "@/components/meetings/MeetingsTable";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { DataTable } from "@/components/shared/DataTable";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
-import { ServerTablePagination } from "@/components/shared/ServerTablePagination";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { PermissionButton } from "@/components/shared/PermissionButton";
-import {
-  MEETINGS_PERSON_PARAM,
-  MEETINGS_TABLE,
-  MEETINGS_TEXTS,
-  MEETINGS_WHEN_OPTIONS,
-  MEETINGS_WHEN_PARAM,
-} from "@/constants/meetings/meetings";
+import { MEETINGS_PERSON_PARAM, MEETINGS_WHEN_OPTIONS, MEETINGS_WHEN_PARAM } from "@/constants/meetings/meetings";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { useDebouncedValue } from "@/hooks/shared/useDebouncedValue";
-import { usePermission } from "@/hooks/shared/usePermission";
 import { useServerPage } from "@/hooks/shared/useServerPage";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchLeadMeetings } from "@/services/meetings/leadMeetingsService";
@@ -32,7 +23,6 @@ const VIEWS = MEETINGS_WHEN_OPTIONS.map((item) => item.id);
 // Every meeting with a lead: what comes next, which ones still need a result, and what is done
 export function MeetingsPage() {
   const { teamMemberId } = useAuth();
-  const canPlan = usePermission().can("leads.update");
   const members = useCrmMembers();
   const [when, setWhen] = useUrlParam(MEETINGS_WHEN_PARAM, "upcoming", VIEWS);
   const [person, setPerson] = useUrlParam(MEETINGS_PERSON_PARAM, "all"); // all, me or the id of a member
@@ -50,16 +40,12 @@ export function MeetingsPage() {
     // The numbers and the page buttons stay in place while another page loads
     placeholderData: keepPreviousData,
   });
-  // The rows show the name of the host
-  const isLoading = meetingsQuery.isPending || meetingsQuery.isPlaceholderData || members.isLoading;
-  const meetings = meetingsQuery.data?.rows ?? [];
   const views = MEETINGS_WHEN_OPTIONS.map((item) => ({
     ...item,
     count: meetingsQuery.data?.counts[item.id],
   }));
 
   const planMeeting = () => setOpened({ form: "add" });
-  const isFiltered = Boolean(searchedText) || person !== "all";
 
   return (
     <PageLayout
@@ -81,32 +67,18 @@ export function MeetingsPage() {
     >
       {meetingsQuery.isLoadingError ? null : (
         <FadeInOnChange tab={when}>
-          <DataTable
-            title={MEETINGS_TEXTS[when].title}
-            count={isLoading ? undefined : meetingsQuery.data?.total}
-            actions={
+          <MeetingsTable
+            list={meetingsQuery.data}
+            when={when}
+            filters={
               <MeetingsFilters person={person} onPersonChange={setPerson} search={search} onSearchChange={setSearch} />
             }
-            gridClass={MEETINGS_TABLE.gridClass}
-            columns={MEETINGS_TABLE.columns}
-            isLoading={isLoading}
-            isEmpty={meetings.length === 0}
-            emptyPicture={isFiltered ? "nothing-found" : MEETINGS_TEXTS[when].emptyPicture}
-            emptyMessage={isFiltered ? "No meetings match. Change the search or the filter." : MEETINGS_TEXTS[when].empty}
-            footer={
-              meetingsQuery.data?.page_count > 1 ? <ServerTablePagination list={meetingsQuery.data} onPageChange={setPage} /> : undefined
-            }
-            emptyAction={isFiltered || when !== "upcoming" || !canPlan ? undefined : { label: "Plan meeting", onClick: planMeeting }}
-          >
-            {meetings.map((meeting) => (
-              <MeetingsTableRow
-                key={meeting.id}
-                meeting={meeting}
-                leaderName={members.memberName(meeting.owner_id)}
-                onOpen={setOpened}
-              />
-            ))}
-          </DataTable>
+            isFiltered={Boolean(searchedText) || person !== "all"}
+            isLoading={meetingsQuery.isPending || meetingsQuery.isPlaceholderData}
+            onPageChange={setPage}
+            onPlan={planMeeting}
+            onOpen={setOpened}
+          />
         </FadeInOnChange>
       )}
     </PageLayout>

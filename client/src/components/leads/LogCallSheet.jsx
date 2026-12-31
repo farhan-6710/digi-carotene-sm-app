@@ -1,16 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { LeadFollowUpPicker } from "@/components/leads/LeadFollowUpPicker";
-import { LeadOutcomePicker } from "@/components/leads/LeadOutcomePicker";
-import { SelectField } from "@/components/shared/SelectField";
-import { MoreDetails } from "@/components/shared/MoreDetails";
+import { LogCallFields } from "@/components/leads/LogCallFields";
 import { FormSheet } from "@/components/shared/FormSheet";
-import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
-import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { createLeadCall } from "@/services/leads/leadActivitiesService";
 import { followUpAfterCall } from "@/utils/leads/leadFollowUpDates";
 import { isPastDue } from "@/utils/leads/leadFormats";
@@ -22,7 +17,6 @@ export function LogCallSheet({ lead, onClose }) {
   const queryClient = useQueryClient();
   const { teamMemberId } = useAuth();
   const { settings } = useCrmSettings();
-  const { ownerOptions } = useCrmMembers();
   const [savedValues] = useState(() => ({
     outcome: null,
     note: "",
@@ -69,51 +63,7 @@ export function LogCallSheet({ lead, onClose }) {
       onSave={() => callMutation.mutate()}
       onClose={onClose}
     >
-      <div className="space-y-2">
-        <span className={FIELD_LABEL_CLASS}>Outcome *</span>
-        <LeadOutcomePicker value={outcome} onChange={(next) => changeField("outcome", next)} disabled={isSaving} />
-      </div>
-      <label className={FIELD_LABEL_CLASS}>
-        Call notes
-        <textarea
-          value={note}
-          onChange={(event) => changeField("note", event.target.value)}
-          placeholder="What do they need? What did you promise?"
-          rows={3}
-          disabled={isSaving}
-          className={formFieldClassName}
-        />
-      </label>
-      {needsNextStep ? (
-        <LeadFollowUpPicker
-          value={followUp}
-          onChange={(next) => changeField("followUp", next)}
-          note={followUpNote}
-          onNoteChange={(next) => changeField("followUpNote", next)}
-          disabled={isSaving}
-        />
-      ) : null}
-      <MoreDetails>
-        <label className={FIELD_LABEL_CLASS}>
-          Duration (minutes)
-          <input
-            type="number"
-            min={1}
-            inputMode="numeric"
-            value={minutes}
-            onChange={(event) => changeField("minutes", event.target.value)}
-            disabled={isSaving}
-            className={formFieldClassName}
-          />
-        </label>
-        <SelectField
-          label="Called by"
-          value={ownerId}
-          onChange={(next) => changeField("ownerId", next)}
-          options={ownerOptions}
-          disabled={isSaving}
-        />
-      </MoreDetails>
+      <LogCallFields values={values} onFieldChange={changeField} needsNextStep={needsNextStep} disabled={isSaving} />
     </FormSheet>
   );
 }
