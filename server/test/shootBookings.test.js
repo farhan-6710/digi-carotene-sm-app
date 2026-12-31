@@ -133,6 +133,32 @@ describe("changing a shoot", () => {
       expect(writes(calls)).toEqual([]);
     }
   });
+
+  test("not to a time that another shoot has, or that someone else took a moment earlier", async () => {
+    const other = taken("2026-03-11", "14:00:00", "15:00:00");
+    const calls = fakeSupabase({ ...answers(), [BUSY]: [200, [other]] });
+    const res = await change({ start_time: "14:30", end_time: "15:30" });
+    expect([res.statusCode, res.json().error]).toEqual([409, "That start time is no longer available."]);
+    expect(writes(calls)).toEqual([]);
+
+    fakeSupabase({ ...answers(), [SHOOTS]: [400, { code: "23P01", message: "overlap" }] });
+    const late = await change({ start_time: "10:30" });
+    expect([late.statusCode, late.json().error]).toEqual([
+      409,
+      "That time was just booked by someone else. Please pick another slot.",
+    ]);
+  });
+
+  test("needs a date and times, and a shoot that is there and may be changed", async () => {
+    for (const [changed, body, status] of [
+      [{}, { end_time: "" }, 400],
+      [{ [`GET ${SHOOTS}`]: [200, []] }, {}, 404],
+      [{ [SHOOTS]: [200, []] }, {}, 404],
+    ]) {
+      fakeSupabase({ ...answers(), ...changed });
+      expect((await change(body)).statusCode).toBe(status);
+    }
+  });
 });
 
 describe("the status of a shoot", () => {
