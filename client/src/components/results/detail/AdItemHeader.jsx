@@ -6,6 +6,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PageTabs } from "@/components/shared/PageTabs";
 import { useAccountRefetch } from "@/hooks/results/shared/useAccountRefetch";
+import { useAutomaticUpdate } from "@/hooks/results/shared/useAutomaticUpdate";
 import { useIsSamePage } from "@/hooks/shared/useIsSamePage";
 import { isSyncStale } from "@/utils/results/shared/syncAge";
 
@@ -13,6 +14,7 @@ import { isSyncStale } from "@/utils/results/shared/syncAge";
 // itemPaths: from useAdItemPaths
 export function AdItemHeader({ name, itemPaths, activeTab, account }) {
   const { refetchAd, modalProps } = useAccountRefetch();
+  const { isUpdating, hasFailed } = useAutomaticUpdate(account);
   const isSamePage = useIsSamePage(name);
   const refetch = () => refetchAd(account);
 
@@ -26,7 +28,7 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           // One item, so the two icons stay side by side next to a long name
           <div className="flex gap-2">
             <AskPulseButton />
-            <UpdateNumbersButton disabled={modalProps.open} onClick={refetch} />
+            <UpdateNumbersButton isUpdating={isUpdating} onClick={refetch} />
           </div>
         }
         tabs={
@@ -45,7 +47,8 @@ export function AdItemHeader({ name, itemPaths, activeTab, account }) {
           lastSyncedAt={account.last_synced_at}
           isStale={isSyncStale(account.last_synced_at)}
           onRefetch={refetch}
-          refetchDisabled={modalProps.open}
+          isUpdating={isUpdating}
+          hasFailed={hasFailed}
         />
       </FadeIn>
       <UpdateNumbersModal {...modalProps} />

@@ -6,12 +6,16 @@ import { refreshResults } from "@/utils/results/refreshResults";
 import { isAbortError } from "@/utils/results/shared/syncSteps";
 import { showToast } from "@/utils/shared/showToast";
 
+// Names every update of an account. Its variables are { sync, account }
+export const UPDATE_NUMBERS = ["update-numbers"];
+
 // The "Update numbers" button of every page with results: loads the last 90 days of the account again, behind a progress window
 export function useAccountRefetch() {
   const queryClient = useQueryClient();
   const progress = useSyncProgress();
 
   const refetchMutation = useMutation({
+    mutationKey: UPDATE_NUMBERS,
     mutationFn: ({ sync, account }) => sync(account.id, progress.start()),
     onSuccess: async () => {
       // The window stays open until the new numbers are on the screen
