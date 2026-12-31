@@ -54,6 +54,16 @@ export async function updateTeamMember(id, data) {
   return res.data;
 }
 
+// Email a team member a sign-in link for the portal: { redirect_to }
+export async function inviteTeamMember(id, data) {
+  const res = await axios({
+    url: `${API_URL.INVITE_TEAM_MEMBER.url}/${id}/invite`,
+    method: API_URL.INVITE_TEAM_MEMBER.type,
+    data,
+  });
+  return res.data;
+}
+
 // Delete a team member. params: { force: true } also ends and hands over their work
 export async function deleteTeamMember(id, params) {
   const res = await axios({

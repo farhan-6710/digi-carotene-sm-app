@@ -51,14 +51,14 @@ Supabase Auth through the server's `/auth` routes, with email and password or Go
 
 | To do | How | Who |
 |-------|-----|-----|
-| Let a team member in | add them on the Team page with a role. They sign up with that email or use Google | admin |
+| Let a team member in | add them on the Team page with a role, then "Invite to portal" on their page. Or they sign up with that email or use Google | admin |
 | Let a client in | add a portal email, then "Invite to portal" on the client page | who may edit the client |
 | Move access to another email | change the email. The old login loses access at once | as above |
 | Pause a client's portal | make the client inactive | as above |
 | Take access away | delete the team member, or clear the portal email | as above |
 
 - **Confirm email** stays on in Supabase: the email gives the access, so it must be proven.
-- An invite link works once and sets no password. The client sets one on the Account page, or uses Google.
+- An invite link works once and sets no password. The person sets one on the Account page, or uses Google.
 - On purpose there is no login for both portals, no switcher, and only one login per client.
 
 ## Team roles

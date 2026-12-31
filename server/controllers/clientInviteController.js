@@ -1,7 +1,7 @@
 import { isOwnAddress } from "../lib/clientOrigins";
 import { getOrganisationId } from "../lib/organisation";
 import { can } from "../lib/permissions";
-import { sendClientInvite } from "../lib/emails/sendClientInvite";
+import { sendPortalInvite } from "../lib/emails/sendPortalInvite";
 import { getTeamMember } from "../lib/signedInUser";
 
 // Email a client a sign-in link for the portal: { redirect_to }. The email comes from the client, never from the browser
@@ -25,6 +25,6 @@ export async function inviteClient(req, res) {
   if (!client.is_active) return res.status(409).json({ error: "This client is inactive. Make it active first." });
   if (!client.email) return res.status(409).json({ error: "Add a portal email to this client first." });
 
-  await sendClientInvite(await getOrganisationId(res.locals.supabase), client.email, redirect_to);
+  await sendPortalInvite(await getOrganisationId(res.locals.supabase), client.email, redirect_to);
   res.json({ success: true });
 }

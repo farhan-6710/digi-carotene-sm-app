@@ -104,6 +104,6 @@ Spec: [Sales CRM developer spec](./product/specs/Digi%20Carotene%20Sales%20CRM%2
 ## Not built
 
 - **CRM:** R2, inbox, booking pages, intake forms or API, scorecard, starred leads.
-- **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, invites for team members, other countries.
+- **Organisations:** payments, a page for the owner of the app, switching, own domains or colours, logo upload, deleting one in the app, other countries.
 - **Other:** Facebook login, scheduled emails, new tokens for share links.
 - Planned: [desktop app](./DEPLOY.md#desktop-app-planned), chat and task files ([TASKS](./TASKS.md)).

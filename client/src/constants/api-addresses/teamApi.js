@@ -7,6 +7,7 @@ export const TEAM_API = {
   GET_ADMIN_TEAM_MEMBERS: { url: `${BASE}/team-members/admins`, type: REQUEST_TYPE.GET },
   GET_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.GET },
   CREATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.POST },
+  INVITE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.POST },
   UPDATE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.PUT },
   DELETE_TEAM_MEMBER: { url: `${BASE}/team-members`, type: REQUEST_TYPE.DELETE },
 
