@@ -109,6 +109,4 @@ The same app in its own window, for macOS and Windows. Not [released](./DEPLOY.m
 
 ## Not built
 
-- **CRM:** R2, inbox, booking pages, API, scorecard.
-- **Organisations:** payments, switching, own domains or colours, other countries.
-- **Other:** chat, scheduled reports, Facebook login, new tokens for share links.
+What comes next: [TASKS](./TASKS.md#build). Also not there: R2 and an API of the CRM, switching between organisations, own domains or colours, other countries, Facebook login, new tokens for share links.

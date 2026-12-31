@@ -55,7 +55,7 @@ DNS is managed at Hostinger. Do not change the nameservers. Two records belong t
 
 - The four files in `supabase/migrations/` build the whole database. **Run them only on an empty one.**
 - A change goes straight into these files, and the owner runs the same change once on the live database, in the Supabase SQL Editor, **before** the app code that needs it goes live. Both must give the same result.
-- Scripts for the live data are named `*.private.sql`, which Git ignores. Their tests are skipped where the scripts are missing.
+- A script for the live data is named `*.private.sql`, which Git ignores. Delete it once it has run.
 - Older migrations are in Git: `git log --diff-filter=D -- supabase/migrations scripts/migrations`.
 - The tables from before `dc_` exist only in the owner's backup. Never delete it without asking.
 

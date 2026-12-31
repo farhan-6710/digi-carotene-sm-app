@@ -4,8 +4,9 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Test
 
-- [ ] In the running app, nobody has tried yet: client notifications, team invites, files on tasks, logo upload, numbers that load by themselves, stars, intake form, Organisations page, deleting an organisation
-- [ ] The changed screens: Follow-ups, Meetings, log a call, task steps and bulk changes, moving a shoot
+- [ ] In the running app, nobody has tried yet: client notifications, team invites, preview and download of a file, logo upload, intake form, pausing and deleting an organisation
+- [ ] An email alert arrives from the live site: let a teammate assign you a task
+- [ ] The changed screens: Meetings, bulk changes of tasks, moving a shoot
 - [ ] Client portal, shoots with two logins, rights of a team member, posts and production plans
 - [ ] A second organisation on the live site
 
@@ -15,6 +16,7 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] Decide who chats with whom
 - [ ] Connect the Google Ads accounts of the other clients ([how](./CONNECT_META_AND_GOOGLE.md#4-get-access-to-the-accounts-of-a-client))
 - [ ] Remove what is left of the old site: its Edge Function secrets in Supabase, its files and crons at Hostinger, the three `FTP_*` secrets in GitHub
+- [ ] Terms and a privacy policy, before the first paying agency
 - [ ] Delete the two old OAuth clients in the Google Cloud project
 - [ ] Check if the second Vercel project, `digi-carotene`, is still needed: it also deploys on each push to `main`
 
@@ -27,5 +29,5 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Code
 
-- [ ] After the release: run `live-clean-up` in the SQL Editor
+- [ ] Meta: move all calls from v18.0 and v24.0 to one current version, and compare the numbers
 - [ ] Follow-ups: the "All" tab loads all activities ever. Send it in pages when it feels slow
