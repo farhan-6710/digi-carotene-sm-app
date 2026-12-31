@@ -7,10 +7,10 @@ import { TASK_QUERY_KEYS } from "@/constants/shared/taskQueryKeys";
 export const QUERY_KEYS = {
   PROFILE: ["profile"],
 
-  // The own organisation with its contact details. Its name and logo also come with the profile.
-  // ORGANISATION_KEYS says only which keys of Meta and Google Ads are saved
+  // The own organisation, and which of its keys are saved. ORGANISATIONS is every one, for the owner of the app
   ORGANISATION: ["organisation"],
   ORGANISATION_KEYS: ["organisation", "keys"],
+  ORGANISATIONS: ["organisations"],
 
   CLIENTS: ["clients"],
   CLIENT: (clientId) => ["clients", "one", clientId],

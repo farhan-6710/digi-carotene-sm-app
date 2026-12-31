@@ -11,8 +11,8 @@ export function PermissionRoute() {
   const { isAdmin, can } = usePermission();
   const needed = useMatches().find((match) => match.handle)?.handle;
 
-  // A page that names nothing is open for the whole team
-  if (!needed) return <Outlet />;
+  // A page that names nothing is open for the whole team. PortalRoute has checked the owner of the app
+  if (!needed || needed.onlyAppOwner) return <Outlet />;
   if (needed.onlyAdmin ? isAdmin : can(needed.permission)) return <Outlet />;
 
   return (

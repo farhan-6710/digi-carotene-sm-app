@@ -20,6 +20,16 @@ export async function updateOrganisation(data) {
   return res.data;
 }
 
+// Delete the own organisation with everything in it. organisationName: its exact name, as it was typed
+export async function deleteOrganisation(organisationName) {
+  const res = await axios({
+    url: API_URL.DELETE_ORGANISATION.url,
+    method: API_URL.DELETE_ORGANISATION.type,
+    data: { organisation_name: organisationName },
+  });
+  return res.data;
+}
+
 // Upload the logo, which replaces the last one. The body is the picture itself. Answers { logo_url }
 export async function updateOrganisationLogo(file) {
   const res = await axios({

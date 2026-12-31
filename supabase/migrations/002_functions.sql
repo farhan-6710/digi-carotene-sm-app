@@ -685,6 +685,127 @@ begin
 end;
 $$;
 
+-- Is the owner of the app signed in? Being admin of an organisation is not enough
+create or replace function public.dc_is_app_owner()
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.dc_profiles where id = auth.uid() and is_app_owner);
+$$;
+
+-- Does the owner of the app belong to this organisation?
+create or replace function public.dc_has_app_owner(p_organisation_id uuid)
+returns boolean
+language sql
+stable security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.dc_profiles p
+    left join public.dc_team_members t on t.id = p.team_member_id
+    left join public.dc_clients c on c.id = p.client_id
+    where p.is_app_owner and p_organisation_id in (t.organisation_id, c.organisation_id)
+  );
+$$;
+
+-- The list of all organisations, only for the owner of the app. Everyone else gets no row. It counts the people and
+-- clients, and shows nothing else of an organisation
+create or replace function public.dc_fetch_organisations()
+returns table(id uuid, organisation_name text, email text, created_at timestamptz, is_active boolean, member_count integer, client_count integer)
+language sql
+stable security definer
+set search_path = public
+as $$
+  select o.id, o.organisation_name, o.email, o.created_at, o.is_active,
+    (select count(*)::int from public.dc_team_members t where t.organisation_id = o.id),
+    (select count(*)::int from public.dc_clients c where c.organisation_id = o.id)
+  from public.dc_organisations o
+  where (select public.dc_is_app_owner());
+$$;
+
+-- Pause or open an organisation, only as the owner of the app. False for everyone else, and when there is no such one
+create or replace function public.dc_set_organisation_active(p_organisation_id uuid, p_is_active boolean)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.dc_is_app_owner() then
+    return false;
+  end if;
+  if not p_is_active and public.dc_has_app_owner(p_organisation_id) then
+    raise exception 'You can''t pause your own organisation.';
+  end if;
+
+  update public.dc_organisations set is_active = p_is_active where id = p_organisation_id;
+  return found;
+end;
+$$;
+
+-- Delete the own organisation with everything in it, only as its admin and with its exact name. Its people keep their
+-- login. A new table with organisation_id needs a line here, else a test fails
+create or replace function public.dc_delete_organisation(p_organisation_name text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid;
+  v_name text;
+begin
+  if not public.dc_is_admin() then
+    raise exception 'Only an admin can delete the organisation.';
+  end if;
+
+  -- The lock makes everyone wait who is adding something, so no new row stays behind
+  select id, organisation_name into v_id, v_name
+  from public.dc_organisations where id = public.dc_current_organisation_id() for update;
+  if v_id is null then
+    raise exception 'Your organisation was not found.';
+  end if;
+  if p_organisation_name is distinct from v_name then
+    raise exception 'The name is not the same. Type the exact name of your organisation.';
+  end if;
+  -- Until an owner is marked, nobody can say which organisation is theirs. So none can be deleted then
+  if public.dc_has_app_owner(v_id) or not exists (select 1 from public.dc_profiles where is_app_owner) then
+    raise exception 'This organisation can''t be deleted in the app.';
+  end if;
+
+  -- What names something comes before what it names. Rows without organisation_id go with the row they belong to
+  delete from public.dc_shoot_bookings where organisation_id = v_id;
+  delete from public.dc_production_plans where organisation_id = v_id;
+  delete from public.dc_post_approval_requests where organisation_id = v_id;
+  delete from public.dc_posts where organisation_id = v_id;
+  delete from public.dc_tasks where organisation_id = v_id;
+  delete from public.dc_task_saved_views where organisation_id = v_id;
+  delete from public.dc_sm_projects where organisation_id = v_id;
+  delete from public.dc_dev_projects where organisation_id = v_id;
+  delete from public.dc_other_projects where organisation_id = v_id;
+  delete from public.dc_leads where organisation_id = v_id;
+  delete from public.dc_assignment_rules where organisation_id = v_id;
+  delete from public.dc_crm_picklists where organisation_id = v_id;
+  delete from public.dc_crm_settings where organisation_id = v_id;
+  delete from public.dc_growth_ad_accounts where organisation_id = v_id;
+  delete from public.dc_growth_organic_accounts where organisation_id = v_id;
+  delete from public.dc_clients where organisation_id = v_id;
+  -- After the leads and clients, because deleting those writes into it
+  delete from public.dc_audit_log where organisation_id = v_id;
+
+  -- Without an admin role nobody is the last admin, so dc_keep_one_admin lets everyone go. A trigger takes the access
+  -- away from their logins
+  update public.dc_roles set is_admin = false where organisation_id = v_id;
+  delete from public.dc_team_members where organisation_id = v_id;
+  delete from public.dc_roles where organisation_id = v_id;
+  -- The Meta and Google keys go with it
+  delete from public.dc_organisations where id = v_id;
+end;
+$$;
+
 -- What a row names (a client, a person, a project) must be of the same organisation as the row. Each trigger gives pairs:
 -- a column and the table it points to. A row without organisation_id belongs to what its first column names.
 -- The error has the code of an id that does not exist, but its own text

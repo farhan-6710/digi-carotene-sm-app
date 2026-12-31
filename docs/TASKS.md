@@ -21,7 +21,7 @@ Only what is open, the most important first in each section. Delete a line when 
 - [ ] Send client reports on a schedule
 - [ ] CRM: booking pages, inbox, scorecard
 - [ ] Real-time chat, after the owner's decision
-- [ ] Organisations: payments, a page for the owner of the app, deleting one in the app
+- [ ] Organisations: payments
 
 ## Code
 

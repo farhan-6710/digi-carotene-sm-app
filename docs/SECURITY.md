@@ -18,6 +18,11 @@ Nobody sees or changes anything of another organisation.
 - **An email** is in one list of one organisation in the whole app (`dc_check_email_is_free`). The message never says where it is used.
 - **Admins** may change the name and contact details, not the task numbers or the pause.
 - **A paused organisation:** the functions that say who is asking answer null, so nobody of it reaches anything and its share links show nothing. [How to pause](./DEPLOY.md#pause-an-organisation).
+- **The owner of the app** is marked in `dc_profiles.is_app_owner`. Only SQL in the Supabase editor sets it: no screen, address or function does. Being admin of an organisation is not enough.
+  - They see the page Organisations: name, contact email, date, status, and how many team members and clients. Nothing else of another organisation.
+  - They pause and open organisations there, but never the one they belong to.
+  - For everyone else that page and its addresses do not exist.
+- **Deleting an organisation:** only its admin, by typing its exact name. Nobody can delete the organisation of the owner of the app, and none at all until an owner is marked. All its rows go, its people keep their login and land on "Access pending".
 
 **A `security definer` function skips the access rules.** So each one must:
 
@@ -110,7 +115,7 @@ What the table does not say:
 - **Files on tasks:** the row in `dc_task_files` decides. Who may read a task may read its files, and storage takes a file only from the person in its row. Nobody can replace one, and only a file without a row can be removed from storage.
 - **Task status** changes only through `dc_task_transition`.
 - **Notifications:** each is for one team member or one client, who reads only their own ones, without those about something they can't open. Only `read_at` can change.
-- **Profiles:** nobody writes them from outside.
+- **Profiles:** everyone reads only their own. Only triggers write them.
 - **Guests** reach no table, only the two share functions, `dc_intake_form` and `submit_website_lead`.
 
 ## The server

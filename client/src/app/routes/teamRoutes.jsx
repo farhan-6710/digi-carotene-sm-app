@@ -11,7 +11,7 @@ import { RouteErrorPage } from "@/pages/RouteErrorPage";
 const taskPage = lazyPage(() => import("@/pages/team/TaskPage"), "TaskPage");
 
 // Every page of the team portal. handle: who may open it, checked by PermissionRoute. permission: from Settings → Roles.
-// onlyAdmin: only admins
+// onlyAdmin: only admins. onlyAppOwner: only the owner of the app, checked by PortalRoute
 const pages = [
   // Open for every team member, also without a role
   { index: true, element: <TeamIndexRedirect /> },
@@ -57,6 +57,7 @@ const pages = [
   { path: "settings/audit-log", handle: { permission: "auditLog.read" }, element: lazyPage(() => import("@/pages/team/AuditLogPage"), "AuditLogPage") },
   { path: "settings/organisation", handle: { onlyAdmin: true }, element: lazyPage(() => import("@/pages/team/OrganisationSettingsPage"), "OrganisationSettingsPage") },
   { path: "settings/roles", handle: { onlyAdmin: true }, element: lazyPage(() => import("@/pages/team/RolesPage"), "RolesPage") },
+  { path: "organisations", handle: { onlyAppOwner: true }, element: lazyPage(() => import("@/pages/team/OrganisationsPage"), "OrganisationsPage") },
 
   // The pages with the button of Pulse, the assistant
   {

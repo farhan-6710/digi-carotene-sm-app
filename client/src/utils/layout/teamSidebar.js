@@ -2,8 +2,9 @@ import { TEAM_SEARCH_PAGES } from "@/constants/layout/teamSearchPages";
 import { TEAM_SIDEBAR } from "@/constants/layout/teamSidebar";
 import { FOLLOW_UPS_PATH } from "@/constants/routes/crmRoutes";
 
-// permission: { isAdmin, can } from usePermission
-function mayOpen(link, { isAdmin, can }) {
+// permission: { isAdmin, isAppOwner, can } from usePermission
+function mayOpen(link, { isAdmin, isAppOwner, can }) {
+  if (link.onlyAppOwner) return isAppOwner;
   if (link.onlyAdmin) return isAdmin;
   if (link.onlyWithout && can(link.onlyWithout)) return false;
   return !link.needs || can(link.needs);

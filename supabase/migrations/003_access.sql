@@ -681,7 +681,6 @@ grant select, insert, update, delete on
   public.dc_roles,
   public.dc_team_members,
   public.dc_clients,
-  public.dc_profiles,
   public.dc_sm_projects,
   public.dc_sm_project_team_members,
   public.dc_dev_projects,
@@ -734,6 +733,9 @@ to authenticated;
 -- Only triggers and the morning job write notifications. A person can change nothing but the time they read one
 revoke all on public.dc_notifications from anon, authenticated;
 grant select, update (read_at) on public.dc_notifications to authenticated;
+-- Triggers write the profiles. No login may, because the mark of the owner of the app stands there
+revoke all on public.dc_profiles from anon, authenticated;
+grant select on public.dc_profiles to authenticated;
 -- Admins change the details of their organisation, never its task numbers or if it is paused
 revoke all on public.dc_organisations, public.dc_organisation_keys from anon, authenticated;
 grant select, update (organisation_name, email, phone, whatsapp, address, working_hours, logo_url)
@@ -768,7 +770,9 @@ revoke execute on function
   public.dc_current_organisation_id,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
+  public.dc_delete_organisation,
   public.dc_fetch_admins,
+  public.dc_fetch_organisations,
   public.dc_fetch_shared_production_plan,
   public.dc_fetch_shared_project,
   public.dc_fetch_shoot_busy_slots,
@@ -781,9 +785,11 @@ revoke execute on function
   public.dc_handle_team_member_deleted,
   public.dc_handle_team_member_portal_link,
   public.dc_handle_updated_at,
+  public.dc_has_app_owner,
   public.dc_inherit_task_project,
   public.dc_intake_form,
   public.dc_is_admin,
+  public.dc_is_app_owner,
   public.dc_is_linked_to_task,
   public.dc_is_organisation_paused,
   public.dc_is_task_assignee,
@@ -822,6 +828,7 @@ revoke execute on function
   public.dc_notify_task_status,
   public.dc_permission,
   public.dc_set_created_by,
+  public.dc_set_organisation_active,
   public.dc_set_task_completed_at,
   public.dc_set_task_key,
   public.submit_website_lead,
@@ -855,7 +862,9 @@ grant execute on function
   public.dc_current_organisation_id,
   public.dc_current_profile_client_id,
   public.dc_current_team_member_id,
+  public.dc_delete_organisation,
   public.dc_fetch_admins,
+  public.dc_fetch_organisations,
   public.dc_fetch_shared_production_plan,
   public.dc_fetch_shared_project,
   public.dc_fetch_shoot_busy_slots,
@@ -876,6 +885,7 @@ grant execute on function
   public.dc_my_project_ids,
   public.dc_my_work_project_ids,
   public.dc_permission,
+  public.dc_set_organisation_active,
   public.submit_website_lead,
   public.dc_task_add_dependency,
   public.dc_task_bulk,

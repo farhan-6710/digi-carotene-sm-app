@@ -3,6 +3,7 @@ import { isFilled } from "../lib/isFilled";
 import { isEmail } from "../lib/emailAndPhone";
 import { getOrganisationId } from "../lib/organisation";
 import { isAdmin } from "../lib/signedInUser";
+import { tellOrganisation } from "../lib/tellOrganisation";
 
 const TABLE = "dc_organisations";
 const COLUMNS = "id, organisation_name, email, phone, whatsapp, address, working_hours, logo_url";
@@ -59,4 +60,21 @@ export async function updateOrganisation(req, res) {
     .throwOnError();
   if (!data) return res.status(404).json(NOT_FOUND);
   res.json(data);
+}
+
+// Delete the organisation with everything in it, only as an admin: { organisation_name }. One database function does it
+// all, and checks the name, which must be exactly the same
+export async function deleteOrganisation(req, res) {
+  if (!(await isAdmin(res.locals))) {
+    return res.status(403).json({ error: "Only an admin can delete the organisation." });
+  }
+  const { organisation_name } = req.body;
+  if (!isFilled(organisation_name)) return res.status(400).json({ error: NAME_REQUIRED });
+
+  const { supabase } = res.locals;
+  // Read now: afterwards nobody has this organisation, and its open screens still have to close
+  res.locals.organisationId = await getOrganisationId(supabase);
+  await supabase.rpc("dc_delete_organisation", { p_organisation_name: organisation_name }).throwOnError();
+  tellOrganisation(res.locals, "roles-changed");
+  res.json({ success: true });
 }

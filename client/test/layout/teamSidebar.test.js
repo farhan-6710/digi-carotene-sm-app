@@ -31,6 +31,15 @@ describe("the sidebar", () => {
     expect(labelsOf("sales")).toEqual(["Tasks", "Follow-ups", "Leads", "Meetings", "Analytics & Reports", "Settings"]);
   });
 
+  test("only the owner of the app sees the organisations, not every admin", () => {
+    const owner = { ...permissionOf("admin"), isAppOwner: true };
+    const isThere = (links) => links.some((link) => link.label === "Organisations");
+    expect(isThere(getTeamSidebar(owner, 0).flatMap((group) => group.links))).toBe(true);
+    expect(isThere(getTeamSearchPages(owner))).toBe(true);
+    expect(isThere(linksOf("admin"))).toBe(false);
+    expect(isThere(getTeamSearchPages(permissionOf("admin")))).toBe(false);
+  });
+
   test("without any screen only the settings are left", () => {
     for (const role of ["empty", "noRole", "createWithoutRead"]) expect(labelsOf(role), role).toEqual(["Settings"]);
   });

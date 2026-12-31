@@ -49,6 +49,7 @@ supabase/migrations/   the four files that build the database
 
 - Every agency is a row in `dc_organisations`, with its own team, clients, roles, settings, keys and data.
 - Creating one runs in one transaction (`dc_create_organisation`): the organisation, its first roles, CRM settings and picklists, and the person as admin.
+- Deleting one runs in one transaction too (`dc_delete_organisation`), and it names every table. **A new table with `organisation_id` needs a line there**, before the tables it points to. A test fails without it.
 - **Queries need no filter by organisation.** The database shows only own rows, and fills `organisation_id` of a new row by itself.
 - `useOrganisation()` gives its id, name and logo. Which name shows where: [PRD](./PRD.md#organisations).
 - Task keys count per organisation: `DC-` at Digi Carotene, `TASK-` everywhere else. In comments only these two become links.
@@ -93,7 +94,7 @@ After a change the server sends a short message without content to the team of t
 | `tasks-changed` | a task, comment or file changes | tasks, notifications |
 | `shoots-changed` | a shoot is booked, changed, completed, cancelled or deleted | shoots (also on the Dashboard), notifications |
 | `notifications-changed` | leads get an owner; a plan or its content changes | notifications |
-| `roles-changed` | a role, or someone's role, changes | the profile first, then everything |
+| `roles-changed` | a role, or someone's role, changes; the organisation is paused, opened or deleted | the profile first, then everything |
 
 - Send it with `tellOrganisation(res.locals, "tasks-changed")`. Never use `io` in a controller: it reaches every organisation, and a test fails.
 - Without a connection the app works as usual. Changes that do not go through our server, such as the morning job, show when the person comes back.

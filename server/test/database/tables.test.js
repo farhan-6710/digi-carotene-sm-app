@@ -85,8 +85,9 @@ describe.each(tables)("%s", (table) => {
          order by array_position(array['timestamp with time zone', 'integer', 'text'], atttypid::regtype::text), attname = 'phone' desc`,
         [`public.${table}`],
       );
-      const [{ attname, type }] = rows;
-      const value = { "timestamp with time zone": "now()", integer: "1" }[type] ?? "'user'";
+      // Where no column may be changed, any column shows it
+      const { attname, type } = rows[0] ?? { attname: keys[table][0], type: "none" };
+      const value = { "timestamp with time zone": "now()", integer: "1", none: "null" }[type] ?? "'user'";
       const { error, checked } = await tryIt(`update public.${table} set ${attname} = ${value}`, [], (tx) => getRows(tx, table));
       expect(error?.code ?? NOT_ALLOWED).toBe(NOT_ALLOWED);
       expect(onlyOfA(table, checked)).toEqual(rowsOfA[table]);

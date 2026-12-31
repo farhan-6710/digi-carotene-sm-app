@@ -110,12 +110,14 @@ create table public.dc_clients (
 );
 alter table public.dc_clients enable row level security;
 
--- Links a login to a team member or a client
+-- Links a login to a team member or a client. is_app_owner marks the owner of the app, who sees the list of all
+-- organisations. Only SQL in the Supabase editor sets it
 create table public.dc_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   role text not null default 'user' check (role in ('user', 'team', 'client')),
   client_id uuid references public.dc_clients (id) on delete set null,
   team_member_id uuid references public.dc_team_members (id) on delete set null,
+  is_app_owner boolean not null default false,
   check ((role = 'team') = (team_member_id is not null)),
   check ((role = 'client') = (client_id is not null))
 );
