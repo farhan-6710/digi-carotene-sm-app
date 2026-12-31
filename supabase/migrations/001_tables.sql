@@ -706,8 +706,6 @@ create table public.dc_crm_settings (
   fallback_owner_id uuid references public.dc_team_members (id) on delete set null,
   follow_up_offset_days integer not null default 1
     check (follow_up_offset_days >= 0 and follow_up_offset_days <= 30),
-  no_answer_nudge_attempts integer not null default 3
-    check (no_answer_nudge_attempts >= 1 and no_answer_nudge_attempts <= 10),
   updated_at timestamptz not null default now(),
   cold_after_days integer not null default 14 check (cold_after_days >= 1 and cold_after_days <= 90),
   organisation_id uuid primary key default public.dc_current_organisation_id() references public.dc_organisations (id),
