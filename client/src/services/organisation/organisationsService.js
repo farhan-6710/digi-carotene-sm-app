@@ -11,7 +11,7 @@ export async function fetchOrganisations() {
 // Pause or open an organisation. data: { is_active }
 export async function updateOrganisationStatus(id, data) {
   const res = await axios({
-    url: API_URL.UPDATE_ORGANISATION_STATUS.url(id),
+    url: `${API_URL.UPDATE_ORGANISATION_STATUS.url}/${id}/status`,
     method: API_URL.UPDATE_ORGANISATION_STATUS.type,
     data,
   });

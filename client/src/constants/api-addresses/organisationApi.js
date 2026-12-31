@@ -13,5 +13,5 @@ export const ORGANISATION_API = {
 
   // All organisations, only for the owner of the app
   GET_ORGANISATIONS: { url: `${BASE}/organisations`, type: REQUEST_TYPE.GET },
-  UPDATE_ORGANISATION_STATUS: { url: (id) => `${BASE}/organisations/${id}/status`, type: REQUEST_TYPE.PUT },
+  UPDATE_ORGANISATION_STATUS: { url: `${BASE}/organisations`, type: REQUEST_TYPE.PUT },
 };
