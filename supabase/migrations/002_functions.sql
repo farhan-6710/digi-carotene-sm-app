@@ -353,6 +353,21 @@ as $$
   );
 $$;
 
+-- The files in storage without a row in dc_task_files, such as those of a deleted task. Nobody can open them any more, so
+-- the server removes them. A client gets only those they added
+create or replace function public.dc_leftover_task_files()
+returns setof text
+language sql
+stable security definer
+set search_path = public
+as $$
+  select o.name from storage.objects o
+  where o.bucket_id = 'task-files'
+    and starts_with(o.name, public.dc_current_organisation_id() || '/')
+    and (public.dc_is_team_profile() or o.owner_id = auth.uid()::text)
+    and not exists (select 1 from public.dc_task_files f where o.name = public.dc_current_organisation_id() || '/' || f.id);
+$$;
+
 -- Leads: who may do what
 
 -- The leads this person sees when they may read only their own: theirs, and those without an owner
@@ -2893,6 +2908,11 @@ create trigger check_same_organisation after insert or update on public.dc_task_
     'author_client_id', 'dc_clients',
     'mentioned_client_ids', 'dc_clients',
     'parent_comment_id', 'dc_task_comments');
+create trigger check_same_organisation after insert or update on public.dc_task_files
+  for each row execute function public.dc_check_same_organisation(
+    'task_id', 'dc_tasks',
+    'author_team_member_id', 'dc_team_members',
+    'author_client_id', 'dc_clients');
 create trigger check_same_organisation after insert or update on public.dc_task_comment_reads
   for each row execute function public.dc_check_same_organisation(
     'task_id', 'dc_tasks',

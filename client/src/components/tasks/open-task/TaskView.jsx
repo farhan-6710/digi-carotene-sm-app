@@ -3,6 +3,7 @@ import { DetailColumns } from "@/components/shared/DetailColumns";
 import { SubtasksSection } from "@/components/tasks/subtasks/SubtasksSection";
 import { TaskBlockers } from "@/components/tasks/blockers/TaskBlockers";
 import { TaskChecklist } from "@/components/tasks/checklist/TaskChecklist";
+import { TaskFiles } from "@/components/tasks/files/TaskFiles";
 import { TaskDescription } from "@/components/tasks/open-task/TaskDescription";
 import { TaskDetailsCard } from "@/components/tasks/open-task/TaskDetailsCard";
 import { TaskDetailTabs } from "@/components/tasks/open-task/TaskDetailTabs";
@@ -27,6 +28,9 @@ export function TaskView({ task, isDrawer, buildPath, onOpenForm, onDeleted }) {
       </FadeIn>
       <FadeIn className="empty:hidden">
         <SubtasksSection parentTask={task} buildPath={buildPath} onOpenForm={onOpenForm} />
+      </FadeIn>
+      <FadeIn>
+        <TaskFiles task={task} />
       </FadeIn>
     </>
   );

@@ -36,6 +36,12 @@ export const TASKS_API = {
   GET_UNREAD_COUNTS: { url: `${BASE}/tasks/unread`, type: REQUEST_TYPE.POST },
   MARK_COMMENTS_READ: { url: `${BASE}/tasks`, type: REQUEST_TYPE.PUT },
 
+  // The files of a task are at /tasks/:id/files, one file at /task-files/:id and the links to open it at /links
+  GET_TASK_FILES: { url: `${BASE}/tasks`, type: REQUEST_TYPE.GET },
+  CREATE_TASK_FILE: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },
+  GET_TASK_FILE_LINKS: { url: `${BASE}/task-files`, type: REQUEST_TYPE.GET },
+  DELETE_TASK_FILE: { url: `${BASE}/task-files`, type: REQUEST_TYPE.DELETE },
+
   // One task is at /tasks/:id, with its subtasks at /subtasks, its status at /status, its due time at /due
   // and a copy of it at /copy
   CREATE_TASK: { url: `${BASE}/tasks`, type: REQUEST_TYPE.POST },

@@ -70,6 +70,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. The props
 | An add or edit form | `FormSheet` |
 | A question before delete | `ConfirmDialog`; `BulkDeleteBar` for several rows |
 | More actions | `MoreMenu` |
+| Pick and upload files | `UploadButton` |
 | Fields | `ui/input`, `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput` |
 | Loading | `RowsSkeleton`, `BoardSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`. `DataTable` and `StatsCards` have `isLoading` |
 | Error, empty | `ErrorBanner`; `Illustration` when a whole table or page is empty |

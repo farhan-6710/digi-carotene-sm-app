@@ -5,12 +5,14 @@ import { createChecklistItem, getChecklist } from "../controllers/taskChecklistC
 import { createTaskComment, getTaskComments } from "../controllers/taskCommentsController";
 import { copyTask } from "../controllers/taskCopyController";
 import { addTaskDependency, getTaskDependencies } from "../controllers/taskDependenciesController";
+import { createTaskFile, getTaskFiles, MAX_FILE_BYTES } from "../controllers/taskFilesController";
 import { findTasksByKey, getSubtasks, getTask, getTaskActivity } from "../controllers/taskPageController";
 import { createSubtask, createTask, deleteTask, deleteTasks, updateTask } from "../controllers/taskSaveController";
 import { updateTaskDue, updateTaskStatus } from "../controllers/taskStatusController";
 import { getUnreadCounts, markCommentsRead } from "../controllers/taskUnreadController";
 import { getClientTasks, getMyTasks, getNeedsAttention, getTasks } from "../controllers/tasksController";
 import { checkId } from "../lib/checkId";
+import { readUpload } from "../lib/files/readUpload";
 
 // Addresses for tasks, under /tasks. A subtask is a task too, so /:id also works for one. Fixed words come before an :id
 const router = Router();
@@ -37,6 +39,8 @@ router.post("/:id/subtasks", createSubtask);
 router.get("/:id/activity", getTaskActivity);
 router.get("/:id/comments", getTaskComments);
 router.post("/:id/comments", createTaskComment);
+router.get("/:id/files", getTaskFiles);
+router.post("/:id/files", readUpload(MAX_FILE_BYTES), createTaskFile);
 router.put("/:id/last-read", markCommentsRead);
 router.get("/:id/checklist", getChecklist);
 router.post("/:id/checklist", createChecklistItem);

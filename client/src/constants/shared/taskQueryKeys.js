@@ -16,12 +16,16 @@ export const TASK_QUERY_KEYS = {
   TASK: (idOrKey) => ["tasks", "one", idOrKey],
   SUBTASKS: (taskId) => ["tasks", "subtasks", taskId],
   TASK_COMMENTS: (taskId) => ["tasks", "comments", taskId],
+  TASK_FILES: (taskId) => ["tasks", "files", taskId],
   TASK_DEPENDENCIES: (taskId) => ["tasks", "dependencies", taskId],
   TASK_KEYS: (keys) => ["tasks", "keys", keys],
 
   // Not in TASKS: the version of the task loads its activity again, and only its owner changes a checklist
   TASK_ACTIVITY: (taskId, version) => ["task-activity", taskId, version],
   TASK_CHECKLIST: (taskId) => ["task-checklist", taskId],
+
+  // Not in TASKS either: a new link would load an open preview again
+  TASK_FILE_LINKS: (fileId) => ["task-file-links", fileId],
 
   TASK_SAVED_VIEWS: ["task-saved-views"],
 };

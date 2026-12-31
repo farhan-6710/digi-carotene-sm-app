@@ -6,7 +6,7 @@ Live at [digicarotene.in](https://digicarotene.in). Work happens on `dev`. **Onl
 |------|---------------------|-----------------|------------------------|
 | Client | Vercel, Pro, info@digicarotene.com | `digi-carotene-sm-app` | deploys by itself |
 | Server | Render, Free, info@digicarotene.com | https://digi-carotene-sm-app.onrender.com | deploys when `server/` changed |
-| Database, logins | Supabase, Farhan's account | project `zobqjcjljathvastszep`, Tokyo | **nothing: run changes by hand first** |
+| Database, logins, files | Supabase, Farhan's account | project `zobqjcjljathvastszep`, Tokyo | **nothing: run changes by hand first** |
 | Keeps the server awake | UptimeRobot, free, info@digicarotene.com | checks `/health` every 5 minutes | — |
 | DNS | Hostinger, info@digicarotene.com. The domain is registered at GoDaddy | [records](#domain) | — |
 | Code | GitHub, public, Farhan's account | [digi-carotene-sm-app](https://github.com/farhan-6710/digi-carotene-sm-app) | — |
@@ -55,7 +55,7 @@ DNS is managed at Hostinger. Do not change the nameservers. Two records belong t
 
 ## Database changes
 
-- The four files in `supabase/migrations/` build the whole database: tables, functions and triggers, access rules, starting data. **Run them only on an empty database.**
+- The four files in `supabase/migrations/` build the whole database: tables and storage buckets, functions and triggers, access rules, starting data. **Run them only on an empty database.**
 - A change goes straight into these files, and the owner runs the same change once on the live database, in the Supabase SQL Editor. Both must give the same result.
 - Run it **before** the app code that needs it goes live.
 - `001` turns on `btree_gist` for the shoot times, `002` `pg_cron` for the morning job.

@@ -446,6 +446,20 @@ create table public.dc_task_comments (
 );
 alter table public.dc_task_comments enable row level security;
 
+-- The files on a task. The file itself is in the storage bucket task-files, named <organisation id>/<id of this row>.
+-- It stays when the person who added it is deleted
+create table public.dc_task_files (
+  id uuid primary key default gen_random_uuid(),
+  task_id uuid not null references public.dc_tasks (id) on delete cascade,
+  file_name text not null,
+  size_bytes integer not null,
+  author_team_member_id uuid references public.dc_team_members (id) on delete set null,
+  author_client_id uuid references public.dc_clients (id) on delete set null,
+  created_at timestamptz not null default now(),
+  check (num_nonnulls(author_team_member_id, author_client_id) <= 1)
+);
+alter table public.dc_task_files enable row level security;
+
 -- Until when a person has read the comments of a task
 create table public.dc_task_comment_reads (
   task_id uuid not null references public.dc_tasks (id) on delete cascade,
@@ -1013,6 +1027,9 @@ create index on public.dc_task_comments (author_client_id);
 create index on public.dc_task_comments (author_team_member_id);
 create index on public.dc_task_comments (parent_comment_id);
 create index on public.dc_task_comments (task_id);
+create index on public.dc_task_files (author_client_id);
+create index on public.dc_task_files (author_team_member_id);
+create index on public.dc_task_files (task_id);
 create index on public.dc_task_activity (task_id, created_at);
 create index on public.dc_task_saved_views (team_member_id);
 create index on public.dc_leads (created_at desc);
@@ -1064,3 +1081,9 @@ create index on public.dc_task_saved_views (organisation_id);
 create index on public.dc_leads (organisation_id);
 create index on public.dc_assignment_rules (organisation_id);
 create index on public.dc_audit_log (organisation_id);
+
+-- Storage. Files on tasks are private. The logos are public, because shared pages and reports show them without a login
+
+insert into storage.buckets (id, name, public)
+values ('task-files', 'task-files', false), ('organisation-logos', 'organisation-logos', true)
+on conflict (id) do update set public = excluded.public;
