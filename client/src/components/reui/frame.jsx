@@ -7,7 +7,7 @@ function Frame({ className, ...props }) {
   return (
     <div
       data-slot="frame"
-      className={cn("relative flex min-w-0 flex-col rounded-xl border bg-muted/50 bg-clip-padding", className)}
+      className={cn("relative flex min-w-0 flex-col rounded-xl border bg-bar bg-clip-padding", className)}
       {...props}
     />
   );

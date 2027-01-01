@@ -1,6 +1,6 @@
 # Design
 
-Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. Only the teal is raised. For both portals and the website.
+Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. Only the teal and the orange of New are raised. For both portals and the website.
 
 ## Colours and type
 
@@ -11,16 +11,18 @@ Surfaces and text are neutral greys. Colour stands only where it means something
 | Colour | Means |
 |--------|-------|
 | `primary` (teal) | the main action, what is chosen, progress, links |
+| `orange` | New in the header and in the bar of a phone, and nothing else |
 | `success` (green) | done, or better than before |
 | `warning` (amber) | waits for the person looking, or soon due |
 | `info` (blue) | information, or planned |
 | `destructive` (red) | late, an error, delete |
 | neutral | everything else |
 
-- Each of these is a fill (`bg-warning`) and readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on teal.
-- `chosen` is the light teal of a large chosen area, `accent` what is under the mouse, `muted` a quiet area, `input` the border of a field, `track` the empty part of a bar or a ring.
-- Charts: `chart-1` (teal) is for the main numbers, `chart-2` (orange) for what they are compared with. `chart-3` and `chart-4` are only for a third and a fourth part. Else orange is only in the logo (`logo-orange`).
-- `primary` is one step darker than the logo, so that white text on it is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
+- Each of these is a fill (`bg-warning`) and, except `orange`, readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on teal.
+- `chosen` is the light teal of a large chosen area, `accent` what is under the mouse, `muted` a quiet area, `bar` the header bar of a card and the button bar of a popup or sheet (in dark mode lighter than the panel), `input` the border of a field, `track` the empty part of a bar or a ring.
+- Charts: `chart-1` (teal) is for the main numbers, `chart-2` (orange) for what they are compared with. `chart-3` and `chart-4` are only for a third and a fourth part. The logo has its own `logo-orange`.
+- `orange` is the accent: about a tenth of the colour on a screen. It never means a status; amber (`warning`) does. What is chosen and the main button of a page stay teal.
+- `primary` and `orange` are darker than in the logo, so that white text on them is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
 - The font is Ovo everywhere, Merriweather (`font-logo`) only for the name in the logo. Ovo has one weight, and the browser draws bold only from 600 on: emphasis is `font-semibold`, never `font-medium`. No capital letters for labels.
 
 ## What is chosen
@@ -41,7 +43,7 @@ Where one of a group is chosen, the teal slides to it with `SlidingTabIndicator`
 
 - Titles: `page-title` 20 px, `section-title` 15 px, `big-number` 24 px. Text is `text-sm`, small text `text-xs`, nothing smaller.
 - Controls are 32 px, in rows and toolbars 28 px. Set it with `size`, never with a height in `className`.
-- Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
+- Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `accent` (the same in orange, only for New), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
 - Corners: `rounded-md` (8 px) for controls, `rounded-xl` (12 px) for cards and popups. Only people, dots, small counts and bars are round.
 - A card is `card-surface`: flat, with a border. `shadow-floating` is only for menus, popups and sheets. They have a border too.
 - A finger needs 44 px: small controls get `touch-area`.
@@ -136,7 +138,7 @@ The first card says without scrolling what this is, how it is going and what to 
 `AppLayout` is the frame of both portals. A page never draws its own navigation, except `PageTabs`.
 
 - **`AppSidebar`:** links under small headings, no folding groups. Only what the person may open. A red number only for late work. Its top is as high as the header, so that their lines meet.
-- **`AppHeader`:** search, New (`outline`, so that a page has one teal button), light or dark, notifications, account.
+- **`AppHeader`:** search, New (`accent`, so that a page has one teal button), light or dark, notifications, account: the picture, and on a wide screen the name and the role, without a box. On a phone New is the orange circle of `AppBottomNav`.
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
 - **A card of the Dashboard** is a `Frame`: in the header bar a small grey icon, the title, the count, and a link on the right. In the panel rows with thin lines between them.
