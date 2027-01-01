@@ -2,8 +2,11 @@ import {
   Camera, CircleCheckBig, Clapperboard, ClipboardCheck, Clock3, Handshake, ListTodo, MessageSquareWarning, PhoneCall,
 } from "lucide-react";
 
-// Two cards next to each other, equally high. The same columns in every row, so the edges line up
-export const DASHBOARD_ROW_CLASS = "grid gap-x-4 gap-y-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]";
+// A wide column with the main work and a narrow one beside it. Each stacks its own cards, so no card is stretched.
+// On a phone both columns fall away and the cards stand below each other. There "max-lg:order-…" moves a card
+export const DASHBOARD_COLUMNS_CLASS =
+  "grid grid-cols-1 items-start gap-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]";
+export const DASHBOARD_COLUMN_CLASS = "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-section";
 
 // "Needs attention" shows up to this many things of one kind one by one. More of them become one row
 export const MAX_SINGLE_ROWS = 3;
@@ -19,6 +22,9 @@ export const NEEDS_YOU_AREAS = [
   { id: "leads", label: "Leads" },
 ];
 
+// How many days the line of "New leads" shows
+export const TREND_DAYS = 30;
+
 // How many projects "Projects behind" shows
 export const PROJECTS_BEHIND_LIMIT = 5;
 
@@ -29,6 +35,22 @@ export const URGENT_SHOOT_DAYS = 2;
 export const NEXT_SHOOTS_DAYS = 7;
 
 export const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
+
+// The tint of each kind of row: amber waits for a yes or a change, blue is an appointment, teal is work to do
+const WAITING_TINT = "bg-warning/10 text-warning";
+const APPOINTMENT_TINT = "bg-info/10 text-info";
+const WORK_TINT = "bg-primary/10 text-primary";
+export const DASHBOARD_TINTS = {
+  approval: WAITING_TINT,
+  plan: WAITING_TINT,
+  review: WAITING_TINT,
+  changes: WAITING_TINT,
+  followUp: APPOINTMENT_TINT,
+  shoot: APPOINTMENT_TINT,
+  meeting: APPOINTMENT_TINT,
+  task: WORK_TINT,
+  post: WORK_TINT,
+};
 
 // The icon of each kind of row
 export const DASHBOARD_ICONS = {

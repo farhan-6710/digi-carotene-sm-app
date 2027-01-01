@@ -1,0 +1,20 @@
+import { describe, expect, test } from "vitest";
+
+import { getLeadsPerDay } from "@/utils/dashboard/leadsPerDay";
+
+const NOW = new Date(2026, 11, 23, 14, 0);
+
+describe("the line of new leads", () => {
+  test("has the 30 days until today while the period runs", () => {
+    const leads = [NOW, NOW, new Date(2026, 10, 24, 1, 0), new Date(2026, 10, 23)].map((day) => ({ created_at: day.toISOString() }));
+    const { caption, points } = getLeadsPerDay(leads, null, NOW);
+    expect(caption).toBe("3 in 30 days, Nov 24 – Dec 23");
+    expect(points).toHaveLength(30);
+    expect([points[0], points.at(-1)]).toEqual([{ label: "Nov 24", value: 1 }, { label: "Dec 23", value: 2 }]);
+  });
+
+  test("ends with the last day of a period that is over", () => {
+    const range = { from: new Date(2026, 10, 1), to: new Date(2026, 10, 30, 23, 59) };
+    expect(getLeadsPerDay([], range, NOW).caption).toBe("0 in 30 days, Nov 1 – Nov 30");
+  });
+});

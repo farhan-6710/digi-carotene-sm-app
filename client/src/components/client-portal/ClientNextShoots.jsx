@@ -11,20 +11,25 @@ import { formatShootTime, isUpcomingShoot } from "@/utils/shoot-bookings/shootTi
 // One booked shoot: the day, the time and its plan
 function renderShoot(booking) {
   return (
-    <li key={booking.id} className="py-3">
-      <p className="flex flex-wrap justify-between gap-x-3">
+    <li key={booking.id} className="py-2.5 wrap-anywhere">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3">
         <span className="font-semibold">{formatShootDay(booking.shoot_date)}</span>
-        <span className="text-muted-foreground">{daysAwayText(booking.shoot_date)}</span>
+        <span className="text-xs text-muted-foreground">{daysAwayText(booking.shoot_date)}</span>
       </p>
-      <p className="mt-0.5 text-xs text-muted-foreground">{formatShootTime(booking)}</p>
-      {booking.plan_name ? (
-        <Link
-          to={buildClientProductionPlanDetailPath(booking.production_plan_id)}
-          className="mt-0.5 inline-block text-xs text-primary wrap-anywhere hover:underline"
-        >
-          {booking.plan_name}
-        </Link>
-      ) : null}
+      <p className="text-xs text-muted-foreground">
+        {formatShootTime(booking)}
+        {booking.plan_name ? (
+          <>
+            {" · "}
+            <Link
+              to={buildClientProductionPlanDetailPath(booking.production_plan_id)}
+              className="text-primary hover:underline"
+            >
+              {booking.plan_name}
+            </Link>
+          </>
+        ) : null}
+      </p>
     </li>
   );
 }

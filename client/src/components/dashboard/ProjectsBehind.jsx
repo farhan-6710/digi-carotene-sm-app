@@ -3,6 +3,7 @@ import { TrendingDown } from "lucide-react";
 import { Link } from "react-router";
 
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { Badge } from "@/components/reui/badge";
 import { CardLink } from "@/components/shared/CardLink";
 import { PromisedPostsBar } from "@/components/projects/PromisedPostsBar";
 import { PROJECTS_BEHIND_LIMIT } from "@/constants/dashboard/dashboard";
@@ -17,16 +18,20 @@ function renderProject({ project, progress }) {
   return (
     <li
       key={project.id}
-      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_11rem_7rem_5.5rem]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-2.5 sm:grid-cols-[minmax(0,1fr)_11rem_6rem]"
     >
-      <Link to={buildProjectDetailPath(project.id)} className="font-semibold wrap-anywhere hover:underline">
-        {project.project_name}
-      </Link>
-      <span className="text-right text-xs font-semibold text-destructive sm:order-last">{getProgressLabel(progress)}</span>
-      <PromisedPostsBar {...progress} />
-      <span className="text-right text-xs text-muted-foreground tabular-nums">
-        {progress.done} of {progress.promised} posted
-      </span>
+      <div className="min-w-0 wrap-anywhere">
+        <Link to={buildProjectDetailPath(project.id)} className="font-semibold hover:underline">
+          {project.project_name}
+        </Link>
+        <p className="text-xs text-muted-foreground">
+          {progress.done} of {progress.promised} posted
+        </p>
+      </div>
+      <Badge variant="destructive-light" className="justify-self-end sm:order-last">
+        {getProgressLabel(progress)}
+      </Badge>
+      <PromisedPostsBar {...progress} className="max-w-none max-sm:col-span-2" />
     </li>
   );
 }
@@ -70,10 +75,7 @@ export function ProjectsBehind() {
       renderRow={renderProject}
       emptyPicture="no-results"
       empty="Every project is on track this month."
-    >
-      <p className="px-4 pb-1 text-xs text-muted-foreground max-sm:last:pb-4 sm:px-5">
-        A project is behind when its bar ends before the line.
-      </p>
-    </DashboardCard>
+      footer="The line in the bar is today. The red part is what is missing until then."
+    />
   );
 }

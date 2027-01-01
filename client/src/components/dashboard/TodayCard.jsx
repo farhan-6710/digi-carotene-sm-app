@@ -1,62 +1,57 @@
+import { useQuery } from "@tanstack/react-query";
 import { CalendarDays } from "lucide-react";
-import { Link } from "react-router";
 
-import { StatusLabel } from "@/components/shared/StatusLabel";
-import { PostStatusMenu } from "@/components/posts/PostStatusMenu";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
-import { statusLabels } from "@/constants/posts/postChoices";
-import { POST_STEPS } from "@/constants/posts/postSteps";
-import { DASHBOARD_ICONS } from "@/constants/dashboard/dashboard";
-import { cn } from "@/lib/utils";
-import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
+import { TodayRow } from "@/components/dashboard/TodayRow";
+import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { usePermission } from "@/hooks/shared/usePermission";
+import { fetchTodaysPosts, fetchTodaysShoots } from "@/services/dashboard/dashboardService";
+import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
+import { fetchNeedsAttention } from "@/services/tasks/tasksService";
+import { buildTodaysRows } from "@/utils/dashboard/todaysRows";
+import { toIsoDay } from "@/utils/shared/isoDay";
 
-// The status at the end of a row. For a post it is a menu, when this person may change it
-function DayRowStatus({ row, canUpdatePost }) {
-  if (row.post && canUpdatePost(row.post)) return <PostStatusMenu post={row.post} />;
-  if (row.post) {
-    return (
-      <StatusLabel label={statusLabels[row.post.status]} {...POST_STEPS[row.post.status]} className="max-sm:text-xs" />
-    );
-  }
-  return row.status ? <span className="text-muted-foreground">{row.status}</span> : null;
-}
-
-// One thing of today: the time, what it is, and its status
-function DayRow({ row, canUpdatePost }) {
-  const Icon = DASHBOARD_ICONS[row.kind];
-
-  return (
-    <li className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 py-3">
-      <p className={cn("font-semibold", row.isLate && "text-destructive")}>
-        {keepTimeTogether(row.time?.trim() || "Any time")}
-        {row.isLate ? <span className="block text-xs">Late</span> : null}
-      </p>
-      <div className="min-w-0 wrap-anywhere">
-        <Link to={row.to} className="font-semibold text-pretty hover:underline">
-          {row.title}
-        </Link>
-        <p className="mt-0.5 flex gap-1.5 text-xs text-muted-foreground">
-          <Icon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          <span className="line-clamp-2 min-w-0">{keepTimeTogether(row.detail)}</span>
-        </p>
-        <div className="mt-1.5 text-xs empty:hidden">
-          <DayRowStatus row={row} canUpdatePost={canUpdatePost} />
-        </div>
-      </div>
-    </li>
-  );
-}
+// People leave this page open all day, so it loads again when they come back to it
+const AGAIN_ON_RETURN = { refetchOnWindowFocus: true };
 
 // What happens today by time: posts, shoots, meetings and tasks
-export function TodayCard({ rows, parts, canUpdatePost }) {
+export function TodayCard() {
+  const { teamMemberId } = useAuth();
+  const { can } = usePermission();
+  const canUpdatePost = (post) => can("posts.update", post);
+  const person = {
+    memberId: teamMemberId,
+    canApprovePosts: can("posts.approve"),
+    canUpdatePost,
+    canOpenPlans: can("productionPlans.read"),
+  };
+  const day = toIsoDay(new Date());
+
+  // Fetch what the role may see, the same lists as "Needs attention". The day is in the key, so tomorrow starts with new lists
+  const posts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(day), queryFn: fetchTodaysPosts, enabled: can("posts.read"), ...AGAIN_ON_RETURN });
+  const shoots = useQuery({ queryKey: QUERY_KEYS.TODAYS_SHOOTS(day), queryFn: fetchTodaysShoots, enabled: can("shoots.read"), ...AGAIN_ON_RETURN });
+  const sales = useQuery({ queryKey: QUERY_KEYS.FOLLOW_UPS(null, null), queryFn: () => fetchFollowUps(null, null), enabled: can("leads.read"), ...AGAIN_ON_RETURN });
+  const tasks = useQuery({ queryKey: QUERY_KEYS.NEEDS_ATTENTION, queryFn: fetchNeedsAttention, enabled: can("tasks.read"), ...AGAIN_ON_RETURN });
+
+  const rows = buildTodaysRows(
+    { posts: posts.data, shoots: shoots.data, meetings: sales.data?.meetings, tasks: tasks.data },
+    person,
+  );
+
   return (
     <DashboardCard
       icon={CalendarDays}
       title="Today"
       count={rows.length}
-      parts={parts}
+      parts={[
+        { name: "posts", query: posts },
+        { name: "shoots", query: shoots },
+        { name: "meetings", query: sales },
+        { name: "tasks", query: tasks },
+      ]}
       rows={rows}
-      renderRow={(row) => <DayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePost={canUpdatePost} />}
+      renderRow={(row) => <TodayRow key={`${row.kind}-${row.id}`} row={row} canUpdatePost={canUpdatePost} />}
       emptyPicture="free-day"
       empty="Nothing more is planned for today."
     />

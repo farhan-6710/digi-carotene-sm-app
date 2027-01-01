@@ -18,10 +18,9 @@ export function ClientNeedsAttention({ plans, tasks }) {
       renderRow={(row) => <NeedsAttentionRow key={`${row.kind}-${row.id}`} {...row} />}
       emptyPicture="all-caught-up"
       empty={
-        <div>
-          <p className="font-semibold text-foreground">Nothing waits for you</p>
-          <p>We will ask you here when we need your answer.</p>
-        </div>
+        <>
+          <span className="font-semibold text-foreground">Nothing waits for you.</span> We will ask you here when we need your answer.
+        </>
       }
     />
   );

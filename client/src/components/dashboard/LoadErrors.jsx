@@ -7,7 +7,7 @@ export function LoadErrors({ parts }) {
 
   const names = failed.map(({ name }) => name).join(", ");
   return (
-    <div className="p-4 sm:px-5">
+    <div className="p-card">
       <ErrorBanner
         message={`Could not load: ${names}.`}
         onRetry={() => failed.forEach(({ query }) => void query.refetch())}

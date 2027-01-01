@@ -1,24 +1,23 @@
 import { cn } from "@/lib/utils";
 
-const BLOCKS = 10;
-
-// A bar cut into blocks, filled as far as the promised posts are done. The line marks where today should be:
-// a bar that ends before the line is behind. The numbers always stand next to it in words.
+// A slim bar, filled as far as the promised posts are done, and green when all are. The line marks where today should be.
+// What is missing up to the line is red. The numbers always stand next to it in words.
 // className: another width
 export function PromisedPostsBar({ promised, done, expected, className }) {
+  const toWidth = (count) => `${(count / promised) * 100}%`;
+
   return (
-    <span aria-hidden="true" className={cn("relative flex w-full max-w-44 gap-[3px]", className)}>
-      {Array.from({ length: BLOCKS }, (_, index) => {
-        const filled = Math.min(1, Math.max(0, (done / promised) * BLOCKS - index));
-        return (
-          <span key={index} className="h-[9px] flex-1 overflow-hidden bg-track first:rounded-l-full last:rounded-r-full">
-            <span className="block h-full bg-primary" style={{ width: `${filled * 100}%` }} />
-          </span>
-        );
-      })}
+    <span aria-hidden="true" className={cn("relative block h-1.5 w-full max-w-44 rounded-full bg-track", className)}>
+      {done < expected ? (
+        <span className="absolute inset-y-0 left-0 rounded-full bg-destructive/60" style={{ width: toWidth(expected) }} />
+      ) : null}
       <span
-        className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-foreground"
-        style={{ left: `${(expected / promised) * 100}%` }}
+        className={cn("relative block h-full rounded-full", done >= promised ? "bg-success" : "bg-primary")}
+        style={{ width: toWidth(done) }}
+      />
+      <span
+        className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-foreground"
+        style={{ left: toWidth(expected) }}
       />
     </span>
   );
