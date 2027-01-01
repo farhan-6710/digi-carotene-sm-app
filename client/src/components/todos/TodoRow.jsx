@@ -14,9 +14,9 @@ import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 import { daysFromToday, dayText } from "@/utils/shared/dayText";
 
-// The day it is due: late in red, today in amber
+// The day it is due: overdue in red, today in amber
 function TodoDay({ day, isLate, isToday }) {
-  if (isLate) return <Badge variant="destructive-light">Late, {dayText(day)}</Badge>;
+  if (isLate) return <Badge variant="destructive-light">Overdue, {dayText(day)}</Badge>;
   if (isToday) return <Badge variant="warning-light">Today</Badge>;
   return <span className="first-letter:uppercase">{dayText(day)}</span>;
 }

@@ -33,7 +33,7 @@ export function DashboardNumbers({ period, range }) {
   // Fetch only what the shown cards count. The cards below use most of the same lists, and those load once
   const posts = useQuery({ queryKey: QUERY_KEYS.REPORT_POSTS(month.from, month.to), queryFn: () => fetchPosts(month), enabled: shows("posts") });
   const postsBefore = useQuery({ queryKey: QUERY_KEYS.REPORT_POSTS(monthBefore.from, monthBefore.to), queryFn: () => fetchPosts(monthBefore), enabled: shows("posts") });
-  // The same list as "Needs attention", so both say the same number of late posts
+  // The same list as "Needs attention", so both say the same number of overdue posts
   const todaysPosts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(toIsoDay(new Date())), queryFn: fetchTodaysPosts, enabled: shows("posts") });
   const allTasks = useQuery({ queryKey: QUERY_KEYS.ALL_TASKS, queryFn: fetchTasks, enabled: shows("allTasks") });
   const myTasks = useQuery({ queryKey: QUERY_KEYS.NEEDS_ATTENTION, queryFn: fetchNeedsAttention, enabled: shows("myTasks", "toReview") });
@@ -65,9 +65,9 @@ export function DashboardNumbers({ period, range }) {
   const lists = [posts, postsBefore, todaysPosts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients];
   const isLoading = lists.some((list) => list.isLoading);
   const cards = names.map((name) => {
-    const { parts, trend, ...card } = numbers[name];
-    const hasPicture = parts || trend || isLoading; // not when its list failed
-    return { ...card, picture: hasPicture ? <NumberPicture parts={parts} trend={trend} /> : null };
+    const { graph, ...card } = numbers[name];
+    const hasPicture = graph || isLoading; // not when its list failed
+    return { ...card, picture: hasPicture ? <NumberPicture graph={graph} /> : null };
   });
 
   const failed = lists.filter((list) => list.isError);

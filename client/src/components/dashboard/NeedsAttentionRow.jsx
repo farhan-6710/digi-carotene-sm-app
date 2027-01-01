@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/utils/shared/buttonVariants";
 import { daysFromToday } from "@/utils/shared/dayText";
 
-// One thing that waits for the person looking: what, for whom and since when. What is late has a red badge, what is
+// One thing that waits for the person looking: what, for whom and since when. What is overdue has a red badge, what is
 // for today an amber one. day: such as "2026-12-23", if it has one.
 // action: where the row leads. The whole row is the link, and a phone shows only an arrow.
 // children: buttons that solve it right here

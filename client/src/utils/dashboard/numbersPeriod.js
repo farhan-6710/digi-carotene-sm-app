@@ -2,6 +2,7 @@ import {
   differenceInCalendarDays, differenceInCalendarMonths, endOfMonth, format, isSameDay, startOfMonth, subDays, subMonths,
 } from "date-fns";
 
+import { noNextStep } from "@/utils/follow-ups/followUps";
 import { isPostLate } from "@/utils/posts/isPostLate";
 import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
 import { toIsoDay } from "@/utils/shared/isoDay";
@@ -35,12 +36,12 @@ export function formatShortDays({ from, to }) {
 export const getPeriodNote = ({ period, range }) =>
   period.mode === "range" ? formatShortDays(range) : formatPeriod(period);
 
-// The line below the posts of this month: the late ones of earlier months, which the number does not count, or else how
-// many posts the month before had. todaysPosts: the list of "Needs attention", with every late post
+// The line below the posts of this month: the overdue ones of earlier months, which the number does not count, or else how
+// many posts the month before had. todaysPosts: the list of "Needs attention", with every overdue post
 export function describePosts(todaysPosts = [], postsBefore, now) {
   const firstDay = toIsoDay(startOfMonth(now));
-  const late = todaysPosts.filter((post) => post.to_be_posted_date < firstDay && isPostLate(post, now));
-  if (late.length > 0) return `${late.length} late from earlier months`;
+  const overdue = todaysPosts.filter((post) => post.to_be_posted_date < firstDay && isPostLate(post, now));
+  if (overdue.length > 0) return `${overdue.length} overdue from earlier months`;
   return postsBefore && `${format(subMonths(now, 1), "MMMM")} had ${postsBefore.length}`;
 }
 
@@ -58,4 +59,11 @@ export function describeNewLeads(leadCounts, { range }, now) {
     change: { text: `${Math.abs(percent)}%`, isGood: percent > 0, direction: percent > 0 ? "up" : "down" },
     description: `from ${description}`,
   };
+}
+
+// How many open leads nobody has planned a next step for
+export function describeNextSteps(leads) {
+  const count = leads ? noNextStep(leads).length : 0;
+  if (count === 0) return "Next steps of open leads";
+  return count === 1 ? "1 lead has no next step" : `${count} leads have no next step`;
 }

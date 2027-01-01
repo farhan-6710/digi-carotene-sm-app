@@ -25,6 +25,23 @@ export const NEEDS_YOU_AREAS = [
 // How many days the line of "New leads" shows
 export const TREND_DAYS = 30;
 
+// The colours in the pictures of the number cards, the same in every card: green is done, teal is planned, amber is for
+// today or waits for a yes, red is overdue, and grey is the rest
+export const PART_COLORS = {
+  done: "var(--success)",
+  planned: "var(--chart-1)",
+  today: "var(--warning)",
+  overdue: "var(--destructive)",
+  noDate: "var(--track)",
+};
+
+// One red in three steps: the longer something is overdue, the stronger
+export const OVERDUE_COLORS = {
+  short: "color-mix(in srgb, var(--destructive) 40%, var(--card))",
+  medium: "color-mix(in srgb, var(--destructive) 70%, var(--card))",
+  long: "var(--destructive)",
+};
+
 // How many projects "Projects behind" shows
 export const PROJECTS_BEHIND_LIMIT = 5;
 
