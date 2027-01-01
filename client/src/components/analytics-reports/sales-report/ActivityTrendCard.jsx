@@ -9,6 +9,7 @@ import {
   ACTIVITY_BUCKET_COUNT,
   ACTIVITY_COLUMNS,
   ACTIVITY_GRAINS,
+  SALES_TABLE_BOX_CLASS,
   SALES_TABLE_CLASS,
   SALES_TD_CLASS,
   SALES_TH_CLASS,
@@ -17,16 +18,18 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchSalesReport } from "@/services/analytics-reports/sales-report/salesReportService";
 import { bucketStart, scopedActivityTrend } from "@/utils/analytics-reports/sales-report/activityTrend";
 import { formatIstDate } from "@/utils/leads/leadFormats";
+import { TABLE_HEADER_CLASS } from "@/constants/shared/tableHeader";
+import { cn } from "@/lib/utils";
 
 const FIRST_COLUMN = { day: "Day of", week: "Week of", month: "Month of" };
 
 // One row for each day, week or month, the newest first
 function TrendTable({ rows, grain }) {
   return (
-    <div className="overflow-x-auto">
+    <div className={SALES_TABLE_BOX_CLASS}>
       <table className={SALES_TABLE_CLASS}>
         <thead>
-          <tr>
+          <tr className={cn("border-b", TABLE_HEADER_CLASS)}>
             <th className={SALES_TH_CLASS}>{FIRST_COLUMN[grain]}</th>
             {ACTIVITY_COLUMNS.map((column) => (
               <th key={column.key} className={SALES_TH_CLASS}>{column.label}</th>

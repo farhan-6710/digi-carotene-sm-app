@@ -33,7 +33,7 @@ export function PostsNumbersTableRow({ post, numbers, order, gridClass, isFacebo
           className={cn(
             "text-right tabular-nums",
             !isFacebook && "max-md:basis-[calc((100%-32px)/3)]!",
-            number.id === order && "font-semibold",
+            number.id === order && "font-semibold text-primary",
           )}
         >
           {number.format(post)}

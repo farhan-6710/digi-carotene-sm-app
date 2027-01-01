@@ -1,6 +1,7 @@
 import { DataTableHeaderCell } from "@/components/shared/DataTableHeaderCell";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { TABLE_HEADER_CLASS } from "@/constants/shared/tableHeader";
 
 // The column names. A phone shows them inside the rows, so there only the box to select all rows is left
 export function DataTableHeader({ columns, gridClass, gridStyle, isWide, onColumnMove }) {
@@ -10,14 +11,15 @@ export function DataTableHeader({ columns, gridClass, gridStyle, isWide, onColum
   return (
     <TooltipProvider delayDuration={300}>
       {selectAll ? (
-        <div className="flex items-center gap-4 border-b px-card py-2 text-xs text-muted-foreground md:hidden">
+        <div className={cn("flex items-center gap-4 border-b px-card py-2 md:hidden", TABLE_HEADER_CLASS)}>
           {selectAll}
           <span aria-hidden="true">Select all</span>
         </div>
       ) : null}
       <div
         className={cn(
-          "hidden items-center gap-4 border-b px-card py-2 text-xs text-muted-foreground md:grid",
+          "hidden items-center gap-4 border-b px-card py-2 md:grid",
+          TABLE_HEADER_CLASS,
           isWide ? "min-w-full" : "w-full",
           gridClass,
         )}

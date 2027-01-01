@@ -8,6 +8,7 @@ import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cn } from "@/lib/utils";
 import { isTaskOverdue } from "@/utils/tasks/taskDue";
+import { TABLE_GROUP_CLASS } from "@/constants/shared/tableHeader";
 
 const GROUP_PAGE_SIZE = 10;
 
@@ -48,9 +49,12 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex min-h-9 w-full cursor-pointer items-center gap-2 bg-muted/50 px-card py-2 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+        className={cn(
+          "flex min-h-9 w-full cursor-pointer items-center gap-2 px-card py-2 text-left text-sm outline-none hover:bg-chosen focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
+          TABLE_GROUP_CLASS,
+        )}
       >
-        <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !isOpen && "-rotate-90")} aria-hidden="true" />
+        <ChevronDown className={cn("size-4 text-primary transition-transform", !isOpen && "-rotate-90")} aria-hidden="true" />
         <span className={cn("truncate font-semibold", group.id === "overdue" && "text-destructive")}>{group.label}</span>
         <span className="text-muted-foreground tabular-nums">{tasks.length}</span>
         {lateCount > 0 && group.id !== "overdue" ? (

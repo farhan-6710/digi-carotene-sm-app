@@ -11,6 +11,8 @@ export function DataTableRow({ to, className, style, children }) {
       {...(to ? rowLink : null)}
       className={cn(
         "grid items-center gap-4 px-card py-2.5 transition-colors hover:bg-accent/50",
+        // A ticked row is light teal
+        "has-[[role=checkbox][aria-checked=true]]:bg-chosen has-[[role=checkbox][aria-checked=true]]:hover:bg-chosen",
         to && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
         className,
       )}

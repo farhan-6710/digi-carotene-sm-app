@@ -21,7 +21,7 @@ export function BulkDeleteBar({
   return (
     <>
       <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
-        <span className="text-xs font-semibold text-muted-foreground">
+        <span className="text-xs font-semibold text-primary">
           {selectedCount} selected
         </span>
         <Button

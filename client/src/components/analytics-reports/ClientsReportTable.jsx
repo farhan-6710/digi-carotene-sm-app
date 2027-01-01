@@ -6,6 +6,8 @@ import { TablePagination } from "@/components/shared/TablePagination";
 import { CLIENTS_REPORT_TABLE } from "@/constants/analytics-reports/clientsReportTable";
 import { useTablePagination } from "@/hooks/shared/useTablePagination";
 import { cutSummaries } from "@/utils/analytics-reports/cutSummaries";
+import { TABLE_GROUP_CLASS } from "@/constants/shared/tableHeader";
+import { cn } from "@/lib/utils";
 
 const STATUS_OPTIONS = statusOptions.map((status) => ({ value: status, label: statusLabels[status] }));
 
@@ -40,7 +42,7 @@ export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses
     >
       {cutSummaries(summaries, start, end).map((summary) => (
         <div key={summary.clientName}>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-muted/50 px-card py-2">
+          <div className={cn("flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-card py-2", TABLE_GROUP_CLASS)}>
             <span className="font-semibold">{summary.clientName}</span>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span>{summary.totalPosts} posts</span>
