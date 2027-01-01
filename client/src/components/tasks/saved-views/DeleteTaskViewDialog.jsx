@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTaskSavedView } from "@/services/tasks/taskSavedViewsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,13 +21,11 @@ export function DeleteTaskViewDialog({ view, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={view !== null}
       onOpenChange={onClose}
       title="Delete saved view?"
       description={`"${view?.name ?? ""}" will be removed${view?.shared ? " for everyone it was shared with" : ""}.`}
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

@@ -11,7 +11,7 @@ const FIELDS = [
 export function ProductionPlanDeliverableFields({ form, onFieldChange, disabled }) {
   return (
     <ProjectFormGroup title="Deliverables" description="Enter how many of each the client gets from this shoot.">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-section">
         {FIELDS.map(({ field, label }) => (
           <label key={field} className={FIELD_LABEL_CLASS}>
             {label}

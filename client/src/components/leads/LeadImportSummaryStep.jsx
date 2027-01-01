@@ -19,7 +19,7 @@ export function LeadImportSummaryStep({ summary, headers }) {
     ]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-section">
       {summary.problem ? (
         <p className="text-sm text-destructive">
           The import stopped early: {summary.problem} Download the failed rows to see which ones were not imported.

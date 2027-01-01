@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { deleteOrganicAccount } from "@/services/results/connectedAccountsService";
 import { refreshResults } from "@/utils/results/refreshResults";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,13 +21,12 @@ export function DeleteOrganicAccountDialog({ account, open, onOpenChange }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title={`Remove ${account.account_name}?`}
       description="This removes the account and its numbers from the results. You can connect it again later."
       confirmLabel="Remove account"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

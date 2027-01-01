@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { Keyboard } from "lucide-react";
 
+import { Modal } from "@/components/shared/Modal";
 import { TASK_SHORTCUTS, TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 // The list of keyboard shortcuts. It opens with `?` on every page
 export function TaskShortcutsDialog() {
@@ -20,28 +21,28 @@ export function TaskShortcutsDialog() {
   }, []);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>Shortcuts don't work while you type in a field.</DialogDescription>
-        </DialogHeader>
-        <ul className="space-y-2">
-          {TASK_SHORTCUTS.map((shortcut) => (
-            <li key={shortcut.description} className="flex items-center justify-between gap-3 text-sm">
-              <span>
-                {shortcut.description}
-                <span className="ml-2 text-xs text-muted-foreground">{shortcut.scope}</span>
-              </span>
-              <span className="flex shrink-0 gap-1">
-                {shortcut.keys.map((key) => (
-                  <kbd key={key} className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs">{key}</kbd>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </DialogContent>
-    </Dialog>
+    <Modal
+      open={isOpen}
+      onOpenChange={setIsOpen}
+      icon={Keyboard}
+      title="Keyboard shortcuts"
+      description="Shortcuts don't work while you type in a field."
+    >
+      <ul className="space-y-2">
+        {TASK_SHORTCUTS.map((shortcut) => (
+          <li key={shortcut.description} className="flex items-center justify-between gap-3 text-sm">
+            <span>
+              {shortcut.description}
+              <span className="ml-2 text-xs text-muted-foreground">{shortcut.scope}</span>
+            </span>
+            <span className="flex shrink-0 gap-1">
+              {shortcut.keys.map((key) => (
+                <kbd key={key} className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs">{key}</kbd>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Modal>
   );
 }

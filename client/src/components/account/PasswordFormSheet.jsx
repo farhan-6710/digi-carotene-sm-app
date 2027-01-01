@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { FormSheet } from "@/components/shared/FormSheet";
 import { PasswordInput } from "@/components/shared/PasswordInput";
-import { Label } from "@/components/ui/label";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { MIN_AUTH_PASSWORD_LENGTH } from "@/constants/auth/auth";
 import { validateNewPassword } from "@/utils/account/newPassword";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -45,7 +45,9 @@ export function PasswordFormSheet({ title, onClose }) {
       onClose={onClose}
     >
       <div className="space-y-2">
-        <Label htmlFor="account-password">New password</Label>
+        <label htmlFor="account-password" className={FIELD_LABEL_CLASS}>
+          New password
+        </label>
         <PasswordInput
           id="account-password"
           autoComplete="new-password"
@@ -59,7 +61,9 @@ export function PasswordFormSheet({ title, onClose }) {
         </p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="account-password-confirm">Confirm password</Label>
+        <label htmlFor="account-password-confirm" className={FIELD_LABEL_CLASS}>
+          Confirm password
+        </label>
         <PasswordInput
           id="account-password-confirm"
           autoComplete="new-password"

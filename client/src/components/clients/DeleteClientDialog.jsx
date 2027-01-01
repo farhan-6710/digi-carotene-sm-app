@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteClient } from "@/services/clients/clientsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,13 +22,12 @@ export function DeleteClientDialog({ client, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title={`Delete ${client.client_name}?`}
       description="This cannot be undone. A client who still has projects or plans can't be deleted: make them inactive instead."
       confirmLabel="Delete client"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

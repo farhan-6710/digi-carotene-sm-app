@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { deletePlanContent } from "@/services/production-plans/planContentsService";
 import { refreshProductionPlans } from "@/utils/production-plans/refreshProductionPlans";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,7 +22,7 @@ export function DeletePlanContentDialog({ content, open, onOpenChange, onDeleted
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title="Delete this content?"
@@ -30,7 +30,6 @@ export function DeletePlanContentDialog({ content, open, onOpenChange, onDeleted
         content.moved_to_post_id ? " Its post stays." : ""
       } This can't be undone.`}
       confirmLabel="Delete content"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

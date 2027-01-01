@@ -11,7 +11,7 @@ export function TaskDrawerBar({ openKey, keys, onOpen }) {
   const nextKey = keys[place + 1];
 
   return (
-    <div className="flex min-h-14 shrink-0 items-center gap-1 border-b py-2 pr-14 pl-3 sm:pl-4">
+    <div className="flex min-h-14 shrink-0 items-center gap-1 border-b py-2 pr-14 pl-card">
       {place >= 0 ? (
         <>
           <Button type="button" variant="ghost" size="icon-sm" className="touch-area relative" title="Previous task (K)" aria-label="Previous task" disabled={!previousKey} onClick={() => onOpen(previousKey)}>

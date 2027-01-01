@@ -7,6 +7,7 @@ import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -34,7 +35,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
             Who changed the owner, lifecycle, retainer, phone or email.
           </SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+        <SheetBody className="py-0">
           {history.isPending ? <RowsSkeleton rows={3} /> : null}
           {history.isError ? (
             <div className="pt-4">
@@ -52,7 +53,7 @@ export function ClientHistorySheet({ clientId, open, onOpenChange }) {
               renderRow={(entry) => <HistoryRow key={entry.id} entry={entry} lookups={lookups} />}
             />
           ) : null}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
@@ -64,13 +64,12 @@ export function OrganisationKeyRow({ name, label, placeholder, isSaved }) {
           {isSaved ? "Replace" : "Save"}
         </Button>
       </div>
-      <ConfirmDialog
+      <DeleteConfirmationModal
         open={isRemoveOpen}
         onOpenChange={setIsRemoveOpen}
         title={`Remove ${label}?`}
         description="New results can't be loaded without this key. Results you already have stay."
         confirmLabel="Remove key"
-        confirmVariant="destructive"
         loading={saveMutation.isPending}
         onConfirm={() => saveMutation.mutate(null)}
       />

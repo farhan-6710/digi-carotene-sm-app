@@ -12,7 +12,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
   const change = (values) => setForm((current) => ({ ...current, ...values }));
 
   return (
-    <div className="@container space-y-5">
+    <div className="@container space-y-section">
       <label className={FIELD_LABEL_CLASS}>
         Title
         <input
@@ -37,7 +37,7 @@ export function PostFormFields({ form, setForm, disabled = false, lockProject = 
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-section @sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="post-type" className={FIELD_LABEL_CLASS}>
             Type

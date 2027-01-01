@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
 import { SettingsCard } from "@/components/settings/SettingsCard";
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { UploadButton } from "@/components/shared/UploadButton";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -59,13 +59,12 @@ export function OrganisationLogoCard({ organisation }) {
           />
         </div>
       </div>
-      <ConfirmDialog
+      <DeleteConfirmationModal
         open={isRemoveOpen}
         onOpenChange={setIsRemoveOpen}
         title="Remove the logo?"
         description="Shared pages then show the first letter of the name, and client reports only the name."
         confirmLabel="Remove logo"
-        confirmVariant="destructive"
         loading={removeMutation.isPending}
         onConfirm={() => removeMutation.mutate()}
       />

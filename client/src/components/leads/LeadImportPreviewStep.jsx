@@ -28,7 +28,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
   const { page, pageCount, setPage, start, end } = useTablePagination({ total: sorted.length });
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-section">
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span><strong>{rows.length}</strong> rows</span>
         <span><strong>{rows.length - invalid - duplicates}</strong> new</span>

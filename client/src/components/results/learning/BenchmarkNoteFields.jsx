@@ -1,6 +1,5 @@
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // Who agreed to a client target and when, and why the benchmark is what it is
@@ -12,7 +11,7 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
       {values.mode === "client_target" ? (
         <>
           <div className="space-y-2">
-            <Label className={FIELD_LABEL_CLASS} htmlFor="benchmark-agreed-with">Client contact</Label>
+            <label className={FIELD_LABEL_CLASS} htmlFor="benchmark-agreed-with">Client contact</label>
             <Input
               id="benchmark-agreed-with"
               value={values.agreed_with}
@@ -32,7 +31,7 @@ export function BenchmarkNoteFields({ values, onFieldChange, disabled }) {
       ) : null}
 
       <div className="space-y-2">
-        <Label className={FIELD_LABEL_CLASS} htmlFor="benchmark-reason">{isManual ? "Reason *" : "Reason"}</Label>
+        <label className={FIELD_LABEL_CLASS} htmlFor="benchmark-reason">{isManual ? "Reason *" : "Reason"}</label>
         <Input
           id="benchmark-reason"
           value={values.reason}

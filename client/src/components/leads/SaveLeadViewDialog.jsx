@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Bookmark } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -36,17 +30,14 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
   const isSaving = saveMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle>Save view</DialogTitle>
-          <DialogDescription>Save your filters and order to use them again.</DialogDescription>
-        </DialogHeader>
-        <label className={FIELD_LABEL_CLASS}>
-          View name
-          <Input className="mt-2" value={name} onChange={(event) => setName(event.target.value)} placeholder="Hot Meta leads" disabled={isSaving} autoFocus />
-        </label>
-        <DialogFooter className="gap-2">
+    <Modal
+      open={open}
+      onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}
+      icon={Bookmark}
+      title="Save view"
+      description="Save your filters and order to use them again."
+      footer={
+        <>
           <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
@@ -54,8 +45,13 @@ export function SaveLeadViewDialog({ query, open, onOpenChange }) {
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Save view
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <label className={FIELD_LABEL_CLASS}>
+        View name
+        <Input className="mt-2" value={name} onChange={(event) => setName(event.target.value)} placeholder="Hot Meta leads" disabled={isSaving} autoFocus />
+      </label>
+    </Modal>
   );
 }

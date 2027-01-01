@@ -13,7 +13,7 @@ export function AssignmentRuleConditionFields({
     picklistOptions(type).map((item) => ({ value: item.key, label: item.label }));
 
   return (
-    <fieldset className="grid gap-4 rounded-xl border border-border p-4 sm:grid-cols-2">
+    <fieldset className="grid gap-section rounded-xl border p-card sm:grid-cols-2">
       <legend className="px-1 text-xs font-semibold text-muted-foreground">
         Conditions
       </legend>

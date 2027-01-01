@@ -5,7 +5,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { Illustration } from "@/components/shared/Illustration";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchBenchmarks } from "@/services/results/benchmarksService";
 
@@ -26,7 +26,7 @@ export function BenchmarkHistorySheet({ item, kpiKeys, currencyCode, onClose }) 
           <SheetTitle>Benchmark history</SheetTitle>
           <SheetDescription>What the numbers were compared with, newest first.</SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
+        <SheetBody className="space-y-section">
           {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
           {query.isPending ? <RowsSkeleton rows={4} /> : null}
           {query.data?.length === 0 ? (
@@ -48,7 +48,7 @@ export function BenchmarkHistorySheet({ item, kpiKeys, currencyCode, onClose }) 
               )}
             />
           ) : null}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );

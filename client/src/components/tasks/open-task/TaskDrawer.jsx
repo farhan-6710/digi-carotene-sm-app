@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { OpenTask } from "@/components/tasks/open-task/OpenTask";
 import { OpenTaskForm } from "@/components/tasks/open-task/OpenTaskForm";
 import { TaskDrawerBar } from "@/components/tasks/open-task/TaskDrawerBar";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { DRAGGED_ROW_SELECTOR } from "@/constants/shared/sortableList";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
 import { TYPING_SELECTOR } from "@/constants/tasks/taskShortcuts";
@@ -58,7 +58,7 @@ export function TaskDrawer({ keys }) {
           <>
             <TaskDrawerBar openKey={openKey} keys={keys} onOpen={setOpenKey} />
             {/* key: another task starts at its top */}
-            <div key={openKey} className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+            <SheetBody key={openKey}>
               <NoFadeInContext.Provider value={true}>
                 <OpenTask
                   idOrKey={openKey}
@@ -67,7 +67,7 @@ export function TaskDrawer({ keys }) {
                   onDeleted={(task) => setOpenKey(task.parent?.key ?? "")}
                 />
               </NoFadeInContext.Provider>
-            </div>
+            </SheetBody>
           </>
         ) : null}
       </SheetContent>

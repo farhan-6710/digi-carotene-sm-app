@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { EndWorkDialog } from "@/components/team/EndWorkDialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { STILL_HAS_WORK } from "@/constants/team/deleteTeamMember";
@@ -38,13 +38,12 @@ export function DeleteTeamMemberDialog({ member, open, onOpenChange, onDeleted }
 
   return (
     <>
-      <ConfirmDialog
+      <DeleteConfirmationModal
         open={open && !hasWork}
         onOpenChange={changeOpen}
         title={`Delete ${member.member_name}?`}
         description="They can no longer open the team portal. This cannot be undone."
         confirmLabel="Delete team member"
-        confirmVariant="destructive"
         loading={deleteMutation.isPending}
         onConfirm={() => deleteMutation.mutate()}
       />

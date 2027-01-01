@@ -33,7 +33,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/40 duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 z-50 bg-black/25 duration-150 dark:bg-black/50 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover p-5 text-sm shadow-floating duration-150 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full grid-cols-1 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-section overflow-y-auto rounded-xl border bg-popover p-card text-sm shadow-floating duration-150 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...returnFocus}
@@ -80,16 +80,32 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }) {
+// The grey tile with an icon, on the left of the header or above it
+function DialogIcon({ className, ...props }) {
   return (
     <div
-      data-slot="dialog-header"
-      className={cn("flex flex-col gap-2", className)}
+      data-slot="dialog-icon"
+      aria-hidden="true"
+      className={cn(
+        "flex size-10 shrink-0 items-center justify-center rounded-md bg-muted [&_svg]:size-5",
+        className
+      )}
       {...props}
     />
   )
 }
 
+function DialogHeader({ className, ...props }) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn("flex min-w-0 flex-col gap-1", className)}
+      {...props}
+    />
+  )
+}
+
+// The grey bar at the bottom, over the whole width. On a phone the buttons stand below each other
 function DialogFooter({
   className,
   ...props
@@ -98,7 +114,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end",
+        "-mx-card -mb-card flex flex-col-reverse gap-controls border-t bg-muted/50 p-card sm:flex-row sm:justify-end",
         className
       )}
       {...props}
@@ -114,7 +130,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "section-title pr-9",
+        "section-title pr-9 wrap-anywhere",
         className
       )}
       {...props}
@@ -145,5 +161,6 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogIcon,
   DialogTitle,
 }

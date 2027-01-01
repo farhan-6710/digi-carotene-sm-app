@@ -21,9 +21,9 @@ export function ClientFormContactFields({ values, onFieldChange, disabled }) {
         <Input {...fieldProps("websiteName")} placeholder="e.g. bloomskincare.com" />
       </label>
 
-      <section className="@container space-y-4 border-t pt-5">
-        <h3 className="font-semibold">Contact</h3>
-        <div className="grid gap-4 @sm:grid-cols-2">
+      <section className="@container space-y-section border-t pt-section">
+        <h3 className="section-title">Contact</h3>
+        <div className="grid gap-section @sm:grid-cols-2">
           <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
             <span>Contact person</span>
             <Input {...fieldProps("primaryContactName")} placeholder="e.g. Jane Doe" />
@@ -43,8 +43,8 @@ export function ClientFormContactFields({ values, onFieldChange, disabled }) {
         </div>
       </section>
 
-      <section className="space-y-4 border-t pt-5">
-        <h3 className="font-semibold">Client portal</h3>
+      <section className="space-y-section border-t pt-section">
+        <h3 className="section-title">Client portal</h3>
         <label className={`${FIELD_LABEL_CLASS} space-y-2`}>
           <span>Portal email</span>
           <Input
@@ -53,10 +53,10 @@ export function ClientFormContactFields({ values, onFieldChange, disabled }) {
             placeholder="e.g. contact@brand.com"
             aria-describedby="portal-email-hint"
           />
+          <span id="portal-email-hint" className="block font-normal">
+            The client signs in with this email and sees their own work. Without it they can’t open the portal.
+          </span>
         </label>
-        <p id="portal-email-hint" className="text-xs text-muted-foreground">
-          The client signs in with this email and sees their own work. Without it they can’t open the portal.
-        </p>
       </section>
     </>
   );

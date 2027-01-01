@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { PagedList } from "@/components/shared/PagedList";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -21,7 +22,7 @@ export function LeadHistorySheet({ entries, onClose }) {
           <SheetTitle>History</SheetTitle>
           <SheetDescription>Who changed this lead, and when (IST).</SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5">
+        <SheetBody className="py-0">
           {entries.length === 0 ? (
             <EmptyState picture="no-history" message="No changes yet." />
           ) : (
@@ -30,7 +31,7 @@ export function LeadHistorySheet({ entries, onClose }) {
               renderRow={(entry) => <HistoryRow key={entry.id} entry={entry} lookups={lookups} />}
             />
           )}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );

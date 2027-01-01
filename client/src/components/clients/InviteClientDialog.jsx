@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
+import { Mail } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { inviteClient } from "@/services/clients/clientsService";
 import { buildAuthUrl } from "@/utils/auth/authUrlParams";
@@ -19,9 +20,10 @@ export function InviteClientDialog({ client, open, onOpenChange }) {
   });
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
+      icon={Mail}
       title="Invite to portal?"
       description={`This emails a sign-in link for the client portal to ${client.email}.`}
       confirmLabel="Send invite"

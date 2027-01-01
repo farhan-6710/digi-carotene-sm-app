@@ -53,7 +53,7 @@ export function ProjectMainFields({ project, form, onChange, namePlaceholder, ha
       </ProjectFormGroup>
 
       <ProjectFormGroup title="Dates">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-section sm:grid-cols-2">
           <DatePicker
             label="Start date"
             value={form.startDate}

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ListChecks } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { statusLabels, statusOptions } from "@/constants/posts/postChoices";
@@ -57,9 +57,10 @@ export function SetPostsStatusMenu({ selectedIds, onDone }) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <ConfirmDialog
+      <ConfirmationModal
         open={status !== null}
         onOpenChange={() => setStatus(null)}
+        icon={ListChecks}
         title={`Set ${count} to "${statusLabels[status] ?? ""}"?`}
         description={
           status === "posted"

@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { deleteTask } from "@/services/tasks/tasksService";
 import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
@@ -23,13 +23,11 @@ export function DeleteTaskDialog({ taskId, isSubtask = false, open, onOpenChange
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title={`Delete ${name}?`}
       description={`${isSubtask ? "" : "Its subtasks and comments are deleted too. "}This cannot be undone.`}
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

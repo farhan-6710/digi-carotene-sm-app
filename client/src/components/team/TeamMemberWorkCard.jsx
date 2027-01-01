@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Plus, UserMinus } from "lucide-react";
 import { Link } from "react-router";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PagedList } from "@/components/shared/PagedList";
 import { SectionCard } from "@/components/shared/SectionCard";
@@ -18,7 +18,7 @@ function WorkRow({ row, onEnd }) {
   return (
     <li className="flex items-center justify-between gap-4 py-3">
       <div className="min-w-0">
-        <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+        <Link to={row.to} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
           {row.name}
         </Link>
         <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>
@@ -77,9 +77,10 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, 
         ) : null}
       </SectionCard>
 
-      <ConfirmDialog
+      <ConfirmationModal
         open={ending !== null}
         onOpenChange={() => setEnding(null)}
+        icon={UserMinus}
         title="End their work here?"
         description={ending ? `They leave "${ending.name}" today. You can assign them again later.` : ""}
         confirmLabel="End work"

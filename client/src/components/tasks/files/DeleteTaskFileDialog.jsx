@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteTaskFile } from "@/services/tasks/taskFilesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,13 +21,11 @@ export function DeleteTaskFileDialog({ file, taskId, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={file !== null}
       onOpenChange={onClose}
       title="Delete this file?"
       description={`"${file?.file_name ?? ""}" will be gone for everyone. It can't be undone.`}
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

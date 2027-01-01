@@ -4,7 +4,7 @@ import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formSt
 // How many posts of each type a social media project promises for one month
 export function PromisedPostsFields({ form, onChange, disabled }) {
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-3 gap-section">
       {PROMISED_POST_TYPES.map(({ field, label }) => (
         <label key={field} className={FIELD_LABEL_CLASS}>
           {label}

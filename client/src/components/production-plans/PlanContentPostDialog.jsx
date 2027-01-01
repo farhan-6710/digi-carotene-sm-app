@@ -1,20 +1,13 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CalendarPlus } from "lucide-react";
 
 import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { ComboBox } from "@/components/shared/ComboBox";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { movePlanContentToPost } from "@/services/production-plans/planContentsService";
@@ -58,63 +51,58 @@ export function PlanContentPostDialog({ content, clientId, title, onClose }) {
   const isSaving = planMutation.isPending;
 
   return (
-    <Dialog open onOpenChange={() => !isSaving && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription className="wrap-anywhere">
-            Pick when &quot;{content.item_name}&quot; is posted. It goes into the calendar of Posts on that day, in the
-            status Editing.
-          </DialogDescription>
-        </DialogHeader>
-
-        <DateTimePicker
-          label="Planned date *"
-          value={plannedFor}
-          onChange={setPlannedFor}
-          required
-          disabled={isSaving}
-        />
-
-        {projects.isLoadingError ? (
-          <ErrorBanner message={projects.error.message} onRetry={() => void projects.refetch()} />
-        ) : (
-          <div className="space-y-2">
-            <label htmlFor="plan-post-project" className={FIELD_LABEL_CLASS}>
-              Project *
-            </label>
-            <ComboBox
-              id="plan-post-project"
-              value={projectId}
-              onChange={setPickedProjectId}
-              options={options}
-              isLoading={projects.isPending}
-              disabled={isSaving || (!projects.isPending && options.length === 0)}
-              placeholder="Select project"
-              listTitle="Social media projects"
-              emptyMessage="This client has no active social media project."
-              mode="value"
-            />
-            {projects.isSuccess && options.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
-                You have no active social media project of this client. Create one, or ask an admin to add you to it.
-              </p>
-            ) : null}
-          </div>
-        )}
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button type="button" variant="outline" disabled={isSaving}>
-              Cancel
-            </Button>
-          </DialogClose>
+    <Modal
+      open
+      onOpenChange={() => !isSaving && onClose()}
+      icon={CalendarPlus}
+      title={title}
+      description={`Pick when "${content.item_name}" is posted. It goes into the calendar of Posts on that day, in the status Editing.`}
+      footer={
+        <>
+          <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
+            Cancel
+          </Button>
           <Button type="button" disabled={!projectId || !dateAndTime || isSaving} onClick={() => planMutation.mutate()}>
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {title}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <DateTimePicker
+        label="Planned date *"
+        value={plannedFor}
+        onChange={setPlannedFor}
+        required
+        disabled={isSaving}
+      />
+
+      {projects.isLoadingError ? (
+        <ErrorBanner message={projects.error.message} onRetry={() => void projects.refetch()} />
+      ) : (
+        <div className="space-y-2">
+          <label htmlFor="plan-post-project" className={FIELD_LABEL_CLASS}>
+            Project *
+          </label>
+          <ComboBox
+            id="plan-post-project"
+            value={projectId}
+            onChange={setPickedProjectId}
+            options={options}
+            isLoading={projects.isPending}
+            disabled={isSaving || (!projects.isPending && options.length === 0)}
+            placeholder="Select project"
+            listTitle="Social media projects"
+            emptyMessage="This client has no active social media project."
+            mode="value"
+          />
+          {projects.isSuccess && options.length === 0 ? (
+            <p className="text-xs text-muted-foreground">
+              You have no active social media project of this client. Create one, or ask an admin to add you to it.
+            </p>
+          ) : null}
+        </div>
+      )}
+    </Modal>
   );
 }

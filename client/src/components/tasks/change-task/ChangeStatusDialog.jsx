@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { ListChecks } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
 import { Input } from "@/components/ui/input";
 
@@ -18,9 +19,10 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
   const asksReviewer = action.input === "reviewer";
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open
       onOpenChange={onClose}
+      icon={ListChecks}
       title={`${action.label}?`}
       description={QUESTIONS[action.input] ?? NO_APPROVAL_QUESTION}
       confirmLabel={action.label}
@@ -38,6 +40,6 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
       {action.input === "note" ? (
         <Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Reason" />
       ) : null}
-    </ConfirmDialog>
+    </ConfirmationModal>
   );
 }

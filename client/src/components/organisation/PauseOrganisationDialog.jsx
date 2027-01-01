@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Pause, Play } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateOrganisationStatus } from "@/services/organisation/organisationsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,9 +23,10 @@ export function PauseOrganisationDialog({ organisation, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open
       onOpenChange={onClose}
+      icon={isActive ? Pause : Play}
       title={isActive ? `Pause ${name}?` : `Open ${name} again?`}
       description={
         isActive

@@ -64,7 +64,6 @@ export function useLeadBoardMove(leads) {
     movedLeads,
     moveLead,
     stageDialog: {
-      open: askingMove !== null,
       stage: askingMove?.move.stage ?? null,
       count: 1,
       askLostReason: askingMove?.missing.lostReason ?? false,

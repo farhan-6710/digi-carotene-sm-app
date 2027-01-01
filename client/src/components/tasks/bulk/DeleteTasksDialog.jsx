@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { deleteTasks } from "@/services/tasks/tasksService";
 import { formatBulkDeleteMessage } from "@/utils/shared/bulkDeleteMessage";
 import { showToast } from "@/utils/shared/showToast";
@@ -25,17 +25,15 @@ export function DeleteTasksDialog({ ids, open, onOpenChange, onDeleted }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title="Delete selected?"
       description="This cannot be undone."
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     >
-      <p className="text-sm font-medium text-destructive">{formatBulkDeleteMessage(ids.length, "task", "tasks")}</p>
-    </ConfirmDialog>
+      <p className="text-center font-semibold text-destructive">{formatBulkDeleteMessage(ids.length, "task", "tasks")}</p>
+    </DeleteConfirmationModal>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 
 import { SettingsCard } from "@/components/settings/SettingsCard";
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -46,13 +46,12 @@ export function DeleteOrganisationCard({ organisation }) {
       <p className="text-pretty text-muted-foreground">
         Your team and clients keep their login, but lose access at once. Then they can create or join another organisation.
       </p>
-      <ConfirmDialog
+      <DeleteConfirmationModal
         open={isOpen}
         onOpenChange={setIsOpen}
         title="Delete this organisation?"
         description="You lose the team, clients, projects, tasks, files, posts, plans, shoots, leads, results, history, settings and keys. Share links stop working. Nobody can bring any of it back."
         confirmLabel="Delete for ever"
-        confirmVariant="destructive"
         canConfirm={typedName === name}
         loading={deleteMutation.isPending}
         onConfirm={() => deleteMutation.mutate()}
@@ -70,7 +69,7 @@ export function DeleteOrganisationCard({ organisation }) {
             disabled={deleteMutation.isPending}
           />
         </label>
-      </ConfirmDialog>
+      </DeleteConfirmationModal>
     </SettingsCard>
   );
 }

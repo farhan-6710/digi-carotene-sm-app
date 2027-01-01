@@ -7,21 +7,22 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogIcon,
   DialogTitle,
 } from "@/components/ui/dialog";
 
-// Asks before something that cannot be undone. It stays open while `loading`. canConfirm: false while something in it
-// is not filled in yet
-export function ConfirmDialog({
+// Asks before something happens. To delete or remove something, use DeleteConfirmationModal.
+// icon: from lucide-react. It stays open while `loading`. children: fields that belong to the question
+export function ConfirmationModal({
   open,
   onOpenChange,
+  icon: Icon,
   title,
   description,
-  confirmLabel = "Confirm",
+  confirmLabel,
   cancelLabel = "Cancel",
   confirmVariant = "primary",
   loading = false,
-  canConfirm = true,
   children,
   onConfirm,
 }) {
@@ -31,11 +32,16 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={open} onOpenChange={changeOpen}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
+      <DialogContent showCloseButton={false}>
+        <div className="flex gap-3">
+          <DialogIcon>
+            <Icon />
+          </DialogIcon>
+          <DialogHeader className="flex-1">
+            <DialogTitle className="pr-0">{title}</DialogTitle>
+            <DialogDescription>{description}</DialogDescription>
+          </DialogHeader>
+        </div>
         {children ? <div className="space-y-3">{children}</div> : null}
         <DialogFooter>
           <DialogClose asChild>
@@ -43,7 +49,7 @@ export function ConfirmDialog({
               {cancelLabel}
             </Button>
           </DialogClose>
-          <Button type="button" variant={confirmVariant} onClick={() => onConfirm()} disabled={loading || !canConfirm}>
+          <Button type="button" variant={confirmVariant} onClick={() => onConfirm()} disabled={loading}>
             {loading ? <LoadingSpinner size="sm" className="text-current" /> : null}
             {confirmLabel}
           </Button>

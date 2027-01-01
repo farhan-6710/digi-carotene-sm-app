@@ -5,7 +5,7 @@ import { AssistantComposer } from "@/components/assistant/AssistantComposer";
 import { AssistantMessages } from "@/components/assistant/AssistantMessages";
 import { AssistantWelcome } from "@/components/assistant/AssistantWelcome";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ASSISTANT_NAME } from "@/constants/assistant/assistantChat";
 
 // The chat with Pulse about the open page. assistant: the result of useAssistant
@@ -22,7 +22,7 @@ export function AssistantSheet({ isOpen, onOpenChange, assistant }) {
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent>
-        <SheetHeader className="flex-row items-center justify-between gap-3 py-4">
+        <SheetHeader className="flex-row items-center justify-between gap-3">
           <div className="min-w-0">
             <SheetTitle>{ASSISTANT_NAME}</SheetTitle>
             <SheetDescription className="text-xs">About {topic.about}</SheetDescription>
@@ -36,13 +36,13 @@ export function AssistantSheet({ isOpen, onOpenChange, assistant }) {
         </SheetHeader>
 
         {/* A size container: the last question and its answer are at least as high as this area */}
-        <div className="min-h-0 flex-1 overflow-y-auto [container-type:size]">
+        <SheetBody className="p-0 [container-type:size]">
           {hasChat ? (
             <AssistantMessages chat={chat} onAskAgain={askAgain} onNavigate={() => onOpenChange(false)} />
           ) : (
             <AssistantWelcome topic={topic} onAsk={ask} />
           )}
-        </div>
+        </SheetBody>
 
         <AssistantComposer inputRef={inputRef} about={topic.about} isBusy={chat.status !== "idle"} onSend={ask} onStop={stop} />
       </SheetContent>

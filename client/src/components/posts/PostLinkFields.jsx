@@ -5,7 +5,7 @@ export function PostLinkFields({ socials, postLinks, onPostLinksChange, disabled
   if (socials.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-section @sm:grid-cols-2">
       {socials.map((platform) => {
         const key = platform.toLowerCase();
         return (

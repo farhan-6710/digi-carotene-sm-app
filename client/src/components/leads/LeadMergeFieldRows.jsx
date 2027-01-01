@@ -9,7 +9,7 @@ const VALUE_CLASS =
 export function LeadMergeFieldRows({ lead, other, picked, onPick }) {
   return (
     <div className="space-y-3">
-      <h3 className="font-semibold">Values to keep</h3>
+      <h3 className="section-title">Values to keep</h3>
       {LEAD_MERGE_FIELDS.map((field) => (
         <div key={field} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span className="text-xs text-muted-foreground">{LEAD_MERGE_FIELD_LABELS[field]}</span>

@@ -1,16 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
+import { Zap } from "lucide-react";
 
 import { QuickAddChips } from "@/components/tasks/quick-add/QuickAddChips";
 import { TaskProjectSelect } from "@/components/tasks/form/TaskProjectSelect";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
@@ -49,33 +43,38 @@ export function QuickAddDialog({ open, onOpenChange, text, onTextChange, project
   );
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Quick add</DialogTitle>
-          <DialogDescription>
-            Write it in one line: <code>Menu design @Sriram tomorrow 5pm !high #design</code>
-          </DialogDescription>
-        </DialogHeader>
-        <Input
-          autoFocus
-          aria-label="Task"
-          value={text}
-          placeholder="Task name, @person, due date"
-          onChange={(event) => onTextChange(event.target.value)}
-          onKeyDown={(event) => event.key === "Enter" && submit()}
-        />
-        {text.trim() ? preview : null}
-        <TaskProjectSelect value={projectKey} onChange={onProjectChange} />
-        <DialogFooter>
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      icon={Zap}
+      title="Quick add"
+      description={
+        <>
+          Write it in one line: <code>Menu design @Sriram tomorrow 5pm !high #design</code>
+        </>
+      }
+      size="large"
+      footer={
+        <>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
           <Button type="button" disabled={!canSubmit} onClick={submit}>
             Create task
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <Input
+        autoFocus
+        aria-label="Task"
+        value={text}
+        placeholder="Task name, @person, due date"
+        onChange={(event) => onTextChange(event.target.value)}
+        onKeyDown={(event) => event.key === "Enter" && submit()}
+      />
+      {text.trim() ? preview : null}
+      <TaskProjectSelect value={projectKey} onChange={onProjectChange} />
+    </Modal>
   );
 }

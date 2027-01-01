@@ -2,7 +2,6 @@ import { SelectField } from "@/components/shared/SelectField";
 import { MoreDetails } from "@/components/shared/MoreDetails";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   BENCHMARK_LOOKBACK_DAYS,
   BENCHMARK_METHOD_OPTIONS,
@@ -20,7 +19,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
   const periods = preview.windows.map((period) => `${formatDay(period.start)} to ${formatDay(period.end)}`);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-section">
       {isTooShort ? (
         <p>
           There is not enough history for Auto yet.{" "}
@@ -57,7 +56,7 @@ export function BenchmarkAutoSettings({ values, onFieldChange, preview, disabled
           disabled={disabled}
         />
         <div className="space-y-2">
-          <Label className={FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Minimum conversions</Label>
+          <label className={FIELD_LABEL_CLASS} htmlFor="benchmark-min-results">Minimum conversions</label>
           <Input
             id="benchmark-min-results"
             type="number"

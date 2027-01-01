@@ -86,7 +86,7 @@ const deleteMutation = useMutation({
 | Saving | the button is disabled and shows a spinner. The form stays open |
 | Saved | a toast, refresh the query, close the form |
 | Failed | a toast. The form stays open with what was typed |
-| Delete | ask with `ConfirmDialog` first |
+| Delete | ask with `DeleteConfirmationModal` first |
 
 ## Server
 

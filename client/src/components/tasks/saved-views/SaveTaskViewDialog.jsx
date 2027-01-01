@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Bookmark } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
@@ -39,29 +33,14 @@ export function SaveTaskViewDialog({ query, open, onOpenChange }) {
   const isSaving = saveMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle>Save this view</DialogTitle>
-          <DialogDescription>Save your filters, order, groups and layout to use them again. Your search and dates are not included.</DialogDescription>
-        </DialogHeader>
-        <label className={FIELD_LABEL_CLASS}>
-          View name
-          <Input
-            className="mt-2"
-            value={name}
-            maxLength={60}
-            autoFocus
-            placeholder="Design reviews this week"
-            onChange={(event) => setName(event.target.value)}
-            disabled={isSaving}
-          />
-        </label>
-        <label className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Switch checked={shared} onCheckedChange={setShared} disabled={isSaving} />
-          Share with the team
-        </label>
-        <DialogFooter className="gap-2">
+    <Modal
+      open={open}
+      onOpenChange={(isOpen) => !isSaving && onOpenChange(isOpen)}
+      icon={Bookmark}
+      title="Save this view"
+      description="Save your filters, order, groups and layout to use them again. Your search and dates are not included."
+      footer={
+        <>
           <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
@@ -69,8 +48,25 @@ export function SaveTaskViewDialog({ query, open, onOpenChange }) {
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Save view
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <label className={FIELD_LABEL_CLASS}>
+        View name
+        <Input
+          className="mt-2"
+          value={name}
+          maxLength={60}
+          autoFocus
+          placeholder="Design reviews this week"
+          onChange={(event) => setName(event.target.value)}
+          disabled={isSaving}
+        />
+      </label>
+      <label className="flex items-center gap-2 text-sm text-muted-foreground">
+        <Switch checked={shared} onCheckedChange={setShared} disabled={isSaving} />
+        Share with the team
+      </label>
+    </Modal>
   );
 }
