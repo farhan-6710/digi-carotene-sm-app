@@ -12,7 +12,7 @@ export function HomeServices() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map(({ icon: Icon, title, text, items }) => (
           <FadeIn key={title} className="card-surface p-5">
-            <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <span className="flex size-10 items-center justify-center rounded-lg raised-soft text-primary-foreground">
               <Icon className="size-4.5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 section-title">{title}</h3>

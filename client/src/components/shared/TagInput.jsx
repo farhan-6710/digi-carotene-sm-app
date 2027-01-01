@@ -50,7 +50,7 @@ export function TagInput({
   const field = (
     <div className={cn(FIELD_CLASS, disabled && "opacity-50")}>
       {value.map((tag) => (
-        <Badge key={tag} className="max-w-full shrink">
+        <Badge key={tag} variant="primary-light" className="max-w-full shrink">
           <span className="truncate">{tag}</span>
           {!disabled ? (
             <ButtonTooltip label={`Remove ${tag}`}>

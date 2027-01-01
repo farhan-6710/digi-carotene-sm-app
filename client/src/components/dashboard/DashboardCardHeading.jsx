@@ -6,9 +6,11 @@ export function DashboardCardHeading({ id, icon: Icon, title, count, children })
   return (
     <FrameHeader className="min-h-12 flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
       <h2 id={id} className="flex min-w-0 items-center gap-2 section-title">
-        <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
         {title}
-        {count ? <Badge className="tabular-nums">{count}</Badge> : null}
+        {count ? <Badge variant="primary-light" className="tabular-nums">{count}</Badge> : null}
       </h2>
       {children}
     </FrameHeader>

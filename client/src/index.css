@@ -10,13 +10,13 @@
 /* Every colour of the app. The exact logo teal (#028595) is also in client/brand_manifest.js, which can't read these.
    What each token is for: docs/DESIGN.md */
 :root {
-  /* The brand teal: the main action, what is chosen, progress and the focus ring. One step darker than the logo, so that white text on it is readable */
+  /* The brand teal: people, icons in headings, counts, links, what is chosen, progress and the focus ring. One step darker than the logo, so that white text on it is readable */
   --primary: #027482;
   --primary-foreground: #ffffff;
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
   --primary-text: #016c79;
 
-  /* The accent: only for New, never for a status. Darker than the orange of the logo, so that white text on it is readable */
+  /* The accent: the main action of a page, New and unread notifications. Never a status. Darker than the orange of the logo, so that white text on it is readable */
   --orange: #c44a04;
 
   /* The colours with a meaning. Each is readable on a card as text, such as text-success. Its -foreground is the stronger text on a light tint of it, as in a badge */
@@ -185,7 +185,7 @@
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* The only shadow beside raised-primary and raised-orange. What does not float is flat */
+  /* The only shadow beside the raised ones below. What does not float is flat */
   --shadow-*: initial;
   --shadow-floating: var(--floating-shadow);
 }
@@ -229,7 +229,7 @@
   line-height: 1.35;
 }
 
-/* The raised teal of the primary button and of what is chosen: a soft gradient with an edge, a light line inside and a
+/* The raised teal of what is chosen and of the primary button: a soft gradient with an edge, a light line inside and a
    low shadow. Nothing on it is lighter than --face, so that white text stays readable. All else is flat */
 @utility raised-primary {
   --face: var(--primary);
@@ -253,10 +253,18 @@
   }
 }
 
-/* The same in orange, only for New */
+/* The same in orange, for the accent button and New */
 @utility raised-orange {
   @apply raised-primary;
   --face: var(--orange);
+}
+
+/* A softer raised teal for what nobody presses: initials, the letter of a logo, an icon. Calm also ten times below each other */
+@utility raised-soft {
+  background-image: linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 86%, black));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 1px 2px rgb(0 0 0 / 0.16);
 }
 
 /* A line that is drawn through a text when it is done. Turn it on with data-done="true" */

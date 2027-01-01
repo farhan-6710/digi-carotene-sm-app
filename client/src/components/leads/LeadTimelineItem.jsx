@@ -23,7 +23,7 @@ export function LeadTimelineItem({
 
   return (
     <li className="relative flex gap-3">
-      <span className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground ring-4 ring-card">
+      <span className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-card text-primary ring-4 ring-card">
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 space-y-2 pt-1">

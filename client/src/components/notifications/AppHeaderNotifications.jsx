@@ -41,7 +41,7 @@ export function AppHeaderNotifications({ path }) {
       <Link to={path}>
         <Bell aria-hidden="true" />
         {count > 0 ? (
-          <span className="absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground tabular-nums">
+          <span className="absolute -top-1.5 -right-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-orange px-1 text-xs leading-none font-semibold text-white tabular-nums">
             {count > 9 ? "9+" : count}
           </span>
         ) : null}
