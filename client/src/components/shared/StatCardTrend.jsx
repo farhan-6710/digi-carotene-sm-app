@@ -15,7 +15,7 @@ export function StatCardTrend({ label, points }) {
   return (
     <div role="img" aria-label={label}>
       <ChartContainer config={CONFIG} className="aspect-auto h-14 w-full">
-        <AreaChart accessibilityLayer={false} data={points} margin={{ top: 5, right: 5, bottom: 0, left: 0 }}>
+        <AreaChart accessibilityLayer={false} data={points} margin={{ top: 5, right: 5, bottom: 5, left: 0 }}>
           <defs>
             <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="var(--color-value)" stopOpacity={0.25} />

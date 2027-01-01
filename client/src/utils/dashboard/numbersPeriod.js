@@ -2,7 +2,9 @@ import {
   differenceInCalendarDays, differenceInCalendarMonths, endOfMonth, format, isSameDay, startOfMonth, subDays, subMonths,
 } from "date-fns";
 
+import { isPostLate } from "@/utils/posts/isPostLate";
 import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { formatPeriod } from "@/utils/shared/periods";
 
 // The days to compare a period with: { from, to }. Whole months are compared with the months before, and a month that
@@ -33,8 +35,14 @@ export function formatShortDays({ from, to }) {
 export const getPeriodNote = ({ period, range }) =>
   period.mode === "range" ? formatShortDays(range) : formatPeriod(period);
 
-// "December" in January
-export const getPreviousMonthName = (now) => format(subMonths(now, 1), "MMMM");
+// The line below the posts of this month: the late ones of earlier months, which the number does not count, or else how
+// many posts the month before had. todaysPosts: the list of "Needs attention", with every late post
+export function describePosts(todaysPosts = [], postsBefore, now) {
+  const firstDay = toIsoDay(startOfMonth(now));
+  const late = todaysPosts.filter((post) => post.to_be_posted_date < firstDay && isPostLate(post, now));
+  if (late.length > 0) return `${late.length} late from earlier months`;
+  return postsBefore && `${format(subMonths(now, 1), "MMMM")} had ${postsBefore.length}`;
+}
 
 // The new leads of the period against the days before it: what changed, and how many there were then
 export function describeNewLeads(leadCounts, { range }, now) {
