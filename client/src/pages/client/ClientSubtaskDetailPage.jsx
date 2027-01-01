@@ -5,6 +5,7 @@ import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
 import { ClientTaskHero } from "@/components/client-portal/ClientTaskHero";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -33,7 +34,7 @@ export function ClientSubtaskDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Subtask" back={back} />
-        <ErrorBanner message={error ?? "Subtask not found."} onRetry={error ? reload : undefined} />
+        <DetailPageProblem error={subtaskQuery.error} name="subtask" onRetry={reload} />
       </PageContent>
     );
   }

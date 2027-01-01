@@ -12,6 +12,7 @@ import { ProjectSocialsFormSheet } from "@/components/projects/ProjectSocialsFor
 import { ProjectTabs } from "@/components/projects/ProjectTabs";
 import { SocialMediaProjectFormSheet } from "@/components/projects/SocialMediaProjectFormSheet";
 import { SocialMediaProjectHero } from "@/components/projects/SocialMediaProjectHero";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
@@ -22,6 +23,7 @@ import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchProjectDetail } from "@/services/projects/projectDetailService";
 import { deleteProject } from "@/services/projects/projectsService";
+import { isOwnProject } from "@/utils/projects/isOwnProject";
 import { goBack } from "@/utils/shared/goBack";
 
 const back = { to: PROJECTS_PATH, label: "Back to social media projects" };
@@ -47,16 +49,13 @@ export function SocialMediaProjectDetailPage() {
   if (detail.isPending) return <DetailPageSkeleton back={back} hasPicture />;
 
   // A task can make a project readable for someone who does not work on it. This page is only for its own people
-  const canViewProject =
-    project &&
-    (getScope("projects.read") === "all" ||
-      (teamMemberId && [project.manager_id, project.created_by, ...project.team_member_ids].includes(teamMemberId)));
+  const canViewProject = project && (getScope("projects.read") === "all" || isOwnProject(project, teamMemberId));
 
   if (!canViewProject) {
     return (
       <PageContent>
         <PageHeader heading="Project" back={back} />
-        <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
+        <DetailPageProblem error={detail.error} name="project" onRetry={() => void detail.refetch()} />
       </PageContent>
     );
   }

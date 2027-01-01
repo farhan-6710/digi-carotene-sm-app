@@ -11,7 +11,9 @@ import { DetailPicture } from "@/components/shared/DetailPicture";
 import { TaskDueText } from "@/components/tasks/TaskDueText";
 import { Button } from "@/components/ui/button";
 import { TASK_DRAWER_PARAM } from "@/constants/tasks/taskDrawer";
+import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { isOwnProject } from "@/utils/projects/isOwnProject";
 import { buildTaskNumbers } from "@/utils/projects/projectNumbers";
 import { getProjectStatus } from "@/utils/projects/projectStatus";
 import { toIsoDay } from "@/utils/shared/isoDay";
@@ -21,7 +23,9 @@ import { filterProjectTasks } from "@/utils/tasks/taskLists";
 // that is due first. tasks: from useProjectTasks, undefined when they did not load.
 // Without access to the tasks only the facts are left
 export function ProjectTasksHero({ project, tasks, back, onEdit, onDelete }) {
-  const { can } = usePermission();
+  const { teamMemberId } = useAuth();
+  const { can, getScope } = usePermission();
+  const canChange = getScope("projects.read") === "all" || isOwnProject(project, teamMemberId);
   const canReadTasks = can("tasks.read");
   const filters = { statusFilter: "all", searchQuery: "", sort: "eta_asc" };
   const projectTasks = tasks && filterProjectTasks(tasks, filters);
@@ -41,8 +45,8 @@ export function ProjectTasksHero({ project, tasks, back, onEdit, onDelete }) {
       facts={<ProjectFacts project={project} hasDueDate={!canReadTasks} />}
       actions={
         <ProjectActions
-          onEdit={can("projects.update", project) ? onEdit : undefined}
-          onDelete={can("projects.delete", project) ? onDelete : undefined}
+          onEdit={canChange && can("projects.update", project) ? onEdit : undefined}
+          onDelete={canChange && can("projects.delete", project) ? onDelete : undefined}
         />
       }
       nextStep={

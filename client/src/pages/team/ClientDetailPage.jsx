@@ -12,6 +12,7 @@ import { PageContent } from "@/components/layout/PageContent";
 import { ClientProductionPlansSection } from "@/components/production-plans/ClientProductionPlansSection";
 import { ClientProjectsSection } from "@/components/projects/ClientProjectsSection";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
@@ -30,7 +31,7 @@ export function ClientDetailPage() {
   const { clientId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { can } = usePermission();
+  const { can, getScope } = usePermission();
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Fetch the client, and what this person may see of their projects, production plans and posts
@@ -51,7 +52,7 @@ export function ClientDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Client" back={back} />
-        <ErrorBanner message={error?.message ?? "Client not found."} onRetry={reload} />
+        <DetailPageProblem error={error} name="client" onRetry={reload} />
       </PageContent>
     );
   }
@@ -62,8 +63,8 @@ export function ClientDetailPage() {
     client,
     posts: shownPosts,
     plans: shownPlans,
-    // Without access to the projects nobody is asked to add the first one
-    hasProjects: !can("projects.read") || [projects, devProjects, otherProjects].some((query) => query.data.length > 0),
+    // Who can't see every project is not asked to add the first one
+    hasProjects: getScope("projects.read") !== "all" || [projects, devProjects, otherProjects].some((query) => query.data.length > 0),
     smProject: projects.data?.find((project) => project.is_active),
   });
   const openForm = () => setIsFormOpen(true);

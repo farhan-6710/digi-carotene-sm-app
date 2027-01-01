@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { PageContent } from "@/components/layout/PageContent";
 import { ProductionPlanDetail } from "@/components/production-plans/ProductionPlanDetail";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { CLIENT_PLANS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -34,7 +34,7 @@ export function ClientProductionPlanDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Production plan" back={back} />
-        <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
+        <DetailPageProblem error={planQuery.error} name="production plan" onRetry={reload} />
       </PageContent>
     );
   }

@@ -10,6 +10,7 @@ import { PostFormSheet } from "@/components/posts/PostFormSheet";
 import { PostHero } from "@/components/posts/PostHero";
 import { PostLinksList } from "@/components/posts/PostLinksList";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
@@ -52,7 +53,7 @@ export function PostDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Post" back={back} />
-        <ErrorBanner message={error ?? "Post not found."} onRetry={retry} />
+        <DetailPageProblem error={postQuery.error} name="post" onRetry={retry} />
       </PageContent>
     );
   }

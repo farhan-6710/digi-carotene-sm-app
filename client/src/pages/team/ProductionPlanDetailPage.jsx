@@ -11,7 +11,7 @@ import { ProductionPlanActions } from "@/components/production-plans/ProductionP
 import { ProductionPlanFormSheet } from "@/components/production-plans/ProductionPlanFormSheet";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ShareLinkButton } from "@/components/share/ShareLinkButton";
-import { ErrorBanner } from "@/components/shared/ErrorBanner";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { buildSharedPlanPath } from "@/constants/routes/shareRoutes";
@@ -55,7 +55,7 @@ export function ProductionPlanDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Production plan" back={back} />
-        <ErrorBanner message={error ?? "Production plan not found."} onRetry={reload} />
+        <DetailPageProblem error={planQuery.error} name="production plan" onRetry={reload} />
       </PageContent>
     );
   }

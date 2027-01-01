@@ -9,6 +9,7 @@ import { OtherProjectFormSheet } from "@/components/projects/OtherProjectFormShe
 import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ProjectTasksHero } from "@/components/projects/ProjectTasksHero";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
@@ -57,7 +58,7 @@ export function OtherProjectDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Project" back={back} />
-        <ErrorBanner message={error ?? "Project not found."} onRetry={reload} />
+        <DetailPageProblem error={projectQuery.error ?? team.error} name="project" onRetry={reload} />
       </PageContent>
     );
   }

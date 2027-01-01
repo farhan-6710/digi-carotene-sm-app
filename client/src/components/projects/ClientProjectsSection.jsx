@@ -13,7 +13,7 @@ import { projectKindLabel } from "@/utils/projects/projectKind";
 
 // The projects of a client, all three kinds, the running ones first. On the client page of the team portal
 export function ClientProjectsSection({ projects, devProjects, otherProjects }) {
-  const { can } = usePermission();
+  const { can, getScope } = usePermission();
   const all = filterProjectsByStatus(
     [
       ...projects.map((project) => ({ ...project, kind: "sm" })),
@@ -28,7 +28,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
       <FadeIn>
         <SectionCard
           title="Projects"
-          description="No projects yet."
+          description={getScope("projects.read") === "all" ? "No projects yet." : "You have no projects for this client."}
           aside={can("projects.create") ? <CardLink to={PROJECTS_PATH}>Add a project</CardLink> : null}
         />
       </FadeIn>

@@ -6,6 +6,7 @@ import { ClientTaskFacts } from "@/components/client-portal/ClientTaskFacts";
 import { ClientTaskHero } from "@/components/client-portal/ClientTaskHero";
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
@@ -45,7 +46,7 @@ export function ClientTaskDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Task" back={back} />
-        <ErrorBanner message={error ?? "Task not found."} onRetry={error ? reload : undefined} />
+        <DetailPageProblem error={taskQuery.error} name="task" onRetry={reload} />
       </PageContent>
     );
   }

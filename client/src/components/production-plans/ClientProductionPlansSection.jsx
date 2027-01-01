@@ -7,6 +7,7 @@ import { SectionCard } from "@/components/shared/SectionCard";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath, PLANS_PATH } from "@/constants/routes/productionPlansRoutes";
 import { usePlanPerson } from "@/hooks/production-plans/usePlanPerson";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { sortPlansByShoot } from "@/utils/production-plans/productionPlanList";
 import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
@@ -15,13 +16,14 @@ import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay"
 // The production plans of a client, on the client page of the team portal
 export function ClientProductionPlansSection({ plans }) {
   const person = usePlanPerson();
+  const { getScope } = usePermission();
 
   if (plans.length === 0) {
     return (
       <FadeIn>
         <SectionCard
           title="Production plans"
-          description="No plans yet."
+          description={getScope("productionPlans.read") === "all" ? "No plans yet." : "You have no plans for this client."}
           aside={
             <CardLink to={PLANS_PATH}>All plans</CardLink>
           }

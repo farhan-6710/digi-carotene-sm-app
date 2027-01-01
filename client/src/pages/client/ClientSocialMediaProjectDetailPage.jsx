@@ -10,6 +10,7 @@ import { ProjectDetailsCard } from "@/components/projects/ProjectDetailsCard";
 import { ProjectResultsButtons } from "@/components/projects/ProjectResultsButtons";
 import { ProjectTabs } from "@/components/projects/ProjectTabs";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
@@ -66,7 +67,7 @@ export function ClientSocialMediaProjectDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Project" back={back} />
-        <ErrorBanner message={error ?? "Project not found."} onRetry={() => void detail.refetch()} />
+        <DetailPageProblem error={detail.error} name="project" onRetry={() => void detail.refetch()} />
       </PageContent>
     );
   }

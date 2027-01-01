@@ -5,6 +5,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
+import { DetailPageProblem } from "@/components/shared/DetailPageProblem";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { DetailColumns } from "@/components/shared/DetailColumns";
@@ -67,7 +68,7 @@ export function TeamMemberDetailPage() {
     return (
       <PageContent>
         <PageHeader heading="Team member" back={back} />
-        <ErrorBanner message={error?.message ?? "Team member not found."} onRetry={reload} />
+        <DetailPageProblem error={error} name="team member" onRetry={reload} />
       </PageContent>
     );
   }

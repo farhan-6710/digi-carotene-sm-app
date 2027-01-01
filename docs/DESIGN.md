@@ -70,7 +70,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file
 | Pick and upload files | `UploadButton` |
 | Fields | `ui/input`, `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput` |
 | Loading | `RowsSkeleton`, `BoardSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`. `DataTable` and `StatsCards` have `isLoading` |
-| Error, empty | `ErrorBanner`; `Illustration` when a whole table or page is empty |
+| Error, empty | `ErrorBanner`; `DetailPageProblem` when a detail page has no record; `Illustration` when a whole table or page is empty |
 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name.
 - **StatusLabel:** a bar cut into blocks when there are steps, else a dot. `needsYou` turns it orange: only when the person looking has to act.
