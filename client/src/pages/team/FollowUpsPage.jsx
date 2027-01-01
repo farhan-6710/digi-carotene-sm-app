@@ -63,7 +63,7 @@ export function FollowUpsPage() {
         ) : null
       }
     >
-      <div className="space-y-6">
+      <div className="space-y-section">
         {tab === "todo" ? (
           <FollowUpsToDo leads={leads} scope={scope} ownerId={ownerId} isReady={!config.isLoading} />
         ) : null}

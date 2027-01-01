@@ -8,7 +8,6 @@
         "@aejkatappaja/phantom-ui": "1.6.1",
         "@dnd-kit/dom": "^0.5.4",
         "@dnd-kit/react": "^0.5.4",
-        "@fontsource-variable/inter": "^6.0.3",
         "@fontsource/merriweather": "^5.3.1",
         "@fontsource/ovo": "^5.3.1",
         "@react-pdf/renderer": "^4.9.0",
@@ -157,8 +156,6 @@
     "@floating-ui/react-dom": ["@floating-ui/react-dom@2.1.8", "", { "dependencies": { "@floating-ui/dom": "^1.7.6" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-cC52bHwM/n/CxS87FH0yWdngEZrjdtLW/qVruo68qg+prK7ZQ4YGdut2GyDVpoGeAYe/h899rVeOVm6Oi40k2A=="],
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.11", "", {}, "sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg=="],
-
-    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.3", "", {}, "sha512-QzlUocp2GxMmIfps17LnUZytDXffgL7UM+1t2h36j0am6bKF1WMsyaBspS5/J3vTF6me+IIyvO0xzKwE82dkDw=="],
 
     "@fontsource/merriweather": ["@fontsource/merriweather@5.3.1", "", {}, "sha512-pdgsIA85WYDkEGRhnquVIo6xZ8VC0idOmvprCmy6mb1FTDEdsIxelaXG2jSf+EYrtiAr/Me6/Gz3fUFo6nYeTQ=="],
 

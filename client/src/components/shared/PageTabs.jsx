@@ -23,7 +23,7 @@ export function PageTabs({ label, items, activeId }) {
             to={to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 font-medium sm:px-3 md:h-11 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
+              "relative isolate inline-flex h-12.5 shrink-0 items-center gap-1.5 sm:px-3 transition-colors md:h-10 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
               isLong ? "px-1 max-[374px]:px-0.75 max-[374px]:text-[13px] min-[400px]:px-2" : "px-2.5",
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}

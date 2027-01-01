@@ -40,7 +40,7 @@ export function ClientSubtaskDetailPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ClientTaskHero
         task={subtask}
         back={back}

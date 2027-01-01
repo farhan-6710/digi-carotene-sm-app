@@ -70,7 +70,7 @@ export function ClientDetailPage() {
   const openForm = () => setIsFormOpen(true);
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ClientHero
         client={client}
         posts={shownPosts}

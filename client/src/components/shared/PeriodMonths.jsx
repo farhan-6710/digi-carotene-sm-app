@@ -11,7 +11,7 @@ export function PeriodMonths({ value, onChoose }) {
   const [year, setYear] = useState(value?.year ?? new Date().getFullYear());
 
   return (
-    <div className="space-y-1">
+    <div className="min-w-60 space-y-2 p-3">
       <div className="flex items-center justify-between">
         <Button
           type="button"

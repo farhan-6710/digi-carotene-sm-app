@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 // The quiet "Back to …" link above a page title. PageHeader shows it for its `back`
 export function BackLink({ to, label }) {
   return (
-    <Button asChild variant="ghost" size="sm" className="-ml-3 text-muted-foreground">
+    <Button asChild variant="ghost" size="sm" className="-ml-2.5 text-muted-foreground">
       <Link to={to}>
         <ArrowLeft aria-hidden="true" />
         {label}

@@ -36,18 +36,15 @@ export function DatePicker({
           type="button"
           variant="outline"
           disabled={disabled}
-          className="w-full justify-start font-normal"
+          className="w-full justify-start px-2.5 font-normal"
         >
-          <CalendarIcon className="size-4 opacity-70" aria-hidden="true" />
+          <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
           <span className={cn("truncate", !selectedDate && "text-muted-foreground")}>
             {displayValue}
           </span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent
-        className="z-100 w-auto p-0"
-        align="start"
-      >
+      <PopoverContent className="z-100 w-auto p-0" align="start" collisionPadding={8}>
         <Calendar
           mode="single"
           autoFocus
@@ -61,7 +58,6 @@ export function DatePicker({
             onChange(toIsoDay(date));
             setOpen(false);
           }}
-          className="rounded-md border-none"
         />
       </PopoverContent>
     </Popover>

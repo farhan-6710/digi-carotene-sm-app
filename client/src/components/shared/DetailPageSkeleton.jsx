@@ -28,8 +28,8 @@ export function DetailPageSkeleton({ back, hasPicture = false }) {
   );
 
   return (
-    <PageContent className="space-y-5">
-      <div className="space-y-3">
+    <PageContent>
+      <div className="space-y-controls">
         {back ? (
           <FadeIn kind="heading" isStill={isSameBackLink}>
             <BackLink {...back} />

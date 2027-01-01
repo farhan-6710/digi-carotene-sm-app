@@ -79,7 +79,7 @@ export function TeamMemberDetailPage() {
   const plans = { ...plansQuery.data, planAssignments: plansQuery.data.planAssignments.filter(isNow) };
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <TeamMemberHero
         member={member}
         projects={projects}

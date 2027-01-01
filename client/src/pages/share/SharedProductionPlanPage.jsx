@@ -23,7 +23,7 @@ export function SharedProductionPlanPage() {
   return (
     <ShareLayout shared={shared} heading="Shared production plan">
       {shared.data ? (
-        <PageContent className="space-y-5">
+        <PageContent>
           <ProductionPlanDetail
             plan={shared.data.plan}
             contents={shared.data.contents}

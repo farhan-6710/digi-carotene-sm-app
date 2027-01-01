@@ -28,11 +28,11 @@ export function SearchResults({ results, activeIndex, isLoading, onSelect, onHov
             onMouseEnter={() => onHover(index)}
             onClick={() => onSelect(result)}
             className={cn(
-              "flex min-h-12.5 w-full md:min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-left md:min-h-9.5",
+              "flex min-h-12.5 w-full cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-left md:min-h-9",
               index === activeIndex && "bg-secondary text-secondary-foreground",
             )}
           >
-            <span className="truncate font-medium">{result.label}</span>
+            <span className="truncate">{result.label}</span>
             <span className="shrink-0 text-xs text-muted-foreground">{result.hint}</span>
           </button>
         </div>

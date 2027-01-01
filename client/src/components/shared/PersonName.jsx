@@ -4,7 +4,7 @@ import { PersonAvatar } from "@/components/shared/PersonAvatar";
 export function PersonName({ name }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
-      <PersonAvatar name={name} className="size-6 text-[0.625rem]" />
+      <PersonAvatar name={name} className="size-6 text-xs" />
       <span className="min-w-0 wrap-anywhere">{name}</span>
     </span>
   );

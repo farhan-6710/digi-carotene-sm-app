@@ -18,10 +18,10 @@ export function StepsBar({ names, done, isWaiting = false, needsYou = false, cur
         const isCurrent = index === current;
         const color = getStepColor({ isDone: index < done, isCurrent, needsYou });
         return (
-          <li key={name} aria-current={isCurrent ? "step" : undefined} className="group min-w-0 flex-1 space-y-2">
+          <li key={name} aria-current={isCurrent ? "step" : undefined} className="group min-w-0 flex-1 space-y-1.5">
             <span
               aria-hidden="true"
-              className={cn("block h-2 group-first:rounded-l-full group-last:rounded-r-full", color)}
+              className={cn("block h-1.5 group-first:rounded-l-full group-last:rounded-r-full", color)}
             />
             <span className={cn("block text-xs wrap-anywhere", isCurrent ? "font-semibold" : "text-muted-foreground")}>
               {isCurrent ? (currentName ?? name) : name}

@@ -60,7 +60,7 @@ export function AdItemPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <AdItemHeader name={view.name} itemPaths={itemPaths} activeTab="overview" account={activeAccount} />
 
       <FadeIn kind="heading" className="flex items-center justify-between gap-2">

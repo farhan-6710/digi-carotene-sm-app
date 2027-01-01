@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 // light: a tint of the colour. outline: only the text has the colour. What each colour means: docs/DESIGN.md
 const badgeVariants = cva(
-  "inline-flex h-5.5 w-fit min-w-5.5 shrink-0 items-center justify-center gap-1 rounded-sm border px-1.5 text-xs font-medium whitespace-nowrap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-3",
+  "inline-flex h-5.5 w-fit min-w-5.5 shrink-0 items-center justify-center gap-1 rounded-sm border px-1.5 text-xs font-semibold whitespace-nowrap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-3",
   {
     variants: {
       variant: {

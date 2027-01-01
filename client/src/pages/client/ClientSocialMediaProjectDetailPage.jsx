@@ -77,7 +77,7 @@ export function ClientSocialMediaProjectDetailPage() {
   const tasks = (tasksQuery.data ?? NO_TASKS).filter((task) => isTaskOfProject(task, project.id));
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ClientProjectHero
         project={project}
         eyebrow="Social media"

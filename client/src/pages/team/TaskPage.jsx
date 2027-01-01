@@ -22,11 +22,13 @@ export function TaskPage() {
   const leave = (task) => void navigate(task.parent ? buildTaskDetailPath(task.parent.key) : TASKS_PATH, { replace: true });
 
   return (
-    <PageContent className="space-y-3">
-      <FadeIn kind="heading" isStill={isSameBackLink}>
-        <BackLink to={TASKS_PATH} label={BACK_LABEL} />
-      </FadeIn>
-      <OpenTask idOrKey={subtaskId ?? taskId} onOpenForm={setForm} onDeleted={leave} />
+    <PageContent>
+      <div className="space-y-controls">
+        <FadeIn kind="heading" isStill={isSameBackLink}>
+          <BackLink to={TASKS_PATH} label={BACK_LABEL} />
+        </FadeIn>
+        <OpenTask idOrKey={subtaskId ?? taskId} onOpenForm={setForm} onDeleted={leave} />
+      </div>
       {form ? <OpenTaskForm form={form} onClose={() => setForm(null)} /> : null}
     </PageContent>
   );

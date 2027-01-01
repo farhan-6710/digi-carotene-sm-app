@@ -6,7 +6,7 @@ export function CardLink({ to, children }) {
   return (
     <Link to={to} className="relative touch-area inline-flex shrink-0 items-center gap-1 text-sm text-primary hover:underline">
       {children}
-      <ArrowUpRight className="size-4" aria-hidden="true" />
+      <ArrowUpRight className="size-3.5" aria-hidden="true" />
     </Link>
   );
 }

@@ -52,7 +52,7 @@ export function ClientTaskDetailPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ClientTaskHero
         task={task}
         back={back}

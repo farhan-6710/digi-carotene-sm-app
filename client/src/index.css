@@ -1,4 +1,3 @@
-@import "@fontsource-variable/inter";
 @import "@fontsource/ovo";
 @import "@fontsource/merriweather/latin-700.css";
 @import "tailwindcss";
@@ -15,11 +14,11 @@
   --primary: #027482;
   --primary-foreground: #ffffff;
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
-  --primary-text: #027482;
+  --primary-text: #016c79;
 
   /* The colours with a meaning. Each is readable on a card as text, such as text-success. Its -foreground is the stronger text on a light tint of it, as in a badge */
   /* Green: done, or better than before */
-  --success: #147a3a;
+  --success: #137537;
   --success-foreground: #14532d;
   /* Amber: waits for you, or soon due. Its text is darker, because amber is too light to read on white */
   --warning: #d97706;
@@ -146,9 +145,7 @@
   --text-color-primary: var(--primary-text);
   --text-color-warning: var(--warning-text);
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  /* Only for the public website */
-  --font-website: "Ovo", ui-serif, serif;
+  --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;
   /* Only for the name in the logo of the sidebar */
   --font-logo: "Merriweather", ui-serif, serif;
 
@@ -209,7 +206,7 @@
 /* The title of a section, a card, a sheet or a popup */
 @utility section-title {
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
 }
 
