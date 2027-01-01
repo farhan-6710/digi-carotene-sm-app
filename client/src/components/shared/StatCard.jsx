@@ -30,16 +30,13 @@ function StatChange({ text, isGood, direction }) {
 // The card itself: a header bar with the label, and a panel with the number on the left and the icon on the right
 function StatCardFrame({ card }) {
   const Icon = card.icon;
-  const color = STAT_CARD_COLORS[card.color ?? "primary"];
   return (
     <Frame className={TWO_ROWS}>
       <FrameHeader className="flex-row flex-wrap items-center gap-x-2 py-2 max-sm:px-3">
         <span className="min-w-0 leading-tight font-semibold wrap-anywhere sm:flex-1">{card.label}</span>
         {card.note ? <span className="text-xs text-muted-foreground">{card.note}</span> : null}
       </FrameHeader>
-      <FramePanel
-        className={cn("@container max-sm:px-3", card.color && "bg-radial-[7.5rem_circle_at_top_right] to-transparent", card.color && color.light)}
-      >
+      <FramePanel className="@container max-sm:px-3">
         <div className="flex items-start justify-between gap-2">
           <p className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span
@@ -54,7 +51,7 @@ function StatCardFrame({ card }) {
           <span
             className={cn(
               "flex size-11 shrink-0 items-center justify-center rounded-lg max-sm:size-9",
-              color.icon,
+              STAT_CARD_COLORS[card.color ?? "primary"],
               !card.color && "@max-[11rem]:hidden",
             )}
           >

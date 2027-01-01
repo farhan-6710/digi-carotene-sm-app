@@ -10,7 +10,7 @@ Colour follows 60-30-10. It stands on small things, never on large areas, and in
 
 | Share | Colour | For |
 |-------|--------|-----|
-| 60 % | neutral | page, cards, text, borders, fields, a row at rest, the header row of a table (`muted`) |
+| 60 % | neutral | page, cards, text, borders, fields, a row at rest, the header row of a table (`bar`) |
 | 30 % | `primary` (teal, the brand) | people, icons in headings, counts beside a title, links, what is chosen or switched on, progress, saving |
 | 10 % | `orange` (the accent) | the one main action of a page, New, unread notifications. Never a status |
 
@@ -106,7 +106,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. Title, count and `actions` stand in the header bar, search and filters in the `toolbar` below it.
 - **TableFilters:** each filter has its name above a box of one line. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal and ends in a green check, without them a badge. `needsYou` turns both amber: only when the person looking has to act.
-- **StatsCards:** the label with a quiet `note` in the header bar. In the panel the number, its `valueNote` and the icon tile on the right, below them one line of words or small `badges`, each a number and a word, teal for upcoming and green for posted or approved. No graphs. On the Dashboard the tile has the `color` of the card, which is that of its most urgent part: red overdue, amber due today or to approve, else its quiet colour, and grey when the number did not load. Everywhere else the tile is teal.
+- **StatsCards:** the label with a quiet `note` in the header bar. In the panel the number, its `valueNote` and the icon tile on the right, below them one line of words or small `badges`, each a number and a word, teal for upcoming and green for posted or approved. No graphs, and no colour behind the number. On the Dashboard the tile has the `color` of the card, which is that of its most urgent part: red overdue, amber due today or to approve, else its quiet colour, and grey when the number did not load. Everywhere else the tile is teal.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
