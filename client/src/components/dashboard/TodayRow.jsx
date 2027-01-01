@@ -24,7 +24,7 @@ export function TodayRow({ row, canUpdatePost }) {
     <li className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-x-3 py-2.5">
       <div className="space-y-1">
         <p className="font-semibold">{keepTimeTogether(row.time?.trim() || "Any time")}</p>
-        {row.isLate ? <Badge variant="destructive-light">Late</Badge> : null}
+        {row.isLate ? <Badge variant="destructive-light">Overdue</Badge> : null}
       </div>
       <div className="min-w-0 wrap-anywhere">
         <Link to={row.to} className="line-clamp-2 font-semibold hover:underline">

@@ -3,7 +3,8 @@ import { buildLeadDetailPath, FOLLOW_UPS_PATH } from "@/constants/routes/crmRout
 import { NOTIFICATIONS_PATH } from "@/constants/routes/notificationsRoutes";
 import { buildPostDetailPath, CHANGES_POSTS_PATH, LATE_POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { toIsoDay } from "@/utils/shared/isoDay";
-import { dayText, lateText } from "@/utils/shared/dayText";
+import { dayText } from "@/utils/shared/dayText";
+import { overdueText } from "@/utils/dashboard/overdueText";
 import { groupRows } from "@/utils/dashboard/groupRows";
 import { isPostLate } from "@/utils/posts/isPostLate";
 import { getPostTitle } from "@/utils/posts/postText";
@@ -26,7 +27,7 @@ const toLatePostRow = (post, now) => ({
   kind: "post",
   title: getPostTitle(post),
   detail: [post.project_name, post.client_name].filter(Boolean).join(" · "),
-  since: lateText(post.to_be_posted_date, post.to_be_posted_time, now),
+  since: overdueText(post.to_be_posted_date, post.to_be_posted_time, now),
   isLate: true,
   to: buildPostDetailPath(post.id),
   post,
@@ -51,7 +52,7 @@ function toFollowUpRow(followUp, now) {
     kind: "followUp",
     title: `Follow up with ${followUp.lead?.name ?? "a lead"}`,
     detail: followUp.note,
-    since: lateText(day, followUp.follow_up_time, now),
+    since: overdueText(day, followUp.follow_up_time, now),
     isLate: true,
     to: buildLeadDetailPath(followUp.lead_id),
     action: "Open lead",
@@ -65,7 +66,7 @@ function getPostRows(posts, person, now) {
   const changes = person.canApprovePosts ? [] : posts.filter((post) => post.status === "changes_suggested");
   const late = posts.filter((post) => person.canUpdatePost(post) && isPostLate(post, now));
 
-  const lateGroup = { id: "late-posts", kind: "post", title: "late posts", to: LATE_POSTS_PATH, action: "Open late posts", isLate: true };
+  const lateGroup = { id: "late-posts", kind: "post", title: "overdue posts", to: LATE_POSTS_PATH, action: "Open overdue posts", isLate: true };
   const lateRows = groupRows(late.map((post) => toLatePostRow(post, now)), lateGroup, now);
   const changesGroup = { id: "changes", kind: "changes", title: "posts with changes to make", to: CHANGES_POSTS_PATH, action: "Open these posts" };
   return {
@@ -84,7 +85,7 @@ export function getNeedsAttentionRows({ approvals = [], tasks = [], posts = [], 
   const postRows = getPostRows(posts, person, now);
 
   const approvalsGroup = { id: "approvals", kind: "approval", title: "posts to approve", to: NOTIFICATIONS_PATH, action: "Open approvals", sinceWords: "First planned for" };
-  const followUpsGroup = { id: "follow-ups", kind: "followUp", title: "late follow-ups", to: FOLLOW_UPS_PATH, action: "Open follow-ups", isLate: true };
+  const followUpsGroup = { id: "follow-ups", kind: "followUp", title: "overdue follow-ups", to: FOLLOW_UPS_PATH, action: "Open follow-ups", isLate: true };
 
   return [
     ...inArea("posts", groupRows(approvals.map(toApprovalRow), approvalsGroup, now)),

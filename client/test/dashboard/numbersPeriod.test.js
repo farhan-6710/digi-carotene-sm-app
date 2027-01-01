@@ -34,9 +34,9 @@ describe("the days a period is compared with", () => {
 describe("the line below the posts of this month", () => {
   const post = (to_be_posted_date, status = "scheduled") => ({ to_be_posted_date, status });
 
-  test("counts the late posts of earlier months, without those of this month and posted ones", () => {
+  test("counts the overdue posts of earlier months, without those of this month and posted ones", () => {
     const posts = [post("2026-10-05"), post("2026-11-30"), post("2026-11-30", "posted"), post("2026-12-01"), post("2026-12-22")];
-    expect(describePosts(posts, [], NOW)).toBe("2 late from earlier months");
+    expect(describePosts(posts, [], NOW)).toBe("2 overdue from earlier months");
   });
 
   test("says how many the month before had when nothing older is late", () => {

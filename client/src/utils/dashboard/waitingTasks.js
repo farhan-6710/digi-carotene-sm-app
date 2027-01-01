@@ -1,7 +1,8 @@
 import { buildSubtaskDetailPath, buildTaskDetailPath, buildWaitingTasksPath } from "@/constants/routes/tasksRoutes";
 import { PRIORITY_ORDER } from "@/constants/dashboard/dashboard";
 import { isTaskOverdue } from "@/utils/tasks/taskDue";
-import { dayText, lateText } from "@/utils/shared/dayText";
+import { dayText } from "@/utils/shared/dayText";
+import { overdueText } from "@/utils/dashboard/overdueText";
 import { groupRows } from "@/utils/dashboard/groupRows";
 
 export const isReviewer = (task, memberId) => task.status === "in_review" && task.reviewer_id === memberId;
@@ -33,7 +34,7 @@ const toRow = (task, details, now) => ({
   kind: "task",
   title: task.title,
   detail: [...details, task.projects?.project_name].filter(Boolean).join(" · "),
-  since: task.eta_date ? lateText(task.eta_date, task.eta_time, now) : "",
+  since: task.eta_date ? overdueText(task.eta_date, task.eta_time, now) : "",
   isLate: true,
   to: getTaskPath(task),
   action: "Open task",
@@ -55,10 +56,10 @@ const REVIEW_GROUP = {
   action: "Open reviews", sinceWords: "First due",
 };
 const LATE_GROUP = {
-  id: "late-tasks", kind: "task", title: "late tasks", to: buildWaitingTasksPath("late"), action: "Open late tasks", isLate: true,
+  id: "late-tasks", kind: "task", title: "overdue tasks", to: buildWaitingTasksPath("late"), action: "Open overdue tasks", isLate: true,
 };
 const FOLLOWED_GROUP = {
-  id: "followed-tasks", kind: "task", title: "late tasks that you follow", to: buildWaitingTasksPath("followed"),
+  id: "followed-tasks", kind: "task", title: "overdue tasks that you follow", to: buildWaitingTasksPath("followed"),
   action: "Open these tasks", isLate: true,
 };
 

@@ -46,7 +46,12 @@ function StatCardFrame({ card }) {
             {card.description}
           </p>
         ) : null}
-        {card.picture ? <div className="mt-auto pt-3">{card.picture}</div> : null}
+        {card.picture ? (
+          // Every picture has the same height, so the row is calm. A narrow card needs more lines for the words
+          <div className="mt-auto pt-3">
+            <div className="@container flex h-36 flex-col justify-end xl:h-32">{card.picture}</div>
+          </div>
+        ) : null}
       </FramePanel>
     </Frame>
   );

@@ -63,7 +63,7 @@ describe("Needs attention", () => {
     const posts = names.map((client_name, i) => post(`p${i}`, { client_name, to_be_posted_date: `2026-12-1${5 - i}` }));
     expect(ids({ posts: posts.slice(0, 3) }, MANAGER)).toEqual(["p0", "p1", "p2"]);
     expect(getNeedsAttentionRows({ posts: posts.slice(0, 4) }, MANAGER, NOW)).toMatchObject([
-      { title: "4 late posts", detail: "Lotus, Skin Origins and 1 more", since: "Oldest from Dec 12", to: "/team-portal/posts?show=late" },
+      { title: "4 overdue posts", detail: "Lotus, Skin Origins and 1 more", since: "Oldest from Dec 12", to: "/team-portal/posts?show=late" },
     ]);
     expect(getNeedsAttentionRows({ posts }, MANAGER, NOW)[0].detail).toBe("Lotus, Skin Origins and 2 more");
   });
@@ -71,7 +71,7 @@ describe("Needs attention", () => {
   test("a kind that did not load is left out, and the others stay grouped", () => {
     const followUps = ["Ravi", "Mia", "Tom", "Eva"].map((name, i) => ({ id: name, due_at: `2026-12-2${i}T06:00:00Z`, lead: { name } }));
     expect(getNeedsAttentionRows({ posts: undefined, followUps }, MANAGER, NOW)).toMatchObject([
-      { title: "4 late follow-ups", detail: "Ravi, Mia and 2 more", since: "Oldest from Dec 20", to: "/team-portal/follow-ups" },
+      { title: "4 overdue follow-ups", detail: "Ravi, Mia and 2 more", since: "Oldest from Dec 20", to: "/team-portal/follow-ups" },
     ]);
   });
 
@@ -80,7 +80,7 @@ describe("Needs attention", () => {
     const posts = [0, 1, 2, 3].map((i) => post(`p${i}`, { status: i ? "scheduled" : "changes_suggested" }));
     const rows = getNeedsAttentionRows({ posts }, EXECUTIVE, NOW);
     expect(rows.map((row) => row.id)).toEqual(["p0", "late-posts"]);
-    expect(rows[1].title).toBe(`${getWaitingPosts(posts, "late", NOW).length} late posts`);
+    expect(rows[1].title).toBe(`${getWaitingPosts(posts, "late", NOW).length} overdue posts`);
     // One by one, a post stands here only once
     expect(ids({ posts: posts.slice(0, 3) }, EXECUTIVE)).toEqual(["p0", "p1", "p2"]);
   });
@@ -93,7 +93,7 @@ describe("Needs attention", () => {
 
   test("tasks of one kind become one row too", () => {
     const tasks = ["a", "b", "c", "d"].map((id) => task(id));
-    expect(getNeedsAttentionRows({ tasks }, EDITOR, NOW)).toMatchObject([{ title: "4 late tasks", to: "/team-portal/tasks?show=late" }]);
+    expect(getNeedsAttentionRows({ tasks }, EDITOR, NOW)).toMatchObject([{ title: "4 overdue tasks", to: "/team-portal/tasks?show=late" }]);
   });
 
   test("late posts only for roles that can change them, suggested changes only for those who make them", () => {
