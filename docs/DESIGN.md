@@ -108,7 +108,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 - **TableFilters:** the popup, on a phone a sheet, starts with "Filters", how many are on and "Clear all" (`onClear`). Each filter has its name above a box of one line, which shows only the value; a long value is cut and stands whole in its `title`. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal, light teal for a step that waits for somebody, and a green check when all is done. Without them a badge: green when `isOn`, else neutral. `needsYou` turns both amber: only when the person looking has to act.
 - **StepsBar:** the same language as circles: a check for what is behind, a dot for the step it is on.
-- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, a description and a `picture`: `StatCardBar` for parts, `StatCardTrend` for a change over time.
+- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, a description and a `picture`: `StatCardBar` for the parts of a whole, `StatCardColumns` for a spread over weeks or groups, `StatCardRows` to compare a few groups, `StatCardTrend` for a change over time. Cards beside each other have different ones.
 - **ChartCard:** the title and `action` in the header bar, the chart in the panel.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
@@ -142,6 +142,9 @@ The first card says without scrolling what this is, how it is going and what to 
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
 - **A card of the Dashboard** is a `Frame`: in the header bar a small grey icon, the title, the count, and a link on the right. In the panel rows with thin lines between them.
+- **Number cards of the Dashboard** have the same colours in every picture (`PART_COLORS`): green posted or approved, teal upcoming or active, amber due today or to approve, red overdue, grey no date or inactive. How long work is overdue is one red in three steps, the longest the strongest (`OVERDUE_COLORS`).
+- **Words on the Dashboard:** Overdue, Due today, Upcoming, No date, Posted. No other words for the same thing.
+- **Row icons on the Dashboard** have a tint (`DASHBOARD_TINTS`): amber waits for a yes or a change, blue is an appointment, teal is work to do.
 - `PageContent` sets the space between the parts of a page. A page never sets its own.
 - What you click to change the view never moves. Every tab is visible, never behind sideways scrolling.
 - Keep `env(safe-area-inset-bottom)` free in the bar and in sheets.
