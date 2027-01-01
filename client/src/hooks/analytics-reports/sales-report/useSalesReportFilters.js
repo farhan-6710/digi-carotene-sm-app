@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 
 import { SALES_FILTER_PARAM } from "@/constants/analytics-reports/sales-report/salesReport";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 function readList(params, key) {
@@ -27,6 +28,7 @@ export function useSalesReportFilters() {
     [canViewTeam, searchParams, teamMemberId],
   );
 
+  const clearFilters = useClearUrlParams(Object.values(SALES_FILTER_PARAM));
   const setList = (key, values) =>
     setSearchParams(
       (current) => {
@@ -43,5 +45,6 @@ export function useSalesReportFilters() {
     canViewTeam,
     setOwnerIds: (ids) => setList(SALES_FILTER_PARAM.OWNER, ids),
     setSources: (keys) => setList(SALES_FILTER_PARAM.SOURCE, keys),
+    clearFilters,
   };
 }

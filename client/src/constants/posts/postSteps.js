@@ -1,4 +1,4 @@
-// The four blocks of a post in StatusLabel: Editing, Approval, Scheduled, Posted
+// The four steps of a post in StatusLabel: Editing, Approval, Scheduled, Posted
 export const POST_STEPS = {
   editing: { steps: 4, done: 1 },
   sent_for_approval: { steps: 4, done: 1, isWaiting: true },

@@ -34,6 +34,7 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
       toolbar={
         <TableFilters
           activeCount={(status !== ALL ? 1 : 0) + (result !== ALL ? 1 : 0)}
+          onClear={filters.clearFilters}
           search={<TableSearchInput value={search} onChange={filters.setSearch} placeholder="Search campaigns" />}
         >
           <FilterSelect
@@ -41,14 +42,14 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
             value={status}
             options={CAMPAIGN_STATUS_OPTIONS}
             onChange={filters.setStatus}
-            isActive={status !== ALL}
+            defaultValue={ALL}
           />
           <FilterSelect
             label="Performance"
             value={result}
             options={CAMPAIGN_RESULT_OPTIONS}
             onChange={filters.setResult}
-            isActive={result !== ALL}
+            defaultValue={ALL}
           />
         </TableFilters>
       }

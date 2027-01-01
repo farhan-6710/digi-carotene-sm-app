@@ -27,7 +27,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
 
   return (
     <section
-      className={cn("divide-y", isOver && "bg-secondary/40 ring-2 ring-primary ring-inset")}
+      className={cn("divide-y", isOver && "bg-chosen ring-2 ring-primary ring-inset")}
       onDragOver={(event) => {
         if (!onDropTask || !event.dataTransfer.types.includes(TASK_DRAG_TYPE)) return;
         event.preventDefault();

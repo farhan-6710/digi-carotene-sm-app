@@ -10,10 +10,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
+import { FIELD_LABEL_CLASS, FILTER_ON_CLASS } from "@/constants/shared/formStyles";
 import { parseIsoDay, toIsoDay } from "@/utils/shared/isoDay";
 
-// A button that shows the chosen day and opens a calendar
+// A button that shows the chosen day and opens a calendar. isActive: it is a filter that is on
 export function DatePicker({
   label,
   value,
@@ -21,6 +21,7 @@ export function DatePicker({
   disabled = false,
   placeholder = "Select date",
   onClear,
+  isActive = false,
 }) {
   const [open, setOpen] = useState(false);
   const selectedDate = parseIsoDay(value || null);
@@ -36,7 +37,7 @@ export function DatePicker({
           type="button"
           variant="outline"
           disabled={disabled}
-          className="w-full justify-start px-2.5 font-normal"
+          className={cn("w-full justify-start px-2.5 font-normal", isActive && FILTER_ON_CLASS)}
         >
           <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
           <span className={cn("truncate", !selectedDate && "text-muted-foreground")}>

@@ -53,7 +53,7 @@ export function TaskNextStep({ task, reviewerName }) {
     >
       <div className="min-w-0 flex-1 basis-60">
         <h2 className="text-xs text-muted-foreground">Next step</h2>
-        <p className="mt-0.5 font-medium wrap-anywhere">{getNextStepText(task, { teamMemberId, reviewerName })}</p>
+        <p className="mt-0.5 font-semibold wrap-anywhere">{getNextStepText(task, { teamMemberId, reviewerName })}</p>
       </div>
       {steps.length > 0 ? (
         <div className="flex flex-wrap items-center gap-2">

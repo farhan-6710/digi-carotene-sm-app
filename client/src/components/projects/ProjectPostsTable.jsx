@@ -43,7 +43,7 @@ export function ProjectPostsTable({ posts, canDelete, getPostPath, periodProps }
         <>
           {canDelete ? <DeletePostsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
           {periodProps ? <PeriodPicker {...periodProps} /> : null}
-          <TableFilters activeCount={isFiltered ? 1 : 0}>
+          <TableFilters activeCount={isFiltered ? 1 : 0} onClear={() => setStatus(ALL_POST_STATUSES)}>
             <PostStatusFilter value={status} onChange={setStatus} />
           </TableFilters>
         </>

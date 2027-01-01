@@ -22,7 +22,7 @@ export function PostBlock({ post, isSmall }) {
       className="relative flex min-w-0 items-center justify-between gap-3 rounded-md border-l-4 border-l-(--status) bg-[color-mix(in_oklab,var(--status)_14%,var(--card))] px-2 py-1 text-xs outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary dark:hover:brightness-110"
     >
       <span className="min-w-0">
-        <span className="block wrap-break-word font-medium max-sm:line-clamp-2 sm:truncate">{title}</span>
+        <span className="block wrap-break-word font-semibold max-sm:line-clamp-2 sm:truncate">{title}</span>
         <span className="block truncate text-muted-foreground">{post.to_be_posted_time}</span>
         <span className="block wrap-break-word text-muted-foreground max-sm:line-clamp-2 sm:truncate">{place}</span>
       </span>

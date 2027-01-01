@@ -6,13 +6,15 @@ import { PeriodMonths } from "@/components/shared/PeriodMonths";
 import { PeriodPresets } from "@/components/shared/PeriodPresets";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { FILTER_ON_CLASS } from "@/constants/shared/formStyles";
 import { PERIOD_PRESETS } from "@/constants/shared/periods";
+import { cn } from "@/lib/utils";
 import { formatPeriod } from "@/utils/shared/periods";
 
 // One button with the chosen period. It opens the quick choices, and beside them the months of a year or a
 // calendar for own dates.
 // value: see constants/shared/periods, null when nothing is chosen. A page without quick choices or dates turns
-// them off. size: "default" in the header of a page
+// them off. size: "default" in the header of a page and in the popup of TableFilters. isActive: it is a filter that is on
 export function PeriodPicker({
   value,
   onChange,
@@ -20,6 +22,7 @@ export function PeriodPicker({
   hasDates = true,
   label = "Period",
   size = "sm",
+  isActive = false,
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showDates, setShowDates] = useState(false);
@@ -39,9 +42,15 @@ export function PeriodPicker({
   return (
     <Popover open={isOpen} onOpenChange={changeOpen}>
       <PopoverTrigger asChild>
-        <Button type="button" variant="outline" size={size} aria-label={`${label}: ${text}`}>
+        <Button
+          type="button"
+          variant="outline"
+          size={size}
+          aria-label={`${label}: ${text}`}
+          className={cn(isActive && FILTER_ON_CLASS)}
+        >
           <CalendarIcon className="text-muted-foreground" aria-hidden="true" />
-          <span className="truncate tabular-nums">{text}</span>
+          <span className="mr-auto truncate tabular-nums">{text}</span>
           <ChevronDown className="text-muted-foreground" aria-hidden="true" />
         </Button>
       </PopoverTrigger>

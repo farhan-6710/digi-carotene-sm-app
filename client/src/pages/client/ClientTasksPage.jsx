@@ -66,8 +66,17 @@ export function ClientTasksPage() {
             emptyPicture={isSearching ? "nothing-found" : emptyPicture}
             emptyMessage={isSearching ? "No tasks match this search." : EMPTY_MESSAGES[show]}
             filters={
-              <TableFilters activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1} search={search}>
-                <TaskSortSelect value={sort} onChange={setSort} disabled={tasksQuery.isPending} />
+              <TableFilters
+                activeCount={sort === DEFAULT_TASK_SORT ? 0 : 1}
+                onClear={() => setSort(DEFAULT_TASK_SORT)}
+                search={search}
+              >
+                <TaskSortSelect
+                  value={sort}
+                  onChange={setSort}
+                  defaultValue={DEFAULT_TASK_SORT}
+                  disabled={tasksQuery.isPending}
+                />
               </TableFilters>
             }
           />

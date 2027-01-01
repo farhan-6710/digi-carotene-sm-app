@@ -6,6 +6,7 @@ import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { FORMAT_FILTER_OPTIONS } from "@/constants/results/social-media/postsList";
+import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { filterPosts, sortPosts } from "@/utils/results/social-media/postsList";
 
@@ -15,6 +16,7 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
   const [search, setSearch] = useState("");
   const [order, setOrder] = useUrlParam("sort", "newest", ["newest", ...numbers.map((number) => number.id)]);
   const [format, setFormat] = useUrlParam("format", "all", FORMAT_FILTER_OPTIONS.map((option) => option.value));
+  const clearFilters = useClearUrlParams(["sort", "format"]);
 
   const chosenFormat = isFacebook ? "all" : format;
   const shown = sortPosts(filterPosts(posts, { search, format: chosenFormat }), order);
@@ -41,15 +43,16 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
         <TableFilters
           search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search captions" />}
           activeCount={[order !== "newest", chosenFormat !== "all"].filter(Boolean).length}
+          onClear={clearFilters}
         >
-          <FilterSelect label="Sort by" value={order} options={orders} onChange={setOrder} isActive={order !== "newest"} />
+          <FilterSelect label="Sort by" value={order} options={orders} onChange={setOrder} defaultValue="newest" />
           {isFacebook ? null : (
             <FilterSelect
               label="Format"
               value={format}
               options={FORMAT_FILTER_OPTIONS}
               onChange={setFormat}
-              isActive={format !== "all"}
+              defaultValue="all"
             />
           )}
         </TableFilters>

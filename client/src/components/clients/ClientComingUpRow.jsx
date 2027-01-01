@@ -20,7 +20,7 @@ export function ClientComingUpRow({ item, today }) {
       <span className="min-w-0 flex-1 basis-48">
         <Link
           to={isPost ? buildPostDetailPath(post.id) : buildProductionPlanDetailPath(plan.id)}
-          className="font-medium wrap-anywhere hover:text-primary hover:underline"
+          className="font-semibold wrap-anywhere hover:text-primary hover:underline"
         >
           {isPost ? post.post_title || "Post without a title" : plan.plan_name}
         </Link>

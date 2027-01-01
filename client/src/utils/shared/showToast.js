@@ -18,7 +18,7 @@ export function showToast(type, message, options) {
     icon: createElement(icon, { className: `size-4 shrink-0 ${iconClass}` }),
     classNames: {
       toast: `${borderClass} bg-card text-foreground shadow-floating`,
-      title: "text-sm font-medium leading-snug",
+      title: "text-sm font-semibold leading-snug",
       description: "text-sm text-muted-foreground",
     },
     ...options,

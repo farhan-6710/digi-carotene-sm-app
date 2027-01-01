@@ -15,7 +15,7 @@ export function TaskStatusFilter({ value, onChange, disabled = false }) {
       value={value}
       onChange={onChange}
       options={OPTIONS}
-      isActive={value !== DEFAULT_TASK_STATUS_FILTER}
+      defaultValue={DEFAULT_TASK_STATUS_FILTER}
       disabled={disabled}
     />
   );

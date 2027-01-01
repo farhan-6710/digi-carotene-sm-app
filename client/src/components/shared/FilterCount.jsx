@@ -1,6 +1,8 @@
-import { Badge } from "@/components/reui/badge";
-
-// The small round number in a filter button: how many choices are on
+// The small teal number in a filter button: how many choices are on
 export function FilterCount({ count }) {
-  return <Badge className="h-4.5 min-w-4.5 rounded-full px-1 tabular-nums">{count}</Badge>;
+  return (
+    <span className="inline-flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground tabular-nums">
+      {count}
+    </span>
+  );
 }

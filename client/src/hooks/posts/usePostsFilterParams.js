@@ -35,5 +35,11 @@ export function usePostsFilterParams() {
     setClientIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_CLIENTS_PARAM, ids)),
     setProjectIds: (ids) => changeAddress((params) => setFilterIdsParam(params, POSTS_PROJECTS_PARAM, ids)),
     setStatus: (next) => changeAddress((params) => setPostsStatusParam(params, next)),
+    clearFilters: () =>
+      changeAddress((params) => {
+        setFilterIdsParam(params, POSTS_CLIENTS_PARAM, []);
+        setFilterIdsParam(params, POSTS_PROJECTS_PARAM, []);
+        setPostsStatusParam(params, ALL_POST_STATUSES);
+      }),
   };
 }

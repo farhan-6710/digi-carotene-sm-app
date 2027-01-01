@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const OPTION_CLASS = cn(
   "flex min-h-12.5 w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors md:min-h-8.5",
-  "hover:bg-accent focus-visible:bg-accent outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
+  "outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
 );
 
 // The options inside ComboBox, or a message while they load or when none match
@@ -50,14 +50,14 @@ export function ComboBoxOptionList({
             role="option"
             aria-selected={selected}
             onClick={() => onPick(option)}
-            className={cn(OPTION_CLASS, selected && "bg-secondary")}
+            className={cn(OPTION_CLASS, selected ? "bg-chosen" : "hover:bg-accent focus-visible:bg-accent")}
           >
             {option.icon}
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             {option.badge ? (
               <span className="shrink-0 text-xs font-semibold">{option.badge}</span>
             ) : null}
-            {selected ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
+            {selected ? <Check className="size-4 shrink-0 text-primary" aria-hidden="true" /> : null}
           </button>
         );
       })}

@@ -51,7 +51,7 @@ export function SubtaskRow({ subtask, path, status }) {
         className="group flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <span className="min-w-0 flex-1 basis-52">
-          <span className={cn("block font-medium wrap-anywhere group-hover:underline", isDone && "text-muted-foreground")}>
+          <span className={cn("block font-semibold wrap-anywhere group-hover:underline", isDone && "text-muted-foreground")}>
             {subtask.title}
           </span>
           <span className="mt-0.5 block text-xs text-muted-foreground">

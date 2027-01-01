@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TASK_PRIORITIES, TASK_PRIORITY_LABELS } from "@/constants/tasks/taskPriorities";
+import { cn } from "@/lib/utils";
 
 // The priority of an open task as a button that opens the choices. quickEdit: what useQuickTaskEdit returns
 export function TaskPriorityMenu({ task, quickEdit }) {
@@ -35,9 +36,14 @@ export function TaskPriorityMenu({ task, quickEdit }) {
       <DropdownMenuContent align="start" className="min-w-40">
         <DropdownMenuLabel>Change priority</DropdownMenuLabel>
         {TASK_PRIORITIES.map((id) => (
-          <DropdownMenuItem key={id} disabled={id === priority} onSelect={() => save({ priority: id }, { priority: task.priority })}>
+          <DropdownMenuItem
+            key={id}
+            disabled={id === priority}
+            className={cn(id === priority && "bg-chosen data-disabled:opacity-100")}
+            onSelect={() => save({ priority: id }, { priority: task.priority })}
+          >
             <span className="flex-1">{TASK_PRIORITY_LABELS[id]}</span>
-            {id === priority ? <Check aria-hidden="true" /> : null}
+            {id === priority ? <Check className="text-primary" aria-hidden="true" /> : null}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

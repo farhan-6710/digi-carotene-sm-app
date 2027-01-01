@@ -24,7 +24,7 @@ export function TaskDueText({ task, className }) {
   const parts = [DAY_NAMES[days] ?? date, isLate ? getLateText(days) : time].filter(Boolean);
 
   return (
-    <span className={cn("tabular-nums", isLate && "font-medium text-destructive", className)}>
+    <span className={cn("tabular-nums", isLate && "font-semibold text-destructive", className)}>
       {parts.map((part) => part.replaceAll(" ", "\u00a0")).join(" · ")}
     </span>
   );

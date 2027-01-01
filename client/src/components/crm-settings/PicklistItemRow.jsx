@@ -41,7 +41,7 @@ export function PicklistItemRow({ item, readOnly }) {
     const category = categories?.find((option) => option.value === (item.category ?? categories[0].value));
     return (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="min-w-40 flex-1 font-medium [overflow-wrap:anywhere]">{item.label}</span>
+        <span className="min-w-40 flex-1 font-semibold [overflow-wrap:anywhere]">{item.label}</span>
         {category ? <span className="w-24 text-muted-foreground">{category.label}</span> : null}
         <StatusLabel label={item.active ? "In use" : "Off"} isOn={item.active} className="w-20" />
       </div>

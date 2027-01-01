@@ -20,7 +20,7 @@ export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove 
           const isActive = draft.id === activeId;
           return (
             <li key={draft.id} className={cn("relative isolate flex items-center rounded-md", !isActive && "hover:bg-muted")}>
-              {isActive ? <SlidingTabIndicator id={indicatorId} className="bg-secondary" /> : null}
+              {isActive ? <SlidingTabIndicator id={indicatorId} className="bg-chosen" /> : null}
               <button
                 type="button"
                 aria-pressed={isActive}
@@ -28,7 +28,7 @@ export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove 
                 disabled={disabled}
                 className="min-w-0 flex-1 cursor-pointer rounded-md px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span className="block wrap-anywhere font-medium max-sm:line-clamp-2 sm:truncate">{draft.form.postTitle.trim() || "Post without a title"}</span>
+                <span className="block wrap-anywhere font-semibold max-sm:line-clamp-2 sm:truncate">{draft.form.postTitle.trim() || "Post without a title"}</span>
                 <span className="block text-xs text-muted-foreground">
                   {formatPostScheduleLabel(year, month, day, time || "no time")}
                 </span>

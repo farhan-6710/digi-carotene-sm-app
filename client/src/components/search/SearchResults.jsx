@@ -29,7 +29,7 @@ export function SearchResults({ results, activeIndex, isLoading, onSelect, onHov
             onClick={() => onSelect(result)}
             className={cn(
               "flex min-h-12.5 w-full cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-left md:min-h-9",
-              index === activeIndex && "bg-secondary text-secondary-foreground",
+              index === activeIndex && "bg-chosen",
             )}
           >
             <span className="truncate">{result.label}</span>

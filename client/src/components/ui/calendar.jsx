@@ -2,6 +2,7 @@ import * as React from "react";
 import { DayPicker, getDefaultClassNames } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
+import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { Button } from "@/components/ui/button";
 import {
   ChevronLeftIcon,
@@ -22,6 +23,7 @@ function Calendar({
   ...props
 }) {
   const defaultClassNames = getDefaultClassNames();
+  const indicatorId = React.useId();
 
   return (
     <DayPicker
@@ -105,12 +107,12 @@ function Calendar({
           defaultClassNames.day,
         ),
         range_start: cn(
-          "relative isolate z-0 rounded-l-(--cell-radius) bg-secondary after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-secondary",
+          "relative isolate z-0 rounded-l-(--cell-radius) rounded-r-none bg-chosen",
           defaultClassNames.range_start,
         ),
         range_middle: cn("rounded-none", defaultClassNames.range_middle),
         range_end: cn(
-          "relative isolate z-0 rounded-r-(--cell-radius) bg-secondary after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-secondary",
+          "relative isolate z-0 rounded-l-none rounded-r-(--cell-radius) bg-chosen",
           defaultClassNames.range_end,
         ),
         today: cn(
@@ -160,7 +162,7 @@ function Calendar({
           );
         },
         DayButton: ({ ...props }) => (
-          <CalendarDayButton locale={locale} {...props} />
+          <CalendarDayButton locale={locale} indicatorId={indicatorId} {...props} />
         ),
         WeekNumber: ({ children, ...props }) => {
           return (
@@ -178,14 +180,20 @@ function Calendar({
   );
 }
 
+// One day. The teal slides to a single chosen day. The first and the last day of a range are teal without sliding
 function CalendarDayButton({
   className,
+  children,
+  indicatorId,
   day,
   modifiers,
   locale,
   ...props
 }) {
   const defaultClassNames = getDefaultClassNames();
+
+  const isSingleSelected =
+    modifiers.selected && !modifiers.range_start && !modifiers.range_end && !modifiers.range_middle;
 
   const ref = React.useRef(null);
   React.useEffect(() => {
@@ -199,22 +207,20 @@ function CalendarDayButton({
       size="icon"
       hasTooltip={false}
       data-day={day.date.toLocaleDateString(locale?.code)}
-      data-selected-single={
-        modifiers.selected &&
-        !modifiers.range_start &&
-        !modifiers.range_end &&
-        !modifiers.range_middle
-      }
       data-range-start={modifiers.range_start}
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal text-inherit group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-primary group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-primary/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-secondary data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
+        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal text-inherit group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-primary group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-primary/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:raised-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-chosen data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:raised-primary data-[range-start=true]:text-primary-foreground dark:hover:text-foreground",
+        isSingleSelected && "text-primary-foreground dark:hover:text-primary-foreground",
         defaultClassNames.day,
         className,
       )}
       {...props}
-    />
+    >
+      {isSingleSelected ? <SlidingTabIndicator id={indicatorId} className="raised-primary" /> : null}
+      {children}
+    </Button>
   );
 }
 

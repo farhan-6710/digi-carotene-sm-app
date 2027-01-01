@@ -1,4 +1,5 @@
 import { ComboBox } from "@/components/shared/ComboBox";
+import { FilterField } from "@/components/shared/FilterField";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { PLANS_ALL_CLIENTS } from "@/constants/routes/productionPlansRoutes";
@@ -10,9 +11,13 @@ export function ProductionPlansFilters({ searchQuery, onSearchQueryChange, clien
     ?.map((client) => ({ value: client.id, label: client.client_name }))
     .toSorted((a, b) => a.label.localeCompare(b.label));
 
+  const isOn = clientId !== PLANS_ALL_CLIENTS;
+  const clearClient = () => onClientChange(PLANS_ALL_CLIENTS);
+
   return (
     <TableFilters
-      activeCount={clientId === PLANS_ALL_CLIENTS ? 0 : 1}
+      activeCount={isOn ? 1 : 0}
+      onClear={clearClient}
       search={
         <TableSearchInput
           value={searchQuery}
@@ -23,15 +28,18 @@ export function ProductionPlansFilters({ searchQuery, onSearchQueryChange, clien
       }
     >
       {clients ? (
-        <ComboBox
-          value={clientId}
-          onChange={(next) => onClientChange(next || PLANS_ALL_CLIENTS)}
-          options={[{ value: PLANS_ALL_CLIENTS, label: "All clients" }, ...clientOptions]}
-          disabled={disabled}
-          placeholder="Filter by client"
-          listTitle="Client"
-          noMatchMessage="No matching clients found."
-        />
+        <FilterField label="Client" onClear={isOn ? clearClient : undefined}>
+          <ComboBox
+            value={clientId}
+            onChange={(next) => onClientChange(next || PLANS_ALL_CLIENTS)}
+            options={[{ value: PLANS_ALL_CLIENTS, label: "All clients" }, ...clientOptions]}
+            disabled={disabled}
+            placeholder="Filter by client"
+            listTitle="Client"
+            noMatchMessage="No matching clients found."
+            isActive={isOn}
+          />
+        </FilterField>
       ) : null}
     </TableFilters>
   );

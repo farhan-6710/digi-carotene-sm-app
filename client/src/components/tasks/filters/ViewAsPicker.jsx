@@ -11,12 +11,13 @@ export function ViewAsPicker({ value, selfId, onChange }) {
 
   return (
     <FilterSelect
+      hasNameInside
       size="default"
       label="Viewing"
       value={value}
       options={ids.map((id) => ({ value: id, label: id === selfId ? "Me" : (names.get(id) ?? "…") }))}
       onChange={(id) => onChange(id === selfId ? "" : id)}
-      isActive={value !== selfId}
+      defaultValue={selfId}
       onOpenChange={members.onOpenChange}
       disabled={members.isLoading}
     />

@@ -6,7 +6,7 @@ describe("metricsGridLayout", () => {
   test("the columns share the free width and know when to scroll", () => {
     const layout = metricsGridLayout(1, 2);
     expect(layout.gridStyle).toEqual({ gridTemplateColumns: "minmax(96px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr)" });
-    // 96 + 2 * 100 + 2 gaps * 16 + 40 padding
+    // 96 + 2 * 100 + 2 gaps * 16 + 32 padding
     expect(layout.contentMinWidthPx).toBe(360);
   });
 

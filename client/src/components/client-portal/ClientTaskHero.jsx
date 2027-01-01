@@ -42,7 +42,7 @@ export function ClientTaskHero({ task, back, eyebrow, answerButton }) {
             <h2 className={needsYou ? "font-semibold text-warning" : "text-xs text-muted-foreground"}>
               {needsYou ? "This waits for you" : "Next step"}
             </h2>
-            <p className="mt-0.5 font-medium whitespace-pre-wrap wrap-anywhere">{getClientNextStepText(task)}</p>
+            <p className="mt-0.5 font-semibold whitespace-pre-wrap wrap-anywhere">{getClientNextStepText(task)}</p>
           </div>
           {needsYou ? answerButton : null}
         </section>

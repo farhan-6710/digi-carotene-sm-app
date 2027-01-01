@@ -15,6 +15,7 @@ import {
   LEAD_NO_SOURCE,
   OWNER_ME,
 } from "@/constants/leads/leadList";
+import { FILTER_ON_CLASS } from "@/constants/shared/formStyles";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
@@ -33,7 +34,6 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
   const { teamMemberId } = useAuth();
   const { stages, picklistOptions } = useCrmSettings();
   const members = useCrmMembers();
-  const activeCount = countActiveLeadFilters(filters);
 
   // "Me" comes first, so leave the user's own name out
   const others = members.ownerOptions.filter((option) => option.value !== teamMemberId);
@@ -46,15 +46,15 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
 
   return (
     <TableFilters
-      activeCount={activeCount}
+      activeCount={countActiveLeadFilters(filters)}
+      onClear={onClear}
       search={<TableSearchInput value={filters.q} onChange={(q) => onChange({ q })} placeholder="Search leads" />}
     >
       <Button
         type="button"
         variant="outline"
-        size="sm"
         aria-pressed={filters.starred}
-        className={cn(filters.starred && "border-primary/50 bg-primary/5")}
+        className={cn("justify-start px-2.5 font-normal", filters.starred && FILTER_ON_CLASS)}
         onClick={() => onChange({ starred: !filters.starred })}
       >
         <Star className={cn(filters.starred && "fill-current")} aria-hidden="true" />
@@ -77,7 +77,7 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
         label="Next follow-up"
         value={filters.followUp}
         options={FOLLOW_UP_OPTIONS}
-        isActive={filters.followUp !== "all"}
+        defaultValue="all"
         onChange={(followUp) => onChange({ followUp })}
       />
       <FilterMenu
@@ -92,17 +92,11 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
         label="Created"
         value={filters.created}
         options={createdOptions}
-        isActive={filters.created !== "all"}
+        defaultValue="all"
         onChange={(created) => onChange({ created })}
       />
       <LeadSortControl filters={filters} onChange={onChange} />
-
       <LeadLinkFilters filters={filters} onChange={onChange} />
-      {activeCount > 0 || filters.q ? (
-        <Button type="button" variant="ghost" size="sm" onClick={onClear}>
-          Clear all
-        </Button>
-      ) : null}
     </TableFilters>
   );
 }

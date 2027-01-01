@@ -47,6 +47,7 @@ export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilt
       toolbar={
         <TableFilters
           activeCount={status === ALL ? 0 : 1}
+          onClear={() => setStatus(ALL)}
           search={
             <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search posts" disabled={isLoading} />
           }
@@ -58,7 +59,7 @@ export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilt
               options={STATUS_OPTIONS}
               onChange={setStatus}
               disabled={isLoading}
-              isActive={status !== ALL}
+              defaultValue={ALL}
             />
           ) : null}
         </TableFilters>

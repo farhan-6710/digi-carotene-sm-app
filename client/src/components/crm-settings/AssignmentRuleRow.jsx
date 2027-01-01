@@ -39,7 +39,7 @@ export function AssignmentRuleRow({ rule, number, readOnly, members, onEdit, onD
   return (
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]">
-        <p className="font-medium">
+        <p className="font-semibold">
           <span className="mr-2 text-muted-foreground tabular-nums">{number}.</span>
           {rule.name}
         </p>

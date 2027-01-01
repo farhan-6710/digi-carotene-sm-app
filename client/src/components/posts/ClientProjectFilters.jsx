@@ -26,6 +26,8 @@ export function ClientProjectFilters({ projects, filters }) {
   return (
     <>
       <MultiSelect
+        isFilter
+        label="Client"
         value={clientIds}
         onChange={setClientIds}
         options={clientOptions}
@@ -33,6 +35,8 @@ export function ClientProjectFilters({ projects, filters }) {
         emptyMessage="No clients available."
       />
       <MultiSelect
+        isFilter
+        label="Project"
         value={projectIds}
         onChange={setProjectIds}
         options={projectOptions}

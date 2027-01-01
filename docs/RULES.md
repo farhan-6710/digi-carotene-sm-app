@@ -47,7 +47,7 @@ Name a thing after **what a person sees on the screen**. Put the area first: `Ap
 `useQuery` / `useMutation` → a function in `services/` → `axios` → an entry of `API_URL`. The client talks only to our server.
 
 ```jsx
-// constants/api-addresses/peopleApi.js
+// constants/api-addresses/clientsApi.js
 GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
 
 // services/clients/clientsService.js

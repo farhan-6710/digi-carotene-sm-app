@@ -5,11 +5,10 @@ import { shootBookingStatusFilterOptions } from "@/constants/shoot-bookings/shoo
 
 // Search and status filter above the shoots in the client portal. filters: from useShootFilters
 export function ShootsFilters({ filters, isLoading }) {
-  const hasStatus = filters.status !== "all";
-
   return (
     <TableFilters
-      activeCount={hasStatus ? 1 : 0}
+      activeCount={filters.status === "all" ? 0 : 1}
+      onClear={() => filters.setStatus("all")}
       search={
         <TableSearchInput
           value={filters.searchQuery}
@@ -24,7 +23,7 @@ export function ShootsFilters({ filters, isLoading }) {
         value={filters.status}
         onChange={filters.setStatus}
         options={shootBookingStatusFilterOptions}
-        isActive={hasStatus}
+        defaultValue="all"
         disabled={isLoading}
       />
     </TableFilters>

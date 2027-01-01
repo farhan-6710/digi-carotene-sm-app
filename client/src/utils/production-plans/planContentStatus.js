@@ -35,7 +35,7 @@ function getClientLabel(content) {
   return isRejected(content) ? "We are changing it" : "We are checking it";
 }
 
-// How far content is, for StatusLabel. The three blocks: approved, shot, in Posts
+// How far content is, for StatusLabel. The three steps: approved, shot, in Posts
 export function getContentStatus(content, access) {
   if (content.moved_to_post_id) return { label: "In Posts", steps: 3, done: 3 };
   if (content.shoot_completed) return { label: "Shot", steps: 3, done: 2 };

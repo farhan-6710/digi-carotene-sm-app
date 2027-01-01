@@ -12,6 +12,7 @@ import { CLIENTS_TABLE_TITLES } from "@/constants/clients/clientsTable";
 import { CLIENT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientStatus";
@@ -35,6 +36,7 @@ export function ClientsPage() {
   const [statusFilter, setStatusFilter] = useUrlParam("status", "active", STATUSES);
   const [searchQuery, setSearchQuery] = useState("");
   const [renewal, setRenewal] = useUrlParam(RENEWAL_FILTER_PARAM, "");
+  const clearFilters = useClearUrlParams(["status", RENEWAL_FILTER_PARAM]);
   const renewalOnly = renewal === RENEWAL_FILTER_VALUE;
 
   // Fetch the clients using the clients API
@@ -83,6 +85,7 @@ export function ClientsPage() {
               onSearchQueryChange={setSearchQuery}
               renewalOnly={renewalOnly}
               onRenewalOnlyChange={(isOn) => setRenewal(isOn ? RENEWAL_FILTER_VALUE : "")}
+              onClear={clearFilters}
             />
           }
         />
