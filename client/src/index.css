@@ -15,11 +15,11 @@
   --primary: #027482;
   --primary-foreground: #ffffff;
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
-  --primary-text: #027482;
+  --primary-text: #016c79;
 
   /* The colours with a meaning. Each is readable on a card as text, such as text-success. Its -foreground is the stronger text on a light tint of it, as in a badge */
   /* Green: done, or better than before */
-  --success: #147a3a;
+  --success: #137537;
   --success-foreground: #14532d;
   /* Amber: waits for you, or soon due. Its text is darker, because amber is too light to read on white */
   --warning: #d97706;
@@ -180,9 +180,13 @@
   }
   body {
     @apply bg-background font-sans text-sm text-foreground antialiased;
-    font-variant-numeric: tabular-nums;
     /* The page fills the whole screen of a phone. This keeps it beside the camera when the phone lies on its side */
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  /* Digits of the same width, so that numbers below each other line up. Not for texts: Inter makes the hyphen as wide as a digit */
+  .text-right,
+  time {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -233,6 +237,7 @@
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Lets a finger hit a small control: the area around it grows to 44 px. The element needs a position, such as `relative` */
