@@ -37,6 +37,7 @@ export function CloseActivityDialog({ activity, onClose }) {
       open={activity !== null}
       onOpenChange={close}
       icon={CircleCheck}
+      type="success"
       title={isMeeting ? "Meeting result" : `Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
       description={
         isMeeting ? "Write down what came out of it. You find it again in the timeline of the lead." : "You find it again in the timeline of the lead."

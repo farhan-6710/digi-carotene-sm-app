@@ -34,6 +34,7 @@ export function PostApprovalRejectDialog({
       open={open}
       onOpenChange={(isOpen) => !isSubmitting && handleOpenChange(isOpen)}
       icon={CircleX}
+      type="destructive"
       title="Reject approval request"
       description={
         request

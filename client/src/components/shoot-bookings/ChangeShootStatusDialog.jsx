@@ -33,6 +33,7 @@ export function ChangeShootStatusDialog({ change, onClose }) {
       open={change !== null}
       onOpenChange={onClose}
       icon={isCancel ? CalendarX : CalendarCheck}
+      type={isCancel ? "destructive" : "success"}
       title={isCancel ? "Cancel this shoot?" : "Mark shoot as completed?"}
       description={
         isCancel
@@ -41,7 +42,6 @@ export function ChangeShootStatusDialog({ change, onClose }) {
       }
       confirmLabel={isCancel ? "Cancel shoot" : "Mark completed"}
       cancelLabel={isCancel ? "Keep booking" : "Cancel"}
-      confirmVariant={isCancel ? "destructive" : "primary"}
       loading={statusMutation.isPending}
       onConfirm={() => statusMutation.mutate()}
     />

@@ -22,6 +22,7 @@ export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onCl
       open
       onOpenChange={() => !isSaving && onClose()}
       icon={ListTodo}
+      type="warning"
       title="Open items"
       description={message}
       footer={

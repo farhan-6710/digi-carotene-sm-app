@@ -106,6 +106,7 @@ export function TeamMemberFormSheet({ member, onClose }) {
         open={isAskingOwnRole}
         onOpenChange={setIsAskingOwnRole}
         icon={UserPen}
+        type="warning"
         title="Change your own role?"
         description="You may lose access at once, also to this page. Then only another admin can give it back."
         confirmLabel="Change my role"

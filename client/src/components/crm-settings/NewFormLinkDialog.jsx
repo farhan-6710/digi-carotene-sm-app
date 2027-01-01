@@ -27,10 +27,10 @@ export function NewFormLinkDialog({ open, onClose }) {
       open={open}
       onOpenChange={onClose}
       icon={Link2}
+      type="warning"
       title="Make a new link?"
       description="The old link stops working at once, everywhere you shared it."
       confirmLabel="Make a new link"
-      confirmVariant="destructive"
       loading={linkMutation.isPending}
       onConfirm={() => linkMutation.mutate()}
     />

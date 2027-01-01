@@ -14,12 +14,13 @@ const SIZES = {
   large: "sm:max-w-lg",
 };
 
-// A popup with an icon, a title, its content and a bar with buttons. icon: from lucide-react. footer: the buttons.
-// For a yes or no question use ConfirmationModal. contentProps: for DialogContent, such as where the focus starts
+// A popup with an icon, a title, its content and a bar with buttons. icon: from lucide-react. type: its colour, see DialogIcon.
+// footer: the buttons. For a yes or no question use ConfirmationModal. contentProps: for DialogContent, such as where the focus starts
 export function Modal({
   open,
   onOpenChange,
   icon: Icon,
+  type,
   title,
   description,
   size = "small",
@@ -32,7 +33,7 @@ export function Modal({
       <DialogContent className={SIZES[size]} {...contentProps}>
         <div className="flex gap-3">
           {Icon ? (
-            <DialogIcon>
+            <DialogIcon type={type}>
               <Icon />
             </DialogIcon>
           ) : null}

@@ -35,7 +35,7 @@ export function DeleteConfirmationModal({
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent showCloseButton={false}>
         <div className="flex flex-col items-center gap-3 text-center">
-          <DialogIcon className="bg-destructive/10 text-destructive">
+          <DialogIcon type="destructive">
             <Trash2 />
           </DialogIcon>
           <DialogHeader>

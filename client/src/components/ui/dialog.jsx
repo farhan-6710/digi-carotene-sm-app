@@ -80,14 +80,23 @@ function DialogContent({
   )
 }
 
-// The grey tile with an icon, on the left of the header or above it
-function DialogIcon({ className, ...props }) {
+const ICON_TYPES = {
+  default: "bg-primary/10 text-primary",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+  destructive: "bg-destructive/10 text-destructive",
+}
+
+// The tile with an icon, on the left of the header or above it. type: what the popup is about.
+// default: teal. success: something is done. warning: hard to undo or not expected. destructive: delete, remove, reject
+function DialogIcon({ type = "default", className, ...props }) {
   return (
     <div
       data-slot="dialog-icon"
       aria-hidden="true"
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-md bg-muted [&_svg]:size-5",
+        "flex size-10 shrink-0 items-center justify-center rounded-md [&_svg]:size-5",
+        ICON_TYPES[type],
         className
       )}
       {...props}

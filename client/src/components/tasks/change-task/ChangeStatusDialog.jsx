@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ListChecks } from "lucide-react";
+import { CircleX, ListChecks } from "lucide-react";
 
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
@@ -17,16 +17,22 @@ export function ChangeStatusDialog({ action, currentReviewerId, isSaving, onClos
   const [note, setNote] = useState("");
   const [reviewerId, setReviewerId] = useState(currentReviewerId ?? "");
   const asksReviewer = action.input === "reviewer";
+  const isCancel = action.id === "cancel";
+
+  const getType = () => {
+    if (isCancel) return "destructive";
+    return QUESTIONS[action.input] ? "default" : "warning"; // warning: without the approval of the reviewer
+  };
 
   return (
     <ConfirmationModal
       open
       onOpenChange={onClose}
-      icon={ListChecks}
+      icon={isCancel ? CircleX : ListChecks}
+      type={getType()}
       title={`${action.label}?`}
       description={QUESTIONS[action.input] ?? NO_APPROVAL_QUESTION}
       confirmLabel={action.label}
-      confirmVariant={action.id === "cancel" ? "destructive" : "primary"}
       loading={isSaving}
       onConfirm={() => onConfirm({ note, reviewer_id: reviewerId })}
     >
