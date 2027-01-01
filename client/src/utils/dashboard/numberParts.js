@@ -1,28 +1,31 @@
-import { PART_COLORS } from "@/constants/dashboard/dashboard";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 import { istDateString } from "@/utils/leads/istDate";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { isPostLate } from "@/utils/posts/isPostLate";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { getToday, isTaskOverdue } from "@/utils/tasks/taskDue";
 
-// The parts that the number of a card is made of. Every card uses the same words and colours
+// The parts that the number of a card is made of, the most urgent first. Every card uses the same words and colours.
+// color: a name of STAT_CARD_COLORS
 
 const toPart = (label, value, color) => ({ label, value, color });
 
 // Overdue: its date has passed. Upcoming: after today
-const toOverdue = (count) => toPart("Overdue", count, PART_COLORS.overdue);
-const toDueToday = (count) => toPart("Due today", count, PART_COLORS.today);
-const toUpcoming = (count) => toPart("Upcoming", count, PART_COLORS.planned);
+const toOverdue = (count) => toPart("overdue", count, "destructive");
+const toDueToday = (count) => toPart("due today", count, "warning");
+const toUpcoming = (count) => toPart("upcoming", count, "primary");
 
-// The posts planned for a month, or for some days of it. One that is due later today is still upcoming
+// The posts planned for a month, or for some days of it
 export function getPostParts(posts, now) {
   const open = posts.filter((post) => post.status !== "posted");
-  const overdue = open.filter((post) => isPostLate(post, now));
+  const notOverdue = open.filter((post) => !isPostLate(post, now));
+  const today = notOverdue.filter((post) => post.to_be_posted_date === toIsoDay(now));
   return [
-    toPart("Posted", posts.length - open.length, PART_COLORS.done),
-    toOverdue(overdue.length),
-    toUpcoming(open.length - overdue.length),
+    toOverdue(open.length - notOverdue.length),
+    toDueToday(today.length),
+    toUpcoming(notOverdue.length - today.length),
+    toPart("posted", posts.length - open.length, "success"),
   ];
 }
 
@@ -50,15 +53,7 @@ export function getShootParts(plans, now) {
   const shoots = getNextShoots(plans, now);
   const ready = shoots.filter((plan) => plan.contents.every(isReadyToShoot));
   return [
-    toPart("Approved", ready.length, PART_COLORS.done),
-    toPart("To approve", shoots.length - ready.length, PART_COLORS.today),
-  ];
-}
-
-export function getClientParts(clients) {
-  const active = clients.filter((client) => client.is_active);
-  return [
-    toPart("Active", active.length, PART_COLORS.planned),
-    toPart("Inactive", clients.length - active.length, PART_COLORS.inactive),
+    toPart("to approve", shoots.length - ready.length, "warning"),
+    toPart("approved", ready.length, "success"),
   ];
 }

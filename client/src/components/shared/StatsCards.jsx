@@ -18,7 +18,8 @@ const MAX_IN_ONE_ROW = 5;
 // The headline numbers of a page, one card each, in one row on a wide screen.
 // cards: { id, icon, label, value, change, description }. change: { text, isGood, direction }, direction is "up" or "down".
 // They may also have: note, a quiet word on the right of the label, such as the period. valueNote: small words after the
-// number, such as "of 7 posted". picture: StatCardProgress, StatCardDonut, StatCardColumns or StatCardRows.
+// number, such as "of 7 posted". badges: { text, color }, what the number is made of. color: the colour of the card, a name
+// of STAT_CARD_COLORS, as in badges. Without it the icon is teal.
 // descriptionTooltip: explains the description. href: the page it opens. isActive: its filter is set.
 // A number that did not load is "—", never 0
 export function StatsCards({ cards, isLoading = false }) {

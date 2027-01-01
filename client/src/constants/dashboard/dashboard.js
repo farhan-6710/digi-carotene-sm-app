@@ -22,19 +22,6 @@ export const NEEDS_YOU_AREAS = [
   { id: "leads", label: "Leads" },
 ];
 
-// How many weeks the columns of "New leads" show
-export const NEW_LEADS_WEEKS = 4;
-
-// The colours in the pictures of the number cards, the same in every card: green is done, teal is planned, amber is for
-// today or waits for a yes, red is overdue, and grey does not count
-export const PART_COLORS = {
-  done: "var(--success)",
-  planned: "var(--chart-1)",
-  today: "var(--warning)",
-  overdue: "var(--destructive)",
-  inactive: "var(--track)",
-};
-
 // How many projects "Projects behind" shows
 export const PROJECTS_BEHIND_LIMIT = 5;
 

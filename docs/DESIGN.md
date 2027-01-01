@@ -106,7 +106,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. Title, count and `actions` stand in the header bar, search and filters in the `toolbar` below it.
 - **TableFilters:** each filter has its name above a box of one line. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal and ends in a green check, without them a badge. `needsYou` turns both amber: only when the person looking has to act.
-- **StatsCards:** a card answers one question, and every coloured part has its word and its number beside it. Its `picture` is `StatCardProgress` for how far something is, `StatCardDonut` for parts of a whole, `StatCardColumns` for a number per week, `StatCardRows` to compare a few groups.
+- **StatsCards:** the label with a quiet `note` in the header bar. In the panel the number, its `valueNote` and the icon tile on the right, below them one line of words or small `badges`, each a number and a word. No graphs. On the Dashboard the tile has the `color` of the card, which is that of its most urgent part: red overdue, amber due today or to approve, else its quiet colour, and grey when the number did not load. Everywhere else the tile is teal.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
