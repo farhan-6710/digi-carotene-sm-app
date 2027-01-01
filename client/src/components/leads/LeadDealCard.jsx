@@ -13,7 +13,7 @@ function WinChance({ stage }) {
 
   return (
     <span className="flex items-center gap-2" title={`Win chance ${percent}%`}>
-      <Progress value={percent} className="h-1.5 min-w-10 flex-1" aria-label="Win chance" />
+      <Progress value={percent} className="min-w-10 flex-1" aria-label="Win chance" />
       <span className="w-9 shrink-0 text-right text-xs font-semibold text-foreground tabular-nums">{percent}%</span>
     </span>
   );

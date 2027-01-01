@@ -27,7 +27,7 @@ const SALES_NAME_COLUMN_CLASS =
 export const SALES_TABLE_CLASS = "w-full min-w-[480px] text-sm sm:min-w-[560px]";
 export const SALES_TH_CLASS = `px-2 py-2 text-right text-xs font-semibold text-muted-foreground sm:px-3 ${SALES_NAME_COLUMN_CLASS}`;
 export const SALES_TD_CLASS = `px-2 py-2.5 text-right tabular-nums sm:px-3 ${SALES_NAME_COLUMN_CLASS}`;
-export const SALES_NUMBER_LINK_CLASS = "font-medium text-foreground hover:text-primary hover:underline";
+export const SALES_NUMBER_LINK_CLASS = "font-semibold text-foreground hover:text-primary hover:underline";
 
 export const ACTIVITY_GRAINS = [
   { id: "day", label: "Daily" },

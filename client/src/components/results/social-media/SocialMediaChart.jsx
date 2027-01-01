@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { ChartCard } from "@/components/shared/ChartCard";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { CHART_AXIS, CHART_BAR_CORNERS } from "@/constants/shared/chartStyle";
 import { formatCompact } from "@/utils/results/shared/formatters";
 import { buildChartPoints } from "@/utils/results/social-media/chartPoints";
 
@@ -36,20 +37,13 @@ export function SocialMediaChart({ rows, numbers, range, lastDay }) {
         className="aspect-auto h-56 w-full sm:h-72"
       >
         <BarChart accessibilityLayer data={points} margin={{ left: -12, right: 4, top: 8 }}>
-          <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border/50" />
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} minTickGap={24} />
-          <YAxis
-            tickLine={false}
-            axisLine={false}
-            tickMargin={4}
-            allowDecimals={false}
-            tickFormatter={(value) => formatCompact(value)}
-          />
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="label" minTickGap={24} {...CHART_AXIS} />
+          <YAxis allowDecimals={false} tickFormatter={(value) => formatCompact(value)} {...CHART_AXIS} />
           <ChartTooltip
-            cursor={{ fill: "var(--muted)", opacity: 0.5 }}
             content={<ChartTooltipContent labelFormatter={(day) => (isWeekly ? `Week of ${day}` : day)} />}
           />
-          <Bar dataKey="value" fill="var(--color-value)" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false} />
+          <Bar dataKey="value" fill="var(--color-value)" radius={CHART_BAR_CORNERS} maxBarSize={28} isAnimationActive={false} />
         </BarChart>
       </ChartContainer>
     </ChartCard>

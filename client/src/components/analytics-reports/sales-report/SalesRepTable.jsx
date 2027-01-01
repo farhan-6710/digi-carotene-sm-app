@@ -16,7 +16,7 @@ export function SalesRepTable({ metrics, scope, memberName }) {
     const lateLink = buildSalesLeadsLink(scope, { ownerId: rep.ownerId, followUp: "overdue" });
     return (
       <tr key={rep.ownerId}>
-        <td className={cn(SALES_TD_CLASS, "font-medium")}>{memberName(rep.ownerId)}</td>
+        <td className={cn(SALES_TD_CLASS, "font-semibold")}>{memberName(rep.ownerId)}</td>
         <td className={SALES_TD_CLASS}>{rep.calls}</td>
         <td className={SALES_TD_CLASS}>{rep.meetings}</td>
         <td className={SALES_TD_CLASS}>{rep.notes}</td>

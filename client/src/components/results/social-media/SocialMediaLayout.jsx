@@ -65,7 +65,7 @@ export function SocialMediaLayout({ activeTab, renderInstagram, renderFacebook }
         ) : null
       }
     >
-      <div className="space-y-6">
+      <div className="space-y-section">
         {accounts.isLoading ? (
           <>
             <StatsCards cards={[]} isLoading />

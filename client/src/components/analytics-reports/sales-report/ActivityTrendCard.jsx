@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { ChartCard } from "@/components/shared/ChartCard";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
-import { FadeIn } from "@/components/shared/FadeIn";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
-import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import {
   ACTIVITY_BUCKET_COUNT,
@@ -63,25 +62,20 @@ export function ActivityTrendCard({ filters }) {
   });
 
   return (
-    <FadeIn as="section" className="space-y-3 card-surface p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="section-title">Activity trend</h2>
-          <p className="mt-1 text-xs text-muted-foreground">Compare the last days, weeks or months.</p>
-        </div>
-        <ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />
-      </div>
-
+    <ChartCard
+      title="Activity trend"
+      description="Compare the last days, weeks or months."
+      contentOf={grain}
+      action={<ViewSwitch label="Group by" items={ACTIVITY_GRAINS} value={grain} onChange={setGrain} />}
+    >
       {reportQuery.error ? (
         <ErrorBanner message={reportQuery.error.message} onRetry={() => void reportQuery.refetch()} />
       ) : null}
 
-      <FadeInOnChange tab={grain}>
-        {reportQuery.isPending ? <RowsSkeleton rows={4} /> : null}
-        {reportQuery.data ? (
-          <TrendTable rows={scopedActivityTrend(reportQuery.data, filters, grain, ACTIVITY_BUCKET_COUNT)} grain={grain} />
-        ) : null}
-      </FadeInOnChange>
-    </FadeIn>
+      {reportQuery.isPending ? <RowsSkeleton rows={4} /> : null}
+      {reportQuery.data ? (
+        <TrendTable rows={scopedActivityTrend(reportQuery.data, filters, grain, ACTIVITY_BUCKET_COUNT)} grain={grain} />
+      ) : null}
+    </ChartCard>
   );
 }

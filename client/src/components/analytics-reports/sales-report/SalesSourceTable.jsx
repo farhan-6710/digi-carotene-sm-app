@@ -30,7 +30,7 @@ export function SalesSourceTable({ metrics, scope }) {
         </td>
         <td className={SALES_TD_CLASS}>
           <span className="flex items-center justify-end gap-2">
-            <Progress value={(winRate ?? 0) * 100} className="h-1.5 w-16" aria-hidden="true" />
+            <Progress value={(winRate ?? 0) * 100} className="w-16" aria-hidden="true" />
             {formatRatio(winRate)}
           </span>
         </td>

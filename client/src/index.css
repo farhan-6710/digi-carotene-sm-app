@@ -57,6 +57,9 @@
   /* The two brand colours: teal for the main numbers, orange for what they are compared with */
   --chart-1: #028595;
   --chart-2: var(--logo-orange);
+  /* Only for a third and a fourth part of a chart. All four stay apart for people who are colour-blind */
+  --chart-3: #6a45d6;
+  --chart-4: #7a1f4f;
 
   /* The shadow of what floats: menus, popups and sheets */
   --floating-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.22);
@@ -94,6 +97,8 @@
 
   --logo-orange: #ff7a2e;
   --chart-1: #00a3b9;
+  --chart-3: #8b62ea;
+  --chart-4: #f3b6d3;
 
   --floating-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.6);
 }
@@ -141,6 +146,8 @@
   --color-logo-orange: var(--logo-orange);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
   /* text-primary and text-warning take these, everything else takes the colour of the button or the bar */
   --text-color-primary: var(--primary-text);
   --text-color-warning: var(--warning-text);
