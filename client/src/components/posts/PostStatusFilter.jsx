@@ -15,7 +15,7 @@ export function PostStatusFilter({ value, onChange }) {
       value={value}
       onChange={onChange}
       options={OPTIONS}
-      isActive={value !== ALL_POST_STATUSES}
+      defaultValue={ALL_POST_STATUSES}
     />
   );
 }

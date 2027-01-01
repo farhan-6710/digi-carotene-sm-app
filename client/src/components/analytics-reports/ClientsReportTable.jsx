@@ -29,7 +29,7 @@ export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses
       contentOf={`${periodLabel} ${page}`}
       isEmpty={summaries.length === 0}
       actions={
-        <FilterMenu label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />
+        <FilterMenu hasNameInside label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />
       }
       paginated={false}
       footer={

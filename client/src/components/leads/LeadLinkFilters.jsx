@@ -2,7 +2,9 @@ import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { LEAD_DATE_PRESET_LABELS } from "@/constants/leads/leadList";
+import { FILTER_ON_CLASS } from "@/constants/shared/formStyles";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
+import { cn } from "@/lib/utils";
 import { formatLeadDateFilter } from "@/utils/leads/leadDateFilter";
 
 // The filters that only a link or a view sets, such as a number of the sales report. A click takes one away
@@ -27,11 +29,11 @@ export function LeadLinkFilters({ filters, onChange }) {
       key={text}
       type="button"
       variant="outline"
-      size="sm"
-      className="h-auto min-h-8 border-primary py-1 whitespace-normal"
+      title={text}
+      className={cn("justify-between px-2.5 font-normal", FILTER_ON_CLASS)}
       onClick={() => onChange(without)}
     >
-      {text}
+      <span className="truncate">{text}</span>
       <X aria-hidden="true" />
     </Button>
   ));

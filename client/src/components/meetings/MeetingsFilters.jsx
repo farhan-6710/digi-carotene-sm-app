@@ -17,6 +17,7 @@ export function MeetingsFilters({ person, onPersonChange, search, onSearchChange
   return (
     <TableFilters
       activeCount={person === "all" ? 0 : 1}
+      onClear={() => onPersonChange("all")}
       search={<TableSearchInput value={search} onChange={onSearchChange} placeholder="Search meetings" />}
     >
       <FilterSelect
@@ -24,7 +25,7 @@ export function MeetingsFilters({ person, onPersonChange, search, onSearchChange
         value={person}
         options={people}
         onChange={onPersonChange}
-        isActive={person !== "all"}
+        defaultValue="all"
       />
     </TableFilters>
   );

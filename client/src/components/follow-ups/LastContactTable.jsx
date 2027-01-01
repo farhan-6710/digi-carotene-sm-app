@@ -46,9 +46,10 @@ export function LastContactTable({ leads }) {
       toolbar={
         <TableFilters
           activeCount={isCold ? 1 : 0}
+          onClear={() => setShow("latest")}
           search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search leads" />}
         >
-          <FilterSelect label="Show" value={show} options={LAST_CONTACT_SHOW_OPTIONS} onChange={setShow} isActive={isCold} />
+          <FilterSelect label="Show" value={show} options={LAST_CONTACT_SHOW_OPTIONS} onChange={setShow} defaultValue="latest" />
         </TableFilters>
       }
       gridClass={gridClass}

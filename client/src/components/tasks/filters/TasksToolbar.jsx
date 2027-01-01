@@ -26,9 +26,7 @@ export function TasksToolbar({ page, tasks, tasksQuery, list, layout }) {
     if (isUnknownProject) setProjectFilter(TASKS_ALL_PROJECTS);
   }, [isUnknownProject, setProjectFilter]);
 
-  const groupSelect = isBoard ? null : (
-    <FilterSelect label="Group" value={layout.groupBy} options={GROUP_OPTIONS} onChange={layout.setGroupBy} />
-  );
+  const groupProps = { label: "Group", value: layout.groupBy, options: GROUP_OPTIONS, onChange: layout.setGroupBy };
 
   return (
     <div className="flex w-full min-w-0 items-center gap-controls">
@@ -37,10 +35,10 @@ export function TasksToolbar({ page, tasks, tasksQuery, list, layout }) {
         clientOptions={clientOptions}
         projectOptions={projectOptions}
         hasAssignee={page === "all" || list.advancedFilters.assignees.length > 0}
-        groupSelect={groupSelect}
+        groupSelect={isBoard ? null : <FilterSelect {...groupProps} />}
         isLoading={tasksQuery.isPending}
       />
-      <div className="hidden lg:block">{groupSelect}</div>
+      <div className="hidden lg:block">{isBoard ? null : <FilterSelect hasNameInside {...groupProps} />}</div>
       <div className="ml-auto">
         <TasksListMenu page={page} layout={layout} isBoard={isBoard} />
       </div>

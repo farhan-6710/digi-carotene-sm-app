@@ -16,5 +16,7 @@ export function FollowUpsOwnerFilter({ scope, onChange }) {
   const isListed = people.some((option) => option.value === scope);
   const options = isListed ? people : [...people, { value: scope, label: memberName(scope) }];
 
-  return <FilterSelect label="Owner" value={scope} options={options} onChange={onChange} disabled={isLoading} />;
+  return (
+    <FilterSelect hasNameInside label="Owner" value={scope} options={options} onChange={onChange} disabled={isLoading} />
+  );
 }

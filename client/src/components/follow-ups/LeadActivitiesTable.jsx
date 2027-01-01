@@ -16,6 +16,7 @@ import {
 } from "@/constants/follow-ups/leadActivitiesTable";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchLeadActivities } from "@/services/leads/leadActivitiesService";
 import { buildActivityRows } from "@/utils/follow-ups/leadActivityRows";
@@ -30,6 +31,7 @@ const STATUSES = ACTIVITY_STATUS_OPTIONS.map((option) => option.value);
 export function LeadActivitiesTable() {
   const [kind, setKind] = useUrlParam("kind", "all", KINDS);
   const [status, setStatus] = useUrlParam("status", "all", STATUSES);
+  const clearFilters = useClearUrlParams(["kind", "status"]);
   const [search, setSearch] = useState("");
   const { gridClass, columns } = ACTIVITIES_TABLE;
 
@@ -60,15 +62,16 @@ export function LeadActivitiesTable() {
           toolbar={
             <TableFilters
               activeCount={activeCount}
+              onClear={clearFilters}
               search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search titles and leads" />}
             >
-              <FilterSelect label="Type" value={kind} options={ACTIVITY_KIND_OPTIONS} onChange={setKind} isActive={kind !== "all"} />
+              <FilterSelect label="Type" value={kind} options={ACTIVITY_KIND_OPTIONS} onChange={setKind} defaultValue="all" />
               <FilterSelect
                 label="Status"
                 value={status}
                 options={ACTIVITY_STATUS_OPTIONS}
                 onChange={setStatus}
-                isActive={status !== "all"}
+                defaultValue="all"
               />
             </TableFilters>
           }

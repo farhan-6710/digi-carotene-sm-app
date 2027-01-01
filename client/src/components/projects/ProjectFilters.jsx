@@ -11,11 +11,10 @@ export function ProjectFilters({
   statusOptions,
   disabled,
 }) {
-  const isFiltered = status !== "active";
-
   return (
     <TableFilters
-      activeCount={isFiltered ? 1 : 0}
+      activeCount={status === "active" ? 0 : 1}
+      onClear={() => onStatusChange("active")}
       search={
         <TableSearchInput
           value={searchQuery}
@@ -30,7 +29,7 @@ export function ProjectFilters({
         value={status}
         onChange={onStatusChange}
         options={statusOptions}
-        isActive={isFiltered}
+        defaultValue="active"
         disabled={disabled}
       />
     </TableFilters>

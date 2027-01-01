@@ -46,6 +46,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
     <>
       <TableFilters
         activeCount={hasStatusFilter ? 1 : 0}
+        onClear={() => setStatusFilter(DEFAULT_TASK_STATUS_FILTER)}
         search={
           <TableSearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Search tasks" disabled={isLoading} />
         }

@@ -13,6 +13,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
     <>
       <FadeIn className="lg:hidden *:w-full *:max-w-none">
         <FilterSelect
+          hasNameInside
           label="Section"
           value={activeId}
           options={sections.map(({ id, label }) => ({ value: id, label }))}

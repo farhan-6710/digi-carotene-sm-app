@@ -80,6 +80,7 @@ export function TeamPage() {
           filters={
             <TableFilters
               activeCount={roleFilter === ALL_ROLES ? 0 : 1}
+              onClear={() => setRoleFilter(ALL_ROLES)}
               search={
                 <TableSearchInput
                   value={searchQuery}
@@ -95,7 +96,7 @@ export function TeamPage() {
                 onChange={setRoleFilter}
                 options={roleOptions}
                 onOpenChange={roles.onOpenChange}
-                isActive={roleFilter !== ALL_ROLES}
+                defaultValue={ALL_ROLES}
                 disabled={members.isPending}
               />
             </TableFilters>

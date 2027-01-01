@@ -33,14 +33,14 @@ Everything chosen is teal, so that a person finds it at once:
 | A row or another large area | light teal (`bg-chosen`), the text stays as it is | rows of a list, options of a select or a menu, the day of a calendar |
 | The part of a page | a teal line | `PageTabs`, `AppBottomNav` |
 | A number card | a teal border | `StatsCards` with `isActive` |
-| A filter that is on | a calm tint and border | `FilterSelect`, `FilterMenu` |
+| A filter that is on | a teal border and light teal (`FILTER_ON_CLASS`), with an x above it that clears it | every box in `TableFilters`, and its Filter button |
 
 Where one of a group is chosen, the teal slides to it with `SlidingTabIndicator`. There is no second animation for this.
 
 ## Sizes
 
 - Titles: `page-title` 20 px, `section-title` 15 px, `big-number` 24 px. Text is `text-sm`, small text `text-xs`, nothing smaller.
-- Controls are 32 px, in rows, toolbars and filters 28 px. Set it with `size`, never with a height in `className`.
+- Controls are 32 px, in rows and toolbars 28 px. Set it with `size`, never with a height in `className`.
 - Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
 - Corners: `rounded-md` (8 px) for controls, `rounded-xl` (12 px) for cards and popups. Only people, dots, small counts and bars are round.
 - A card is `card-surface`: flat, with a border. `shadow-floating` is only for menus, popups and sheets. They have a border too.
@@ -84,7 +84,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 | Parts of a page with their own address | `PageTabs` |
 | Another view of the same data | `ViewSwitch` |
 | One of a few small choices, such as a time | `ChoiceButton` |
-| Search and filters | `TableFilters` with `TableSearchInput`, `FilterSelect`, `FilterMenu`; `PeriodPicker`. How many choices are on: `FilterCount` |
+| Search and filters | `TableFilters` with `TableSearchInput`, `FilterSelect`, `FilterMenu`, `MultiSelect` with `isFilter`; `PeriodPicker` |
 | A list of records | `DataTable`. In a card `PagedList`, for very long ones `LongList` |
 | A list that people put in order | `SortableList` with `useSaveOrder` |
 | Headline numbers | `StatsCards` |
@@ -103,6 +103,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 | Error, empty | `ErrorBanner`; `DetailPageProblem` when a detail page has no record; `Illustration` when a whole table or page is empty |
 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. The title, the number of rows and `actions` stand in the header bar, the search and the filters in the `toolbar` below it, the range and the page numbers in the footer. All of them and the rows use `px-card`.
+- **TableFilters:** the popup, on a phone a sheet, starts with "Filters", how many are on and "Clear all" (`onClear`). Each filter has its name above a box of one line, which shows only the value; a long value is cut and stands whole in its `title`. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal, light teal for a step that waits for somebody, and a green check when all is done. Without them a badge: green when `isOn`, else neutral. `needsYou` turns both amber: only when the person looking has to act.
 - **StepsBar:** the same language as circles: a check for what is behind, a dot for the step it is on.
 - **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, a description and a `picture`: `StatCardBar` for parts, `StatCardTrend` for a change over time.

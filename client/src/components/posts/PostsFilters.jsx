@@ -9,7 +9,7 @@ export function PostsFilters({ projects, filters, size }) {
   const { can } = usePermission();
 
   return (
-    <TableFilters activeCount={filters.activeCount} size={size}>
+    <TableFilters activeCount={filters.activeCount} onClear={filters.clearFilters} size={size}>
       {can("projects.read") ? <ClientProjectFilters projects={projects} filters={filters} /> : null}
       <PostStatusFilter value={filters.status} onChange={filters.setStatus} />
     </TableFilters>

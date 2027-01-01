@@ -25,7 +25,10 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
           onChange={(period) => onChange(periodToAuditDays(period))}
         />
       </div>
-      <TableFilters activeCount={selects.filter(({ name }) => filters[name]).length}>
+      <TableFilters
+        activeCount={selects.filter(({ name }) => filters[name]).length}
+        onClear={() => onChange({ actor: null, entity: null, action: null })}
+      >
         {selects.map(({ name, label, options }) => (
           <FilterSelect
             key={name}
@@ -33,7 +36,7 @@ export function AuditLogFiltersBar({ filters, memberOptions, onChange }) {
             value={filters[name] ?? ALL.value}
             options={[ALL, ...options]}
             onChange={(value) => onChange({ [name]: value === ALL.value ? null : value })}
-            isActive={Boolean(filters[name])}
+            defaultValue={ALL.value}
           />
         ))}
       </TableFilters>

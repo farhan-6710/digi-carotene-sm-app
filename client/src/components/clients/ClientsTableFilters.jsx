@@ -1,8 +1,11 @@
+import { FilterField } from "@/components/shared/FilterField";
 import { FilterSelect } from "@/components/shared/FilterSelect";
 import { TableFilters } from "@/components/shared/TableFilters";
 import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { Switch } from "@/components/ui/switch";
 import { CLIENT_STATUS_FILTER_OPTIONS } from "@/constants/shared/activeStatusFilter";
+import { FILTER_ON_CLASS } from "@/constants/shared/formStyles";
+import { cn } from "@/lib/utils";
 
 // The search, status and renewal filters above the list of clients
 export function ClientsTableFilters({
@@ -13,10 +16,12 @@ export function ClientsTableFilters({
   onSearchQueryChange,
   renewalOnly,
   onRenewalOnlyChange,
+  onClear,
 }) {
   return (
     <TableFilters
       activeCount={(statusFilter !== "active" ? 1 : 0) + (renewalOnly ? 1 : 0)}
+      onClear={onClear}
       search={
         <TableSearchInput
           value={searchQuery}
@@ -31,16 +36,25 @@ export function ClientsTableFilters({
         value={statusFilter}
         onChange={onStatusFilterChange}
         options={CLIENT_STATUS_FILTER_OPTIONS}
-        isActive={statusFilter !== "active"}
+        defaultValue="active"
         disabled={isLoading}
       />
-      <label className="flex min-h-10 cursor-pointer items-center gap-2">
-        <Switch checked={renewalOnly} onCheckedChange={onRenewalOnlyChange} disabled={isLoading} />
-        <span>
-          Renewal due
-          <span className="block text-xs text-muted-foreground">Late or in the next 30 days</span>
-        </span>
-      </label>
+      <FilterField label="Renewal due" onClear={renewalOnly ? () => onRenewalOnlyChange(false) : undefined}>
+        <label
+          className={cn(
+            "flex h-9 cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-card px-2.5 hover:bg-accent",
+            renewalOnly && FILTER_ON_CLASS,
+          )}
+        >
+          <span className="truncate">Late or in the next 30 days</span>
+          <Switch
+            aria-label="Renewal due"
+            checked={renewalOnly}
+            onCheckedChange={onRenewalOnlyChange}
+            disabled={isLoading}
+          />
+        </label>
+      </FilterField>
     </TableFilters>
   );
 }

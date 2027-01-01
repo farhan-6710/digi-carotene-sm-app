@@ -17,6 +17,7 @@ import {
   SCOPE_ALL,
 } from "@/constants/follow-ups/followUps";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
 import { buildFollowUpRows, orderFollowUpRows } from "@/utils/follow-ups/followUps";
@@ -31,6 +32,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
   const [show] = useUrlParam(FOLLOW_UPS_SHOW_PARAM, "", FOLLOW_UP_KINDS);
   const [order, setOrder] = useUrlParam(FOLLOW_UPS_ORDER_PARAM, "urgent", ORDERS);
   const [dayParam, setDay] = useUrlParam(FOLLOW_UPS_DAY_PARAM, "");
+  const clearFilters = useClearUrlParams([FOLLOW_UPS_ORDER_PARAM, FOLLOW_UPS_DAY_PARAM]);
   const [search, setSearch] = useState("");
   const [opened, setOpened] = useState(null);
   const day = parseIsoDay(dayParam) ? dayParam : null; // null is today
@@ -72,6 +74,7 @@ export function FollowUpsToDo({ leads, scope, ownerId, isReady }) {
                   onOrderChange={setOrder}
                   day={day}
                   onDayChange={setDay}
+                  onClear={clearFilters}
                 />
               }
               isFiltered={Boolean(search || show)}

@@ -3,11 +3,13 @@ import { ChevronDown } from "lucide-react";
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { ComboBoxOptionList } from "@/components/shared/ComboBoxOptionList";
 import { useComboBox } from "@/hooks/shared/useComboBox";
+import { FILTER_ON_CLASS } from "@/constants/shared/formStyles";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 
-// A field to pick one option from a list with search. id: for its <label>; without one, listTitle is its name
+// A field to pick one option from a list with search. id: for its <label>; without one, listTitle is its name.
+// isActive: it is a filter that is on
 export function ComboBox({
   id,
   value,
@@ -22,6 +24,7 @@ export function ComboBox({
   mode = "value",
   onOpenChange,
   openDownward = false,
+  isActive = false,
 }) {
   const combo = useComboBox({ value, onChange, options, mode, onOpenChange });
 
@@ -41,7 +44,8 @@ export function ComboBox({
             onClick={combo.handleClick}
             placeholder={placeholder}
             disabled={disabled}
-            className="pr-9"
+            title={combo.inputValue || undefined}
+            className={cn("pr-9 text-ellipsis", isActive && FILTER_ON_CLASS)}
           />
           <ButtonTooltip label="Show the list">
             <button

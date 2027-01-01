@@ -45,6 +45,7 @@ export function MetricsTable({
       actions={
         <>
           <FilterMenu
+            hasNameInside
             label="Columns"
             Icon={Columns3}
             // Some columns are always chosen, so this is no filter

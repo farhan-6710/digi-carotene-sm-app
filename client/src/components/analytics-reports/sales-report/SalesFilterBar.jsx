@@ -6,15 +6,19 @@ import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 
 // The Filter button of the sales numbers, next to the period: the owner, for managers and admins, and the source
 export function SalesFilterBar() {
-  const { filters, canViewTeam, setOwnerIds, setSources } = useSalesReportFilters();
+  const { filters, canViewTeam, setOwnerIds, setSources, clearFilters } = useSalesReportFilters();
   const { picklistOptions } = useCrmSettings();
   const { ownerOptions } = useCrmMembers();
   const { ownerIds, sources } = filters;
 
+  // Without access to the team the owner is always the user, which is no filter
+  const activeCount = (canViewTeam ? ownerIds.length : 0) + sources.length;
+
   return (
-    <TableFilters activeCount={ownerIds.length + sources.length} size="default">
+    <TableFilters activeCount={activeCount} onClear={clearFilters} size="default">
       {canViewTeam ? (
         <MultiSelect
+          isFilter
           id="sales-owner-filter"
           label="Owner"
           value={ownerIds}
@@ -24,6 +28,7 @@ export function SalesFilterBar() {
         />
       ) : null}
       <MultiSelect
+        isFilter
         id="sales-source-filter"
         label="Source"
         value={sources}

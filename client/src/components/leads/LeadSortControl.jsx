@@ -11,7 +11,7 @@ export function LeadSortControl({ filters, onChange }) {
   const isAscending = filters.dir === "asc";
 
   return (
-    <div className="flex items-center gap-2 *:data-[slot=select-trigger]:max-w-none *:data-[slot=select-trigger]:flex-1">
+    <div className="flex items-end gap-controls *:first:flex-1">
       <FilterSelect
         label="Sort by"
         value={filters.sort}
@@ -21,7 +21,7 @@ export function LeadSortControl({ filters, onChange }) {
       <Button
         type="button"
         variant="outline"
-        size="icon-sm"
+        size="icon"
         aria-label={isAscending ? "Smallest or oldest first. Turn around" : "Largest or newest first. Turn around"}
         title={isAscending ? "Smallest or oldest first" : "Largest or newest first"}
         onClick={() => onChange({ dir: isAscending ? "desc" : "asc" })}

@@ -209,7 +209,7 @@ UI parts: [DESIGN](./DESIGN.md#parts). Each file explains its own use.
 |---------------|-----|
 | What the role may do | `usePermission`, `PermissionButton`, `PermissionLink` |
 | The name and logo of the organisation | `useOrganisation` |
-| Filter, tab or sort in the address; a period | `useUrlParam`; `usePeriod` |
+| Filter, tab or sort in the address; clear several at once; a period | `useUrlParam`; `useClearUrlParams`; `usePeriod` |
 | Rows to pick and delete together | `useBulkSelection`, `useBulkSelectColumns` |
 | Choices for a picker; the order of a list | `usePickerOptions`; `useSaveOrder` |
 | The chosen account in the results pages | `useSelectedAdAccount`, `useSelectedSocialAccount` |
