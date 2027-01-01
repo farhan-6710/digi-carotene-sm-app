@@ -61,7 +61,7 @@ export function TeamPage() {
                 <span className="sr-only sm:not-sr-only">Roles</span>
               </Link>
             </Button>
-            <Button variant="primary" onClick={() => setIsFormOpen(true)}>
+            <Button variant="accent" onClick={() => setIsFormOpen(true)}>
               <Plus aria-hidden="true" />
               Add team member
             </Button>

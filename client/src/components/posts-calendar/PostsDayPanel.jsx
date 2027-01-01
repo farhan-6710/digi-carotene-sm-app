@@ -66,7 +66,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
           </p>
         </FadeInOnChange>
         {canCreate ? (
-          <Button asChild className="shrink-0">
+          <Button asChild variant="outline" className="shrink-0">
             <Link to={buildAddPostsPath({ date: day })}>
               <Plus aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">Add post</span>

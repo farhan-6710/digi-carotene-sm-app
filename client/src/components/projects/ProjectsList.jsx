@@ -51,7 +51,7 @@ export function ProjectsList({
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
       actions={
-        <PermissionButton permission="projects.create" variant="primary" type="button" onClick={() => setIsAdding(true)}>
+        <PermissionButton permission="projects.create" variant="accent" type="button" onClick={() => setIsAdding(true)}>
           <Plus aria-hidden="true" />
           Add project
         </PermissionButton>

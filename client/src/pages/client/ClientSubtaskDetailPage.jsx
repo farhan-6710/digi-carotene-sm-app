@@ -54,7 +54,7 @@ export function ClientSubtaskDetailPage() {
         }
         answerButton={
           // The comments are on the page of the task
-          <Button asChild variant="primary">
+          <Button asChild variant="accent">
             <Link to={back.to}>Answer on the task</Link>
           </Button>
         }

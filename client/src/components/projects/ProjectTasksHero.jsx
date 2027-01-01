@@ -55,7 +55,7 @@ export function ProjectTasksHero({ project, tasks, back, onEdit, onDelete }) {
             title={nextTask ? "Due first" : "Next step"}
             button={
               nextTask ? (
-                <Button variant="primary" asChild>
+                <Button variant="accent" asChild>
                   <Link to={`?${TASK_DRAWER_PARAM}=${nextTask.key}`}>Open task</Link>
                 </Button>
               ) : null

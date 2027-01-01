@@ -27,7 +27,7 @@ export function PostNextStep({ post, canUpdate }) {
         canUpdate ? (
           <div className="flex flex-wrap items-center gap-2">
             {status ? (
-              <Button type="button" variant="primary" disabled={isSaving} aria-busy={isSaving} onClick={() => changeStatus.mutate(status)}>
+              <Button type="button" variant="accent" disabled={isSaving} aria-busy={isSaving} onClick={() => changeStatus.mutate(status)}>
                 {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
                 {label}
               </Button>

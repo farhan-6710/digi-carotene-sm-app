@@ -74,7 +74,7 @@ export function TasksPageContent({ page, tasks, tasksQuery, list, quickViews, de
         can("tasks.create") ? (
           <>
             <TasksQuickAddBar projectKey={list.projectFilter === TASKS_ALL_PROJECTS ? "" : list.projectFilter} />
-            <Button variant="primary" onClick={() => setForm({ task: null })}>
+            <Button variant="accent" onClick={() => setForm({ task: null })}>
               <Plus aria-hidden="true" /> Add task
             </Button>
           </>

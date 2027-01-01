@@ -15,7 +15,7 @@ export function ProfileLoadError() {
         title="Could not load your account"
         text="Check your connection and try again."
       >
-        <Button type="button" onClick={() => void refreshProfile()}>
+        <Button type="button" variant="accent" onClick={() => void refreshProfile()}>
           Try again
         </Button>
         <Button type="button" variant="outline" onClick={() => void signOut()}>

@@ -58,7 +58,7 @@ export function ClientTaskDetailPage() {
         back={back}
         eyebrow={task.projects?.project_name}
         answerButton={
-          <Button type="button" variant="primary" onClick={openAnswerBox}>
+          <Button type="button" variant="accent" onClick={openAnswerBox}>
             Write your answer
           </Button>
         }

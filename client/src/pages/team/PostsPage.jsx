@@ -36,7 +36,7 @@ export function PostsPage() {
       error={projects.error?.message}
       onRetry={() => void projects.refetch()}
       actions={
-        <PermissionButton permission="posts.create" variant="primary" asChild>
+        <PermissionButton permission="posts.create" variant="accent" asChild>
           <Link to={ADD_POSTS_PATH}>
             <Plus aria-hidden="true" />
             Add posts

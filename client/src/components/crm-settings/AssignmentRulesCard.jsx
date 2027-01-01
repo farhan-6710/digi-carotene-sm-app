@@ -40,7 +40,7 @@ export function AssignmentRulesCard({ readOnly }) {
       description="Choose who gets a new lead without an owner, for example from an import. The first rule that fits counts, so put the most important one on top."
       actions={
         readOnly ? null : (
-          <Button type="button" size="sm" onClick={() => setForm({ rule: null })} disabled={!rulesQuery.data}>
+          <Button type="button" variant="accent" size="sm" onClick={() => setForm({ rule: null })} disabled={!rulesQuery.data}>
             <Plus />
             Add rule
           </Button>

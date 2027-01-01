@@ -9,13 +9,12 @@ export function HorizontalBarChart({
   title,
   description,
   data,
-  color = "var(--chart-1)",
   emptyMessage,
   valueLabel = "Posts",
   action,
 }) {
   const chartHeight = Math.max(data.length * 36, 160);
-  const chartConfig = { value: { label: valueLabel, color } };
+  const chartConfig = { value: { label: valueLabel, color: "var(--chart-1)" } };
 
   return (
     <ChartCard
@@ -39,7 +38,7 @@ export function HorizontalBarChart({
           <XAxis type="number" hide />
           <YAxis type="category" dataKey="label" width={120} {...CHART_AXIS} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey="value" fill={color} radius={CHART_BAR_CORNERS} barSize={20}>
+          <Bar dataKey="value" fill="var(--color-value)" radius={CHART_BAR_CORNERS} barSize={20}>
             <LabelList dataKey="value" position="right" className="fill-foreground font-semibold" />
           </Bar>
         </BarChart>

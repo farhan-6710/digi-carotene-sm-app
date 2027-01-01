@@ -22,7 +22,7 @@ export function HomeHero() {
           {HOME_HERO.text}
         </FadeIn>
         <FadeIn kind="heading" className="flex flex-wrap gap-3">
-          <Button asChild variant="primary">
+          <Button asChild variant="accent">
             <Link to="/#contact">
               <MessageCircle aria-hidden="true" />
               Get in touch

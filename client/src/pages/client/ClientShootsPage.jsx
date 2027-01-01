@@ -38,7 +38,7 @@ export function ClientShootsPage() {
       error={bookings.error?.message}
       onRetry={() => void bookings.refetch()}
       actions={
-        <Button variant="primary" onClick={() => setIsBookOpen(true)} disabled={!clientId}>
+        <Button variant="accent" onClick={() => setIsBookOpen(true)} disabled={!clientId}>
           <CalendarPlus className="size-4" aria-hidden="true" />
           Book a shoot
         </Button>

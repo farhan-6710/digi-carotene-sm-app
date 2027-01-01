@@ -54,7 +54,7 @@ export function ProjectTasksSection({ projectId, projectKind }) {
         <TaskStatusFilter value={statusFilter} onChange={setStatusFilter} disabled={isLoading} />
         <TaskSortSelect value={sort} onChange={setSort} disabled={isLoading} />
       </TableFilters>
-      <PermissionButton permission="tasks.create" type="button" size="sm" onClick={() => setForm({ task: null })}>
+      <PermissionButton permission="tasks.create" type="button" variant="outline" size="sm" onClick={() => setForm({ task: null })}>
         <Plus aria-hidden="true" />
         <span>
           Add<span className="sr-only sm:not-sr-only"> task</span>

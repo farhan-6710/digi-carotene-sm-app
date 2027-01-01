@@ -51,7 +51,7 @@ export function LeadsBoardPage() {
         void config.reload();
       }}
       actions={
-        <PermissionButton permission="leads.create" variant="primary" type="button" onClick={() => setIsAddOpen(true)}>
+        <PermissionButton permission="leads.create" variant="accent" type="button" onClick={() => setIsAddOpen(true)}>
           <Plus aria-hidden="true" />
           Add lead
         </PermissionButton>

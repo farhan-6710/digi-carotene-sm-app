@@ -19,7 +19,7 @@ export function ReportEmpty({ client }) {
           : "You then see what is in the report, and can download it or send it by email."}
       </p>
       {client && canManageAccounts ? (
-        <Button asChild>
+        <Button asChild variant="accent">
           <Link to={connectedAccountsPath}>Connect an account</Link>
         </Button>
       ) : null}
