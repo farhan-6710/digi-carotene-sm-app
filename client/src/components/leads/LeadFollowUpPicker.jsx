@@ -22,21 +22,23 @@ export function LeadFollowUpPicker({
   disabled = false,
 }) {
   return (
-    <div className="space-y-2">
-      <span className={FIELD_LABEL_CLASS}>Next follow-up *</span>
-      <div className="flex flex-wrap gap-2 max-sm:*:grow">
-        {QUICK_PICKS.map((pick) => (
-          <Button
-            key={pick.id}
-            type="button"
-            size="sm"
-            variant={value?.date === quickPickValue(pick.id).date ? "primary" : "outline"}
-            disabled={disabled}
-            onClick={() => onChange(quickPickValue(pick.id, value?.time || undefined))}
-          >
-            {pick.label}
-          </Button>
-        ))}
+    <div className="space-y-section">
+      <div className="space-y-2">
+        <span className={FIELD_LABEL_CLASS}>Next follow-up *</span>
+        <div className="flex flex-wrap gap-controls max-sm:*:grow">
+          {QUICK_PICKS.map((pick) => (
+            <Button
+              key={pick.id}
+              type="button"
+              size="sm"
+              variant={value?.date === quickPickValue(pick.id).date ? "primary" : "outline"}
+              disabled={disabled}
+              onClick={() => onChange(quickPickValue(pick.id, value?.time || undefined))}
+            >
+              {pick.label}
+            </Button>
+          ))}
+        </div>
       </div>
       <DateTimePicker
         label="Date & time (IST)"

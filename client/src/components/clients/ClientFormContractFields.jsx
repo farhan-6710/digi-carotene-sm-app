@@ -17,9 +17,9 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
   const members = usePickerOptions(QUERY_KEYS.TEAM_MEMBERS, fetchTeamMembers);
 
   return (
-    <section className="@container space-y-4 border-t pt-5">
-      <h3 className="font-semibold">Contract</h3>
-      <div className="grid gap-4 @sm:grid-cols-2">
+    <section className="@container space-y-section border-t pt-section">
+      <h3 className="section-title">Contract</h3>
+      <div className="grid gap-section @sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="account-owner" className={FIELD_LABEL_CLASS}>
             Account owner
@@ -75,7 +75,7 @@ export function ClientFormContractFields({ values, onFieldChange, disabled }) {
         />
       </label>
 
-      <div className="grid gap-4 @sm:grid-cols-2">
+      <div className="grid gap-section @sm:grid-cols-2">
         <DatePicker
           label="Contract start"
           value={values.contractStart}

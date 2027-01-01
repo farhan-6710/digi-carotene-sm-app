@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteAssignmentRule } from "@/services/crm-settings/assignmentRulesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,13 +21,12 @@ export function DeleteAssignmentRuleDialog({ rule, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={rule !== null}
       onOpenChange={onClose}
       title="Delete assignment rule?"
       description={`"${rule?.name ?? ""}" no longer gives new leads to your team. Leads that have an owner keep them.`}
       confirmLabel="Delete rule"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

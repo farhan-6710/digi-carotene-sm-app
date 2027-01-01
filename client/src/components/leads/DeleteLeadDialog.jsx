@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { LEADS_PATH } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadsInBulk } from "@/services/leads/leadsService";
@@ -29,13 +29,11 @@ export function DeleteLeadDialog({ lead, open, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onClose}
       title="Delete this lead?"
       description="An admin can restore this lead under More, Deleted leads."
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

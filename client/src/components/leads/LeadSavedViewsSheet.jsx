@@ -7,7 +7,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { PagedList } from "@/components/shared/PagedList";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LEAD_STATUS_STAGES } from "@/constants/leads/leadStages";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchLeadSavedViews } from "@/services/leads/leadSavedViewsService";
@@ -61,7 +61,7 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
             <SheetTitle>Saved views</SheetTitle>
             <SheetDescription>Open a view to see your leads with its filters and order.</SheetDescription>
           </SheetHeader>
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+          <SheetBody className="space-y-section">
             <section className="space-y-2">
               <h3 className="text-xs font-semibold text-muted-foreground">Ready-made</h3>
               <ul className="-mx-3">
@@ -92,7 +92,7 @@ export function LeadSavedViewsSheet({ onApply, onClose }) {
                 )}
               />
             </section>
-          </div>
+          </SheetBody>
         </SheetContent>
       </Sheet>
       <DeleteLeadViewDialog view={viewToDelete} onClose={() => setViewToDelete(null)} />

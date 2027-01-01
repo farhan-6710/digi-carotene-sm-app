@@ -24,7 +24,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/40 duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 z-50 bg-black/25 duration-200 dark:bg-black/50 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-4 right-4"
+              className="absolute top-3 right-3"
               size="icon-sm"
               aria-label="Close"
             >
@@ -77,17 +77,29 @@ function SheetHeader({ className, ...props }) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-1 border-b p-5 pr-14", className)}
+      className={cn("flex flex-col gap-1 border-b p-card pr-14", className)}
       {...props}
     />
   )
 }
 
+// What stands between the header and the footer. Only this part scrolls
+function SheetBody({ className, ...props }) {
+  return (
+    <div
+      data-slot="sheet-body"
+      className={cn("min-h-0 flex-1 overflow-y-auto p-card", className)}
+      {...props}
+    />
+  )
+}
+
+// The grey bar at the bottom, as in a popup. It also fills the space of the home bar of a phone
 function SheetFooter({ className, ...props }) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex justify-end gap-2 border-t p-5", className)}
+      className={cn("mt-auto -mb-[env(safe-area-inset-bottom)] flex justify-end gap-controls border-t bg-muted/50 p-card pb-[calc(var(--spacing-card)+env(safe-area-inset-bottom))]", className)}
       {...props}
     />
   )
@@ -101,7 +113,7 @@ function SheetTitle({
     <SheetPrimitive.Title
       data-slot="sheet-title"
       className={cn(
-        "section-title",
+        "section-title wrap-anywhere",
         className
       )}
       {...props}
@@ -126,6 +138,7 @@ export {
   Sheet,
   SheetContent,
   SheetHeader,
+  SheetBody,
   SheetFooter,
   SheetTitle,
   SheetDescription,

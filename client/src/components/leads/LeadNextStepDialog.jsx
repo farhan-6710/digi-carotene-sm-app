@@ -1,17 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CalendarClock } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { LeadFollowUpPicker } from "@/components/leads/LeadFollowUpPicker";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { quickPickValue } from "@/utils/leads/leadFollowUpDates";
 import { showToast } from "@/utils/shared/showToast";
@@ -36,14 +30,15 @@ export function LeadNextStepDialog({ title, initial, saveFollowUp, savedText, on
   const isSaving = saveMutation.isPending;
 
   return (
-    <Dialog open onOpenChange={() => !isSaving && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>Pick when to contact this lead next.</DialogDescription>
-        </DialogHeader>
-        <LeadFollowUpPicker value={value} onChange={setValue} note={note} onNoteChange={setNote} disabled={isSaving} />
-        <DialogFooter>
+    <Modal
+      open
+      onOpenChange={() => !isSaving && onClose()}
+      icon={CalendarClock}
+      title={title}
+      description="Pick when to contact this lead next."
+      size="medium"
+      footer={
+        <>
           <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
             Cancel
           </Button>
@@ -51,8 +46,10 @@ export function LeadNextStepDialog({ title, initial, saveFollowUp, savedText, on
             {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
             Save follow-up
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <LeadFollowUpPicker value={value} onChange={setValue} note={note} onNoteChange={setNote} disabled={isSaving} />
+    </Modal>
   );
 }

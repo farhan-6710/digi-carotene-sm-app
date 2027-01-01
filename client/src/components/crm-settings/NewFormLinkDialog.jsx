@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link2 } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { createFormLink } from "@/services/crm-settings/crmSettingsService";
 import { showToast } from "@/utils/shared/showToast";
@@ -22,9 +23,10 @@ export function NewFormLinkDialog({ open, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open={open}
       onOpenChange={onClose}
+      icon={Link2}
       title="Make a new link?"
       description="The old link stops working at once, everywhere you shared it."
       confirmLabel="Make a new link"

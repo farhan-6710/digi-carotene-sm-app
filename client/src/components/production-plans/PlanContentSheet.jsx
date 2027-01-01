@@ -6,7 +6,7 @@ import { PlanContentDetails } from "@/components/production-plans/PlanContentDet
 import { PlanContentMoreMenu } from "@/components/production-plans/PlanContentMoreMenu";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { getContentStatus, getOwnWaitingApprovals, isOpenContent, isRejected } from "@/utils/production-plans/planContentStatus";
 
@@ -29,21 +29,21 @@ export function PlanContentSheet({ content, plan, access, place, onPrevious, onN
         </SheetHeader>
 
         {/* The keyboard starts here: the arrows scroll, and Enter can't change an approval by accident */}
-        <div
+        <SheetBody
           role="group"
           aria-label="Details and approvals"
           tabIndex={0}
-          className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+          className="space-y-section outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
         >
           <PlanContentDetails content={content} plan={plan} />
 
           <PlanContentApprovals content={content} plan={plan} access={access} />
-        </div>
+        </SheetBody>
 
         {access.canEditContents || access.ownApprovals.length > 0 ? (
-          <SheetFooter className="mt-0 min-h-17 flex-wrap items-center py-3">
+          <SheetFooter className="mb-0 min-h-17 flex-wrap items-center py-3">
             {access.canEditContents ? (
-              <div className="mr-auto flex gap-2">
+              <div className="mr-auto flex gap-controls">
                 <Button type="button" variant="outline" onClick={onEdit}>
                   <Pencil aria-hidden="true" />
                   <span className="sr-only sm:not-sr-only">Edit</span>
@@ -57,7 +57,7 @@ export function PlanContentSheet({ content, plan, access, place, onPrevious, onN
         ) : null}
 
         {/* Always at the very bottom, so that it stays in place from one content to the next */}
-        <div className="flex items-center justify-between gap-2 border-t px-5 py-2.5">
+        <div className="flex items-center justify-between gap-2 border-t px-card py-2.5">
           <Button type="button" variant="ghost" size="sm" disabled={!onPrevious} onClick={onPrevious}>
             <ChevronLeft aria-hidden="true" />
             Previous

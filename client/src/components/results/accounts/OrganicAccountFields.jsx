@@ -3,6 +3,7 @@ import { AccountTextField } from "@/components/results/accounts/AccountTextField
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { ORGANIC_PLATFORM_ICON } from "@/constants/results/accounts/accounts";
 import { ORGANIC_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/results/shared/platforms";
+import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 
 // The fields of an Instagram account or Facebook Page
 export function OrganicAccountFields({ values, clientName, disabled, onFieldChange }) {
@@ -17,7 +18,7 @@ export function OrganicAccountFields({ values, clientName, disabled, onFieldChan
   return (
     <>
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-muted-foreground">Platform</p>
+        <p className={FIELD_LABEL_CLASS}>Platform</p>
         <ViewSwitch
           label="Platform"
           items={platforms}

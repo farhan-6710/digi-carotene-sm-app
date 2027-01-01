@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CircleCheck } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateLeadActivityStatus } from "@/services/leads/leadActivitiesService";
@@ -32,9 +33,10 @@ export function CloseActivityDialog({ activity, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open={activity !== null}
       onOpenChange={close}
+      icon={CircleCheck}
       title={isMeeting ? "Meeting result" : `Mark ${activity?.label.toLowerCase() ?? "it"} as done?`}
       description={
         isMeeting ? "Write down what came out of it. You find it again in the timeline of the lead." : "You find it again in the timeline of the lead."
@@ -56,6 +58,6 @@ export function CloseActivityDialog({ activity, onClose }) {
           />
         </label>
       ) : null}
-    </ConfirmDialog>
+    </ConfirmationModal>
   );
 }

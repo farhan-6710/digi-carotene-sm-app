@@ -6,7 +6,7 @@ import { ASSISTANT_NAME } from "@/constants/assistant/assistantChat";
 // Before the first question: what Pulse does, and questions that fit the open page
 export function AssistantWelcome({ topic, onAsk }) {
   return (
-    <div className="space-y-6 p-5">
+    <div className="space-y-section p-card">
       <div className="space-y-2">
         <AssistantLogo className="size-9 text-primary" />
         <h3 className="section-title">What do you want to know?</h3>

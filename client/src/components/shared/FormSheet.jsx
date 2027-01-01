@@ -5,7 +5,7 @@ import { AskBeforeLeaving } from "@/components/shared/AskBeforeLeaving";
 import { LeaveDialog } from "@/components/shared/LeaveDialog";
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 // A form in a panel from the right, full screen on a phone, with Cancel and Save. Show it only while it is open, so that
 // it starts fresh every time. It stays open while it saves, and asks before it closes with hasUnsavedChanges
@@ -44,7 +44,7 @@ export function FormSheet({
           </SheetHeader>
           {/* A real form, so that Enter in a field saves. noValidate: the server checks the values */}
           <form noValidate onSubmit={save} className="flex min-h-0 flex-1 flex-col">
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">{children}</div>
+            <SheetBody className="space-y-section">{children}</SheetBody>
             <SheetFooter>
               <Button type="button" variant="outline" onClick={askBeforeLeaving} disabled={isSaving}>
                 Cancel

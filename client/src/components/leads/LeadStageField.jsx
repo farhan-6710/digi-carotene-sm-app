@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
 import { LeadStageChangeDialog } from "@/components/leads/LeadStageChangeDialog";
@@ -56,16 +57,19 @@ export function LeadStageField({ lead, canEdit }) {
           ))}
         </SelectContent>
       </Select>
-      <LeadStageChangeDialog
-        open={askingStage !== null}
-        stage={askingStage}
-        count={1}
-        askLostReason={missing.lostReason}
-        askExpectedValue={missing.expectedValue}
-        isSaving={stageMutation.isPending}
-        onCancel={() => setAskingStage(null)}
-        onConfirm={(extras) => stageMutation.mutate({ stage: askingStage, extras })}
-      />
+      <AnimatePresence>
+        {askingStage ? (
+          <LeadStageChangeDialog
+            stage={askingStage}
+            count={1}
+            askLostReason={missing.lostReason}
+            askExpectedValue={missing.expectedValue}
+            isSaving={stageMutation.isPending}
+            onCancel={() => setAskingStage(null)}
+            onConfirm={(extras) => stageMutation.mutate({ stage: askingStage, extras })}
+          />
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

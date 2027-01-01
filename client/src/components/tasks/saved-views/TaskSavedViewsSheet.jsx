@@ -6,7 +6,7 @@ import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { DeleteTaskViewDialog } from "@/components/tasks/saved-views/DeleteTaskViewDialog";
 import { TaskViewsSection } from "@/components/tasks/saved-views/TaskViewsSection";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ALL_TASKS_PATH, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { READY_MADE_TASK_VIEWS } from "@/constants/tasks/taskViews";
@@ -47,7 +47,7 @@ export function TaskSavedViewsSheet({ page: currentPage, onClose }) {
             <SheetTitle>Saved views</SheetTitle>
             <SheetDescription>Open a view to see your tasks with its filters, order and groups.</SheetDescription>
           </SheetHeader>
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+          <SheetBody className="space-y-section">
             <TaskViewsSection title="Ready-made" views={READY_MADE_TASK_VIEWS} onOpen={openReadyMade} />
             <TaskViewsSection title="Yours" views={ownViews ?? []} onOpen={openSaved} onDelete={setViewToDelete}>
               {viewsQuery.isPending ? <RowsSkeleton rows={2} /> : null}
@@ -66,7 +66,7 @@ export function TaskSavedViewsSheet({ page: currentPage, onClose }) {
                 onDelete={getScope("tasks.update") === "all" ? setViewToDelete : undefined}
               />
             ) : null}
-          </div>
+          </SheetBody>
         </SheetContent>
       </Sheet>
       <DeleteTaskViewDialog view={viewToDelete} onClose={() => setViewToDelete(null)} />

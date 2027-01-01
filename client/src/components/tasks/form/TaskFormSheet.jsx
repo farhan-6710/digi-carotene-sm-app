@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Clock } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { TaskFormFields } from "@/components/tasks/form/TaskFormFields";
 import { TaskFormMoreFields } from "@/components/tasks/form/TaskFormMoreFields";
@@ -78,9 +79,10 @@ export function TaskFormSheet({ task, projectKey = "", onClose }) {
         <TaskFormFields {...fieldProps} />
         <TaskFormMoreFields {...fieldProps} isEditing={task !== null} />
       </FormSheet>
-      <ConfirmDialog
+      <ConfirmationModal
         open={isAskingLate}
         onOpenChange={setIsAskingLate}
+        icon={Clock}
         title="Add a late task?"
         description="This due time has already passed, so the task will be late from the start."
         confirmLabel="Add task"

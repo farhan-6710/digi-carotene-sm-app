@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LEAD_COLUMN_CHOICES, LEAD_COLUMN_IDS, LEAD_COLUMN_LABELS } from "@/constants/leads/leadColumns";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { updateCrmPreferences } from "@/services/leads/crmPreferencesService";
@@ -50,14 +50,14 @@ export function LeadColumnsSheet({ columns, onClose }) {
           <SheetTitle>Choose columns</SheetTitle>
           <SheetDescription>Pick what you want to see about each lead.</SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto p-2">
+        <SheetBody className="p-2">
           {LEAD_COLUMN_CHOICES.map((column) => (
             <label key={column} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 hover:bg-muted">
               <Checkbox checked={columns.includes(column)} onCheckedChange={() => toggleColumn(column)} />
               {LEAD_COLUMN_LABELS[column]}
             </label>
           ))}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );

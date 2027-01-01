@@ -23,7 +23,7 @@ export function AssistantComposer({ inputRef, about, isBusy, onSend, onStop }) {
   }
 
   return (
-    <div className="shrink-0 space-y-2 border-t px-5 py-3">
+    <div className="shrink-0 space-y-2 border-t px-card py-3">
       <div className="flex items-end gap-1.5">
         <textarea
           ref={inputRef}

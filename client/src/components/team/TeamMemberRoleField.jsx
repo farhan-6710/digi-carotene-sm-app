@@ -11,7 +11,7 @@ export function TeamMemberRoleField({ value, onChange, disabled }) {
   const chosenRole = roles.items.find((role) => role.id === value);
 
   return (
-    <div className="space-y-2 border-t pt-5 text-xs text-muted-foreground">
+    <div className="space-y-2 border-t pt-section text-xs text-muted-foreground">
       <label htmlFor="team-role" className="block font-semibold">Role *</label>
       <ComboBox
         id="team-role"

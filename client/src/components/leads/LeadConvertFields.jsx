@@ -24,7 +24,7 @@ export function LeadConvertFields({ values, onFieldChange, memberOptions }) {
         Create first project
       </label>
       {values.makeProject ? (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-section sm:grid-cols-2">
           <Select value={values.projectType} onValueChange={(value) => onFieldChange("projectType", value)}>
             <SelectTrigger className="w-full" aria-label="Project type">
               <SelectValue />

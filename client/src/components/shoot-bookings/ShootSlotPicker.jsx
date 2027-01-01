@@ -31,7 +31,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
 
   return (
     <>
-      <div className="flex justify-center rounded-xl border border-border/60">
+      <div className="flex justify-center rounded-xl border">
         <Calendar
           mode="single"
           selected={parseIsoDay(form.date)}
@@ -49,7 +49,7 @@ export function ShootSlotPicker({ form, onFieldChange, ownSlot, disabled }) {
       ) : null}
 
       {!isLoading && form.date ? (
-        <FadeInOnChange tab={form.date} className="space-y-4">
+        <FadeInOnChange tab={form.date} className="space-y-section">
           <p className="text-sm font-semibold text-foreground">{formatShootDay(form.date)}</p>
           <ShootTimeGrid
             label="Start time *"

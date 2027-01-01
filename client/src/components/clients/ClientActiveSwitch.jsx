@@ -9,7 +9,7 @@ export function ClientActiveSwitch({
   disabled = false,
 }) {
   return (
-    <div className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3">
+    <div className="rounded-xl border p-card">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
           <p className="text-sm font-medium text-foreground">Status</p>

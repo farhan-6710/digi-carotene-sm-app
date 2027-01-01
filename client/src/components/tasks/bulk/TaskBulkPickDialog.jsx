@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { CalendarDays, FolderKanban, UserPlus, UserStar } from "lucide-react";
 
 import { TeamMemberSelect } from "@/components/team/TeamMemberSelect";
 import { TaskProjectSelect } from "@/components/tasks/form/TaskProjectSelect";
 import { toBulkValues, EMPTY_PICK_STATE } from "@/utils/tasks/taskBulk";
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { ViewSwitch } from "@/components/shared/ViewSwitch";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,8 @@ import { showToast } from "@/utils/shared/showToast";
 const TITLES = {
   assignee: "Assign", reviewer: "Set the reviewer of", project: "Move to a project:", due: "Change the due date of",
 };
+
+const ICONS = { assignee: UserPlus, reviewer: UserStar, project: FolderKanban, due: CalendarDays };
 
 const ASSIGN_MODES = [
   { id: "replace", label: "Replace assignees" },
@@ -41,9 +44,10 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
   const values = toBulkValues(kind, state);
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open
       onOpenChange={onClose}
+      icon={ICONS[kind]}
       title={`${TITLES[kind]} ${count} ${count === 1 ? "task" : "tasks"}`}
       description={kind === "due" ? "Closed tasks keep their date." : "Tasks that you may not change stay as they are. You see which ones."}
       confirmLabel="Apply"
@@ -69,6 +73,6 @@ export function TaskBulkPickDialog({ kind, count, isSaving, onApply, onClose }) 
       {picksDays ? (
         <Input aria-label="Days" inputMode="numeric" placeholder="Days, such as +3 or -2" value={state.shift} onChange={(event) => patch({ shift: event.target.value })} />
       ) : null}
-    </ConfirmDialog>
+    </ConfirmationModal>
   );
 }

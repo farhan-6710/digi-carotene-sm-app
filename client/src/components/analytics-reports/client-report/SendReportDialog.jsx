@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { Mail } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
 import { TagInput } from "@/components/shared/TagInput";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useReturnFocus } from "@/hooks/shared/useReturnFocus";
 import { emailReport } from "@/services/analytics-reports/reportEmailService";
 import { makeReportPdf } from "@/utils/analytics-reports/client-report/reportPdfFile";
@@ -46,34 +47,17 @@ export function SendReportDialog({ report, clientEmail, onClose }) {
   };
 
   return (
-    <Dialog open onOpenChange={() => !send.isPending && onClose()}>
-      <DialogContent onOpenAutoFocus={startInTextField} onCloseAutoFocus={returnFocus.onCloseAutoFocus}>
-        <DialogHeader>
-          <DialogTitle>{isAsking ? `Send to ${countPeople(emails)}?` : "Send by email"}</DialogTitle>
-          <DialogDescription>
-            {report.clientName}, {formatReportPeriod(report.from, report.to)}, as a PDF.
-            {isAsking ? " A sent email cannot be taken back." : null}
-          </DialogDescription>
-        </DialogHeader>
-
-        {isAsking ? (
-          <ul className="max-h-60 divide-y overflow-y-auto rounded-md border bg-background px-3">
-            {emails.map((email) => (
-              <li key={email} className="py-2 text-sm break-all">
-                {email}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          // A fixed height: leaving the field adds the typed address, and "Continue" must not move away under the click
-          <div className="-m-1 h-44 overflow-y-auto p-1">
-            <TagInput id={ADDRESSES_ID} label="To" value={emails} onChange={setEmails} placeholder="name@company.com" inputMode="email" />
-            <p className="mt-2 text-xs text-muted-foreground">Press Enter after each address, up to 10. Everyone sees the other addresses.</p>
-          </div>
-        )}
-
-        {isAsking ? (
-          <DialogFooter key="ask">
+    <Modal
+      open
+      onOpenChange={() => !send.isPending && onClose()}
+      icon={Mail}
+      title={isAsking ? `Send to ${countPeople(emails)}?` : "Send by email"}
+      description={`${report.clientName}, ${formatReportPeriod(report.from, report.to)}, as a PDF.${isAsking ? " A sent email cannot be taken back." : ""}`}
+      onOpenAutoFocus={startInTextField}
+      onCloseAutoFocus={returnFocus.onCloseAutoFocus}
+      footer={
+        isAsking ? (
+          <Fragment key="ask">
             <Button type="button" variant="outline" disabled={send.isPending} onClick={() => setIsAsking(false)}>
               Back
             </Button>
@@ -82,18 +66,34 @@ export function SendReportDialog({ report, clientEmail, onClose }) {
               {send.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
               Send
             </Button>
-          </DialogFooter>
+          </Fragment>
         ) : (
-          <DialogFooter key="addresses">
+          <Fragment key="addresses">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
             <Button type="button" onClick={goOn}>
               Continue
             </Button>
-          </DialogFooter>
-        )}
-      </DialogContent>
-    </Dialog>
+          </Fragment>
+        )
+      }
+    >
+      {isAsking ? (
+        <ul className="max-h-60 divide-y overflow-y-auto rounded-md border px-3">
+          {emails.map((email) => (
+            <li key={email} className="py-2 break-all">
+              {email}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        // A fixed height: leaving the field adds the typed address, and "Continue" must not move away under the click
+        <div className="-m-1 h-44 overflow-y-auto p-1">
+          <TagInput id={ADDRESSES_ID} label="To" value={emails} onChange={setEmails} placeholder="name@company.com" inputMode="email" />
+          <p className="mt-2 text-xs text-muted-foreground">Press Enter after each address, up to 10. Everyone sees the other addresses.</p>
+        </div>
+      )}
+    </Modal>
   );
 }

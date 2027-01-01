@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { format, parseISO } from "date-fns";
+import { CalendarDays } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { DatePicker } from "@/components/shared/DatePicker";
 import { Input } from "@/components/ui/input";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
@@ -23,9 +24,10 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
   }
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open
       onOpenChange={onClose}
+      icon={CalendarDays}
       title={day ? `Move to ${day.label}?` : "Move to another day"}
       description={task.title}
       confirmLabel="Move"
@@ -45,6 +47,6 @@ export function MoveTaskDialog({ task, day, isSaving, onClose, onConfirm }) {
           />
         </label>
       ) : null}
-    </ConfirmDialog>
+    </ConfirmationModal>
   );
 }

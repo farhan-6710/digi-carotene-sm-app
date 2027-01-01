@@ -38,9 +38,9 @@ export function AssistantMessages({ chat, onAskAgain, onNavigate }) {
     );
 
   return (
-    <div className="space-y-5 px-5">
+    <div className="space-y-section px-card">
       {messages.slice(0, lastQuestion).map(showMessage)}
-      <div ref={lastQuestionRef} className="min-h-[100cqh] space-y-5 py-5">
+      <div ref={lastQuestionRef} className="min-h-[100cqh] space-y-section py-card">
         {messages.slice(lastQuestion).map((message, index) => showMessage(message, lastQuestion + index))}
         {isBusy ? (
           <p className="flex items-center gap-2 text-muted-foreground">

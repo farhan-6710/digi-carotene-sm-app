@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { UserPen } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { TeamMemberRoleField } from "@/components/team/TeamMemberRoleField";
 import { Input } from "@/components/ui/input";
@@ -88,9 +89,9 @@ export function TeamMemberFormSheet({ member, onClose }) {
         />
 
         {member ? (
-          <label className="flex items-start justify-between gap-4 border-t pt-5">
+          <label className="flex items-start justify-between gap-4 border-t pt-section">
             <span>
-              <span className="block font-semibold">On leave</span>
+              <span className="block font-medium">On leave</span>
               <span className="block text-xs text-muted-foreground">New leads are not given to them automatically.</span>
             </span>
             <Switch
@@ -101,9 +102,10 @@ export function TeamMemberFormSheet({ member, onClose }) {
           </label>
         ) : null}
       </FormSheet>
-      <ConfirmDialog
+      <ConfirmationModal
         open={isAskingOwnRole}
         onOpenChange={setIsAskingOwnRole}
+        icon={UserPen}
         title="Change your own role?"
         description="You may lose access at once, also to this page. Then only another admin can give it back."
         confirmLabel="Change my role"

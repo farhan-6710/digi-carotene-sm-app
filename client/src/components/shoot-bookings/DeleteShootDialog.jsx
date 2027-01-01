@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteShootBooking } from "@/services/shoot-bookings/shootBookingsService";
 import { formatShootDay } from "@/utils/production-plans/shootDay";
@@ -27,14 +27,13 @@ export function DeleteShootDialog({ booking, onClose }) {
     : "";
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={booking !== null}
       onOpenChange={onClose}
       title="Delete this shoot?"
       description={`${shoot}. It is removed for the team and the client. This can't be undone.`}
       confirmLabel="Delete shoot"
       cancelLabel="Keep booking"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

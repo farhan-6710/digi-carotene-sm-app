@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteLeadActivity, deleteLeadNote } from "@/services/leads/leadActivitiesService";
 import { showToast } from "@/utils/shared/showToast";
@@ -23,13 +23,11 @@ export function DeleteTimelineEntryDialog({ entry, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={entry !== null}
       onOpenChange={onClose}
       title="Delete this entry?"
       description="It will be removed from the lead's timeline. This cannot be undone."
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

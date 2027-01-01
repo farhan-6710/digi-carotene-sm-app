@@ -1,4 +1,4 @@
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 
 // The second question before deleting: these team members still have work. members: who still has work
 export function EndWorkDialog({ members, open, onOpenChange, isDeleting, onConfirm }) {
@@ -6,13 +6,12 @@ export function EndWorkDialog({ members, open, onOpenChange, isDeleting, onConfi
   const isOne = members.length === 1;
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={open}
       onOpenChange={onOpenChange}
       title="End their work and delete?"
       description={`${names} still ${isOne ? "has" : "have"} work. If you go on:`}
       confirmLabel="End work and delete"
-      confirmVariant="destructive"
       loading={isDeleting}
       onConfirm={onConfirm}
     >
@@ -23,6 +22,6 @@ export function EndWorkDialog({ members, open, onOpenChange, isDeleting, onConfi
         <li>Their comments are deleted.</li>
       </ul>
       <p>To choose who takes over, press Cancel and give their work to someone else first.</p>
-    </ConfirmDialog>
+    </DeleteConfirmationModal>
   );
 }

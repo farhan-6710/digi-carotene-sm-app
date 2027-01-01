@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import { Users } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteRole } from "@/services/roles/rolesService";
@@ -25,9 +27,10 @@ export function DeleteRoleDialog({ role, onClose }) {
 
   if (role.member_count > 0) {
     return (
-      <ConfirmDialog
+      <ConfirmationModal
         open
         onOpenChange={onClose}
+        icon={Users}
         title={`${role.name} can't be deleted yet`}
         description={
           role.member_count === 1
@@ -41,13 +44,12 @@ export function DeleteRoleDialog({ role, onClose }) {
   }
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open
       onOpenChange={onClose}
       title={`Delete ${role.name}?`}
       description="Nobody has this role. This cannot be undone."
       confirmLabel="Delete role"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

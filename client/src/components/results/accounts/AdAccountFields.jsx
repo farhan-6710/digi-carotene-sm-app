@@ -15,7 +15,7 @@ export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) 
     <>
       {isEditing ? null : (
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-muted-foreground">Platform</p>
+          <p className={FIELD_LABEL_CLASS}>Platform</p>
           <AdsPlatformSwitch
             value={values.platform}
             onChange={(platform) => onFieldChange("platform", platform)}

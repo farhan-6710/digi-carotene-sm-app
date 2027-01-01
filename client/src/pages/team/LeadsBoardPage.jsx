@@ -59,9 +59,9 @@ export function LeadsBoardPage() {
       dialog={
         <>
           <AnimatePresence>
-            {isAddOpen ? <LeadFormSheet lead={null} onClose={() => setIsAddOpen(false)} /> : null}
+            {isAddOpen ? <LeadFormSheet key="add" lead={null} onClose={() => setIsAddOpen(false)} /> : null}
+            {stageDialog.stage ? <LeadStageChangeDialog key="stage" {...stageDialog} /> : null}
           </AnimatePresence>
-          <LeadStageChangeDialog {...stageDialog} />
         </>
       }
     >

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LEAD_IMPORT_MAX_ROWS } from "@/constants/leads/leadImport";
 
 // The sheet around every step of the import. step: its name. fileName: the picked file, not there in the first step.
@@ -14,7 +14,7 @@ export function LeadImportLayout({ step, fileName, button, onBack, onClose, chil
             {fileName ?? `CSV or XLSX, up to ${LEAD_IMPORT_MAX_ROWS} rows. Meta Lead Ads exports are matched automatically.`}
           </SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5">{children}</div>
+        <SheetBody className="space-y-section">{children}</SheetBody>
         {/* The key makes new buttons for each step. Else "Preview" turns into "Import" under a key that is still held down */}
         <SheetFooter key={step}>
           {onBack ? <Button variant="outline" onClick={onBack}>Back</Button> : null}

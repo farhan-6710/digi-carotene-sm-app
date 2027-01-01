@@ -1,15 +1,9 @@
 import { useState } from "react";
+import { ListTodo } from "lucide-react";
 
 import { LoadingSpinner } from "@/components/shared/LoadingSpinner";
+import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 // Open blockers or subtasks stopped the completion. Offers only the ways on that this person may use
 export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onClose }) {
@@ -24,13 +18,14 @@ export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onCl
     isSaving && chosen === override ? <LoadingSpinner size="sm" className="text-current" /> : null;
 
   return (
-    <Dialog open onOpenChange={() => !isSaving && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Open items</DialogTitle>
-          <DialogDescription>{message}</DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2 sm:gap-0">
+    <Modal
+      open
+      onOpenChange={() => !isSaving && onClose()}
+      icon={ListTodo}
+      title="Open items"
+      description={message}
+      footer={
+        <>
           <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
             Cancel
           </Button>
@@ -46,8 +41,8 @@ export function OpenItemsDialog({ message, overrides, isSaving, onOverride, onCl
               Complete anyway
             </Button>
           ) : null}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    />
   );
 }

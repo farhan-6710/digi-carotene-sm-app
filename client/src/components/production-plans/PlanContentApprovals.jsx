@@ -15,8 +15,8 @@ export function PlanContentApprovals({ content, plan, access }) {
   const isRejectedNow = isOpenContent(content) && isRejected(content);
 
   return (
-    <section className="border-t pt-5">
-      <h3 className="font-semibold">Approvals</h3>
+    <section className="border-t pt-section">
+      <h3 className="section-title">Approvals</h3>
       <ul className="mt-1 divide-y">
         {APPROVALS.map((approval, index) => (
           <PlanContentApprovalRow

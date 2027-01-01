@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CalendarCheck, CalendarX } from "lucide-react";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { SHOOT_BOOKING_STATUS_LABELS } from "@/constants/shoot-bookings/shootBookings";
 import { updateShootBookingStatus } from "@/services/shoot-bookings/shootBookingsService";
@@ -28,9 +29,10 @@ export function ChangeShootStatusDialog({ change, onClose }) {
   const shoot = change ? `${formatShootDay(change.booking.shoot_date)}, ${formatShootTime(change.booking)}` : "";
 
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open={change !== null}
       onOpenChange={onClose}
+      icon={isCancel ? CalendarX : CalendarCheck}
       title={isCancel ? "Cancel this shoot?" : "Mark shoot as completed?"}
       description={
         isCancel

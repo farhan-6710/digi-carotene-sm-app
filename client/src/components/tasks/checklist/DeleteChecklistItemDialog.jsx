@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { deleteChecklistItem } from "@/services/tasks/taskChecklistService";
 import { showToast } from "@/utils/shared/showToast";
@@ -21,13 +21,11 @@ export function DeleteChecklistItemDialog({ item, taskId, onClose }) {
   });
 
   return (
-    <ConfirmDialog
+    <DeleteConfirmationModal
       open={item !== null}
       onOpenChange={onClose}
       title="Delete this item?"
       description={`"${item?.title ?? ""}" will be removed from the checklist.`}
-      confirmLabel="Delete"
-      confirmVariant="destructive"
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     />

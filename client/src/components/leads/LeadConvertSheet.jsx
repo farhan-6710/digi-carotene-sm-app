@@ -68,7 +68,7 @@ export function LeadConvertSheet({ lead, onClose }) {
       onClose={onClose}
     >
       {matches.length > 0 ? (
-        <div className="space-y-2 rounded-xl border p-4">
+        <div className="space-y-2 rounded-xl border p-card">
           <p>There is already a client with a similar name or contact. Link this lead to it?</p>
           {matches.map((match) => (
             <Button

@@ -1,11 +1,14 @@
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import { LogOut } from "lucide-react";
+
+import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 
 // Asks before signing out
 export function SignOutDialog({ signOut }) {
   return (
-    <ConfirmDialog
+    <ConfirmationModal
       open={signOut.isOpen}
       onOpenChange={signOut.setIsOpen}
+      icon={LogOut}
       title="Sign out?"
       description="You will need to log in again to open the portal."
       confirmLabel="Sign out"

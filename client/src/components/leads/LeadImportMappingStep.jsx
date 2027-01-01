@@ -13,7 +13,7 @@ function FileColumnSelect({ headers, column, onChange }) {
       value={column === null ? NOT_MAPPED : String(column)}
       onValueChange={(value) => onChange(value === NOT_MAPPED ? null : Number(value))}
     >
-      <SelectTrigger className="mt-1.5 w-full">
+      <SelectTrigger className="mt-2 w-full">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -31,11 +31,11 @@ function FileColumnSelect({ headers, column, onChange }) {
 // Pick which file column feeds each lead field (auto-matched first). mapping: the column of each field
 export function LeadImportMappingStep({ headers, mapping, onChange }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-section">
       <p className="text-sm text-muted-foreground">
         Check which column of the file fills which field. A name and a phone number or email are needed. The assignment rules pick the owner.
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-section sm:grid-cols-2">
         {LEAD_IMPORT_FIELDS.map((field) => (
           <label key={field} className={FIELD_LABEL_CLASS}>
             {LEAD_IMPORT_FIELD_LABELS[field]}
