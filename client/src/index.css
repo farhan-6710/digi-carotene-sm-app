@@ -185,7 +185,7 @@
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* The only shadow beside raised-primary. What does not float is flat */
+  /* The only shadow beside raised-primary and raised-orange. What does not float is flat */
   --shadow-*: initial;
   --shadow-floating: var(--floating-shadow);
 }
@@ -251,6 +251,12 @@
       0 1px 2px rgb(0 0 0 / 0.4),
       0 3px 8px rgb(0 0 0 / 0.28);
   }
+}
+
+/* The same in orange, only for New */
+@utility raised-orange {
+  @apply raised-primary;
+  --face: var(--orange);
 }
 
 /* A line that is drawn through a text when it is done. Turn it on with data-done="true" */
