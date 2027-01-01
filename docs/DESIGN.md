@@ -1,35 +1,45 @@
 # Design
 
-Calm and clean, small text, soft corners, a lot of quiet space. For both portals and the website.
+Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. For both portals and the website.
 
 ## Colours and type
 
 All colours are tokens in `client/src/index.css`, for light and dark. The logo teal is also `BRAND.color`, for places that can't read CSS. Never use a fixed colour, except for social platforms.
 
-| Token | Use |
-|-------|-----|
-| `primary` (teal) | actions, progress, what is chosen, focus ring |
-| `accent` (orange) | the one main action of a page, New |
-| `attention` with `-text`, `-soft`, `-line` | what waits for the person looking |
-| `destructive` (red) | late, errors, delete |
-| `status-done` (green) | done, or better than before |
-| `secondary` with `secondary-foreground` | a chosen or hovered row |
-| `background`, `card`, `popover`, `muted`, `border`, `track` | surfaces, lines, the empty part of a bar |
-| `chart-1`, `chart-2` | the main numbers, and what they are compared with |
+Surfaces and text are neutral greys. Colour stands only where it means something:
 
-- About 60% surfaces and text, 30% teal, 10% orange.
+| Colour | Means |
+|--------|-------|
+| `primary` (teal) | the main action, what is chosen, progress, links |
+| `success` (green) | done, or better than before |
+| `warning` (amber) | waits for the person looking, or soon due |
+| `info` (blue) | information, or planned |
+| `destructive` (red) | late, an error, delete |
+| neutral | everything else |
+
+- Each of these is a fill (`bg-warning`) and readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on a teal button.
+- `secondary` is a chosen item, `accent` what is under the mouse, `muted` a quiet area, `input` the border of a field, `track` the empty part of a bar.
+- `chart-1` is for the main numbers, `chart-2` (orange) for what they are compared with. Else orange is only in the logo (`logo-orange`).
 - `primary` is one step darker than the logo, so that white text on it is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
-- One font, Ovo. Merriweather (`font-logo`) only for the name in the logo. No capital letters for labels.
+- The portals use Inter. The public website uses Ovo (`font-website` on `PublicLayout`). Merriweather (`font-logo`) only for the name in the logo. No capital letters for labels.
 
 ## Sizes
 
-- Utilities for titles: `page-title`, `section-title`, `big-number`. Text is `text-sm`, small text `text-xs`, nothing smaller.
-- Controls are 36 px, in rows, toolbars and filters 31 px. Set it with `size`, never with a height in `className`.
-- Button variants: `accent` (once per page), `primary` (the default), `outline`, `ghost`, `destructive`, `destructive-outline`, `link`.
-- Corners: `rounded-md` for controls, `rounded-xl` for cards. Only people are round.
-- Raised cards, buttons and popups come from `styles/raised.css`. Never write another shadow.
+- Titles: `page-title` 20 px, `section-title` 15 px, `big-number` 24 px. Text is `text-sm`, small text `text-xs`, nothing smaller.
+- Controls are 32 px, in rows, toolbars and filters 28 px. Set it with `size`, never with a height in `className`.
+- Button variants: `primary` (the default, once per page), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
+- Corners: `rounded-md` (8 px) for controls, `rounded-xl` (12 px) for cards and popups. Only people, dots, small counts and bars are round.
+- A card is `card-surface`: flat, with a border. The only shadow is `shadow-floating`, for menus, popups and sheets. They have a border too.
 - A finger needs 44 px: small controls get `touch-area`.
 - Everything works from 330 px. Only week views and number tables scroll sideways, inside their card.
+
+Three named spaces, for every padding and gap (`p-card`, `px-card`, `gap-section`, `space-y-section`, `gap-controls`):
+
+| Space | For |
+|-------|-----|
+| `card`, 16 px | inside a card |
+| `section`, 16 px | between the cards and parts of a page |
+| `controls`, 8 px | between the buttons of a toolbar |
 
 ## Logo and pictures
 
@@ -50,7 +60,9 @@ All colours are tokens in `client/src/index.css`, for light and dark. The logo t
 
 ## Parts
 
-shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file explains its props. Icons: `lucide-react`.
+shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own in `components/shared/`. Each file explains its props. Icons: `lucide-react`.
+
+**Add a ReUI part:** open `https://reui.io/r/styles/radix-nova/{name}.json` (the plain address gives Base UI versions), copy the code as plain JavaScript into `components/reui/`, import `cn` from `@/lib/utils`, and delete the variants we do not use. `bunx shadcn add @reui/{name}` may overwrite files in `components/ui/`: say no. Shadows such as `shadow-xs` do not exist here.
 
 | Need | Use |
 |------|-----|
@@ -62,6 +74,8 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file
 | A list that people put in order | `SortableList` with `useSaveOrder` |
 | Headline numbers | `StatsCards` |
 | A status | `StatusLabel` |
+| A small label in a colour | `reui/badge`: `success-light`, `success-outline`, and the same for each colour above and `neutral` |
+| A card with a header bar above an inset panel | `reui/frame` |
 | A person | `PersonName`, `PersonAvatar` |
 | A chart | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` |
 | An add or edit form | `FormSheet` |
@@ -73,7 +87,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file
 | Error, empty | `ErrorBanner`; `DetailPageProblem` when a detail page has no record; `Illustration` when a whole table or page is empty |
 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name.
-- **StatusLabel:** a bar cut into blocks when there are steps, else a dot. `needsYou` turns it orange: only when the person looking has to act.
+- **StatusLabel:** a bar cut into blocks when there are steps, else a dot. `needsYou` turns it amber: only when the person looking has to act.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
@@ -90,7 +104,7 @@ shadcn parts are in `components/ui/`, our own in `components/shared/`. Each file
 
 The first card says without scrolling what this is, how it is going and what to do now. Copy the task page.
 
-1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one orange button (`DetailNextStep`).
+1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one primary button (`DetailNextStep`).
 2. `DetailColumns`: the work on the left, quiet facts on the right (`DetailsCard`).
 
 - Progress is a `StepsBar`, or at most four `DetailNumbers`.
