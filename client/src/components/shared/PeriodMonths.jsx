@@ -11,7 +11,7 @@ export function PeriodMonths({ value, onChoose }) {
   const [year, setYear] = useState(value?.year ?? new Date().getFullYear());
 
   return (
-    <div className="space-y-1">
+    <div className="min-w-60 space-y-2 p-3">
       <div className="flex items-center justify-between">
         <Button
           type="button"
@@ -22,7 +22,7 @@ export function PeriodMonths({ value, onChoose }) {
         >
           <ChevronLeft />
         </Button>
-        <span className="font-semibold tabular-nums">{year}</span>
+        <span className="font-medium tabular-nums">{year}</span>
         <Button type="button" variant="ghost" size="icon-sm" aria-label="Next year" onClick={() => setYear(year + 1)}>
           <ChevronRight />
         </Button>

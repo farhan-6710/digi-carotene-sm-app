@@ -1,11 +1,12 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
+import { Badge } from "@/components/reui/badge";
 import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 
 const FIELD_CLASS = cn(
-  "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-card px-2 py-1 text-sm transition-colors",
+  "flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-card px-1 py-0.5 text-sm transition-colors",
   "focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30",
 );
 
@@ -49,24 +50,21 @@ export function TagInput({
   const field = (
     <div className={cn(FIELD_CLASS, disabled && "opacity-50")}>
       {value.map((tag) => (
-        <span
-          key={tag}
-          className="inline-flex max-w-full items-center gap-1 rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium text-foreground"
-        >
+        <Badge key={tag} className="max-w-full shrink">
           <span className="truncate">{tag}</span>
           {!disabled ? (
             <ButtonTooltip label={`Remove ${tag}`}>
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                className="rounded-sm text-muted-foreground transition hover:text-foreground"
+                className="relative touch-area cursor-pointer rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary"
                 aria-label={`Remove ${tag}`}
               >
                 <X className="size-3" aria-hidden="true" />
               </button>
             </ButtonTooltip>
           ) : null}
-        </span>
+        </Badge>
       ))}
 
       {!disabled ? (
@@ -79,7 +77,7 @@ export function TagInput({
           onKeyDown={handleKeyDown}
           onBlur={addTag}
           placeholder={value.length === 0 ? placeholder : ""}
-          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          className="h-7 min-w-32 flex-1 bg-transparent px-1.5 text-base text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed sm:text-sm"
         />
       ) : null}
     </div>

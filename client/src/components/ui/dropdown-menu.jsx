@@ -52,7 +52,7 @@ function DropdownMenuItem({
       data-slot="dropdown-menu-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground outline-hidden select-none hover:bg-accent focus:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground max-md:min-h-12.5 outline-hidden select-none hover:bg-accent focus:bg-accent data-disabled:pointer-events-none data-disabled:opacity-50",
         // Icons are small and quieter than the words, the same in every menu
         "[&_svg]:shrink-0 [&_svg]:opacity-70 [&_svg:not([class*='size-'])]:size-4",
         inset && "pl-8",
