@@ -1,8 +1,8 @@
 import { RefreshCw } from "lucide-react";
 
-import { CutProgressBar } from "@/components/results/shared/CutProgressBar";
 import { Modal } from "@/components/shared/Modal";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 
 // The progress window while the numbers of an account are loaded again: how far it is, and what it does now.
 // Only Cancel closes it. footnote: one more line about these numbers
@@ -29,7 +29,7 @@ export function UpdateNumbersDialog({ open, percent, label, onCancel, footnote, 
           <p aria-live="polite" className="min-w-0 text-muted-foreground">{label}</p>
           <p aria-hidden="true" className="big-number shrink-0">{percent}%</p>
         </div>
-        <CutProgressBar percent={percent} label={title} />
+        <Progress value={percent} aria-label={title} />
       </div>
       {footnote ? <p className="text-xs text-muted-foreground">{footnote}</p> : null}
     </Modal>
