@@ -1,6 +1,8 @@
 import { UsualText } from "@/components/results/social-media/UsualText";
 import { SectionCard } from "@/components/shared/SectionCard";
 import { formatCompact, formatPercent } from "@/utils/results/shared/formatters";
+import { TABLE_HEADER_CLASS } from "@/constants/shared/tableHeader";
+import { cn } from "@/lib/utils";
 
 const NUMBERS = [
   { id: "reach", label: "Reach", format: formatCompact },
@@ -20,30 +22,33 @@ export function PostNumbersCard({ post, usual }) {
       title="All numbers"
       description={usual ? `Usual is what a typical post of this account gets, based on ${usual.count} other posts.` : null}
     >
-      <table className="w-full tabular-nums">
-        <thead className="text-xs text-muted-foreground">
-          <tr className="border-b text-right">
-            <th className="py-2 text-left font-normal">Metric</th>
-            <th className="py-2 font-normal">This post</th>
-            {usual ? <th className="py-2 font-normal">Usual</th> : null}
-            {usual ? <th className="py-2 font-normal">Difference</th> : null}
-          </tr>
-        </thead>
-        <tbody className="divide-y">
-          {NUMBERS.map(({ id, label, format }) => (
-            <tr key={id} className="text-right">
-              <th scope="row" className="py-2 text-left font-normal">{label}</th>
-              <td className="py-2 font-semibold">{format(post[id])}</td>
-              {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
-              {usual ? (
-                <td className="py-2">
-                  <UsualText now={post[id]} usual={usual[id]} />
-                </td>
-              ) : null}
+      {/* The table reaches the edges of the card */}
+      <div className="-m-card">
+        <table className="w-full tabular-nums [&_:is(td,th):first-child]:pl-card [&_:is(td,th):last-child]:pr-card">
+          <thead>
+            <tr className={cn("border-b text-right", TABLE_HEADER_CLASS)}>
+              <th className="py-2 text-left">Metric</th>
+              <th className="py-2">This post</th>
+              {usual ? <th className="py-2">Usual</th> : null}
+              {usual ? <th className="py-2">Difference</th> : null}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y">
+            {NUMBERS.map(({ id, label, format }) => (
+              <tr key={id} className="text-right">
+                <th scope="row" className="py-2 text-left font-normal">{label}</th>
+                <td className="py-2 font-semibold">{format(post[id])}</td>
+                {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
+                {usual ? (
+                  <td className="py-2">
+                    <UsualText now={post[id]} usual={usual[id]} />
+                  </td>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </SectionCard>
   );
 }

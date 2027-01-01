@@ -1,3 +1,6 @@
+import { TABLE_HEADER_CLASS } from "@/constants/shared/tableHeader";
+import { cn } from "@/lib/utils";
+
 // More columns than this do not fit on a phone
 const MAX_COLUMNS = 3;
 
@@ -24,10 +27,10 @@ export function AssistantTable({ head, rows, renderCell }) {
   }
 
   return (
-    <div className="rounded-md border">
+    <div className="overflow-hidden rounded-md border">
       <table className="w-full text-left [&_:is(td,th):not(:first-child)]:text-right [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2">
-        <thead className="border-b text-xs text-muted-foreground">
-          <tr>{head.map((cell, index) => <th key={index} scope="col" className="font-normal">{renderCell(cell)}</th>)}</tr>
+        <thead className={cn("border-b", TABLE_HEADER_CLASS)}>
+          <tr>{head.map((cell, index) => <th key={index} scope="col">{renderCell(cell)}</th>)}</tr>
         </thead>
         <tbody className="divide-y tabular-nums">
           {rows.map((row, rowIndex) => (
