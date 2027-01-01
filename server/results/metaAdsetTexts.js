@@ -29,6 +29,7 @@ function describeDetailedTargeting(specs) {
   return joinNames([...names].map((name) => ({ name })), 8);
 }
 
+// Without chosen placements, Meta picks them itself and sends none
 function describePlacements({ publisher_platforms, facebook_positions, instagram_positions }) {
   return joinParts([
     publisher_platforms?.map(titleCase).join(", "),
@@ -48,6 +49,6 @@ export function describeAdset(adset) {
     age_summary: describeAge(targeting?.age_min, targeting?.age_max),
     custom_targeting_summary: joinNames(targeting?.custom_audiences, 8),
     detailed_targeting_summary: describeDetailedTargeting(targeting?.flexible_spec),
-    placements_summary: describePlacements(adset),
+    placements_summary: describePlacements(targeting ?? {}),
   };
 }

@@ -118,6 +118,33 @@ describe("Refetch of a Meta ad account", () => {
     expect(days.path).toContain("metric_date=gte.2026-09-25&metric_date=lte.2026-12-23");
   });
 
+  test("the placements of an ad set come from its targeting, the only place where Meta keeps them", async () => {
+    const placements = {
+      publisher_platforms: ["facebook", "instagram"],
+      facebook_positions: ["feed"],
+      instagram_positions: ["stream", "story"],
+    };
+    const meta = (url) => {
+      if (!url.pathname.endsWith("/adsets")) return metaAds(url);
+      return {
+        data: [
+          { id: "s1", campaign_id: "c1", optimization_goal: "PROFILE_VISIT", targeting: { age_min: 18, ...placements } },
+          { id: "s2", campaign_id: "c1", targeting: { age_min: 18 } },
+          { id: "s3", campaign_id: "c1" },
+        ],
+      };
+    };
+    const calls = fakeProviders({ supabase: database(META), meta });
+    await syncAd();
+    const asked = calls.meta.find((url) => url.pathname.endsWith("/adsets"));
+    expect(asked.searchParams.get("fields")).toBe("id,name,campaign_id,status,optimization_goal,targeting");
+    expect(writes(calls)[0].body).toMatchObject([
+      { performance_goal: "PROFILE VISIT", placements_summary: "Facebook, Instagram · Facebook: Feed · Instagram: Stream, Story" },
+      { placements_summary: null },
+      { placements_summary: null },
+    ]);
+  });
+
   test("a failure at Meta saves nothing and is the last line", async () => {
     const meta = (url) =>
       url.searchParams.get("level") === "ad" ? { error: { code: 1, message: `Try later ${META_KEY}` } } : metaAds(url);

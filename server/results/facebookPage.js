@@ -1,4 +1,4 @@
-import { getAllFromMeta, getFromMeta, getPageKey, PAGES_VERSION } from "./callMeta";
+import { getAllFromMeta, getFromMeta, getPageKey } from "./callMeta";
 import { buildFacebookNumbers } from "./facebookRows";
 import { getPageDays, splitDays, startOfDay } from "./resultsDates";
 
@@ -17,14 +17,13 @@ export async function getFacebookNumbers(account, period, key) {
     Promise.all(
       splitDays(days).map(({ from, to }) =>
         getFromMeta(
-          PAGES_VERSION,
           `${pageId}/insights`,
           { metric: PAGE_NUMBERS, period: "day", since: startOfDay(from), until: startOfDay(to) },
           { key: pageKey },
         ),
       ),
     ),
-    getAllFromMeta(PAGES_VERSION, `${pageId}/posts`, { fields: POST_FIELDS, limit: "50" }, { key: pageKey }),
+    getAllFromMeta(`${pageId}/posts`, { fields: POST_FIELDS, limit: "50" }, { key: pageKey }),
   ]);
   const insights = parts.flatMap((part) => part.data ?? []);
   return buildFacebookNumbers({ followers: account.followers, days, insights, posts });

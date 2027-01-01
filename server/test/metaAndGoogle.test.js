@@ -1,7 +1,7 @@
 import { decodeJwt } from "jose";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { ADS_VERSION, getAllFromMeta, getFromMeta, getPageKey, PAGES_VERSION } from "../results/callMeta";
+import { getAllFromMeta, getFromMeta, getPageKey, META_VERSION } from "../results/callMeta";
 import { searchGoogle, signInToGoogle } from "../results/callGoogle";
 import { formatMetaApiError } from "../results/metaErrors";
 import { fakeProviders, GOOGLE_KEY, GOOGLE_SECRETS, META_KEY, PAGE_KEY } from "./fakeProviders";
@@ -25,15 +25,15 @@ afterEach(() => {
 describe("calling Meta", () => {
   test("reads the id after the version", async () => {
     const calls = fakeProviders();
-    await getFromMeta(ADS_VERSION, "act_1/insights", { fields: "spend" }, WITH_KEY);
-    expect(calls.meta[0].pathname).toBe("/v18.0/act_1/insights");
+    await getFromMeta("act_1/insights", { fields: "spend" }, WITH_KEY);
+    expect(calls.meta[0].pathname).toBe(`/${META_VERSION}/act_1/insights`);
     expect(calls.meta[0].searchParams.get("access_token")).toBe(META_KEY);
   });
 
   test("an id that could lead to another address is refused before any call", () => {
     const calls = fakeProviders();
     for (const id of ["me", "act_1/../2", "1?fields=access_token", "//evil.example/1", "1#", "", "1/insights/2", "12 3"]) {
-      expect(() => getFromMeta(ADS_VERSION, id, {}, WITH_KEY)).toThrow("not valid");
+      expect(() => getFromMeta(id, {}, WITH_KEY)).toThrow("not valid");
     }
     expect(calls.meta).toHaveLength(0);
   });
@@ -43,26 +43,26 @@ describe("calling Meta", () => {
       meta: (url) =>
         url.searchParams.has("after")
           ? { data: [{ id: "2" }] }
-          : { data: [{ id: "1" }], paging: { next: `${GRAPH}/v18.0/1/posts?after=x&access_token=${META_KEY}` } },
+          : { data: [{ id: "1" }], paging: { next: `${GRAPH}/${META_VERSION}/1/posts?after=x&access_token=${META_KEY}` } },
     });
-    expect(await getAllFromMeta(ADS_VERSION, "1/posts", {}, WITH_KEY)).toEqual([{ id: "1" }, { id: "2" }]);
+    expect(await getAllFromMeta("1/posts", {}, WITH_KEY)).toEqual([{ id: "1" }, { id: "2" }]);
     expect(calls.meta[1].searchParams.get("access_token")).toBe(META_KEY);
   });
 
   test("never follows a next page on another host", async () => {
-    const calls = fakeProviders({ meta: () => ({ data: [], paging: { next: "https://evil.example/v18.0/1" } }) });
-    await expect(getAllFromMeta(ADS_VERSION, "1/posts", {}, WITH_KEY)).rejects.toThrow("Could not reach Meta");
+    const calls = fakeProviders({ meta: () => ({ data: [], paging: { next: "https://evil.example/1" } }) });
+    await expect(getAllFromMeta("1/posts", {}, WITH_KEY)).rejects.toThrow("Could not reach Meta");
     expect(calls.meta).toHaveLength(1);
   });
 
   test("drops tokens nested at any depth", async () => {
     fakeProviders({ meta: () => ({ media: { data: [{ id: "1" }], paging: { previous: `${GRAPH}/1?access_token=${META_KEY}&a=b` } } }) });
-    expect(JSON.stringify(await getFromMeta(ADS_VERSION, "1", {}, WITH_KEY))).not.toContain(META_KEY);
+    expect(JSON.stringify(await getFromMeta("1", {}, WITH_KEY))).not.toContain(META_KEY);
   });
 
   test("an error of Meta keeps its text and code, without the key", async () => {
     fakeProviders({ meta: () => ({ error: { code: 4, message: `Too many calls ${META_KEY}` } }) });
-    const error = await getFromMeta(ADS_VERSION, "1", {}, WITH_KEY).catch((caught) => caught);
+    const error = await getFromMeta("1", {}, WITH_KEY).catch((caught) => caught);
     expect(error).toMatchObject({ status: 400, metaCode: 4 });
     expect(error.publicMessage).toContain("Too many calls");
     expect(error.publicMessage).not.toContain(META_KEY);
@@ -74,7 +74,7 @@ describe("calling Meta", () => {
         throw Object.assign(new TypeError(`fetch failed ${url}`), { path: String(url) });
       },
     });
-    const error = await getFromMeta(ADS_VERSION, "1", {}, WITH_KEY).catch((caught) => caught);
+    const error = await getFromMeta("1", {}, WITH_KEY).catch((caught) => caught);
     expect(error.message).toBe("Could not reach Meta. Try again in a moment.");
     expect(JSON.stringify(error)).not.toContain(META_KEY);
   });
@@ -85,13 +85,13 @@ describe("calling Meta", () => {
     fakeProviders({ meta: () => ({ id: "1" }) });
     await expect(getPageKey("1", WITH_KEY)).rejects.toThrow("Could not get a Page token");
     const calls = fakeProviders();
-    await getFromMeta(PAGES_VERSION, "1/insights", {}, { key: PAGE_KEY });
+    await getFromMeta("1/insights", {}, { key: PAGE_KEY });
     expect(calls.meta[0].searchParams.get("access_token")).toBe(PAGE_KEY);
   });
 
   test("a wrong or expired key says where to replace it", async () => {
     fakeProviders({ meta: () => ({ error: { code: 190, message: `Error validating access token ${META_KEY}` } }) });
-    await expect(getFromMeta(ADS_VERSION, "1", {}, WITH_KEY)).rejects.toMatchObject({
+    await expect(getFromMeta("1", {}, WITH_KEY)).rejects.toMatchObject({
       publicMessage: "The Meta key is wrong or expired. Replace it in Settings → Organisation.",
     });
   });

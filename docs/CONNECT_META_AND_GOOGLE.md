@@ -300,7 +300,7 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 
 ### Calls to Meta
 
-`callMeta.js` makes every call. Never use `fetch` yourself: it keeps the key out of answers and logs, and follows pages only on Meta's own host. The versions stand at its top: **v18.0** for ads and Pages, **v24.0** for Instagram ([when they end](https://developers.facebook.com/documentation/development/graph-api/changelog)).
+`callMeta.js` makes every call. Never use `fetch` yourself: it keeps the key out of answers and logs, and follows pages only on Meta's own host. The version stands at its top: **v27.0** for everything. For ads, Meta may end it 90 days after the next version comes out ([rule](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/versioning)), so look at the [dates](https://developers.facebook.com/documentation/development/graph-api/changelog) after each new version.
 
 | Call | Permission |
 |------|------------|
@@ -316,6 +316,7 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 - Instagram views are stored as impressions, because newer posts have no impressions.
 - Each number of a post is its own call, because one refused number would refuse them all. A refused one counts as 0. Errors about the whole load stop it.
 - Meta gives no `follower_count` below 100 followers ([official](https://developers.facebook.com/documentation/instagram-platform/api-reference/instagram-user/insights)), and Page numbers only from 100 likes ([official](https://developers.facebook.com/docs/graph-api/reference/insights)).
+- The placements of an ad set are inside its `targeting`. When Meta picks them itself, there are none.
 - Meta refuses long periods, so ads load in parts of 28 days.
 
 ### Calls to Google Ads

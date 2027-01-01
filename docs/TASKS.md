@@ -29,5 +29,5 @@ Only what is open, the most important first in each section. Delete a line when 
 
 ## Code
 
-- [ ] Meta: move all calls from v18.0 and v24.0 to one current version, and compare the numbers
+- [ ] Meta: compare the numbers with Meta Ads Manager and Instagram, now that all calls use v27.0
 - [ ] Follow-ups: the "All" tab loads all activities ever. Send it in pages when it feels slow

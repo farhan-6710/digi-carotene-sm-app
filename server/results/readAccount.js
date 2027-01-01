@@ -1,4 +1,4 @@
-import { ADS_VERSION, getFromMeta, getPageKey, INSTAGRAM_VERSION, PAGES_VERSION } from "./callMeta";
+import { getFromMeta, getPageKey } from "./callMeta";
 import { searchGoogle, signInToGoogle } from "./callGoogle";
 import { providerError } from "../lib/providerError";
 
@@ -10,7 +10,7 @@ const CUSTOMER_QUERY =
 // The name and currency of a Meta ad account
 export async function readMetaAdAccount(adAccountId, { key, signal }) {
   const fields = "name,currency,account_status";
-  const { name, currency } = await getFromMeta(ADS_VERSION, adAccountId, { fields }, { key, signal });
+  const { name, currency } = await getFromMeta(adAccountId, { fields }, { key, signal });
   return { ad_account_id: adAccountId, name, currency };
 }
 
@@ -35,12 +35,12 @@ export async function readGoogleAdAccount({ customerId, managerId }, { key, sign
 export async function readOrganicAccount(platform, accountId, { key, signal }) {
   if (platform === "instagram") {
     const fields = "username,name,followers_count";
-    const answer = await getFromMeta(INSTAGRAM_VERSION, accountId, { fields }, { key, signal });
+    const answer = await getFromMeta(accountId, { fields }, { key, signal });
     return { name: answer.name ?? answer.username, followers: answer.followers_count ?? 0 };
   }
 
   const pageKey = await getPageKey(accountId, { key, signal });
   const fields = "name,fan_count,followers_count";
-  const answer = await getFromMeta(PAGES_VERSION, accountId, { fields }, { key: pageKey, signal });
+  const answer = await getFromMeta(accountId, { fields }, { key: pageKey, signal });
   return { name: answer.name, followers: answer.followers_count ?? answer.fan_count ?? 0 };
 }

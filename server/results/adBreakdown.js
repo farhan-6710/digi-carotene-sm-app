@@ -1,7 +1,7 @@
 import { cleanMetaId } from "./accountIds";
 import { toCell } from "./breakdownNumbers";
 import { buildBreakdown } from "./breakdownRows";
-import { ADS_VERSION, getAllFromMeta } from "./callMeta";
+import { getAllFromMeta } from "./callMeta";
 import { getBreakdownDays } from "./resultsDates";
 import { extractResultActionTypes } from "./metaResults";
 
@@ -34,7 +34,7 @@ export async function getAdBreakdown(account, { level, itemId, breakdowns, from,
       by === PLACEMENT
         ? { fields: NUMBERS }
         : { fields: `${NUMBERS},results`, use_unified_attribution_setting: "true" };
-    return getAllFromMeta(ADS_VERSION, `${adAccountId}/insights`, { ...params, ...fields }, { key });
+    return getAllFromMeta(`${adAccountId}/insights`, { ...params, ...fields }, { key });
   };
   const toCells = (insights, resultTypes) => insights.map((row) => toCell(row, resultTypes)).filter(Boolean);
 

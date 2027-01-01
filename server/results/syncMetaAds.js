@@ -1,5 +1,5 @@
 import { cleanMetaId } from "./accountIds";
-import { ADS_VERSION, getAllFromMeta } from "./callMeta";
+import { getAllFromMeta } from "./callMeta";
 import { getSyncDays, splitDays } from "./resultsDates";
 import { toAd, toAdDay, toAdset, toAdsetDay, toCampaignDay } from "./metaAdRows";
 import { saveAdRows } from "./saveRows";
@@ -10,8 +10,7 @@ const DAY_FIELDS = {
   adset: `adset_id,adset_name,campaign_id,${NUMBERS}`,
   ad: `ad_id,ad_name,adset_id,campaign_id,${NUMBERS}`,
 };
-const ADSET_FIELDS =
-  "id,name,campaign_id,status,optimization_goal,targeting,publisher_platforms,facebook_positions,instagram_positions";
+const ADSET_FIELDS = "id,name,campaign_id,status,optimization_goal,targeting";
 const AD_FIELDS = "id,name,adset_id,campaign_id,status,creative{thumbnail_url,body,title}";
 
 const isRow = (row) => row !== null;
@@ -23,7 +22,7 @@ export async function syncMetaAds(supabase, account, { key, signal, onStep }) {
   const days = getSyncDays();
   const parts = splitDays(days);
   const total = parts.length + 1;
-  const getList = (name, params) => getAllFromMeta(ADS_VERSION, `${adAccountId}/${name}`, params, { key, signal });
+  const getList = (name, params) => getAllFromMeta(`${adAccountId}/${name}`, params, { key, signal });
 
   // The numbers per day of all campaigns, ad sets or ads
   const getDays = (level, { from, to }) =>
