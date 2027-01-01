@@ -1,14 +1,12 @@
-import { PART_COLORS, SHORT_OVERDUE_COLOR } from "@/constants/dashboard/dashboard";
+import { PART_COLORS } from "@/constants/dashboard/dashboard";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 import { istDateString } from "@/utils/leads/istDate";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { isPostLate } from "@/utils/posts/isPostLate";
-import { daysUntil, getToday, isTaskOverdue } from "@/utils/tasks/taskDue";
+import { getToday, isTaskOverdue } from "@/utils/tasks/taskDue";
 
 // The parts that the number of a card is made of. Every card uses the same words and colours
-
-const DAYS_OF_WEEK = 7;
 
 const toPart = (label, value, color) => ({ label, value, color });
 
@@ -36,15 +34,6 @@ export function getTaskParts(tasks, now) {
     toOverdue(tasks.length - notOverdue.length),
     toDueToday(today.length),
     toUpcoming(notOverdue.length - today.length),
-  ];
-}
-
-// Tasks that are all overdue: for more than a week, or for up to a week
-export function getOverdueTaskParts(tasks, now) {
-  const long = tasks.filter((task) => daysUntil(task.eta_date, now) < -DAYS_OF_WEEK);
-  return [
-    toPart("Over a week", long.length, PART_COLORS.overdue),
-    toPart("Up to a week", tasks.length - long.length, SHORT_OVERDUE_COLOR),
   ];
 }
 

@@ -1,16 +1,16 @@
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
-import { StatCardBar } from "@/components/shared/StatCardBar";
 import { StatCardColumns } from "@/components/shared/StatCardColumns";
+import { StatCardDonut } from "@/components/shared/StatCardDonut";
+import { StatCardProgress } from "@/components/shared/StatCardProgress";
 import { StatCardRows } from "@/components/shared/StatCardRows";
-import { StatCardTrend } from "@/components/shared/StatCardTrend";
 
-// The picture at the bottom of a number card. graph: { bar }, { columns }, { rows } or { trend }.
+// The picture at the bottom of a number card. graph: { progress }, { donut }, { weeks } or { rows }.
 // Without it the list still loads
 export function NumberPicture({ graph }) {
-  if (graph?.bar) return <StatCardBar parts={graph.bar} />;
-  if (graph?.columns) return <StatCardColumns columns={graph.columns} />;
+  if (graph?.progress) return <StatCardProgress parts={graph.progress} />;
+  if (graph?.donut) return <StatCardDonut parts={graph.donut} />;
+  if (graph?.weeks) return <StatCardColumns caption="New leads per week" columns={graph.weeks} />;
   if (graph?.rows) return <StatCardRows rows={graph.rows} />;
-  if (graph?.trend) return <StatCardTrend points={graph.trend} />;
   return (
     <LoadingSkeleton>
       <div className="h-18 rounded-md" />
