@@ -7,7 +7,7 @@ export function AppSidebar({ isCollapsed, ...content }) {
     <aside
       className={cn(
         "hidden shrink-0 overflow-hidden border-r bg-card transition-[width] duration-500 ease-smooth md:block",
-        isCollapsed ? "w-16" : "w-64",
+        isCollapsed ? "w-17" : "w-64",
       )}
     >
       <AppSidebarContent {...content} isCollapsed={isCollapsed} />

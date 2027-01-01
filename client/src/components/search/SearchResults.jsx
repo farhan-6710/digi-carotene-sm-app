@@ -17,7 +17,7 @@ export function SearchResults({ results, activeIndex, isLoading, onSelect, onHov
       {results.map((result, index) => (
         <div key={`${result.kind}-${result.id}`} role="presentation">
           {results[index - 1]?.kind === result.kind ? null : (
-            <p className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">{SEARCH_KIND_LABELS[result.kind]}</p>
+            <p className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground">{SEARCH_KIND_LABELS[result.kind]}</p>
           )}
           <button
             type="button"

@@ -22,7 +22,7 @@ export function PeriodMonths({ value, onChoose }) {
         >
           <ChevronLeft />
         </Button>
-        <span className="font-medium tabular-nums">{year}</span>
+        <span className="font-semibold tabular-nums">{year}</span>
         <Button type="button" variant="ghost" size="icon-sm" aria-label="Next year" onClick={() => setYear(year + 1)}>
           <ChevronRight />
         </Button>

@@ -34,7 +34,7 @@ export function ComboBoxOptionList({
           return (
             <p
               key={`group-${row.label}`}
-              className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground"
+              className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground"
             >
               {row.label}
             </p>
@@ -55,7 +55,7 @@ export function ComboBoxOptionList({
             {option.icon}
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             {option.badge ? (
-              <span className="shrink-0 text-xs font-medium">{option.badge}</span>
+              <span className="shrink-0 text-xs font-semibold">{option.badge}</span>
             ) : null}
             {selected ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
           </button>

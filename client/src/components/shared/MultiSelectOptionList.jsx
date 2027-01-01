@@ -20,7 +20,7 @@ export function MultiSelectOptionList({ options, value, onChange, isLoading, emp
   return (
     <>
       {options.length > 1 ? (
-        <label className={cn(OPTION_CLASS, "m-1 shrink-0 font-medium")}>
+        <label className={cn(OPTION_CLASS, "m-1 shrink-0 font-semibold")}>
           <Checkbox
             checked={isAllSelected || (selectedCount > 0 ? "indeterminate" : false)}
             onCheckedChange={() => onChange(isAllSelected ? [] : optionValues)}
@@ -32,7 +32,7 @@ export function MultiSelectOptionList({ options, value, onChange, isLoading, emp
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t p-1">
         {groupOptionRows(options).map((row) =>
           row.type === "group" ? (
-            <p key={`group-${row.label}`} className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">
+            <p key={`group-${row.label}`} className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground">
               {row.label}
             </p>
           ) : (

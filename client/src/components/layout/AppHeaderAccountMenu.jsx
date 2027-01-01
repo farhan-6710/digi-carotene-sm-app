@@ -42,7 +42,7 @@ export function AppHeaderAccountMenu({ accountPath, settingsPath }) {
 
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel className="truncate font-normal">
-            <span className="block truncate font-medium text-foreground">
+            <span className="block truncate font-semibold text-foreground">
               {name}
             </span>
           </DropdownMenuLabel>

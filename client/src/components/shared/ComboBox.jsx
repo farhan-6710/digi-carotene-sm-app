@@ -70,7 +70,7 @@ export function ComboBox({
         onWheel={(event) => event.stopPropagation()}
       >
         <div className="shrink-0 border-b px-3 py-2">
-          <p className="text-xs font-medium text-muted-foreground">{listTitle}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{listTitle}</p>
         </div>
         <div
           role="listbox"

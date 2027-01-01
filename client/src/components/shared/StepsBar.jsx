@@ -23,7 +23,7 @@ export function StepsBar({ names, done, isWaiting = false, needsYou = false, cur
               aria-hidden="true"
               className={cn("block h-1.5 group-first:rounded-l-full group-last:rounded-r-full", color)}
             />
-            <span className={cn("block text-xs wrap-anywhere", isCurrent ? "font-medium" : "text-muted-foreground")}>
+            <span className={cn("block text-xs wrap-anywhere", isCurrent ? "font-semibold" : "text-muted-foreground")}>
               {isCurrent ? (currentName ?? name) : name}
             </span>
           </li>

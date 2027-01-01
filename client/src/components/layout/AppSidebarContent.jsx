@@ -16,11 +16,11 @@ export function AppSidebarContent({ homePath, portalName, accountPath, sidebar, 
   return (
     <div className="flex h-full min-h-0 flex-col">
       <AppSidebarHeader homePath={homePath} portalName={portalName} isCollapsed={isCollapsed} onNavigate={onNavigate} />
-      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-2 [scrollbar-width:none]">
+      <nav aria-label="Pages" className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 [scrollbar-width:none]">
         {sidebar.map(({ heading, links }) => (
           <div key={heading} className="space-y-0.5">
             {heading ? (
-              <p className="relative px-3 pt-4 pb-1.5 text-xs whitespace-nowrap text-muted-foreground">
+              <p className="relative px-3 pt-4 pb-1 text-xs whitespace-nowrap text-muted-foreground">
                 <span className={cn("transition-opacity duration-300", isCollapsed && "opacity-0")}>{heading}</span>
                 <span
                   aria-hidden="true"

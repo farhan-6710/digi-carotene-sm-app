@@ -9,7 +9,7 @@ export function TimeList({ selectedTime, onChoose, disabled }) {
     <div className="relative max-sm:border-t sm:w-36 sm:border-l">
       {/* On a computer as high as the month, whatever the number of times */}
       <div className="flex flex-col gap-2 p-3 sm:absolute sm:inset-0 sm:pb-0">
-        <p className="shrink-0 font-medium">Time</p>
+        <p className="shrink-0 font-semibold">Time</p>
         <div
           role="listbox"
           aria-label="Time"
