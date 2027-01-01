@@ -27,6 +27,7 @@ export function PauseOrganisationDialog({ organisation, onClose }) {
       open
       onOpenChange={onClose}
       icon={isActive ? Pause : Play}
+      type={isActive ? "warning" : "default"}
       title={isActive ? `Pause ${name}?` : `Open ${name} again?`}
       description={
         isActive

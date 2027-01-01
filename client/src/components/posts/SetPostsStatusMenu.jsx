@@ -61,6 +61,7 @@ export function SetPostsStatusMenu({ selectedIds, onDone }) {
         open={status !== null}
         onOpenChange={() => setStatus(null)}
         icon={ListChecks}
+        type="warning"
         title={`Set ${count} to "${statusLabels[status] ?? ""}"?`}
         description={
           status === "posted"

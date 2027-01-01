@@ -51,6 +51,7 @@ export function SendReportDialog({ report, clientEmail, onClose }) {
       open
       onOpenChange={() => !send.isPending && onClose()}
       icon={Mail}
+      type={isAsking ? "warning" : "default"}
       title={isAsking ? `Send to ${countPeople(emails)}?` : "Send by email"}
       description={`${report.clientName}, ${formatReportPeriod(report.from, report.to)}, as a PDF.${isAsking ? " A sent email cannot be taken back." : ""}`}
       onOpenAutoFocus={startInTextField}

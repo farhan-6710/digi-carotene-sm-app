@@ -83,6 +83,7 @@ export function TaskFormSheet({ task, projectKey = "", onClose }) {
         open={isAskingLate}
         onOpenChange={setIsAskingLate}
         icon={Clock}
+        type="warning"
         title="Add a late task?"
         description="This due time has already passed, so the task will be late from the start."
         confirmLabel="Add task"

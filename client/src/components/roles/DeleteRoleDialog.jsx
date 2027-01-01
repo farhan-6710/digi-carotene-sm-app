@@ -31,6 +31,7 @@ export function DeleteRoleDialog({ role, onClose }) {
         open
         onOpenChange={onClose}
         icon={Users}
+        type="warning"
         title={`${role.name} can't be deleted yet`}
         description={
           role.member_count === 1

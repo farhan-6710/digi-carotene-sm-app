@@ -9,11 +9,11 @@ export function LeaveDialog({ open, onStay, onLeave }) {
       open={open}
       onOpenChange={onStay}
       icon={TriangleAlert}
+      type="warning"
       title="Leave without saving?"
       description="What you changed here will be lost."
       cancelLabel="Keep editing"
       confirmLabel="Leave"
-      confirmVariant="destructive"
       onConfirm={onLeave}
     />
   );

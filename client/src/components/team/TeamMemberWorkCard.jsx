@@ -81,10 +81,10 @@ export function TeamMemberWorkCard({ memberId, title, emptyMessage, assignWhat, 
         open={ending !== null}
         onOpenChange={() => setEnding(null)}
         icon={UserMinus}
+        type="destructive"
         title="End their work here?"
         description={ending ? `They leave "${ending.name}" today. You can assign them again later.` : ""}
         confirmLabel="End work"
-        confirmVariant="destructive"
         loading={endMutation.isPending}
         onConfirm={() => endMutation.mutate()}
       />
