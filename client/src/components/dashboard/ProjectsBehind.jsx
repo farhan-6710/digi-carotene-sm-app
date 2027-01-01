@@ -75,7 +75,7 @@ export function ProjectsBehind() {
       renderRow={renderProject}
       emptyPicture="no-results"
       empty="Every project is on track this month."
-      footer="The line in the bar is today. A project is behind when its bar ends before the line."
+      footer="The line in the bar is today. The red part is what is missing until then."
     />
   );
 }

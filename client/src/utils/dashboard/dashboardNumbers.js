@@ -1,120 +1,114 @@
-import { Building2, CalendarClock, Camera, ClipboardCheck, ListTodo, Sun, UserPlus, Users } from "lucide-react";
+import { Building2, CalendarClock, CalendarDays, Camera, ClipboardCheck, ListTodo, UserPlus } from "lucide-react";
 
 import { NEXT_SHOOTS_DAYS } from "@/constants/dashboard/dashboard";
 import { CLIENTS_PATH } from "@/constants/routes/clientsRoutes";
 import { FOLLOW_UPS_PATH, LEADS_PATH } from "@/constants/routes/crmRoutes";
+import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
-import { buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
-import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
-import { getNextShoots } from "@/utils/dashboard/nextShoots";
-import { formatShortDays, getDaysBefore, periodInWords } from "@/utils/dashboard/numbersPeriod";
+import { ALL_TASKS_PATH, buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
+import { getLeadsPerDay } from "@/utils/dashboard/leadsPerDay";
+import { getClientParts, getFollowUpParts, getPostParts, getShootParts, getTaskParts } from "@/utils/dashboard/numberParts";
+import { describeNewLeads, getPeriodNote, getPreviousMonthName } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
-import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
-import { toIsoDay } from "@/utils/shared/isoDay";
-import { formatPeriod } from "@/utils/shared/periods";
-
-// A number as text. What did not load is undefined: its card shows "—", never 0
-const countText = (count) => String(count ?? "—");
-
-// note: for which time the number is
-const card = (id, icon, label, note, count, description, href) => ({
-  id, icon, label, note, value: countText(count), href, ...description,
-});
-
-// Own dates are short, so that they fit on the card: "Dec 1 – Dec 7"
-const getPeriodNote = ({ period, range }) => (period.mode === "range" ? formatShortDays(range) : formatPeriod(period));
-
-// How many of these were added in the period. For "All" it says what the number means
-function describeAdded(rows, { period, range }, meaning) {
-  if (!rows || !range) return { description: meaning };
-  const added = rows.filter(({ created_at }) => new Date(created_at) >= range.from && new Date(created_at) <= range.to).length;
-  if (!added) return { description: `None new ${periodInWords(period)}` };
-  return { change: { text: `${added} new`, isGood: true }, description: periodInWords(period) };
-}
-
-// The new leads of the period against the days before it
-function describeNewLeads(leadCounts, { period, range }, now) {
-  const daysBefore = getDaysBefore(range, now);
-  if (!leadCounts || !daysBefore) return { description: range ? `Added ${periodInWords(period)}` : "All leads so far" };
-  const before = leadCounts.new_leads_before;
-  const description = `${before} (${formatShortDays(daysBefore)})`;
-  const percent = getChangePercent(leadCounts.new_leads, before);
-  if (!percent) return { description };
-  return {
-    change: { text: `${Math.abs(percent)}%`, isGood: percent > 0, direction: percent > 0 ? "up" : "down" },
-    description: `from ${description}`,
-  };
-}
-
-// The follow-ups that are late now: how many of them became late in the period
-function describeLate(leadCounts, { period, range }) {
-  if (!leadCounts) return { description: "Open leads with a late step" };
-  if (leadCounts.overdue === 0) return { change: { text: "None late", isGood: true } };
-  if (!range) return { description: "Open leads with a late step" };
-  if (leadCounts.newly_overdue === 0) return { description: `None new ${periodInWords(period)}` };
-  return { change: { text: `${leadCounts.newly_overdue} new`, isGood: false }, description: periodInWords(period) };
-}
-
-// The own open tasks: how many of them are late
-function describeOpenTasks(tasks, today) {
-  const late = tasks?.filter((task) => task.eta_date && task.eta_date < today).length;
-  return late ? { change: { text: `${late} late`, isGood: false } } : { description: "Given to you" };
-}
+import { noNextStep } from "@/utils/follow-ups/followUps";
 
 const MAX_CARDS = 4;
-// The names of the number cards for a role: the first four whose pages it may open. can: from usePermission
-export function chooseNumberCards(can) {
+
+// The names of the number cards for a role: the first four whose pages it may open, the work of the whole agency first.
+// can, getScope: from usePermission
+export function chooseNumberCards(can, getScope) {
   return [
-    can("team.read") && "teamMembers",
-    can("clients.read") && "clients",
+    can("posts.read") && "posts",
+    getScope("tasks.read") === "all" && "allTasks",
     can("leads.read") && "newLeads",
-    can("leads.read") && "lateFollowUps",
-    can("tasks.read") && "openTasks",
-    can("tasks.read") && "dueToday",
+    can("leads.read") && "followUps",
+    can("tasks.read") && "myTasks",
     can("tasks.read") && "toReview",
     can("productionPlans.read") && can("shoots.read") && "shoots",
+    can("clients.read") && "clients",
   ].filter(Boolean).slice(0, MAX_CARDS);
 }
 
-// Every number card the Dashboard can show, by its name in chooseNumberCards. chosen: { period, range } from
-// usePeriod. People and late work are counted as they are now, and the text beside them is about the period
-export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks, plans }, memberId, chosen, now = new Date()) {
-  const ownTasks = tasks?.filter((task) => isAssigned(task, memberId));
-  const today = toIsoDay(now);
-  const activeClients = clients?.filter((client) => client.is_active);
+// A card with a bar. Its number is the sum of the parts, and what is late stands beside it in red.
+// A list that did not load is undefined, and so are its parts: the card then shows "—", never 0
+function partsCard(card, parts, description) {
+  if (!parts) return { ...card, value: "—" };
+  const total = parts.reduce((sum, part) => sum + part.value, 0);
+  const late = parts.find((part) => part.label === "Late")?.value;
+  return {
+    ...card,
+    value: String(total),
+    change: late ? { text: `${late} late`, isGood: false } : undefined,
+    description,
+    parts,
+  };
+}
+
+// The tasks that are not done yet, as "Open" on the page of all tasks counts them
+const getOpenTasks = (tasks) => tasks?.filter((task) => task.status !== "done" && task.status !== "cancelled");
+
+// How many open leads nobody has planned a next step for
+function describeNextSteps(leads) {
+  const count = leads ? noNextStep(leads).length : 0;
+  if (count === 0) return "Next steps of open leads";
+  return count === 1 ? "1 lead has no next step" : `${count} leads have no next step`;
+}
+
+// Every number card the Dashboard can show, by its name in chooseNumberCards. Each has `parts` for a bar, or `trend` for a
+// line. chosen: { period, range } from usePeriod, only for the new leads. The rest is about now, or about this month
+export function buildDashboardNumbers(data, memberId, chosen, now = new Date()) {
+  const { posts, postsBefore, allTasks, myTasks, leadCounts, leads, followUps, plans, clients } = data;
+  const openTasks = getOpenTasks(allTasks);
+  const reviews = myTasks?.filter((task) => isReviewer(task, memberId));
+  // My tasks also lists those to review, and not those that this person only follows
+  const ownTasks = myTasks?.filter((task) => isAssigned(task, memberId) || isReviewer(task, memberId));
+  const activeClients = clients?.filter((client) => client.is_active).length;
 
   return {
-    teamMembers: card(
-      "team-members", Users, "Team members", "Now",
-      teamMembers?.length, describeAdded(teamMembers, chosen, "On the team now"), TEAM_PATH,
+    posts: partsCard(
+      { id: "posts", icon: CalendarDays, label: "Posts", note: "This month", href: POSTS_PATH },
+      posts && getPostParts(posts, now),
+      postsBefore && `${getPreviousMonthName(now)} had ${postsBefore.length}`,
     ),
-    clients: card(
-      "clients", Building2, "Active clients", "Now",
-      activeClients?.length, describeAdded(activeClients, chosen, "Marked active"), CLIENTS_PATH,
+    allTasks: partsCard(
+      { id: "all-tasks", icon: ListTodo, label: "Open tasks", note: "Now", href: ALL_TASKS_PATH },
+      openTasks && getTaskParts(openTasks, now),
+      `${openTasks?.filter((task) => task.status === "in_review").length} in review`,
     ),
-    newLeads: card(
-      "new-leads", UserPlus, "New leads", getPeriodNote(chosen),
-      leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), LEADS_PATH,
+    newLeads: {
+      id: "new-leads", icon: UserPlus, label: "New leads", note: getPeriodNote(chosen), href: LEADS_PATH,
+      value: String(leadCounts?.new_leads ?? "—"),
+      ...describeNewLeads(leadCounts, chosen, now),
+      trend: leads && getLeadsPerDay(leads, chosen.range, now),
+    },
+    followUps: partsCard(
+      { id: "follow-ups", icon: CalendarClock, label: "Follow-ups", note: "Now", href: FOLLOW_UPS_PATH },
+      followUps && leads && getFollowUpParts(followUps, leads, now),
+      describeNextSteps(leads),
     ),
-    lateFollowUps: card(
-      "late-follow-ups", CalendarClock, "Late follow-ups", "Now",
-      leadCounts?.overdue, describeLate(leadCounts, chosen), FOLLOW_UPS_PATH,
+    myTasks: partsCard(
+      { id: "my-tasks", icon: ListTodo, label: "My open tasks", note: "Now", href: TASKS_PATH },
+      ownTasks && getTaskParts(ownTasks, now),
+      `${reviews?.length} to review`,
     ),
-    openTasks: card(
-      "open-tasks", ListTodo, "Open tasks", "Now",
-      ownTasks?.length, describeOpenTasks(ownTasks, today), TASKS_PATH,
+    toReview: partsCard(
+      { id: "to-review", icon: ClipboardCheck, label: "To review", note: "Now", href: buildWaitingTasksPath("reviews") },
+      reviews && getTaskParts(reviews, now),
+      "Tasks that wait for you",
     ),
-    dueToday: card(
-      "due-today", Sun, "Due today", "Today",
-      ownTasks?.filter((task) => task.eta_date === today).length, { description: "Your tasks" }, TASKS_PATH,
+    shoots: partsCard(
+      { id: "next-shoots", icon: Camera, label: "Next shoots", note: `${NEXT_SHOOTS_DAYS} days`, href: SHOOTS_PATH },
+      plans && getShootParts(plans, now),
+      "Is the content approved?",
     ),
-    toReview: card(
-      "to-review", ClipboardCheck, "To review", "Now",
-      tasks?.filter((task) => isReviewer(task, memberId)).length, { description: "Tasks that wait for you" }, buildWaitingTasksPath("reviews"),
-    ),
-    shoots: card(
-      "next-shoots", Camera, "Next shoots", `${NEXT_SHOOTS_DAYS} days`,
-      plans && getNextShoots(plans, now).length, { description: "Production plans" }, SHOOTS_PATH,
-    ),
+    // The Clients page opens with the active ones, so they are the number
+    clients: {
+      ...partsCard(
+        { id: "clients", icon: Building2, label: "Active clients", note: "Now", href: CLIENTS_PATH },
+        clients && getClientParts(clients),
+        `${clients?.length} in total`,
+      ),
+      value: String(activeClients ?? "—"),
+    },
   };
 }

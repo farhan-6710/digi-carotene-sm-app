@@ -2,23 +2,31 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { m } from "framer-motion";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 
+import { Badge } from "@/components/reui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { END_OF_DAY_TIME } from "@/constants/tasks/taskForm";
 import { TODO_MOTION } from "@/constants/todos/todoMotion";
-import { cn } from "@/lib/utils";
 import { updateTodo } from "@/services/todos/todosService";
 import { keepTimeTogether } from "@/utils/shared/keepTimeTogether";
 import { showToast } from "@/utils/shared/showToast";
 import { daysFromToday, dayText } from "@/utils/shared/dayText";
 
+// The day it is due: late in red, today in amber
+function TodoDay({ day, isLate, isToday }) {
+  if (isLate) return <Badge variant="destructive-light">Late, {dayText(day)}</Badge>;
+  if (isToday) return <Badge variant="warning-light">Today</Badge>;
+  return <span className="first-letter:uppercase">{dayText(day)}</span>;
+}
+
 // One to-do: tick it, click its text to edit it. "More" has Edit and Delete. On a phone the due date stands below the text
 export function TodoRow({ todo, onEdit, onDelete }) {
   const queryClient = useQueryClient();
   const isDone = todo.status === "completed";
-  const isLate = !isDone && daysFromToday(todo.eta_date) < 0;
+  const daysLeft = daysFromToday(todo.eta_date);
+  const isLate = !isDone && daysLeft < 0;
 
   // Tick or untick it. After a tick it moves to "Done", so the message has "Undo"
   const tickMutation = useMutation({
@@ -57,10 +65,10 @@ export function TodoRow({ todo, onEdit, onDelete }) {
               <span className="line-clamp-2 text-xs wrap-anywhere text-muted-foreground">{todo.description}</span>
             ) : null}
           </span>
-          <span className={cn("flex shrink-0 gap-1 text-xs sm:block sm:pt-0.5 sm:text-right", isLate ? "font-semibold text-destructive" : "text-muted-foreground")}>
-            <span className="block first-letter:uppercase">{isLate ? `Late, ${dayText(todo.eta_date)}` : dayText(todo.eta_date)}</span>
+          <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground sm:flex-col sm:items-end">
+            <TodoDay day={todo.eta_date} isLate={isLate} isToday={!isDone && daysLeft === 0} />
             {todo.eta_time && todo.eta_time !== END_OF_DAY_TIME ? (
-              <span className="max-sm:before:mr-1 max-sm:before:content-['·'] sm:block">{keepTimeTogether(todo.eta_time)}</span>
+              <span className="max-sm:before:mr-1 max-sm:before:content-['·']">{keepTimeTogether(todo.eta_time)}</span>
             ) : null}
           </span>
         </button>

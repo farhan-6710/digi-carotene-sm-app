@@ -12,8 +12,8 @@ import { usePeriod } from "@/hooks/shared/usePeriod";
 import { usePermission } from "@/hooks/shared/usePermission";
 
 // The first page of the team portal: the numbers, how the work is going, what happens today and what needs you.
-// Each part loads and fails on its own, and is there only for who may open its page. The period is only for the numbers of
-// the team, clients and leads. On a phone the work comes first and the chart last, so most cards have an order there
+// Each part loads and fails on its own, and is there only for who may open its page. The period is only for the new
+// leads, so without them it is not there. On a phone the work comes first and the chart last, so most cards have an order there
 export function DashboardPage() {
   const { can } = usePermission();
   const canReadPosts = can("posts.read");
@@ -30,11 +30,7 @@ export function DashboardPage() {
     <PageLayout
       heading="Dashboard"
       description="See how the work is going, what happens today and what needs attention."
-      actions={
-        can("team.read") || can("clients.read") || can("leads.read") ? (
-          <PeriodPicker {...periodProps} size="default" />
-        ) : null
-      }
+      actions={can("leads.read") ? <PeriodPicker {...periodProps} size="default" /> : null}
     >
       <DashboardNumbers period={period} range={range} />
       <div className={DASHBOARD_COLUMNS_CLASS}>

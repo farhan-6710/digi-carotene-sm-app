@@ -36,6 +36,22 @@ export const NEXT_SHOOTS_DAYS = 7;
 
 export const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
 
+// The tint of each kind of row: amber waits for a yes or a change, blue is an appointment, teal is work to do
+const WAITING_TINT = "bg-warning/10 text-warning";
+const APPOINTMENT_TINT = "bg-info/10 text-info";
+const WORK_TINT = "bg-primary/10 text-primary";
+export const DASHBOARD_TINTS = {
+  approval: WAITING_TINT,
+  plan: WAITING_TINT,
+  review: WAITING_TINT,
+  changes: WAITING_TINT,
+  followUp: APPOINTMENT_TINT,
+  shoot: APPOINTMENT_TINT,
+  meeting: APPOINTMENT_TINT,
+  task: WORK_TINT,
+  post: WORK_TINT,
+};
+
 // The icon of each kind of row
 export const DASHBOARD_ICONS = {
   approval: CircleCheckBig,
