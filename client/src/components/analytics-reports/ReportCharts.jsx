@@ -42,7 +42,7 @@ export function ReportCharts({ report, period, periodLabel }) {
     if (lists.some((list) => list.isLoadingError)) return null;
     if (lists.some((list) => list.isPending)) {
       return (
-        <div className="space-y-6">
+        <div className="space-y-section">
           <ChartSkeleton count={2} />
           <ChartSkeleton chartClassName="h-72" />
         </div>
@@ -60,7 +60,7 @@ export function ReportCharts({ report, period, periodLabel }) {
   return (
     <>
       {failed.length > 0 ? <ErrorBanner message={failed[0].error.message} onRetry={retry} /> : null}
-      <FadeInOnChange tab={periodLabel} className="space-y-6 empty:hidden">
+      <FadeInOnChange tab={periodLabel} className="space-y-section empty:hidden">
         {renderPanel()}
       </FadeInOnChange>
     </>

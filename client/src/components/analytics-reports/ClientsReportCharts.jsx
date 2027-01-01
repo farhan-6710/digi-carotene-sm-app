@@ -19,7 +19,7 @@ export function ClientsReportCharts({ posts, clients, periodLabel }) {
   }, [posts, clients]);
 
   return (
-    <PageContent className="space-y-6">
+    <PageContent>
       <HorizontalBarChart
         title="Top clients by posts"
         description={`Number of posts for each client, ${periodLabel.toLowerCase()}.`}

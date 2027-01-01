@@ -52,7 +52,7 @@ export function InstagramOverview({ account, profile, range }) {
       )}
       {now.isLoading && !now.isLoadingError ? <ChartSkeleton count={2} /> : null}
       {!now.isLoading && !now.isLoadingError ? (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="grid gap-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <SocialMediaChart rows={chartRows} numbers={INSTAGRAM_CHART_NUMBERS} range={range} lastDay={lastDay} />
           <BestPostsCard posts={now.posts.map(toPostRow)} sortBy={BEST_BY} />
         </div>

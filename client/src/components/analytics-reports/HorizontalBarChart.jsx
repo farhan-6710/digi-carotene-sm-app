@@ -1,9 +1,10 @@
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, LabelList, XAxis, YAxis } from "recharts";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { CHART_AXIS, CHART_BAR_CORNERS } from "@/constants/shared/chartStyle";
 
-// A card with one bar per name, such as the clients with the most posts
+// A card with one bar per name and its number at the end, such as the clients with the most posts
 export function HorizontalBarChart({
   title,
   description,
@@ -13,7 +14,7 @@ export function HorizontalBarChart({
   valueLabel = "Posts",
   action,
 }) {
-  const chartHeight = Math.max(data.length * 44, 160);
+  const chartHeight = Math.max(data.length * 36, 160);
   const chartConfig = { value: { label: valueLabel, color } };
 
   return (
@@ -33,23 +34,14 @@ export function HorizontalBarChart({
           accessibilityLayer
           data={data}
           layout="vertical"
-          margin={{ left: 8, right: 24, top: 4, bottom: 4 }}
+          margin={{ left: 8, right: 40, top: 4, bottom: 4 }}
         >
-          <CartesianGrid horizontal={false} strokeDasharray="3 3" className="stroke-border/50" />
           <XAxis type="number" hide />
-          <YAxis
-            type="category"
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            width={120}
-            className="text-muted-foreground font-medium"
-          />
-          <ChartTooltip
-            cursor={{ fill: "var(--muted)", opacity: 0.4 }}
-            content={<ChartTooltipContent />}
-          />
-          <Bar dataKey="value" fill={color} radius={[0, 6, 6, 0]} barSize={22} />
+          <YAxis type="category" dataKey="label" width={120} {...CHART_AXIS} />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <Bar dataKey="value" fill={color} radius={CHART_BAR_CORNERS} barSize={20}>
+            <LabelList dataKey="value" position="right" className="fill-foreground font-medium" />
+          </Bar>
         </BarChart>
       </ChartContainer>
     </ChartCard>

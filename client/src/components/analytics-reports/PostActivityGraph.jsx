@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { format, getDayOfYear, parseISO } from "date-fns";
 
 import { PostActivityLegend } from "@/components/analytics-reports/PostActivityLegend";
-import { FadeIn } from "@/components/shared/FadeIn";
+import { ChartCard } from "@/components/shared/ChartCard";
 import { POST_ACTIVITY_CELL_CLASS, POST_ACTIVITY_COLORS, WEEKDAY_LABELS } from "@/constants/analytics-reports/postActivity";
 import { cn } from "@/lib/utils";
 import { buildYearActivity } from "@/utils/analytics-reports/postActivityGrid";
@@ -64,12 +64,10 @@ export function PostActivityGraph({ posts }) {
   const { year, weeks, monthLabels } = useMemo(() => buildYearActivity(posts), [posts]);
 
   return (
-    <FadeIn className="card-surface p-4 sm:p-5">
-      <h2 className="section-title">{year} posts per day</h2>
-      <p className="mt-1 mb-6 text-sm text-muted-foreground">
-        Each square is one day. A darker teal means more posts published.
-      </p>
-
+    <ChartCard
+      title={`${year} posts per day`}
+      description="Each square is one day. A darker teal means more posts published."
+    >
       <div ref={showThisMonth} className="overflow-x-auto pb-2">
         <div className="inline-flex min-w-max flex-col gap-2">
           <MonthNames months={monthLabels} weekCount={weeks.length} />
@@ -86,9 +84,9 @@ export function PostActivityGraph({ posts }) {
         </div>
       </div>
 
-      <div className="mt-4 border-t border-border pt-4">
+      <div className="mt-2">
         <PostActivityLegend />
       </div>
-    </FadeIn>
+    </ChartCard>
   );
 }

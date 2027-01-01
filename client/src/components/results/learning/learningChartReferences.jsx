@@ -1,5 +1,6 @@
 import { ReferenceArea, ReferenceLine } from "recharts";
 
+import { CHART_LINE_WIDTH } from "@/constants/shared/chartStyle";
 import { dayLabel } from "@/utils/results/shared/formatters";
 
 // What the benchmark line shows. hasBand: the target is a lowest and a highest value
@@ -46,11 +47,11 @@ export function renderLearningChartReferences({
         y={benchmarkValue}
         stroke="var(--chart-2)"
         strokeDasharray="4 4"
-        strokeWidth={1.5}
+        strokeWidth={CHART_LINE_WIDTH}
         label={{
           value: getLineLabel(usingDefault, hasBand),
           position: "insideTopRight",
-          fontSize: 11,
+          fontSize: 12,
           fill: "var(--muted-foreground)",
         }}
       />,

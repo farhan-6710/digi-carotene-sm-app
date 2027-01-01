@@ -1,7 +1,6 @@
-import { Trophy } from "lucide-react";
 import { Link, useLocation } from "react-router";
 
-import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
+import { Frame, FrameHeader, FramePanel, FrameTitle } from "@/components/reui/frame";
 import { CardLink } from "@/components/shared/CardLink";
 import { PostPicture } from "@/components/results/social-media/PostPicture";
 import { FadeIn } from "@/components/shared/FadeIn";
@@ -54,23 +53,28 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
   const best = sortPosts(posts, sortBy.value).slice(0, SHOWN_POSTS);
 
   return (
-    <FadeIn as="section" aria-labelledby="best-posts" className="flex min-w-0 flex-col card-surface">
-      <DashboardCardHeading id="best-posts" icon={Trophy} title="Best posts">
-        {best.length > 0 ? <CardLink to={`${postsPath}?${params}`}>All posts</CardLink> : null}
-      </DashboardCardHeading>
+    <FadeIn as="section" aria-labelledby="best-posts" className="grid min-w-0">
+      <Frame>
+        <FrameHeader className="flex-row items-center justify-between gap-4">
+          <FrameTitle id="best-posts">Best posts</FrameTitle>
+          {best.length > 0 ? <CardLink to={`${postsPath}?${params}`}>All posts</CardLink> : null}
+        </FrameHeader>
 
-      {best.length > 0 ? (
-        <ol className="flex flex-1 flex-col divide-y px-4 pb-2 sm:px-5">
-          {best.map((post) => (
-            <BestPost key={post.id} post={post} sortBy={sortBy} isFacebook={isFacebook} />
-          ))}
-        </ol>
-      ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-8 text-center text-muted-foreground">
-          <Illustration name="no-posts" />
-          No posts in this period. Choose another period.
-        </div>
-      )}
+        {best.length > 0 ? (
+          <FramePanel className="flex py-0">
+            <ol className="flex min-w-0 flex-1 flex-col divide-y">
+              {best.map((post) => (
+                <BestPost key={post.id} post={post} sortBy={sortBy} isFacebook={isFacebook} />
+              ))}
+            </ol>
+          </FramePanel>
+        ) : (
+          <FramePanel className="flex flex-col items-center justify-center gap-3 py-8 text-center text-muted-foreground">
+            <Illustration name="no-posts" />
+            No posts in this period. Choose another period.
+          </FramePanel>
+        )}
+      </Frame>
     </FadeIn>
   );
 }

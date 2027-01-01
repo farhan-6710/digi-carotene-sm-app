@@ -18,11 +18,11 @@ export function SalesFunnelCard({ metrics, scope }) {
     >
       <ol className="space-y-2.5">
         {metrics.funnel.map((step) => (
-          <li key={step.stage} className="grid grid-cols-[6rem_1fr_auto] items-center gap-2 sm:grid-cols-[6.5rem_1fr_auto] sm:gap-3 text-sm">
+          <li key={step.stage} className="grid grid-cols-[6rem_1fr_auto] items-center gap-2 sm:gap-3">
             <span className="wrap-anywhere text-muted-foreground sm:truncate">{stageLabel(step.stage)}</span>
-            <div className="h-6 overflow-hidden rounded-md bg-track">
+            <div className="h-5 overflow-hidden rounded-sm bg-track">
               <div
-                className="h-full rounded-md bg-(--chart-1)"
+                className="h-full rounded-sm bg-chart-1"
                 style={{ width: `${top ? Math.max((step.count / top) * 100, step.count ? 2 : 0) : 0}%` }}
               />
             </div>

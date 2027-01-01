@@ -5,6 +5,7 @@ import { ChartCard } from "@/components/shared/ChartCard";
 import { renderLearningChartReferences } from "@/components/results/learning/learningChartReferences";
 import { KPI_EXPLANATIONS } from "@/constants/results/learning/kpiExplanations";
 import { learningChartConfig } from "@/constants/results/learning/learning";
+import { CHART_AXIS, CHART_LINE_WIDTH } from "@/constants/shared/chartStyle";
 import { kpiLabel } from "@/utils/results/learning/kpiLabels";
 import { buildLearningChart, formatChartValue } from "@/utils/results/learning/learningChart";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
@@ -45,27 +46,13 @@ export function LearningPerformanceChart({
     >
       <ChartContainer config={learningChartConfig} className="aspect-auto h-60 w-full">
         <LineChart data={data} margin={{ left: -8, right: 12, top: 8, bottom: 0 }}>
-          <CartesianGrid
-            vertical={false}
-            strokeDasharray="3 3"
-            className="stroke-border/50"
-          />
-          <XAxis
-            dataKey="label"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            minTickGap={16}
-            className="text-muted-foreground font-medium"
-          />
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="label" minTickGap={16} {...CHART_AXIS} />
           <YAxis
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
             width={52}
             domain={yDomain}
             tickFormatter={(value) => formatChartValue(chartKpi, Number(value))}
-            className="text-muted-foreground font-medium"
+            {...CHART_AXIS}
           />
           <ChartTooltip
             content={
@@ -86,7 +73,7 @@ export function LearningPerformanceChart({
             dataKey="value"
             name="Actual"
             stroke="var(--color-value)"
-            strokeWidth={2}
+            strokeWidth={CHART_LINE_WIDTH}
             connectNulls
             dot={showDots ? { r: 3, strokeWidth: 0, fill: "var(--color-value)" } : false}
             activeDot={{ r: 5 }}

@@ -21,8 +21,8 @@ export function TeamReportCharts({ posts, projects, teamMembers, periodLabel }) 
   }, [posts, projects, teamMembers]);
 
   return (
-    <PageContent className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-2">
+    <PageContent>
+      <div className="grid gap-section lg:grid-cols-2">
         <HorizontalBarChart
           title="Team by role"
           description="Your team as it is today, whatever period you choose."

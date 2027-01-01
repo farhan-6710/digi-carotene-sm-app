@@ -29,8 +29,8 @@ export function PostsReportCharts({ posts, allPosts, period, periodLabel }) {
     period.mode === "all" ? "All scheduled posts." : `Posts in ${periodLabel.toLowerCase()}.`;
 
   return (
-    <PageContent className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-2">
+    <PageContent>
+      <div className="grid gap-section lg:grid-cols-2">
         <DonutChart
           title="Posts by status"
           description={scopeLabel}

@@ -2,6 +2,7 @@ import { Cell, Label, Pie, PieChart } from "recharts";
 
 import { ChartCard } from "@/components/shared/ChartCard";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { CHART_BAR_CORNERS } from "@/constants/shared/chartStyle";
 
 // A card with a ring chart and its legend
 export function DonutChart({ title, description, data, centerLabel = "Total" }) {
@@ -29,9 +30,10 @@ function Ring({ data, total, centerLabel }) {
           data={data}
           dataKey="value"
           nameKey="label"
-          innerRadius={62}
+          innerRadius={64}
           outerRadius={92}
-          strokeWidth={4}
+          cornerRadius={CHART_BAR_CORNERS}
+          strokeWidth={2}
           paddingAngle={2}
         >
           {data.map((entry) => (
@@ -51,7 +53,7 @@ function CenterText({ viewBox, total, label }) {
   const { cx, cy = 0 } = viewBox;
   return (
     <text x={cx} y={cy} textAnchor="middle">
-      <tspan x={cx} y={cy} className="fill-foreground text-2xl font-semibold">
+      <tspan x={cx} y={cy} className="fill-foreground big-number tabular-nums">
         {total}
       </tspan>
       <tspan x={cx} y={cy + 20} className="fill-muted-foreground text-xs">
@@ -68,7 +70,7 @@ function LegendDots({ data }) {
       {data.map((entry) => (
         <div key={entry.key} className="flex items-center gap-2 text-xs">
           <span
-            className="size-2.5 rounded-sm"
+            className="size-2 rounded-full"
             style={{ backgroundColor: entry.color }}
           />
           <span className="text-muted-foreground">{entry.label}</span>
