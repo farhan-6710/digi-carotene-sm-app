@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { buildDashboardNumbers, chooseNumberCards } from "@/utils/dashboard/dashboardNumbers";
+import { buildDashboardNumbers, chooseNumberCards, getCardColor } from "@/utils/dashboard/dashboardNumbers";
 import { getPeriodRange } from "@/utils/shared/periods";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 const THIS_MONTH = { mode: "period", period: "this_month" };
 const numbersOf = (lists, period = THIS_MONTH) =>
   buildDashboardNumbers(lists, "me", { period, range: getPeriodRange(period, NOW) }, NOW);
-const textOf = (parts) => parts.map(({ label, value }) => `${label} ${value}`).join(", ");
+const textOf = ({ badges }) => badges.map(({ text }) => text).join(", ");
 
 const ME = [{ team_member_id: "me" }];
 const task = (eta_date, more) => ({ status: "todo", eta_date, eta_time: "11:59 PM", assignees: ME, ...more });
@@ -58,64 +58,74 @@ describe("which number cards a role gets", () => {
 });
 
 describe("the number cards of the Dashboard", () => {
-  test("posts of this month: how many of them are posted, also before their day, and what is left", () => {
+  test("posts of this month: how many are posted, also before their day, and what is left", () => {
     const { posts } = numbersOf(LISTS);
-    expect(posts).toMatchObject({ value: "2", valueNote: "of 5 posted" });
-    expect(textOf(posts.graph.progress)).toBe("Posted 2, Overdue 1, Upcoming 2");
+    expect(posts).toMatchObject({ value: "2", valueNote: "of 5 posted", color: "destructive" });
+    expect(textOf(posts)).toBe("1 overdue, 1 due today, 1 upcoming, 2 posted");
   });
 
-  test("all tasks: only the open ones, by when they are due", () => {
+  test("all tasks: only the open ones, by when they are due. Those without a date are upcoming", () => {
     const { allTasks } = numbersOf(LISTS);
-    expect(textOf(allTasks.graph.donut)).toBe("Overdue 1, Due today 1, Upcoming 2");
-    expect(allTasks.value).toBe("4");
+    expect([allTasks.value, textOf(allTasks)]).toEqual(["4", "1 overdue, 1 due today, 2 upcoming"]);
   });
 
   test("own tasks: those to do and to review, as on My tasks, without the ones only followed", () => {
     const { myTasks, toReview } = numbersOf(LISTS);
-    expect([myTasks.value, toReview.value]).toEqual(["2", "1"]);
-    expect(textOf(toReview.graph.rows)).toBe("Overdue 1, Due today 0, Upcoming 0");
+    expect([myTasks.value, toReview.value, textOf(toReview)]).toEqual(["2", "1", "1 overdue"]);
   });
 
   test("follow-ups: overdue and due today from the Follow-ups page, upcoming from the open leads", () => {
     const { followUps } = numbersOf(LISTS);
-    expect(textOf(followUps.graph.rows)).toBe("Overdue 1, Due today 1, Upcoming 1");
-    expect(followUps.value).toBe("3");
+    expect([followUps.value, textOf(followUps)]).toEqual(["3", "1 overdue, 1 due today, 1 upcoming"]);
   });
 
   test("shoots of the next 7 days by approval, and the active clients", () => {
     const { shoots, clients } = numbersOf(LISTS);
-    expect(shoots).toMatchObject({ value: "1", valueNote: "of 2 approved" });
-    expect(textOf(shoots.graph.progress)).toBe("Approved 1, To approve 1");
-    expect([clients.value, textOf(clients.graph.donut)]).toEqual(["2", "Active 2, Inactive 1"]);
+    expect(shoots).toMatchObject({ value: "1", valueNote: "of 2 approved", color: "warning" });
+    expect(textOf(shoots)).toBe("1 to approve, 1 approved");
+    expect(clients).toMatchObject({ value: "2", description: "1 inactive" });
   });
 
-  test("a colour means the same in every card", () => {
-    const parts = Object.values(numbersOf(LISTS)).flatMap(({ graph }) => graph.donut ?? graph.progress ?? graph.rows ?? []);
-    const colorsOf = (label) => [...new Set(parts.filter((part) => part.label === label).map((part) => part.color))];
-    expect(["Overdue", "Due today", "Upcoming"].map(colorsOf)).toEqual([["var(--destructive)"], ["var(--warning)"], ["var(--chart-1)"]]);
+  test("nothing there is one sentence, and no open task is green", () => {
+    const { posts, allTasks } = numbersOf({ posts: [], allTasks: [] });
+    expect(posts).toMatchObject({ value: "0", badges: [], description: "No posts planned", color: "primary" });
+    expect(posts.valueNote).toBeUndefined();
+    expect(allTasks).toMatchObject({ value: "0", badges: [], description: "Nothing left to do", color: "success" });
   });
 
-  test("an empty list is 0 and says so, and a list that did not load is never 0", () => {
-    const { posts } = numbersOf({ posts: [] });
-    expect(posts).toMatchObject({ value: "0", valueNote: "posts planned" });
-    expect(Object.values(numbersOf({})).every((card) => card.value === "—" && !card.graph)).toBe(true);
+  test("a list that did not load is grey, without a 0 and without words", () => {
+    const cards = Object.values(numbersOf({}));
+    expect(cards.every((card) => card.value === "—" && card.color === "neutral" && !card.badges && !card.description)).toBe(true);
   });
+});
+
+test("the colour of a card: overdue before today before its quiet colour, and a part with 0 does not count", () => {
+  const colorOf = (overdue, today) =>
+    getCardColor([{ value: overdue, color: "destructive" }, { value: today, color: "warning" }, { value: 5, color: "success" }], "primary");
+  expect([colorOf(1, 1), colorOf(0, 1), colorOf(0, 0)]).toEqual(["destructive", "warning", "primary"]);
 });
 
 describe("the card of new leads", () => {
   const newLeads = (new_leads, new_leads_before, period) =>
     numbersOf({ ...LISTS, leadCounts: { new_leads, new_leads_before } }, period).newLeads;
 
-  test("compares with the same days of last month: more is good, fewer is bad, nothing before has no percent", () => {
-    expect(newLeads(12, 10)).toMatchObject({ value: "12", change: { text: "20%", isGood: true, direction: "up" } });
-    expect(newLeads(5, 10).change).toEqual({ text: "50%", isGood: false, direction: "down" });
-    expect(newLeads(10, 10).change).toBeUndefined();
-    expect(newLeads(4, 0).change).toBeUndefined();
+  test("says in words how many more or fewer than in the same days of last month", () => {
+    expect(newLeads(12, 10)).toMatchObject({ value: "12", color: "info", badges: [{ text: "2 more than a month ago", color: "success" }] });
+    expect(newLeads(4, 10).badges).toEqual([{ text: "6 fewer than a month ago", color: "warning" }]);
+    expect(newLeads(10, 10)).toMatchObject({ description: "Same as a month ago" });
+  });
+
+  test("names the days it compares with", () => {
+    const wordsOf = (period) => newLeads(1, 0, period).badges[0].text;
+    expect(wordsOf({ mode: "period", period: "last_month" })).toBe("1 more than the month before");
+    expect(wordsOf({ mode: "period", period: "last_3_months" })).toBe("1 more than the 3 months before");
+    expect(wordsOf({ mode: "range", from: new Date(2026, 11, 1), to: new Date(2026, 11, 7) })).toBe("1 more than the 7 days before");
+    expect(wordsOf({ mode: "range", from: new Date(2026, 11, 23), to: new Date(2026, 11, 23) })).toBe("1 more than the day before");
   });
 
   test("says for which time the number is", () => {
     expect(newLeads(1, 1).note).toBe("This month");
     expect(newLeads(1, 1, { mode: "range", from: new Date(2026, 11, 1), to: new Date(2026, 11, 7) }).note).toBe("Dec 1 – Dec 7");
-    expect(newLeads(1, 2, { mode: "all" }).change).toBeUndefined();
+    expect(newLeads(1, 2, { mode: "all" })).toMatchObject({ description: "Nothing to compare with" });
   });
 });

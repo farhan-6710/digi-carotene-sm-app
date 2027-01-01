@@ -1,6 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-import { NumberPicture } from "@/components/dashboard/NumberPicture";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -17,7 +16,7 @@ import { buildDashboardNumbers, chooseNumberCards } from "@/utils/dashboard/dash
 import { getDaysBefore } from "@/utils/dashboard/numbersPeriod";
 import { getDaysOfMonth } from "@/utils/projects/monthProgress";
 
-// Up to four numbers at the top of the Dashboard, each with a picture of what it is made of: the posts, tasks and leads of
+// Up to four numbers at the top of the Dashboard, each with badges that say what it is made of: the posts, tasks and leads of
 // the agency first, then the own work. Only of pages that the role opens. When a list fails, only its cards have no number.
 // period, range: from usePeriod, for the new leads
 export function DashboardNumbers({ period, range }) {
@@ -37,7 +36,7 @@ export function DashboardNumbers({ period, range }) {
     placeholderData: keepPreviousData, // the card stays while another period loads
     enabled: shows("newLeads"),
   });
-  const leads = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads, enabled: shows("newLeads", "followUps") });
+  const leads = useQuery({ queryKey: QUERY_KEYS.LEADS_LIST, queryFn: fetchLeads, enabled: shows("followUps") });
   const followUps = useQuery({ queryKey: QUERY_KEYS.FOLLOW_UPS(null, null), queryFn: () => fetchFollowUps(null, null), enabled: shows("followUps") });
   const plans = useQuery({ queryKey: QUERY_KEYS.TODAYS_PLANS, queryFn: fetchTodaysPlans, enabled: shows("shoots") });
   const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients, enabled: shows("clients") });
@@ -56,11 +55,8 @@ export function DashboardNumbers({ period, range }) {
   const numbers = buildDashboardNumbers(data, teamMemberId, { period, range });
   const lists = [posts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients];
   const isLoading = lists.some((list) => list.isLoading);
-  const cards = names.map((name) => {
-    const { graph, ...card } = numbers[name];
-    const hasPicture = graph || isLoading; // not when its list failed
-    return { ...card, picture: hasPicture ? <NumberPicture graph={graph} /> : null };
-  });
+  // While loading, a quiet line keeps the room for the badges
+  const cards = names.map((name) => (isLoading ? { ...numbers[name], color: "neutral", badges: [], description: "Loading" } : numbers[name]));
 
   const failed = lists.filter((list) => list.isError);
   const retry = () => failed.forEach((list) => void list.refetch());
