@@ -22,7 +22,7 @@ export function LeadImportFileStep({ onRead }) {
     <>
       <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-muted-foreground focus-within:border-primary hover:border-primary">
         <Upload className="size-6" aria-hidden="true" />
-        <span className="font-medium text-foreground">Choose a file</span>
+        <span className="font-semibold text-foreground">Choose a file</span>
         <span>.csv or .xlsx</span>
         <input
           type="file"

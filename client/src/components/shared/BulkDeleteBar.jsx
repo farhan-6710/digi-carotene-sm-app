@@ -21,7 +21,7 @@ export function BulkDeleteBar({
   return (
     <>
       <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-xs font-semibold text-muted-foreground">
           {selectedCount} selected
         </span>
         <Button
@@ -56,7 +56,7 @@ export function BulkDeleteBar({
           setConfirmOpen(false);
         }}
       >
-        <p className="text-center font-medium text-destructive">
+        <p className="text-center font-semibold text-destructive">
           {formatBulkDeleteMessage(selectedCount, singularLabel, pluralLabel)}
         </p>
       </DeleteConfirmationModal>

@@ -8,7 +8,7 @@ export function AssistantTable({ head, rows, renderCell }) {
       <ul className="divide-y rounded-md border">
         {rows.map(([name, ...values], rowIndex) => (
           <li key={rowIndex} className="px-3 py-2.5">
-            <p className="font-medium">{renderCell(name)}</p>
+            <p className="font-semibold">{renderCell(name)}</p>
             <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
               {values.map((value, index) => (
                 <div key={index} className="flex justify-between gap-2">
@@ -27,7 +27,7 @@ export function AssistantTable({ head, rows, renderCell }) {
     <div className="rounded-md border">
       <table className="w-full text-left [&_:is(td,th):not(:first-child)]:text-right [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2">
         <thead className="border-b text-xs text-muted-foreground">
-          <tr>{head.map((cell, index) => <th key={index} scope="col" className="font-medium">{renderCell(cell)}</th>)}</tr>
+          <tr>{head.map((cell, index) => <th key={index} scope="col" className="font-semibold">{renderCell(cell)}</th>)}</tr>
         </thead>
         <tbody className="divide-y tabular-nums">
           {rows.map((row, rowIndex) => (

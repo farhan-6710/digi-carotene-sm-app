@@ -9,7 +9,7 @@ export function SettingSwitch({ label, description, checked, disabled = false, o
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer">
-        <span className="block font-medium">{label}</span>
+        <span className="block font-semibold">{label}</span>
         <span id={`${id}-help`} className="block text-xs text-muted-foreground">
           {description}
         </span>

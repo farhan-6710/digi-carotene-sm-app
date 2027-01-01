@@ -33,7 +33,7 @@ export function DeleteTasksDialog({ ids, open, onOpenChange, onDeleted }) {
       loading={deleteMutation.isPending}
       onConfirm={() => deleteMutation.mutate()}
     >
-      <p className="text-center font-medium text-destructive">{formatBulkDeleteMessage(ids.length, "task", "tasks")}</p>
+      <p className="text-center font-semibold text-destructive">{formatBulkDeleteMessage(ids.length, "task", "tasks")}</p>
     </DeleteConfirmationModal>
   );
 }

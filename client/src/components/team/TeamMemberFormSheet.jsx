@@ -91,7 +91,7 @@ export function TeamMemberFormSheet({ member, onClose }) {
         {member ? (
           <label className="flex items-start justify-between gap-4 border-t pt-section">
             <span>
-              <span className="block font-medium">On leave</span>
+              <span className="block font-semibold">On leave</span>
               <span className="block text-xs text-muted-foreground">New leads are not given to them automatically.</span>
             </span>
             <Switch

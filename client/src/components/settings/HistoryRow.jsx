@@ -11,7 +11,7 @@ export function HistoryRow({ entry, lookups }) {
       <PersonAvatar name={actorName} />
       <div className="min-w-0 flex-1 space-y-1 text-sm">
         <p className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-medium text-foreground">{actorName}</span>
+          <span className="font-semibold text-foreground">{actorName}</span>
           <span className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
             {auditActionLabel(entry.field)}
           </span>

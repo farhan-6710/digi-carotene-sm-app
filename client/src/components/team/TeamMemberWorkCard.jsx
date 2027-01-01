@@ -18,7 +18,7 @@ function WorkRow({ row, onEnd }) {
   return (
     <li className="flex items-center justify-between gap-4 py-3">
       <div className="min-w-0">
-        <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+        <Link to={row.to} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
           {row.name}
         </Link>
         <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>

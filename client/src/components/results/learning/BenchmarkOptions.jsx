@@ -16,7 +16,7 @@ export function BenchmarkOptions({ values, onFieldChange, disabled }) {
   return options.map(({ field, label, text }) => (
     <label key={field} className="flex cursor-pointer items-center justify-between gap-4">
       <span>
-        <span className="font-medium">{label}</span>
+        <span className="font-semibold">{label}</span>
         <span className="block text-xs text-muted-foreground">{text}</span>
       </span>
       <Switch

@@ -12,7 +12,7 @@ export function ClientActiveSwitch({
     <div className="rounded-xl border p-card">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-sm font-medium text-foreground">Status</p>
+          <p className="text-sm font-semibold text-foreground">Status</p>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {checked
               ? `You can choose this ${entityLabel} for new work.`
