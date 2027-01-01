@@ -16,8 +16,8 @@ export function MentionList({ options, activeIndex, onChoose }) {
           role="option"
           aria-selected={index === activeIndex}
           className={cn(
-            "cursor-pointer truncate px-3 py-2 font-medium",
-            index === activeIndex ? "bg-secondary text-secondary-foreground" : "hover:bg-muted",
+            "cursor-pointer truncate px-3 py-2",
+            index === activeIndex ? "bg-chosen" : "hover:bg-muted",
           )}
           // Not onClick: a click would take the focus out of the box first
           onMouseDown={(event) => {

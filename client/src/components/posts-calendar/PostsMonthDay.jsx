@@ -32,7 +32,7 @@ export function PostsMonthDay({ day, posts, selectedDate, indicatorId, onSelect 
         !isSelected && "hover:bg-secondary/60",
       )}
     >
-      {isSelected ? <SlidingTabIndicator id={`${indicatorId}-day`} radius={12} className="bg-secondary" /> : null}
+      {isSelected ? <SlidingTabIndicator id={`${indicatorId}-day`} radius={12} className="bg-chosen" /> : null}
       <span
         className={cn(
           "relative isolate grid size-7 shrink-0 place-items-center rounded-full tabular-nums sm:size-8",
@@ -42,7 +42,7 @@ export function PostsMonthDay({ day, posts, selectedDate, indicatorId, onSelect 
         )}
       >
         {isSelected ? (
-          <SlidingTabIndicator id={`${indicatorId}-number`} radius={16} className="bg-primary" />
+          <SlidingTabIndicator id={`${indicatorId}-number`} radius={16} className="raised-primary" />
         ) : null}
         {format(day, "d")}
       </span>

@@ -1,12 +1,13 @@
 import { cva } from "class-variance-authority";
 
 export const buttonVariants = cva(
-  "group/button touch-area relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent text-sm font-semibold whitespace-nowrap transition-colors duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button touch-area relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent text-sm font-semibold whitespace-nowrap transition duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        // Teal, the main action
-        primary: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // Teal, the main action, and the only raised one. Hover lifts it by 1 px, pressing sinks it
+        primary:
+          "raised-primary text-primary-foreground hover:brightness-105 active:shadow-[inset_0_2px_4px_rgb(0_0_0/0.25)] active:brightness-100 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-px",
         // Grey, without a border
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline: "border-input bg-card text-foreground hover:bg-accent aria-expanded:bg-accent",

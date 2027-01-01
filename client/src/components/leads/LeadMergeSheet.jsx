@@ -79,12 +79,12 @@ export function LeadMergeSheet({ lead, onClose }) {
               disabled={isSaving}
               onClick={() => setOther(match)}
             >
-              {other?.id === match.id ? <SlidingTabIndicator id={indicatorId} radius={0} className="bg-secondary" /> : null}
+              {other?.id === match.id ? <SlidingTabIndicator id={indicatorId} radius={0} className="bg-chosen" /> : null}
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 {match.name}
                 {match.company ? ` · ${match.company}` : ""}
               </span>
-              {other?.id === match.id ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
+              {other?.id === match.id ? <Check className="size-4 shrink-0 text-primary" aria-hidden="true" /> : null}
             </button>
           </li>
         ))}

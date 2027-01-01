@@ -1,8 +1,11 @@
-import { Button } from "@/components/ui/button";
+import { useId } from "react";
+
+import { ChoiceButton } from "@/components/shared/ChoiceButton";
 import { POST_AVAILABLE_TIMES } from "@/constants/posts/postSchedule";
 
 // Every time of the day as a button, beside the month of DateTimePicker. On a phone it stands below the month
 export function TimeList({ selectedTime, onChoose, disabled }) {
+  const indicatorId = useId();
   const isSelected = (time) => time.toLowerCase() === selectedTime.trim().toLowerCase();
 
   return (
@@ -17,19 +20,18 @@ export function TimeList({ selectedTime, onChoose, disabled }) {
           onWheel={(event) => event.stopPropagation()}
         >
           {POST_AVAILABLE_TIMES.map((time) => (
-            <Button
+            <ChoiceButton
               key={time}
-              type="button"
               role="option"
               aria-selected={isSelected(time)}
-              size="sm"
-              variant={isSelected(time) ? "primary" : "outline"}
+              isChosen={isSelected(time)}
+              indicatorId={indicatorId}
               className="w-full px-1 tabular-nums"
               disabled={disabled}
               onClick={() => onChoose(time)}
             >
               {time}
-            </Button>
+            </ChoiceButton>
           ))}
         </div>
       </div>

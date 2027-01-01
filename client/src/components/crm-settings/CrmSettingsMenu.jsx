@@ -31,11 +31,11 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
             aria-current={id === activeId ? "page" : undefined}
             onClick={() => onSelect(id)}
             className={cn(
-              "relative isolate flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
-              id === activeId ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+              "relative isolate flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              id === activeId ? "font-semibold text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
-            {id === activeId ? <SlidingTabIndicator id={indicatorId} className="border bg-secondary" /> : null}
+            {id === activeId ? <SlidingTabIndicator id={indicatorId} className="raised-primary" /> : null}
             <Icon className="size-4 shrink-0" aria-hidden="true" />
             {label}
           </button>

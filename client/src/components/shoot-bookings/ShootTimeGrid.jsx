@@ -1,8 +1,6 @@
 import { useId } from "react";
 
-import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ChoiceButton } from "@/components/shared/ChoiceButton";
 import { formatClock } from "@/utils/shoot-bookings/shootTimes";
 
 // A grid of times to pick one from
@@ -33,21 +31,16 @@ export function ShootTimeGrid({
       ) : (
         <div className="grid grid-cols-3 gap-2 min-[420px]:grid-cols-4">
           {times.map((time) => (
-            <Button
+            <ChoiceButton
               key={time}
-              type="button"
-              size="sm"
-              variant="outline"
-              className={cn("relative isolate", time === selected && "text-primary-foreground hover:text-primary-foreground")}
+              isChosen={time === selected}
+              indicatorId={indicatorId}
               disabled={disabled}
               aria-pressed={time === selected}
               onClick={() => onSelect(time)}
             >
-              {time === selected ? (
-                <SlidingTabIndicator id={indicatorId} className="-inset-px bg-primary" />
-              ) : null}
               {formatClock(time)}
-            </Button>
+            </ChoiceButton>
           ))}
         </div>
       )}

@@ -23,7 +23,7 @@ export function PostsHour({ hour, label, days, getPosts, selectedDate, isWeek, c
           className={cn(
             "relative flex min-w-0 flex-col gap-1 border-t border-dashed p-1",
             isWeek && "border-l [border-left-style:solid]",
-            isWeek && isSameDay(day, selectedDate) && "bg-secondary/40",
+            isWeek && isSameDay(day, selectedDate) && "bg-chosen/50",
           )}
         >
           {/* Left out of the Tab order: "Add post" beside the calendar does the same with one stop */}

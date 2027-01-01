@@ -1,11 +1,13 @@
+import { useId } from "react";
+
 import {
   fromPickerValue,
   quickPickValue,
   toPickerValue,
 } from "@/utils/leads/leadFollowUpDates";
+import { ChoiceButton } from "@/components/shared/ChoiceButton";
 import { DateTimePicker } from "@/components/shared/DateTimePicker";
 import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
-import { Button } from "@/components/ui/button";
 
 const QUICK_PICKS = [
   { id: "tomorrow", label: "Tomorrow" },
@@ -21,22 +23,25 @@ export function LeadFollowUpPicker({
   onNoteChange,
   disabled = false,
 }) {
+  const indicatorId = useId();
+  const isChosen = (pick) => value?.date === quickPickValue(pick.id).date;
+
   return (
     <div className="space-y-section">
       <div className="space-y-2">
         <span className={FIELD_LABEL_CLASS}>Next follow-up *</span>
         <div className="flex flex-wrap gap-controls max-sm:*:grow">
           {QUICK_PICKS.map((pick) => (
-            <Button
+            <ChoiceButton
               key={pick.id}
-              type="button"
-              size="sm"
-              variant={value?.date === quickPickValue(pick.id).date ? "primary" : "outline"}
+              aria-pressed={isChosen(pick)}
+              isChosen={isChosen(pick)}
+              indicatorId={indicatorId}
               disabled={disabled}
               onClick={() => onChange(quickPickValue(pick.id, value?.time || undefined))}
             >
               {pick.label}
-            </Button>
+            </ChoiceButton>
           ))}
         </div>
       </div>

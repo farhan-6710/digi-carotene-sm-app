@@ -68,13 +68,13 @@ export function TablePagination({ page, pageCount, onPageChange, total, pageSize
                 <PaginationLink
                   href="#"
                   isActive={item === page}
-                  className={item === page ? "isolate" : "text-muted-foreground"}
+                  className={item === page ? "isolate text-primary-foreground" : "text-muted-foreground"}
                   onClick={(event) => {
                     event.preventDefault();
                     openPage(item);
                   }}
                 >
-                  {item === page ? <SlidingTabIndicator id={indicatorId} className="bg-secondary" /> : null}
+                  {item === page ? <SlidingTabIndicator id={indicatorId} className="-inset-px raised-primary" /> : null}
                   {item}
                 </PaginationLink>
               </PaginationItem>

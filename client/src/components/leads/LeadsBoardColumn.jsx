@@ -35,7 +35,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDrag
       className={cn(
         "flex shrink-0 flex-col card-surface",
         isFullWidth ? "w-full" : "w-68",
-        isOver && "border-primary bg-secondary",
+        isOver && "border-primary bg-chosen",
       )}
     >
       <header className="space-y-0.5 px-3 py-2.5">

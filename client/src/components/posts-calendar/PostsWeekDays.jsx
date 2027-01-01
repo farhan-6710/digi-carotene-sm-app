@@ -44,7 +44,7 @@ export function PostsWeekDays({ days, selectedDate, onSelectDate, className }) {
                 isSelected && "text-primary-foreground",
               )}
             >
-              {isSelected ? <SlidingTabIndicator id={indicatorId} radius={16} className="bg-primary" /> : null}
+              {isSelected ? <SlidingTabIndicator id={indicatorId} radius={16} className="raised-primary" /> : null}
               {format(day, "d")}
             </span>
           </button>

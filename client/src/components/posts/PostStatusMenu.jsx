@@ -16,7 +16,7 @@ import { useChangePostStatus } from "@/hooks/posts/useChangePostStatus";
 import { cn } from "@/lib/utils";
 
 // The status of a post as a button that opens the list of statuses to change it.
-// hasSteps: with the small bar of steps, off in the top card of a post, where a larger one stands and the buttons are higher
+// hasSteps: with the ring of its steps, off in the top card of a post, where StepsBar stands and the buttons are higher
 export function PostStatusMenu({ post, hasSteps = true }) {
   const changeStatus = useChangePostStatus(post.id);
 
@@ -31,13 +31,8 @@ export function PostStatusMenu({ post, hasSteps = true }) {
           disabled={changeStatus.isPending}
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >
-          {/* On a phone only the words, because the bar would push them to a second line */}
           {hasSteps ? (
-            <StatusLabel
-              label={statusLabels[post.status]}
-              {...POST_STEPS[post.status]}
-              className="max-sm:[&>[aria-hidden]]:hidden"
-            />
+            <StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} />
           ) : (
             statusLabels[post.status]
           )}
@@ -54,10 +49,11 @@ export function PostStatusMenu({ post, hasSteps = true }) {
           <DropdownMenuItem
             key={status}
             disabled={status === post.status}
+            className={cn(status === post.status && "bg-chosen data-disabled:opacity-100")}
             onSelect={() => changeStatus.mutate(status)}
           >
             <span className="flex-1">{statusLabels[status]}</span>
-            {status === post.status ? <Check aria-hidden="true" /> : null}
+            {status === post.status ? <Check className="text-primary" aria-hidden="true" /> : null}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

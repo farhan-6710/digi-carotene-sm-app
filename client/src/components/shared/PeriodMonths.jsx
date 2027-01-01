@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { format } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { ChoiceButton } from "@/components/shared/ChoiceButton";
 import { Button } from "@/components/ui/button";
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1);
 
 // A year with its twelve months, inside PeriodPicker
 export function PeriodMonths({ value, onChoose }) {
+  const indicatorId = useId();
   const [year, setYear] = useState(value?.year ?? new Date().getFullYear());
 
   return (
@@ -31,16 +33,16 @@ export function PeriodMonths({ value, onChoose }) {
         {MONTHS.map((month) => {
           const isChosen = value?.mode === "month" && value.year === year && value.month === month;
           return (
-            <Button
+            <ChoiceButton
               key={month}
-              type="button"
-              size="sm"
-              variant={isChosen ? "primary" : "ghost"}
+              isChosen={isChosen}
+              indicatorId={indicatorId}
+              variant="ghost"
               aria-pressed={isChosen}
               onClick={() => onChoose({ mode: "month", year, month })}
             >
               {format(new Date(year, month - 1, 1), "MMM")}
-            </Button>
+            </ChoiceButton>
           );
         })}
       </div>

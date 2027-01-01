@@ -16,11 +16,11 @@ export function AppSidebarLink({ link, indicatorId, isOpen, isCollapsed, onNavig
         onClick={onNavigate}
         aria-current={isOpen ? "page" : undefined}
         className={cn(
-          "group relative isolate flex h-12.5 items-center gap-3 rounded-md px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset md:h-9.5",
+          "group relative isolate flex h-12.5 items-center gap-3 rounded-md px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card md:h-9.5",
           isOpen ? "font-semibold text-primary-foreground" : "hover:bg-accent",
         )}
       >
-        {isOpen ? <SlidingTabIndicator id={indicatorId} className="bg-primary" /> : null}
+        {isOpen ? <SlidingTabIndicator id={indicatorId} className="raised-primary" /> : null}
         <Icon className={cn("size-4.5 shrink-0", !isOpen && "text-muted-foreground")} aria-hidden="true" />
         <span
           className={cn(

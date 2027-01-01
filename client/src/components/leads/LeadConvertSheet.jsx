@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
+import { ChoiceButton } from "@/components/shared/ChoiceButton";
 import { FormSheet } from "@/components/shared/FormSheet";
 import { LeadConvertFields } from "@/components/leads/LeadConvertFields";
-import { Button } from "@/components/ui/button";
 import { AUTH_FORM_TYPES } from "@/constants/auth/auth";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
@@ -25,6 +25,7 @@ export function LeadConvertSheet({ lead, onClose }) {
   const { memberOptions } = useCrmMembers();
   const [savedValues] = useState(() => leadToConvertValues(lead));
   const [values, setValues] = useState(savedValues);
+  const indicatorId = useId();
   const [existingId, setExistingId] = useState(null);
 
   // Find the clients that look like this lead. They are only a hint, so an error shows nothing
@@ -71,17 +72,16 @@ export function LeadConvertSheet({ lead, onClose }) {
         <div className="space-y-2 rounded-xl border p-card">
           <p>There is already a client with a similar name or contact. Link this lead to it?</p>
           {matches.map((match) => (
-            <Button
+            <ChoiceButton
               key={match.id}
-              type="button"
-              size="sm"
               aria-pressed={existingId === match.id}
-              variant={existingId === match.id ? "primary" : "outline"}
+              isChosen={existingId === match.id}
+              indicatorId={indicatorId}
               className="h-auto min-h-8 max-w-full py-1 text-left whitespace-normal"
               onClick={() => setExistingId(existingId === match.id ? null : match.id)}
             >
               Link to {match.client_name}
-            </Button>
+            </ChoiceButton>
           ))}
         </div>
       ) : null}

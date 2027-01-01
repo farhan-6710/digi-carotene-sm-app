@@ -44,7 +44,7 @@ export function ExampleCalendar() {
             key={day}
             className={cn(
               "flex h-9.5 flex-col items-center justify-center gap-1 rounded-md",
-              day === EXAMPLE_POST.day && "bg-secondary font-semibold text-secondary-foreground",
+              day === EXAMPLE_POST.day && "bg-chosen font-semibold",
             )}
           >
             {day}

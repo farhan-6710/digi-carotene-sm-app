@@ -31,7 +31,7 @@
   --destructive: #b82424;
   --destructive-foreground: #991b1b;
 
-  /* Neutral surfaces. secondary: a chosen item. accent: under the mouse. muted: a quiet area */
+  /* Neutral surfaces. secondary: a grey button. accent: under the mouse. muted: a quiet area */
   --background: #f7f7f7;
   --foreground: #171717;
   --card: #ffffff;
@@ -43,6 +43,8 @@
   --accent: #f1f1f1;
   --accent-foreground: #171717;
   --muted: #f1f1f1;
+  /* The light teal of a chosen row or another large chosen area. What is small and chosen is raised-primary */
+  --chosen: color-mix(in srgb, var(--primary) 10%, transparent);
   --muted-foreground: #636363;
   --border: #e5e5e5;
   /* The border of a field or an outline button, a little stronger than that of a card */
@@ -90,6 +92,7 @@
   --accent: #262626;
   --accent-foreground: #f5f5f5;
   --muted: #262626;
+  --chosen: color-mix(in srgb, var(--primary) 24%, transparent);
   --muted-foreground: #a3a3a3;
   --border: #2c2c2c;
   --input: #3a3a3a;
@@ -138,6 +141,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
+  --color-chosen: var(--chosen);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -173,7 +177,7 @@
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* The only shadow. Everything that does not float is flat */
+  /* The only shadow beside raised-primary. What does not float is flat */
   --shadow-*: initial;
   --shadow-floating: var(--floating-shadow);
 }
@@ -215,6 +219,29 @@
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.35;
+}
+
+/* The raised teal of the primary button and of what is chosen: a soft gradient with an edge, a light line inside and a
+   low shadow. Nothing on it is lighter than --primary, so that white text stays readable. All else is flat */
+@utility raised-primary {
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 88%, black)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--primary) 75%, white), color-mix(in srgb, var(--primary) 65%, black));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 rgb(0 0 0 / 0.14),
+    0 1px 2px color-mix(in srgb, var(--primary) 35%, transparent),
+    0 3px 8px color-mix(in srgb, var(--primary) 22%, transparent);
+  .dark & {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      inset 0 -1px 0 rgb(0 0 0 / 0.2),
+      0 1px 2px rgb(0 0 0 / 0.4),
+      0 3px 8px rgb(0 0 0 / 0.28);
+  }
 }
 
 /* A line that is drawn through a text when it is done. Turn it on with data-done="true" */
