@@ -15,7 +15,6 @@ const post = (to_be_posted_date, status = "scheduled") => ({ to_be_posted_date, 
 const lead = (next_follow_up_at, stage = "new") => ({ stage, next_follow_up_at, created_at: "2026-12-22T08:00:00Z" });
 const LISTS = {
   posts: [post("2026-12-01", "posted"), post("2026-12-24", "posted"), post("2026-12-22"), post("2026-12-23"), post("2026-12-30")],
-  postsBefore: [post("2026-11-01"), post("2026-11-02")],
   allTasks: [
     task("2026-12-22"), task("2026-12-23"), task("2026-12-30", { status: "in_review" }), task(null),
     task("2026-12-01", { status: "done" }), task("2026-12-01", { status: "cancelled" }),
@@ -59,34 +58,32 @@ describe("which number cards a role gets", () => {
 });
 
 describe("the number cards of the Dashboard", () => {
-  test("posts of this month: posted also before its day, overdue, due today and upcoming", () => {
+  test("posts of this month: how many are posted, also before their day, and how many overdue", () => {
     const { posts } = numbersOf(LISTS);
-    expect(textOf(posts.graph.legend)).toBe("Posted 2, Overdue 1, Due today 1, Upcoming 1");
-    expect(posts).toMatchObject({ value: "5", change: { text: "1 overdue", isGood: false }, description: "November had 2" });
+    expect(posts).toMatchObject({ value: "5", change: { text: "1 overdue", isGood: false }, description: "2 posted" });
   });
 
   test("all tasks: only the open ones, by when they are due", () => {
     const { allTasks } = numbersOf(LISTS);
-    expect(textOf(allTasks.graph.bar)).toBe("Overdue 1, Due today 1, Upcoming 1, No date 1");
-    expect(allTasks).toMatchObject({ value: "4", description: "1 in review" });
+    expect(textOf(allTasks.graph.bar)).toBe("Overdue 1, Due today 1, Upcoming 2");
+    expect(allTasks).toMatchObject({ value: "4", description: "1 due today" });
   });
 
   test("tasks that are all overdue: for how long, because one red bar says nothing", () => {
     const { allTasks } = numbersOf({ allTasks: [task("2026-12-22"), task("2026-11-01")] });
-    expect(allTasks).toMatchObject({ value: "2", change: { text: "2 overdue" }, description: "By how long they are overdue" });
-    expect(textOf(allTasks.graph.bar)).toBe("31+ days 1, 8–30 days 0, 1–7 days 1");
+    expect(allTasks).toMatchObject({ value: "2", change: { text: "2 overdue" }, description: "1 for more than a week" });
+    expect(textOf(allTasks.graph.bar)).toBe("Over a week 1, Up to a week 1");
   });
 
   test("own tasks: those to do and to review, as on My tasks, without the ones only followed", () => {
     const { myTasks, toReview } = numbersOf(LISTS);
     expect([myTasks.value, toReview.value]).toEqual(["2", "1"]);
-    expect(textOf(toReview.graph.legend)).toBe("Overdue 1, Due today 0, Upcoming 0, No date 0");
   });
 
-  test("follow-ups: overdue by age and due today from the Follow-ups page, upcoming from the open leads", () => {
+  test("follow-ups: overdue and due today from the Follow-ups page, upcoming from the open leads", () => {
     const { followUps } = numbersOf(LISTS);
-    expect(textOf(followUps.graph.rows)).toBe("31+ days 0, 8–30 days 0, 1–7 days 1, Due today 1, Upcoming 1");
-    expect(followUps).toMatchObject({ value: "3", description: "1 lead has no next step" });
+    expect(textOf(followUps.graph.rows)).toBe("Overdue 1, Due today 1, Upcoming 1");
+    expect(followUps.value).toBe("3");
   });
 
   test("shoots of the next 7 days by approval, and the active clients", () => {
@@ -96,14 +93,14 @@ describe("the number cards of the Dashboard", () => {
   });
 
   test("a colour means the same in every card", () => {
-    const parts = Object.values(numbersOf(LISTS)).flatMap(({ graph }) => graph.bar ?? graph.legend ?? graph.rows ?? []);
+    const parts = Object.values(numbersOf(LISTS)).flatMap(({ graph }) => graph.bar ?? graph.rows ?? []);
     const colorsOf = (label) => [...new Set(parts.filter((part) => part.label === label).map((part) => part.color))];
     expect(["Overdue", "Due today", "Upcoming"].map(colorsOf)).toEqual([["var(--destructive)"], ["var(--warning)"], ["var(--chart-1)"]]);
   });
 
   test("an empty list is 0 with an empty bar, and a list that did not load is never 0", () => {
-    const { posts } = numbersOf({ posts: [], postsBefore: LISTS.postsBefore });
-    expect(posts).toMatchObject({ value: "0", change: undefined, description: "November had 2" });
+    const { posts } = numbersOf({ posts: [] });
+    expect(posts).toMatchObject({ value: "0", change: undefined, description: "0 posted" });
     expect(Object.values(numbersOf({})).every((card) => card.value === "—" && !card.graph)).toBe(true);
   });
 });
@@ -113,15 +110,15 @@ describe("the card of new leads", () => {
     numbersOf({ ...LISTS, leadCounts: { new_leads, new_leads_before } }, period).newLeads;
 
   test("compares with the same days of last month: more is good, fewer is bad, nothing before has no percent", () => {
-    expect(newLeads(12, 10)).toMatchObject({ change: { text: "20%", isGood: true, direction: "up" }, description: "from 10 (Nov 1 – Nov 23)" });
+    expect(newLeads(12, 10)).toMatchObject({ change: { text: "20%", isGood: true, direction: "up" }, description: "6 in the last 30 days" });
     expect(newLeads(5, 10).change).toEqual({ text: "50%", isGood: false, direction: "down" });
     expect(newLeads(10, 10).change).toBeUndefined();
-    expect(newLeads(4, 0)).toMatchObject({ description: "Before: 0 (Nov 1 – Nov 23)" });
+    expect(newLeads(4, 0).change).toBeUndefined();
   });
 
   test("says for which time the number is", () => {
     expect(newLeads(1, 1).note).toBe("This month");
     expect(newLeads(1, 1, { mode: "range", from: new Date(2026, 11, 1), to: new Date(2026, 11, 7) }).note).toBe("Dec 1 – Dec 7");
-    expect(newLeads(1, 1, { mode: "all" })).toMatchObject({ description: "All leads so far" });
+    expect(newLeads(1, 2, { mode: "all" }).change).toBeUndefined();
   });
 });
