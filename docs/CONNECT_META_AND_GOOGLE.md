@@ -206,7 +206,6 @@ The currency is always INR. Amounts of an ad account in another currency would s
 ### Keep them safe
 
 - Treat a key like a password. Never send it by email or chat, and don't keep a copy.
-- Only an admin of your organisation can save, replace or remove a key.
 
 ### Replace a key
 
@@ -283,7 +282,7 @@ For developers. The code is in `server/results/`, the addresses are under `/resu
 - Older days stay until the account is removed. There is no scheduled job.
 - `useAutomaticUpdate` starts the same update for old numbers: once per account and browser tab, and not again after a failure, which shows only in the notice above the numbers.
 - When a client updates their numbers, the time of the last update stays, because only the team may change an account. The numbers still count as old, so nothing starts by itself for clients.
-- Saving a key checks only its form. Of the Google file only `client_email` and `private_key` are kept. An address in the file could lead anywhere, so none is used.
+- Of the Google file only `client_email` and `private_key` are kept. An address in the file could lead anywhere, so none is used.
 - Removing an account removes its numbers. Deleting a client keeps the account, without a client.
 
 ### The answer in parts
@@ -297,7 +296,7 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 
 - The last line is `result` or `error`. An answer without one is an error.
 - An empty line every 15 seconds keeps the connection open. Closing the request stops the load, until saving starts.
-- Which account is loading is kept in memory, and a second update of it is refused.
+- A second update of an account that is loading is refused.
 
 ### Calls to Meta
 
@@ -305,7 +304,7 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 
 | Call | Permission |
 |------|------------|
-| Instagram profile and posts | `instagram_basic` |
+| Instagram profile and posts | `instagram_basic`. All Instagram calls also need `pages_read_engagement`, and `ads_read` or `business_management` when the access comes through a business portfolio |
 | `/insights` of an Instagram post or profile | `instagram_manage_insights` |
 | `/{id}?fields=access_token`: the Page's own token, never stored. Meta gives Page numbers only to it | the Page is assigned to the system user |
 | name and followers of a Page | `pages_read_engagement` |
@@ -313,12 +312,11 @@ A sync takes minutes, so `sendSteps` answers with `application/x-ndjson`, one li
 | `/{page}/posts` with comments and reactions | `pages_read_engagement`, `pages_read_user_content` |
 | `/act_{id}` and all below it | `ads_read` |
 
-- The Instagram calls also need `pages_read_engagement`, and `ads_read` or `business_management` when the access comes through a business portfolio.
 - A call that needs another permission: add it to the [list for agencies](#create-the-key) too.
 - Instagram views are stored as impressions, because newer posts have no impressions.
 - Each number of a post is its own call, because one refused number would refuse them all. A refused one counts as 0. Errors about the whole load stop it.
 - Meta gives no `follower_count` below 100 followers ([official](https://developers.facebook.com/documentation/instagram-platform/api-reference/instagram-user/insights)), and Page numbers only from 100 likes ([official](https://developers.facebook.com/docs/graph-api/reference/insights)).
-- Meta refuses long periods, so 90 days of ads load in parts of 28 days.
+- Meta refuses long periods, so ads load in parts of 28 days.
 
 ### Calls to Google Ads
 

@@ -106,7 +106,6 @@ After a change the server sends a short message without content to the team of t
 - A subtask is a task with a `parent_id`, so lists filter `parent_id is null`.
 - 7:00 PM with `due_has_time` false means the end of the day.
 - An edit sends the `version` it opened. Answer 409 means that someone saved in between, or with a `code`, which open items stop the completion.
-- Status changes only through `dc_task_transition`, which holds who may do which step.
 - A deleted comment stays without its text while it has replies.
 - A copy of a task has no files.
 
@@ -127,7 +126,7 @@ After a change the server sends a short message without content to the team of t
 - An import goes in groups of 200. When the connection is lost it stops and never sends a group twice.
 - The first assignment rule that fits decides, so their order matters.
 - `submit_website_lead` is a database function for the form of Digi Carotene's website. No code here calls it.
-- `dc_intake_form` is the public form of every organisation: it says what the page shows, and with answers it makes the lead. The same person within 10 minutes stays one lead. The owner gets the notification, but no email and no live message, because nobody is signed in.
+- `dc_intake_form` is the public form of every organisation: it says what the page shows, and with answers it makes the lead. The same person within 10 minutes stays one lead. Its owner gets the notification, but no email and no live message, because nobody is signed in.
 - The sales funnel counts stage changes, not the stage of today.
 - **Order of a list:** the column is `sort_order`, lowest first. Only the pipeline stages keep theirs in `dc_crm_settings.stage_config`. `PUT …/order` takes all ids, and `saveOrder` refuses it when someone added or deleted a row meanwhile.
 
@@ -244,7 +243,7 @@ UI parts: [DESIGN](./DESIGN.md#parts). Each file explains its own use.
 ## Surprises
 
 - **The server must run as one instance.** Live connections, running syncs, uploads and email counts are in its memory.
-- `bunfig.toml` sets `env = false` in both apps, so Bun loads no `.env` by itself. Only `bun run dev` and `bun run test-email` in `server/` name the file.
+- `bunfig.toml` sets `env = false`, so Bun loads no `.env` by itself. Only `bun run dev` and `bun run test-email` in `server/` name the file.
 - `/health` sends no CORS headers: it is not for the browser.
 - Recharts parts must be direct children of the chart.
 - Post times in code and tests come from `constants/posts/postSchedule.js`.

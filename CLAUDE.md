@@ -23,5 +23,3 @@ Two plain JavaScript apps: `client/` and `server/`. The client talks only to our
 - Open to-dos: docs/TASKS.md
 - Manager specs (never edit): docs/product/
 - Our name, contact, logo files, SEO: client/brand_manifest.js
-
-After each change, keep the docs current. docs/TASKS.md holds only what is open.

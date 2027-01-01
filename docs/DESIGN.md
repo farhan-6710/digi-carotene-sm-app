@@ -21,7 +21,7 @@ Surfaces and text are neutral greys. Colour stands only where it means something
 - Each of these is a fill (`bg-warning`) and, except `orange`, readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on teal.
 - `chosen` is the light teal of a large chosen area, `accent` what is under the mouse, `muted` a quiet area, `bar` the header bar of a card and the button bar of a popup or sheet (in dark mode lighter than the panel), `input` the border of a field, `track` the empty part of a bar or a ring.
 - Charts: `chart-1` (teal) is for the main numbers, `chart-2` (orange) for what they are compared with. `chart-3` and `chart-4` are only for a third and a fourth part. The logo has its own `logo-orange`.
-- `orange` is the accent: about a tenth of the colour on a screen. It never means a status; amber (`warning`) does. What is chosen and the main button of a page stay teal.
+- `orange` never means a status; amber (`warning`) does. What is chosen and the main button of a page stay teal.
 - `primary` and `orange` are darker than in the logo, so that white text on them is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
 - The font is Ovo everywhere, Merriweather (`font-logo`) only for the name in the logo. Ovo has one weight, and the browser draws bold only from 600 on: emphasis is `font-semibold`, never `font-medium`. No capital letters for labels.
 
@@ -104,19 +104,16 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 | Loading | `RowsSkeleton`, `BoardSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`. `DataTable` and `StatsCards` have `isLoading` |
 | Error, empty | `ErrorBanner`; `DetailPageProblem` when a detail page has no record; `Illustration` when a whole table or page is empty |
 
-- **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. The title, the number of rows and `actions` stand in the header bar, the search and the filters in the `toolbar` below it, the range and the page numbers in the footer. All of them and the rows use `px-card`.
-- **TableFilters:** the popup, on a phone a sheet, starts with "Filters", how many are on and "Clear all" (`onClear`). Each filter has its name above a box of one line, which shows only the value; a long value is cut and stands whole in its `title`. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
-- **StatusLabel:** with `steps` a ring that fills in teal, light teal for a step that waits for somebody, and a green check when all is done. Without them a badge: green when `isOn`, else neutral. `needsYou` turns both amber: only when the person looking has to act.
-- **StepsBar:** the same language as circles: a check for what is behind, a dot for the step it is on.
-- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with a `valueNote` ("of 7 posted"), its `change`, a description and a `picture`. A card answers one question, and every coloured part has its word and its number beside it: `StatCardProgress` for how far something is, `StatCardDonut` for parts of a whole, `StatCardColumns` for a number per week with a caption, `StatCardRows` to compare a few groups. Green is done, teal upcoming, amber due today or to approve, red overdue.
-- **ChartCard:** the title and `action` in the header bar, the chart in the panel.
+- **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. Title, count and `actions` stand in the header bar, search and filters in the `toolbar` below it.
+- **TableFilters:** each filter has its name above a box of one line. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
+- **StatusLabel:** with `steps` a ring that fills in teal and ends in a green check, without them a badge. `needsYou` turns both amber: only when the person looking has to act.
+- **StatsCards:** a card answers one question, and every coloured part has its word and its number beside it. Its `picture` is `StatCardProgress` for how far something is, `StatCardDonut` for parts of a whole, `StatCardColumns` for a number per week, `StatCardRows` to compare a few groups.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
 ### Forms
 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet`. Show it only while it is open, so that it starts fresh.
-- The buttons stand in a bar at the bottom of the sheet.
 - Wrap it in `AnimatePresence`, so that it slides out. The `dialog` of `PageLayout` does this already.
 - Call `onClose` only in `onSuccess`. `FormSheet` asks before unsaved changes are lost; a page with a form uses `AskBeforeLeaving`.
 - A label is one to three words, the same in form, table, filter and message. Explain in the placeholder or a hint.
@@ -138,10 +135,10 @@ The first card says without scrolling what this is, how it is going and what to 
 `AppLayout` is the frame of both portals. A page never draws its own navigation, except `PageTabs`.
 
 - **`AppSidebar`:** links under small headings, no folding groups. Only what the person may open. A red number only for late work. Its top is as high as the header, so that their lines meet.
-- **`AppHeader`:** search, New (`accent`, so that a page has one teal button), light or dark, notifications, account: the picture, and on a wide screen the name and the role, without a box. On a phone New is the orange circle of `AppBottomNav`.
+- **`AppHeader`:** search, New (`accent`, so that a page has one teal button), light or dark, notifications, account. On a phone New is the orange circle of `AppBottomNav`.
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
-- **A card of the Dashboard** is a `Frame`: in the header bar a small grey icon, the title, the count, and a link on the right. In the panel rows with thin lines between them.
+- **A card of the Dashboard** is a `Frame`: icon, title, count and a link in the header bar, rows with thin lines in the panel.
 - `PageContent` sets the space between the parts of a page. A page never sets its own.
 - What you click to change the view never moves. Every tab is visible, never behind sideways scrolling.
 - Keep `env(safe-area-inset-bottom)` free in the bar and in sheets.

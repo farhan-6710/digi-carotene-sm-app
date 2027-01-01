@@ -11,7 +11,7 @@ For every change, in `client/` and `server/`. If a rule blocks you, ask the owne
 - No needless layers: no repositories, base classes, factories, wrappers or generic CRUD hooks.
 - No provider for what TanStack Query or a hook already gives.
 - Short import chains: import from the file that holds the value. No re-exports, no barrel files.
-- A tiny file with one importer belongs in that importer, unless a test covers it.
+- A small part, constant or helper that only one file uses stays in that file. It gets its own file when a second one needs it, when a test covers it, or when the file grows too long.
 - **Every value is written once:** brand, colours, page addresses, API addresses, query keys, limits.
 - Same problem, same solution. Copy the pattern that is already there.
 - Files stay under 120 lines (not `components/ui/`, `components/reui/` and tests). Split by job; never squeeze code to fit.
@@ -32,7 +32,7 @@ Name a thing after **what a person sees on the screen**. Put the area first: `Ap
 | `isDirty`, `resolveStage` | `hasUnsavedChanges`, `getStage` | reads like a sentence |
 
 - Components are things (`ClientsTable`), functions are actions (`updateClient`), booleans are claims (`isSaving`).
-- No `Utils`, `Helper`, `Manager`, `Wrapper` or `Outlet`. Avoid `shell`, `registry`, `gate`, `guard`, `payload`, `resolve`.
+- No `Utils`, `Helper`, `Manager`, `Wrapper`, `Outlet`, `shell`, `registry`, `gate`, `guard`, `payload`, `dirty` or `resolve`. A manager as a person is fine.
 - One word for one thing in page, component, service, controller and address: `fetchClients`, `getClients`, `GET /clients`.
 - `PascalCase.jsx` components, `useThing.js` hooks, `thingsService.js` services, `kebab-case` folders.
 - **Never rename** database tables, columns or functions, page addresses, URL parameters or browser storage keys. They hold live data and links.
@@ -46,31 +46,8 @@ Name a thing after **what a person sees on the screen**. Put the area first: `Ap
 
 `useQuery` / `useMutation` → a function in `services/` → `axios` → an entry of `API_URL`. The client talks only to our server.
 
-```jsx
-// constants/api-addresses/clientsApi.js
-GET_CLIENTS: { url: `${BASE}/clients`, type: REQUEST_TYPE.GET },
-
-// services/clients/clientsService.js
-export async function fetchClients() {
-  const res = await axios({ url: API_URL.GET_CLIENTS.url, method: API_URL.GET_CLIENTS.type });
-  return res.data;
-}
-
-// pages/team/ClientsPage.jsx
-const clients = useQuery({ queryKey: QUERY_KEYS.CLIENTS, queryFn: fetchClients });
-
-// components/clients/DeleteClientDialog.jsx
-const deleteMutation = useMutation({
-  mutationFn: () => deleteClient(client.id),
-  onSuccess: () => {
-    showToast("success", "Client deleted.");
-    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.CLIENTS });
-    onDeleted();
-  },
-  onError: (error) => showToast("error", error.message), // the message comes from the server
-});
-```
-
+- Every service function is one `axios` call with an entry from `constants/api-addresses/`, then `return res.data`.
+- After a save: a toast, then `invalidateQueries`. After a failure: a toast with `error.message`, which comes from the server.
 - The component that changes data owns its mutation: `ClientFormSheet` saves, `DeleteClientDialog` deletes.
 - Server data lives only in TanStack Query, with keys from `QUERY_KEYS`. `useState` is for the rest. Never copy state.
 - A custom hook only for a browser API, an animation, or logic that several screens share.
@@ -87,6 +64,9 @@ const deleteMutation = useMutation({
 | Saved | a toast, refresh the query, close the form |
 | Failed | a toast. The form stays open with what was typed |
 | Delete | ask with `DeleteConfirmationModal` first |
+| Gone | a row can be deleted on another device. Its page says so and never crashes |
+| Long text | wraps or ends in "…". It never pushes a button off the screen |
+| Not filled in | an optional value can be empty everywhere it shows |
 
 ## Server
 
@@ -101,7 +81,7 @@ const deleteMutation = useMutation({
 
 ## UI
 
-Mobile first (375 px), light and dark, accessible, reduced motion. Parts and patterns: [DESIGN](./DESIGN.md).
+Phone first: every page works from 330 px, light and dark, accessible, reduced motion. Parts and patterns: [DESIGN](./DESIGN.md).
 
 ## Tests
 
@@ -116,4 +96,4 @@ Vitest, in `client/test/<area>/` and `server/test/`. Logic with edge cases (date
 
 ## Done means checked
 
-Lint, tests and build pass, you saw the result on phone and desktop, and the docs match the code. Each fact stands in one doc; link to it.
+Lint, tests and build pass, you saw the result on phone and desktop, and the docs match the code. Keep them short, and only about how things are now. Each fact stands in one doc: link to it.

@@ -4,7 +4,7 @@ Change anything here only with the owner's approval.
 
 **The database decides.** The server checks too, to answer with a clear message. The app only shows or hides.
 
-- The browser talks only to our server. It has no Supabase key. Only files open from Supabase, through [links](#files) that our server gives.
+- The browser talks only to our server and has no Supabase key. Only [files](#files) open from Supabase.
 - The server queries Supabase with the login of the person who asks. It has no service role key.
 - No policy for something means that nobody may do it. A new table needs its own policies, in `supabase/migrations/003_access.sql`.
 
