@@ -17,7 +17,7 @@ import {
 
 // The signed-in person in the header with the menu behind it: account, settings and sign out. On a small screen only the picture
 export function AppHeaderAccountMenu({ accountPath, settingsPath }) {
-  const { name, role, picture } = useSignedInPerson();
+  const { name, email, role, picture } = useSignedInPerson();
   const signOut = useSignOutConfirm();
 
   return (
@@ -26,24 +26,25 @@ export function AppHeaderAccountMenu({ accountPath, settingsPath }) {
         <DropdownMenuTrigger asChild>
           <Button
             type="button"
-            variant="outline"
-            size="icon"
+            variant="ghost"
             aria-label={`Account menu for ${name}`}
-            className="lg:w-auto lg:justify-start lg:gap-2 lg:pr-2 lg:pl-1"
+            className="gap-2.5 rounded-full p-0 lg:h-auto lg:rounded-md lg:py-1 lg:pr-2 lg:pl-1"
           >
-            <PersonAvatar name={name} src={picture} className="size-7" />
-            <span className="hidden max-w-32 min-w-0 text-left text-xs leading-tight lg:block">
+            <PersonAvatar name={name} src={picture} className="size-9" />
+            <span className="hidden max-w-36 min-w-0 text-left leading-tight lg:block">
               <span className="block truncate">{name}</span>
-              <span className="block truncate font-normal text-muted-foreground">{role}</span>
+              <span className="block truncate text-xs font-normal text-muted-foreground">{role}</span>
             </span>
             <ChevronDown className="hidden text-muted-foreground lg:block" aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel className="truncate font-normal">
-            <span className="block truncate font-semibold text-foreground">
-              {name}
+        <DropdownMenuContent align="end" className="w-64">
+          <DropdownMenuLabel className="flex items-center gap-2.5 py-2">
+            <PersonAvatar name={name} src={picture} className="size-10" />
+            <span className="min-w-0">
+              <span className="block truncate text-sm text-foreground">{name}</span>
+              <span className="block truncate font-normal">{email}</span>
             </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />

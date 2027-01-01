@@ -16,6 +16,9 @@
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
   --primary-text: #016c79;
 
+  /* The accent: only for New, never for a status. Darker than the orange of the logo, so that white text on it is readable */
+  --orange: #c44a04;
+
   /* The colours with a meaning. Each is readable on a card as text, such as text-success. Its -foreground is the stronger text on a light tint of it, as in a badge */
   /* Green: done, or better than before */
   --success: #137537;
@@ -43,6 +46,8 @@
   --accent: #f1f1f1;
   --accent-foreground: #171717;
   --muted: #f1f1f1;
+  /* The header bar of a card and the button bar of a popup, always different from the panel next to it */
+  --bar: #f4f4f4;
   /* The light teal of a chosen row or another large chosen area. What is small and chosen is raised-primary */
   --chosen: color-mix(in srgb, var(--primary) 10%, transparent);
   --muted-foreground: #636363;
@@ -89,9 +94,10 @@
   --popover-foreground: #f5f5f5;
   --secondary: #2e2e2e;
   --secondary-foreground: #f5f5f5;
-  --accent: #262626;
+  --accent: #2e2e2e;
   --accent-foreground: #f5f5f5;
-  --muted: #262626;
+  --muted: #2e2e2e;
+  --bar: #242424;
   --chosen: color-mix(in srgb, var(--primary) 24%, transparent);
   --muted-foreground: #a3a3a3;
   --border: #2c2c2c;
@@ -122,6 +128,7 @@
 @theme inline {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-orange: var(--orange);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -141,6 +148,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
+  --color-bar: var(--bar);
   --color-chosen: var(--chosen);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -177,7 +185,7 @@
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* The only shadow beside raised-primary. What does not float is flat */
+  /* The only shadow beside raised-primary and raised-orange. What does not float is flat */
   --shadow-*: initial;
   --shadow-floating: var(--floating-shadow);
 }
@@ -222,19 +230,20 @@
 }
 
 /* The raised teal of the primary button and of what is chosen: a soft gradient with an edge, a light line inside and a
-   low shadow. Nothing on it is lighter than --primary, so that white text stays readable. All else is flat */
+   low shadow. Nothing on it is lighter than --face, so that white text stays readable. All else is flat */
 @utility raised-primary {
+  --face: var(--primary);
   border: 1px solid transparent;
   background-image:
-    linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 88%, black)),
-    linear-gradient(to bottom, color-mix(in srgb, var(--primary) 75%, white), color-mix(in srgb, var(--primary) 65%, black));
+    linear-gradient(to bottom, var(--face), color-mix(in srgb, var(--face) 88%, black)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--face) 75%, white), color-mix(in srgb, var(--face) 65%, black));
   background-origin: border-box;
   background-clip: padding-box, border-box;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.2),
     inset 0 -1px 0 rgb(0 0 0 / 0.14),
-    0 1px 2px color-mix(in srgb, var(--primary) 35%, transparent),
-    0 3px 8px color-mix(in srgb, var(--primary) 22%, transparent);
+    0 1px 2px color-mix(in srgb, var(--face) 35%, transparent),
+    0 3px 8px color-mix(in srgb, var(--face) 22%, transparent);
   .dark & {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.15),
@@ -242,6 +251,12 @@
       0 1px 2px rgb(0 0 0 / 0.4),
       0 3px 8px rgb(0 0 0 / 0.28);
   }
+}
+
+/* The same in orange, only for New */
+@utility raised-orange {
+  @apply raised-primary;
+  --face: var(--orange);
 }
 
 /* A line that is drawn through a text when it is done. Turn it on with data-done="true" */

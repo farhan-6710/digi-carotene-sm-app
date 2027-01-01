@@ -99,7 +99,7 @@ function SheetFooter({ className, ...props }) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto -mb-[env(safe-area-inset-bottom)] flex justify-end gap-controls border-t bg-muted/50 p-card pb-[calc(var(--spacing-card)+env(safe-area-inset-bottom))]", className)}
+      className={cn("mt-auto -mb-[env(safe-area-inset-bottom)] flex justify-end gap-controls border-t bg-bar p-card pb-[calc(var(--spacing-card)+env(safe-area-inset-bottom))]", className)}
       {...props}
     />
   )
