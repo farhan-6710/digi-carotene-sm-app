@@ -1,6 +1,7 @@
-import { Navigate, Outlet, useLocation, useMatches } from "react-router";
+import { Outlet, useLocation, useMatches } from "react-router";
 
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
+import { Redirect } from "@/components/auth/Redirect";
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -24,7 +25,7 @@ export function PortalRoute({ portal }) {
   if (loading) return <FullPageSpinner />;
   if (hasProfileError) return <ProfileLoadError />;
   if (isOnlyForAppOwner && !isAppOwner) return <NotFoundPage />;
-  if (!user || !profile) return <Navigate to={buildLoginRedirect(location.pathname, location.search)} replace />;
+  if (!user || !profile) return <Redirect to={buildLoginRedirect(location.pathname, location.search)} />;
 
-  return getOwnPortal({ isTeam, isClient }) === portal ? <Outlet /> : <Navigate to={homePath} replace />;
+  return getOwnPortal({ isTeam, isClient }) === portal ? <Outlet /> : <Redirect to={homePath} />;
 }

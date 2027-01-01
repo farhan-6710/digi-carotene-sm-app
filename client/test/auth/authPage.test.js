@@ -16,6 +16,7 @@ vi.mock("react-router", () => ({
 vi.mock("@/components/auth/AuthFormCard", () => ({ AuthFormCard: ({ view }) => `${view} form` }));
 vi.mock("@/components/auth/AuthSwitchLink", () => ({ AuthSwitchLink: () => null }));
 vi.mock("@/components/auth/ProfileLoadError", () => ({ ProfileLoadError: () => "profile error" }));
+vi.mock("@/components/auth/Redirect", () => ({ Redirect: ({ to }) => `go to ${to}` }));
 vi.mock("@/components/shared/FullPageSpinner", () => ({ FullPageSpinner: () => "spinner" }));
 vi.mock("@/components/site/LogoPage", () => ({ LogoPage: ({ children }) => children[0] }));
 
