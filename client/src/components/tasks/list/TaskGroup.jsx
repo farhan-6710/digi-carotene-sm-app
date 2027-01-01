@@ -50,7 +50,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex min-h-9 w-full cursor-pointer items-center gap-2 px-card py-2 text-left text-sm outline-none hover:bg-chosen focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
+          "flex min-h-9 w-full cursor-pointer items-center gap-2 px-card py-2 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
           TABLE_GROUP_CLASS,
         )}
       >

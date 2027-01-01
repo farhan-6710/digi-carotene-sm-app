@@ -58,8 +58,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       {/* The key starts every page at its first row */}
       <div key={page} className="max-h-80 overflow-auto rounded-xl border" onWheel={(event) => event.stopPropagation()}>
         <table className="w-full min-w-[36rem] text-left">
-          {/* The card colour below the tint hides the rows that scroll under it */}
-          <thead className="sticky top-0 bg-card">
+          <thead className="sticky top-0">
             <tr className={TABLE_HEADER_CLASS}>
               {LEAD_IMPORT_PREVIEW_HEADERS.map((label) => (
                 <th key={label} className="px-3 py-2">{label}</th>

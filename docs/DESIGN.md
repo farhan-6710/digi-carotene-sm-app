@@ -10,8 +10,8 @@ Colour follows 60-30-10. It stands on small things, never on large areas, and in
 
 | Share | Colour | For |
 |-------|--------|-----|
-| 60 % | neutral | page, cards, text, borders, fields, a row at rest |
-| 30 % | `primary` (teal, the brand) | people, icons in headings, the light tint of a table header, counts beside a title, links, what is chosen or switched on, progress, saving |
+| 60 % | neutral | page, cards, text, borders, fields, a row at rest, the header row of a table (`muted`) |
+| 30 % | `primary` (teal, the brand) | people, icons in headings, counts beside a title, links, what is chosen or switched on, progress, saving |
 | 10 % | `orange` (the accent) | the one main action of a page, New, unread notifications. Never a status |
 
 Status colours always mean the same: `success` (green) done or better, `warning` (amber) waits for you or is due today, `destructive` (red) late, an error or delete, `info` (blue) information or planned.
