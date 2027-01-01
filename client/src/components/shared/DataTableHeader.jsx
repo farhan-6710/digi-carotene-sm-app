@@ -10,14 +10,14 @@ export function DataTableHeader({ columns, gridClass, gridStyle, isWide, onColum
   return (
     <TooltipProvider delayDuration={300}>
       {selectAll ? (
-        <div className="flex items-center gap-4 border-b bg-muted/30 px-4 py-2 text-xs text-muted-foreground sm:px-5 md:hidden">
+        <div className="flex items-center gap-4 border-b px-card py-2 text-xs text-muted-foreground md:hidden">
           {selectAll}
           <span aria-hidden="true">Select all</span>
         </div>
       ) : null}
       <div
         className={cn(
-          "hidden gap-4 border-b bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground sm:px-5 md:grid",
+          "hidden items-center gap-4 border-b px-card py-2 text-xs text-muted-foreground md:grid",
           isWide ? "min-w-full" : "w-full",
           gridClass,
         )}

@@ -39,7 +39,7 @@ export function NotificationRow({ notification }) {
   });
 
   const targetName = (
-    <span className="font-semibold">
+    <span className="font-medium">
       {target.key ? <span className="whitespace-nowrap">{target.key} </span> : null}
       {getTargetName(notification, isClient)}
     </span>
@@ -50,7 +50,7 @@ export function NotificationRow({ notification }) {
       {isUnread ? <span className="sr-only">Unread: </span> : null}
       {actor ? (
         <>
-          <span className="font-semibold">{actor.name}</span> {words} {targetName}
+          <span className="font-medium">{actor.name}</span> {words} {targetName}
         </>
       ) : (
         <>
@@ -61,8 +61,8 @@ export function NotificationRow({ notification }) {
   );
 
   return (
-    <li className="relative flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-primary">
+    <li className="relative flex items-start gap-3 px-card py-2.5 transition-colors hover:bg-accent/50">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1 wrap-anywhere">

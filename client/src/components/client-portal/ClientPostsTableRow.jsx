@@ -1,9 +1,9 @@
 import { ClientPostStatus } from "@/components/client-portal/ClientPostStatus";
 import { PostLinksList } from "@/components/posts/PostLinksList";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { CLIENT_POSTS_TABLE } from "@/constants/client-portal/clientTables";
 import { postTypeLabels } from "@/constants/posts/postChoices";
-import { cn } from "@/lib/utils";
 import { getPostDay, getPostTime } from "@/utils/client-portal/clientPosts";
 import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 import { listPostLinks } from "@/utils/posts/postLinks";
@@ -14,9 +14,9 @@ export function ClientPostsTableRow({ post }) {
   const links = post.status === "posted" ? listPostLinks(platforms, post.post_links ?? {}) : [];
 
   return (
-    <div className={cn("grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5", CLIENT_POSTS_TABLE.gridClass)}>
+    <DataTableRow className={CLIENT_POSTS_TABLE.gridClass}>
       <div>
-        <p className="font-semibold wrap-anywhere">{getPostTitle(post)}</p>
+        <p className="font-medium wrap-anywhere">{getPostTitle(post)}</p>
         <p className="text-xs font-normal text-muted-foreground">
           {[postTypeLabels[post.post_type], post.project_name].filter(Boolean).join(" · ")}
         </p>
@@ -26,6 +26,6 @@ export function ClientPostsTableRow({ post }) {
       <div>
         <ClientPostStatus post={post} />
       </div>
-    </div>
+    </DataTableRow>
   );
 }

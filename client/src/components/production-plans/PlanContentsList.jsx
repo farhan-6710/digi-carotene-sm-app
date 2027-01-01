@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { PlanContentRow } from "@/components/production-plans/PlanContentRow";
 import { PlanContentsFilter } from "@/components/production-plans/PlanContentsFilter";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { Frame, FramePanel } from "@/components/reui/frame";
 import { DataTableTitleBar } from "@/components/shared/DataTableTitleBar";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { SortableList } from "@/components/shared/SortableList";
@@ -29,49 +30,53 @@ export function PlanContentsList({ plan, contents, access, onAddContent, onOpen 
   const shown = filterContents(sortedItems, show);
 
   return (
-    <FadeIn as="section" className="overflow-hidden card-surface">
-      <DataTableTitleBar
-        title="Contents"
-        count={contents.length}
-        actions={
-          onAddContent && contents.length > 0 ? (
-            <Button type="button" variant="outline" size="sm" onClick={onAddContent}>
-              <Plus aria-hidden="true" />
-              Add content
-            </Button>
-          ) : null
-        }
-      />
-      <PlanContentsFilter contents={contents} access={access} show={show} onShowChange={setShow} />
-      <FadeInOnChange tab={show}>
-        {shown.length === 0 ? (
-          <EmptyState
-            picture={contents.length ? "nothing-found" : "no-plans"}
-            message={contents.length ? "No contents here now." : "No contents in this plan yet."}
-            action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
-          />
-        ) : (
-          <SortableList
-            as="ol"
-            items={shown}
-            getLabel={(content) => content.item_name}
-            // With a filter, the neighbours in the whole list are not on the screen
-            canSort={access.canEditContents && show === "all"}
-            disabled={isSavingOrder}
-            onSort={saveOrder}
-            rowClassName="px-4 py-3.5 transition-colors hover:bg-muted/40 sm:px-5"
-            renderRow={(content) => (
-              <PlanContentRow
-                content={content}
-                plan={plan}
-                number={sortedItems.indexOf(content) + 1}
-                access={access}
-                onOpen={() => onOpen(content, shown)}
+    <FadeIn as="section">
+      <Frame>
+        <DataTableTitleBar
+          title="Contents"
+          count={contents.length}
+          actions={
+            onAddContent && contents.length > 0 ? (
+              <Button type="button" variant="outline" size="sm" onClick={onAddContent}>
+                <Plus aria-hidden="true" />
+                Add content
+              </Button>
+            ) : null
+          }
+        />
+        <FramePanel className="p-0">
+          <PlanContentsFilter contents={contents} access={access} show={show} onShowChange={setShow} />
+          <FadeInOnChange tab={show}>
+            {shown.length === 0 ? (
+              <EmptyState
+                picture={contents.length ? "nothing-found" : "no-plans"}
+                message={contents.length ? "No contents here now." : "No contents in this plan yet."}
+                action={contents.length || !onAddContent ? undefined : { label: "Add content", onClick: onAddContent }}
+              />
+            ) : (
+              <SortableList
+                as="ol"
+                items={shown}
+                getLabel={(content) => content.item_name}
+                // With a filter, the neighbours in the whole list are not on the screen
+                canSort={access.canEditContents && show === "all"}
+                disabled={isSavingOrder}
+                onSort={saveOrder}
+                rowClassName="px-card py-2.5 transition-colors hover:bg-accent/50"
+                renderRow={(content) => (
+                  <PlanContentRow
+                    content={content}
+                    plan={plan}
+                    number={sortedItems.indexOf(content) + 1}
+                    access={access}
+                    onOpen={() => onOpen(content, shown)}
+                  />
+                )}
               />
             )}
-          />
-        )}
-      </FadeInOnChange>
+          </FadeInOnChange>
+        </FramePanel>
+      </Frame>
     </FadeIn>
   );
 }

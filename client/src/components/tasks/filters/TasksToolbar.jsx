@@ -31,7 +31,7 @@ export function TasksToolbar({ page, tasks, tasksQuery, list, layout }) {
   );
 
   return (
-    <div className="flex w-full min-w-0 items-center gap-2 md:w-auto">
+    <div className="flex w-full min-w-0 items-center gap-controls">
       <TasksFilterBar
         list={list}
         clientOptions={clientOptions}
@@ -41,7 +41,9 @@ export function TasksToolbar({ page, tasks, tasksQuery, list, layout }) {
         isLoading={tasksQuery.isPending}
       />
       <div className="hidden lg:block">{groupSelect}</div>
-      <TasksListMenu page={page} layout={layout} isBoard={isBoard} />
+      <div className="ml-auto">
+        <TasksListMenu page={page} layout={layout} isBoard={isBoard} />
+      </div>
     </div>
   );
 }

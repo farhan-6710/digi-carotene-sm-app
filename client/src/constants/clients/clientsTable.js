@@ -7,7 +7,7 @@ export const CLIENTS_TABLE_BULK_GRID_CLASS =
 export const CLIENTS_TABLE_COLUMNS = [
   { label: "Client" },
   { label: "Account owner" },
-  { label: "Monthly retainer" },
+  { label: "Monthly retainer", align: "right" },
   { label: "Renewal date" },
   { label: "Status" },
 ];

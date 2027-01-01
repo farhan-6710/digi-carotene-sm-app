@@ -3,6 +3,7 @@ import { Children, useId } from "react";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 import { cn } from "@/lib/utils";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { Frame, FramePanel } from "@/components/reui/frame";
 import { TablePagination } from "@/components/shared/TablePagination";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { DataTableHeader } from "@/components/shared/DataTableHeader";
@@ -16,6 +17,8 @@ const TABLE_MIN_WIDTH_PX = 704;
 
 // The table of every list page, with 30 rows on a page. On a phone each row becomes a small card, made from its columns.
 // Without rows it shows emptyPicture (see Illustration), emptyMessage and emptyAction.
+// actions: a few buttons beside the title. toolbar: the row below it, with the search and the filters first. What comes
+// after them stands on the right.
 // contentMinWidthPx: for a wide table that scrolls sideways on a computer. onColumnMove: columns marked `reorderable` get
 // a menu to move them. footer: another pager than its own.
 // contentOf: what the rows are of, such as the period. They come in softly when it changes, when they are loaded and on
@@ -31,6 +34,7 @@ export function DataTable({
   emptyMessage,
   emptyAction,
   actions,
+  toolbar,
   children,
   gridStyle,
   paginated = true,
@@ -50,43 +54,51 @@ export function DataTable({
   const isPaged = paginated && hasRows;
   const pager =
     footer ??
-    (isPaged && pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} /> : null);
+    (isPaged && pageCount > 1 ? (
+      <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={rows.length} />
+    ) : null);
 
   const tableId = useId();
 
   return (
-    <FadeIn as="section" className="w-full min-w-0 overflow-hidden card-surface">
-      <DataTableTitleBar title={title} description={description} actions={actions} count={count} />
+    <FadeIn as="section" className="w-full min-w-0">
+      <Frame>
+        <DataTableTitleBar title={title} description={description} actions={actions} count={count} />
 
-      <style>{getPhoneTableStyles(tableId, columns)}</style>
-      {/* Scrolls sideways without bouncing at the ends. `relative` keeps hidden labels inside it */}
-      <div data-table={tableId} className="relative max-w-full overflow-x-auto overscroll-x-none">
-        {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
-        <div
-          className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
-          style={{ "--table-min-width": `${Math.max(contentMinWidthPx ?? 0, TABLE_MIN_WIDTH_PX)}px` }}
-        >
-          <DataTableHeader
-            columns={columns}
-            gridClass={gridClass}
-            gridStyle={gridStyle}
-            isWide={Boolean(contentMinWidthPx)}
-            onColumnMove={onColumnMove}
-          />
+        <FramePanel className="p-0">
+          {toolbar ? (
+            <div className="flex flex-wrap items-center justify-between gap-controls border-b px-card py-2.5 empty:hidden">{toolbar}</div>
+          ) : null}
 
-          <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
-            {isLoading ? <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} /> : null}
-            {isEmpty && !isLoading ? (
-              <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
-            ) : null}
-            {hasRows ? (
-              <div className="divide-y divide-border/60">{isPaged ? rows.slice(start, end) : rows}</div>
-            ) : null}
-          </FadeInOnChange>
-        </div>
-      </div>
+          <style>{getPhoneTableStyles(tableId, columns)}</style>
+          {/* Scrolls sideways without bouncing at the ends. `relative` keeps hidden labels inside it */}
+          <div data-table={tableId} className="relative max-w-full overflow-x-auto overscroll-x-none">
+            {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
+            <div
+              className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
+              style={{ "--table-min-width": `${Math.max(contentMinWidthPx ?? 0, TABLE_MIN_WIDTH_PX)}px` }}
+            >
+              <DataTableHeader
+                columns={columns}
+                gridClass={gridClass}
+                gridStyle={gridStyle}
+                isWide={Boolean(contentMinWidthPx)}
+                onColumnMove={onColumnMove}
+              />
 
-      {pager ? <div className="flex justify-end border-t border-border px-4 py-2.5 sm:px-5">{pager}</div> : null}
+              <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
+                {isLoading ? <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} /> : null}
+                {isEmpty && !isLoading ? (
+                  <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
+                ) : null}
+                {hasRows ? <div className="divide-y">{isPaged ? rows.slice(start, end) : rows}</div> : null}
+              </FadeInOnChange>
+            </div>
+          </div>
+
+          {pager ? <div className="border-t px-card py-2">{pager}</div> : null}
+        </FramePanel>
+      </Frame>
     </FadeIn>
   );
 }

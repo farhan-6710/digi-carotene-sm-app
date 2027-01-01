@@ -20,7 +20,7 @@ export function MeetingsTable({ list, when, filters, isFiltered, isLoading, onPa
     <DataTable
       title={texts.title}
       count={isTableLoading ? undefined : list?.total}
-      actions={filters}
+      toolbar={filters}
       gridClass={MEETINGS_TABLE.gridClass}
       columns={MEETINGS_TABLE.columns}
       isLoading={isTableLoading}

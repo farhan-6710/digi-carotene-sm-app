@@ -14,7 +14,7 @@ export function ClientTasksTable({ title, tasks, isLoading, emptyPicture = "no-t
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={tasks.length === 0}
-      actions={filters}
+      toolbar={filters}
     >
       {tasks.map((task) => (
         <ClientTasksTableRow key={task.id} task={task} />

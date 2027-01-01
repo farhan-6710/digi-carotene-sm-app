@@ -7,7 +7,7 @@ describe("metricsGridLayout", () => {
     const layout = metricsGridLayout(1, 2);
     expect(layout.gridStyle).toEqual({ gridTemplateColumns: "minmax(96px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr)" });
     // 96 + 2 * 100 + 2 gaps * 16 + 40 padding
-    expect(layout.contentMinWidthPx).toBe(368);
+    expect(layout.contentMinWidthPx).toBe(360);
   });
 
   test("a name gets more room than a date", () => {

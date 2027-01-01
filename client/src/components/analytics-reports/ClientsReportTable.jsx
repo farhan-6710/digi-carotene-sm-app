@@ -11,8 +11,9 @@ const STATUS_OPTIONS = statusOptions.map((status) => ({ value: status, label: st
 
 // The posts of the report, grouped by client, with 30 posts on a page.
 export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses, onStatusesChange }) {
+  const total = summaries.reduce((sum, summary) => sum + summary.posts.length, 0);
   const { page, pageCount, setPage, start, end } = useTablePagination({
-    total: summaries.reduce((sum, summary) => sum + summary.posts.length, 0),
+    total,
     resetKey: `${periodLabel} ${statuses.join()}`,
   });
 
@@ -31,12 +32,16 @@ export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses
         <FilterMenu label="Status" options={STATUS_OPTIONS} value={statuses} onChange={onStatusesChange} />
       }
       paginated={false}
-      footer={pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} /> : undefined}
+      footer={
+        pageCount > 1 ? (
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={total} />
+        ) : undefined
+      }
     >
       {cutSummaries(summaries, start, end).map((summary) => (
         <div key={summary.clientName}>
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-muted/30 px-4 py-3 sm:px-5">
-            <span className="text-sm font-semibold text-foreground">{summary.clientName}</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-muted/50 px-card py-2">
+            <span className="font-medium">{summary.clientName}</span>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span>{summary.totalPosts} posts</span>
               <span>{summary.postedCount} posted</span>

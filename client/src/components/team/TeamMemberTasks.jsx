@@ -31,10 +31,11 @@ export function TeamMemberTasks({ memberId, tasksQuery }) {
           <ErrorBanner message={tasksQuery.error.message} onRetry={() => void tasksQuery.refetch()} />
         ) : null}
         <PagedList
+          isInset
           rows={tasks}
           pageSize={PAGE_SIZE}
           renderRow={(task) => (
-            <li key={task.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-3">
+            <li key={task.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 py-2.5">
               <div className="min-w-0 flex-1 basis-56">
                 <Link to={getTaskPath(task)} className="font-medium wrap-anywhere hover:text-primary hover:underline">
                   {task.title}

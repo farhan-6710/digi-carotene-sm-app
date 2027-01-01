@@ -66,7 +66,7 @@ export function NotificationsList() {
       </div>
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {query.isPending ? (
-        <div className="card-surface px-4 sm:px-5">
+        <div className="card-surface px-card">
           <RowsSkeleton rows={5} />
         </div>
       ) : null}

@@ -72,7 +72,7 @@ export function LeadsBulkBar({ selection, showDeleted }) {
 
   return (
     // On a phone the number and Clear are one row, the actions two by two below it
-    <div className="flex w-screen max-w-full flex-wrap items-center gap-2 sm:contents">
+    <div className="flex w-full flex-wrap items-center gap-controls">
       <LeadsSelectedCount selection={selection} changeableCount={changeable.length} />
       <div className="order-1 grid w-full grid-cols-2 gap-2 sm:contents [&>:last-child:nth-child(odd)]:col-span-2">
         {showDeleted ? (

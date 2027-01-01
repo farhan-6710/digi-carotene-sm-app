@@ -37,7 +37,7 @@ export function TaskActivityList({ taskId, version }) {
         <PagedList
           rows={entries}
           renderRow={(entry) => (
-            <li key={entry.id} className="px-4 py-2.5 sm:px-5">
+            <li key={entry.id} className="px-card py-2.5">
               <p className="wrap-anywhere">{describeTaskActivity(entry)}</p>
               <p className="text-xs text-muted-foreground">{keepTimeTogether(format(new Date(entry.created_at), "MMM d, yyyy · h:mm a"))}</p>
             </li>

@@ -13,14 +13,14 @@ export function DoneTodos({ todos, renderTodo, searchQuery, pageSize, isFound })
   const isShown = isOpen || isFound;
 
   return (
-    <div className="border-t px-4 py-2 sm:px-5">
+    <div className="border-t px-card py-2">
       <Button type="button" variant="ghost" size="sm" className="-ml-2 text-muted-foreground" aria-expanded={isShown} onClick={() => setIsOpen(!isOpen)}>
         <ChevronDown className={cn("transition-transform duration-200", !isShown && "-rotate-90")} aria-hidden="true" />
         Done · {todos.length}
       </Button>
       <AnimatePresence initial={false}>
         {isShown ? (
-          <m.div key="done" className="-mx-4 overflow-hidden sm:-mx-5" {...OPEN_CLOSE_MOTION}>
+          <m.div key="done" className="-mx-card overflow-hidden" {...OPEN_CLOSE_MOTION}>
             <PagedList rows={todos} renderRow={renderTodo} resetKey={searchQuery} pageSize={pageSize} />
           </m.div>
         ) : null}

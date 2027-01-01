@@ -10,9 +10,9 @@ export function TableSearchInput({
   disabled = false,
 }) {
   return (
-    <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
+    <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
       <Search
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />
       <Input
@@ -23,7 +23,7 @@ export function TableSearchInput({
         placeholder={placeholder}
         disabled={disabled}
         size="sm"
-        className="pl-9"
+        className="pl-8"
         aria-label={placeholder}
       />
     </div>

@@ -29,7 +29,7 @@ export function AccountsTable({ title, rows, isLoading, isFiltered, onEdit, onUp
       isEmpty={shown.length === 0}
       emptyPicture={isEmptyFilter ? "nothing-found" : "no-accounts"}
       emptyMessage={getEmptyMessage(isEmptyFilter, Boolean(onEdit))}
-      actions={<TableSearchInput value={search} onChange={setSearch} placeholder="Search accounts" />}
+      toolbar={<TableSearchInput value={search} onChange={setSearch} placeholder="Search accounts" />}
     >
       {shown.map((row) => (
         <AccountRow

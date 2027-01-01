@@ -1,5 +1,6 @@
 import { CardLink } from "@/components/shared/CardLink";
 import { DataTable } from "@/components/shared/DataTable";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { cn } from "@/lib/utils";
 
@@ -25,39 +26,30 @@ export function PostsTopClientsTable({ clients }) {
       actions={<CardLink to={POSTS_PATH}>All posts</CardLink>}
     >
       {clients.map((client, index) => (
-        <div
+        <DataTableRow
           key={client.name}
-          className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", GRID_CLASS)}
+          className={GRID_CLASS}
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap! max-md:basis-full!">
+          <div className="flex items-center gap-2 font-medium max-md:flex-nowrap! max-md:basis-full!">
             <span
-              className={cn(
-                "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                index === 0
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
+              className="w-5 shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
             >
               {index + 1}
             </span>
             {client.name}
           </div>
           <div
-            className={cn(
-              PHONE_CELL_CLASS,
-              "text-right text-sm",
-              index === 0 ? "font-semibold text-primary" : "text-foreground",
-            )}
+            className={cn(PHONE_CELL_CLASS, "text-right font-medium tabular-nums")}
           >
             {client.posts}
           </div>
-          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-primary")}>
+          <div className={cn(PHONE_CELL_CLASS, "text-right tabular-nums")}>
             {client.posted}
           </div>
-          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm", client.backlogs > 0 ? "text-warning" : "text-muted-foreground")}>
+          <div className={cn(PHONE_CELL_CLASS, "text-right tabular-nums", client.backlogs > 0 ? "text-warning" : "text-muted-foreground")}>
             {client.backlogs}
           </div>
-        </div>
+        </DataTableRow>
       ))}
     </DataTable>
   );

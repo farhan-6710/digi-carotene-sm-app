@@ -37,16 +37,16 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
 
   return (
     <FadeIn as="section" className="card-surface">
-      <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
+      <h2 className="border-b px-card py-2.5 section-title">Projects</h2>
       <PagedList
         rows={all}
         renderRow={(project) => (
-          <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-5">
+          <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-card py-2.5 transition-colors hover:bg-accent/50">
             <div className="min-w-0">
-              <Link to={PROJECT_PAGES[project.kind](project.id)} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
+              <Link to={PROJECT_PAGES[project.kind](project.id)} className="font-medium wrap-anywhere hover:text-primary hover:underline">
                 {project.project_name}
               </Link>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {projectKindLabel(project.kind)}, managed by {project.team_members?.member_name ?? "nobody"}
               </p>
             </div>

@@ -9,7 +9,7 @@ export function FilterSelect({ label, value, options, onChange, onOpenChange, di
       <SelectTrigger
         size={size}
         aria-label={label}
-        className={cn("max-w-60 min-w-32", isActive && "border-primary bg-secondary text-secondary-foreground")}
+        className={cn("max-w-60 min-w-32", isActive && "border-primary/50 bg-primary/5")}
       >
         <span className="min-w-0 truncate">
           {label}: <SelectValue />

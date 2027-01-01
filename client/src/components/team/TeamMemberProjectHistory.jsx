@@ -41,6 +41,7 @@ export function TeamMemberProjectHistory({ assignments }) {
             <p className="text-muted-foreground">They were on no project team in this month.</p>
           ) : (
             <PagedList
+              isInset
               rows={rows}
               pageSize={PAGE_SIZE}
               resetKey={`${month.year}-${month.month}`}

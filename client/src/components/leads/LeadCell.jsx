@@ -17,7 +17,7 @@ export function LeadCell({ lead, column, showCompany }) {
     case "name":
       return (
         <>
-          <p className="font-semibold text-foreground md:truncate">{lead.name}</p>
+          <p className="font-medium md:truncate">{lead.name}</p>
           {showCompany && lead.company && lead.company !== lead.name ? (
             <p className="text-xs font-normal text-muted-foreground md:truncate">{lead.company}</p>
           ) : null}

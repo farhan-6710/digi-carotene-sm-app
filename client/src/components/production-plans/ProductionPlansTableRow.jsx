@@ -5,7 +5,6 @@ import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { PRODUCTION_PLANS_TABLE } from "@/constants/production-plans/productionPlansTable";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { cn } from "@/lib/utils";
 import { getTeamPlanAccess } from "@/utils/production-plans/productionPlanAccess";
 import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
 import { formatPlanDeliverables } from "@/utils/production-plans/productionPlanForm";
@@ -19,10 +18,7 @@ export function ProductionPlansTableRow({ plan, person, isSelected, canSelect, o
   return (
     <DataTableRow
       to={buildProductionPlanDetailPath(plan.id)}
-      className={cn(
-        "grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5",
-        onToggleSelect ? PRODUCTION_PLANS_TABLE.bulkGridClass : PRODUCTION_PLANS_TABLE.gridClass,
-      )}
+      className={onToggleSelect ? PRODUCTION_PLANS_TABLE.bulkGridClass : PRODUCTION_PLANS_TABLE.gridClass}
     >
       {onToggleSelect ? (
         <RowCheckbox
@@ -33,7 +29,7 @@ export function ProductionPlansTableRow({ plan, person, isSelected, canSelect, o
         />
       ) : null}
       <div>
-        <p className="font-semibold wrap-anywhere">{plan.plan_name}</p>
+        <p className="font-medium wrap-anywhere">{plan.plan_name}</p>
         <p className="text-xs font-normal text-muted-foreground">{plan.clients?.client_name}</p>
       </div>
       <div>

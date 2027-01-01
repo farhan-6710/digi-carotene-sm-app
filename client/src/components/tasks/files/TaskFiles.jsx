@@ -40,6 +40,7 @@ export function TaskFiles({ task }) {
   if (files.length > 0) {
     content = (
       <PagedList
+        isInset
         rows={files}
         pageSize={FILES_PAGE_SIZE}
         renderRow={(file) => (

@@ -60,7 +60,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
       </DashboardCardHeading>
 
       {best.length > 0 ? (
-        <ol className="flex flex-1 flex-col divide-y px-4 pb-2 sm:px-5">
+        <ol className="flex flex-1 flex-col divide-y px-card pb-2">
           {best.map((post) => (
             <BestPost key={post.id} post={post} sortBy={sortBy} isFacebook={isFacebook} />
           ))}

@@ -10,7 +10,7 @@ export function FormatResultsCard({ posts }) {
   const best = Math.max(...results.map((result) => result.engagement));
 
   return (
-    <FadeIn as="section" aria-labelledby="format-results" className="card-surface px-4 py-4 sm:px-5">
+    <FadeIn as="section" aria-labelledby="format-results" className="card-surface px-card py-4">
       <h2 id="format-results" className="section-title">
         Best formats
       </h2>

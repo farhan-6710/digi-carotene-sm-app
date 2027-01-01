@@ -26,7 +26,7 @@ export function TaskRow({ task, columns, gridStyle, showProject, isSelected, onT
       onDragStart={(event) => event.dataTransfer.setData(TASK_DRAG_TYPE, task.id)}
       className={cn(isDraggable && "md:cursor-grab md:active:cursor-grabbing", isMoving && "opacity-60")}
     >
-      <DataTableRow to={drawerPath(task.key)} className="px-4 py-2.5 sm:px-5">
+      <DataTableRow to={drawerPath(task.key)} className="block">
         <TaskPhoneCard task={task} project={project} checkbox={checkbox} menu={menu} />
         <div className="hidden w-full items-center gap-4 text-sm md:grid" style={gridStyle}>
           {checkbox}

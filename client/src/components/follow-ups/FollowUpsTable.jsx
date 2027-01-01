@@ -20,7 +20,7 @@ export function FollowUpsTable({ rows, show, day, filters, isFiltered, isLoading
     <DataTable
       title={show && !day ? FOLLOW_UPS_TITLES[show] : `To do ${dayText}`}
       count={isTableLoading ? undefined : rows.length}
-      actions={filters}
+      toolbar={filters}
       gridClass={gridClass}
       columns={[
         { label: "Lead" },

@@ -15,7 +15,7 @@ export function PromisedPostsTable({ rows, isLoading, filters, emptyPicture, emp
       isEmpty={rows.length === 0}
       emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
-      actions={filters}
+      toolbar={filters}
       contentMinWidthPx={960}
     >
       {rows.map(({ project, progress }) => (

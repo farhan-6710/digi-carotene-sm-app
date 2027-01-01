@@ -1,3 +1,5 @@
+import { Columns3 } from "lucide-react";
+
 import { MetricsTableRow } from "@/components/results/campaigns/MetricsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
 import { FilterMenu } from "@/components/shared/FilterMenu";
@@ -44,6 +46,9 @@ export function MetricsTable({
         <>
           <FilterMenu
             label="Columns"
+            Icon={Columns3}
+            // Some columns are always chosen, so this is no filter
+            isActive={false}
             options={allColumns.map((column) => ({ value: column.id, label: column.label }))}
             value={chosenColumns.map((column) => column.id)}
             onChange={setColumnIds}

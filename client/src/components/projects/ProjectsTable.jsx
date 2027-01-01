@@ -53,12 +53,12 @@ export function ProjectsTable({
       emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       emptyAction={emptyAction}
-      actions={
+      toolbar={
         <>
+          {filters}
           {deleteByIds ? (
             <DeleteProjectsBar selectedIds={selection.selectedIds} onClear={selection.clear} deleteByIds={deleteByIds} />
           ) : null}
-          {filters}
         </>
       }
     >

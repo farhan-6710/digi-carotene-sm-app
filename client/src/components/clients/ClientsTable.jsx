@@ -39,10 +39,10 @@ export function ClientsTable({ title, clients, isLoading, isFiltered, filters, e
       emptyAction={isFiltered ? undefined : emptyAction}
       isLoading={isLoading}
       isEmpty={clients.length === 0}
-      actions={
+      toolbar={
         <>
-          {canDelete ? <DeleteClientsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
           {filters}
+          {canDelete ? <DeleteClientsBar selectedIds={selection.selectedIds} onClear={selection.clear} /> : null}
         </>
       }
     >

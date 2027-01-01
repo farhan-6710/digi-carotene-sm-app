@@ -27,7 +27,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
 
   return (
     <section
-      className={cn("divide-y divide-border/60", isOver && "bg-secondary/40 ring-2 ring-primary ring-inset")}
+      className={cn("divide-y", isOver && "bg-secondary/40 ring-2 ring-primary ring-inset")}
       onDragOver={(event) => {
         if (!onDropTask || !event.dataTransfer.types.includes(TASK_DRAG_TYPE)) return;
         event.preventDefault();
@@ -48,7 +48,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex min-h-10 w-full cursor-pointer items-center gap-2 bg-muted/30 px-4 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:px-5"
+        className="flex min-h-9 w-full cursor-pointer items-center gap-2 bg-muted/50 px-card py-2 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
       >
         <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", !isOpen && "-rotate-90")} aria-hidden="true" />
         <span className={cn("truncate font-semibold", group.id === "overdue" && "text-destructive")}>{group.label}</span>
@@ -58,7 +58,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         ) : null}
       </button>
       {isOpen ? (
-        <FadeInOnChange tab={page} className="divide-y divide-border/60">
+        <FadeInOnChange tab={page} className="divide-y">
           {tasks.slice(start, end).map((task) => (
             <TaskRow key={task.id} {...rowProps(task)} />
           ))}
@@ -66,8 +66,8 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
       ) : null}
       {isOpen && pageCount > 1 ? (
         // On the left, where it stays in sight when the table scrolls sideways
-        <div className="sticky left-0 w-fit px-2 py-1.5 sm:px-3">
-          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+        <div className="sticky left-0 w-fit px-card py-2">
+          <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={tasks.length} pageSize={GROUP_PAGE_SIZE} />
         </div>
       ) : null}
     </section>

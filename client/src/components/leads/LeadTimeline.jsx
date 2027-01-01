@@ -24,22 +24,22 @@ export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntr
 
   return (
     <FadeIn as="section" className="card-surface">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 max-sm:[&>[role=group]]:grid max-sm:[&>[role=group]]:w-full max-sm:[&>[role=group]]:grid-cols-2 max-sm:[&_button]:justify-center sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-card py-3 max-sm:[&>[role=group]]:grid max-sm:[&>[role=group]]:w-full max-sm:[&>[role=group]]:grid-cols-2 max-sm:[&_button]:justify-center">
         <h2 className="section-title">Timeline</h2>
         <ViewSwitch label="Timeline filter" items={filters} value={filter} onChange={setFilter} />
       </div>
 
       {canAddNote ? (
-        <div className="border-b p-4 sm:px-5">
+        <div className="border-b p-card">
           <LeadNoteForm leadId={leadId} />
         </div>
       ) : null}
 
       <FadeInOnChange tab={filter}>
         {days.length === 0 ? (
-          <p className="px-4 py-10 text-center text-sm text-muted-foreground">{TIMELINE_EMPTY_MESSAGES[filter]}</p>
+          <p className="px-card py-10 text-center text-sm text-muted-foreground">{TIMELINE_EMPTY_MESSAGES[filter]}</p>
         ) : (
-          <div className="space-y-6 p-4 sm:p-5">
+          <div className="space-y-6 p-card">
             {days.map((day) => (
               <LeadTimelineDay
                 key={day.key}
@@ -52,8 +52,8 @@ export function LeadTimeline({ leadId, entries, canAddNote, canEdit, onCloseEntr
           </div>
         )}
         {pageCount > 1 ? (
-          <div className="border-t px-4 py-2.5 sm:px-5">
-            <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+          <div className="border-t px-card py-2">
+            <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={shown.length} />
           </div>
         ) : null}
       </FadeInOnChange>

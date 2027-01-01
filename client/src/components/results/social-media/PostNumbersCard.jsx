@@ -32,11 +32,11 @@ export function PostNumbersCard({ post, usual }) {
         <tbody className="divide-y">
           {NUMBERS.map(({ id, label, format }) => (
             <tr key={id} className="text-right">
-              <th scope="row" className="py-2.5 text-left font-normal">{label}</th>
-              <td className="py-2.5 font-semibold">{format(post[id])}</td>
-              {usual ? <td className="py-2.5 text-muted-foreground">{format(usual[id])}</td> : null}
+              <th scope="row" className="py-2 text-left font-normal">{label}</th>
+              <td className="py-2 font-medium">{format(post[id])}</td>
+              {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
               {usual ? (
-                <td className="py-2.5">
+                <td className="py-2">
                   <UsualText now={post[id]} usual={usual[id]} />
                 </td>
               ) : null}
