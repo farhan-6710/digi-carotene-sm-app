@@ -2,7 +2,7 @@
 export function DetailFact({ icon: Icon, label, children }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
-      {Icon ? <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
+      {Icon ? <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" /> : null}
       <span className="sr-only">{label}: </span>
       {children}
     </span>

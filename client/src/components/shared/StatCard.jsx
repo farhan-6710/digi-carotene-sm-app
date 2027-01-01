@@ -32,7 +32,9 @@ function StatCardFrame({ card }) {
   return (
     <Frame className={TWO_ROWS}>
       <FrameHeader className="flex-row flex-wrap items-center gap-x-2 py-2 max-sm:px-3">
-        <Icon className="size-4 shrink-0 text-muted-foreground max-sm:hidden" aria-hidden="true" />
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary max-sm:hidden">
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
         <span className="min-w-0 leading-tight font-semibold wrap-anywhere sm:flex-1">{card.label}</span>
         {card.note ? <span className="text-xs text-muted-foreground">{card.note}</span> : null}
       </FrameHeader>

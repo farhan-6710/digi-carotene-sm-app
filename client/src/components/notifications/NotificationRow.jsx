@@ -21,7 +21,7 @@ import { showToast } from "@/utils/shared/showToast";
 
 // One notification: who did what, the comment or note, and when. A click opens the task or lead and marks it as
 // read, but it is only text when the role does not open that page. A client gets only what they can open.
-// The check only marks it as read
+// The check only marks it as read. An orange dot marks what is unread
 export function NotificationRow({ notification }) {
   const queryClient = useQueryClient();
   const { id, type, actor, target, text, read_at, created_at } = notification;
@@ -62,8 +62,14 @@ export function NotificationRow({ notification }) {
 
   return (
     <li className="relative flex items-start gap-3 px-card py-2.5 transition-colors hover:bg-accent/50">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
+      <span
+        className={cn(
+          "relative flex size-9 shrink-0 items-center justify-center rounded-md",
+          isUnread ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground",
+        )}
+      >
         <Icon className="size-4.5" aria-hidden="true" />
+        {isUnread ? <span className="absolute -top-1 -right-1 size-2.5 rounded-full bg-orange ring-2 ring-card" /> : null}
       </span>
       <div className="min-w-0 flex-1 wrap-anywhere">
         {canOpen ? (

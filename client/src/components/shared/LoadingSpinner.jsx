@@ -7,12 +7,12 @@ const sizeClasses = {
   md: "size-6",
 };
 
-// The turning circle on a button that is saving
+// The turning circle while something loads or saves. On a coloured button give it "text-current"
 export function LoadingSpinner({ size = "md", className }) {
   return (
     <Loader2
       className={cn(
-        "animate-spin text-muted-foreground",
+        "animate-spin text-primary",
         sizeClasses[size],
         className,
       )}

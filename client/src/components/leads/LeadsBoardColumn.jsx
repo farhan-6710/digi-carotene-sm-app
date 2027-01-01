@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { LeadsBoardCard } from "@/components/leads/LeadsBoardCard";
 import { LeadStageLabel } from "@/components/leads/LeadStageLabel";
+import { Badge } from "@/components/reui/badge";
 import { LongList } from "@/components/shared/LongList";
 import { cn } from "@/lib/utils";
 import { sumDealValues } from "@/utils/leads/leadTotals";
@@ -41,7 +42,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDrag
       <header className="space-y-0.5 px-3 py-2.5">
         <h2 className="flex items-center justify-between gap-2 font-semibold">
           <LeadStageLabel stage={stage.key} />
-          <span className="text-muted-foreground tabular-nums">{leads.length}</span>
+          <Badge variant="primary-light" className="tabular-nums">{leads.length}</Badge>
         </h2>
         <p className="text-xs text-muted-foreground">{formatDealTotals(sumDealValues(leads))}</p>
         <p className="text-xs text-muted-foreground">{stage.probability}% win chance</p>

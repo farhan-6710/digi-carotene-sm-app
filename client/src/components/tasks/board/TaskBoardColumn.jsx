@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { Badge } from "@/components/reui/badge";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { TaskBoardCard } from "@/components/tasks/board/TaskBoardCard";
 import { TASK_DRAG_TYPE } from "@/constants/tasks/taskLayout";
@@ -38,7 +39,7 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDropTask, isFullW
     >
       <h2 className="flex items-center justify-between gap-2 px-3 py-2.5 font-semibold">
         <StatusLabel label={TASK_STATUS_LABELS[status]} {...TASK_STEPS[status]} />
-        <span className="text-muted-foreground tabular-nums">{tasks.length}</span>
+        <Badge variant="primary-light" className="tabular-nums">{tasks.length}</Badge>
       </h2>
       <LongList
         items={tasks}

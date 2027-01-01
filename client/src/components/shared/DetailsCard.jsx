@@ -16,7 +16,7 @@ export function DetailsCard({ title = "Details", details, text }) {
             {details.map(({ label, value, icon: Icon, hint, action }) => (
               <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-x-3 py-1.5">
                 <dt className="flex items-baseline gap-2 text-xs text-muted-foreground">
-                  {Icon ? <Icon className="size-4 shrink-0 self-center" aria-hidden="true" /> : null}
+                  {Icon ? <Icon className="size-4 shrink-0 self-center text-primary" aria-hidden="true" /> : null}
                   {label}
                 </dt>
                 <dd className="min-w-0 wrap-anywhere">

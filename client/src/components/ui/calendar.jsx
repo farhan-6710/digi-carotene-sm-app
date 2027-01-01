@@ -116,7 +116,7 @@ function Calendar({
           defaultClassNames.range_end,
         ),
         today: cn(
-          "rounded-(--cell-radius) bg-accent font-semibold text-foreground data-[selected=true]:rounded-none",
+          "rounded-(--cell-radius) font-semibold text-primary ring-1 ring-primary ring-inset data-[selected=true]:rounded-none data-[selected=true]:ring-0",
           defaultClassNames.today,
         ),
         outside: cn(

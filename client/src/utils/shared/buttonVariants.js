@@ -9,9 +9,9 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Teal, the main action of a page
+        // Teal, for saving and the next step
         primary: `raised-primary text-primary-foreground ${RAISED_MOVES}`,
-        // Orange, only for New in the header
+        // Orange, for the one main action of a page and for New
         accent: `raised-orange text-white ${RAISED_MOVES}`,
         // Grey, without a border
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
