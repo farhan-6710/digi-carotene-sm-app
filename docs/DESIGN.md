@@ -1,6 +1,6 @@
 # Design
 
-Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. For both portals and the website.
+Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. Only the teal is raised. For both portals and the website.
 
 ## Colours and type
 
@@ -17,19 +17,33 @@ Surfaces and text are neutral greys. Colour stands only where it means something
 | `destructive` (red) | late, an error, delete |
 | neutral | everything else |
 
-- Each of these is a fill (`bg-warning`) and readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on a teal button.
-- `secondary` is a chosen item, `accent` what is under the mouse, `muted` a quiet area, `input` the border of a field, `track` the empty part of a bar.
-- `chart-1` is for the main numbers, `chart-2` (orange) for what they are compared with. Else orange is only in the logo (`logo-orange`).
+- Each of these is a fill (`bg-warning`) and readable on a card as text (`text-warning`). On a light tint (`bg-warning/10`) small text is `text-warning-foreground`. `text-primary-foreground` is the white on teal.
+- `chosen` is the light teal of a large chosen area, `accent` what is under the mouse, `muted` a quiet area, `input` the border of a field, `track` the empty part of a bar or a ring.
+- Charts: `chart-1` (teal) is for the main numbers, `chart-2` (orange) for what they are compared with. `chart-3` and `chart-4` are only for a third and a fourth part. Else orange is only in the logo (`logo-orange`).
 - `primary` is one step darker than the logo, so that white text on it is readable. Text has a contrast of at least 4.5. Never show something by colour alone.
-- The portals use Inter. The public website uses Ovo (`font-website` on `PublicLayout`). Merriweather (`font-logo`) only for the name in the logo. No capital letters for labels.
+- The font is Ovo everywhere, Merriweather (`font-logo`) only for the name in the logo. Ovo has one weight, and the browser draws bold only from 600 on: emphasis is `font-semibold`, never `font-medium`. No capital letters for labels.
+
+## What is chosen
+
+Everything chosen is teal, so that a person finds it at once:
+
+| What | Looks | Where |
+|------|-------|-------|
+| Something small | raised teal (`raised-primary`) with white text | `ViewSwitch`, `ChoiceButton`, the open link of the sidebar and of the CRM settings, page numbers, days |
+| A row or another large area | light teal (`bg-chosen`), the text stays as it is | rows of a list, options of a select or a menu, the day of a calendar |
+| The part of a page | a teal line | `PageTabs`, `AppBottomNav` |
+| A number card | a teal border | `StatsCards` with `isActive` |
+| A filter that is on | a calm tint and border | `FilterSelect`, `FilterMenu` |
+
+Where one of a group is chosen, the teal slides to it with `SlidingTabIndicator`. There is no second animation for this.
 
 ## Sizes
 
 - Titles: `page-title` 20 px, `section-title` 15 px, `big-number` 24 px. Text is `text-sm`, small text `text-xs`, nothing smaller.
 - Controls are 32 px, in rows, toolbars and filters 28 px. Set it with `size`, never with a height in `className`.
-- Button variants: `primary` (the default, once per page), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
+- Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
 - Corners: `rounded-md` (8 px) for controls, `rounded-xl` (12 px) for cards and popups. Only people, dots, small counts and bars are round.
-- A card is `card-surface`: flat, with a border. The only shadow is `shadow-floating`, for menus, popups and sheets. They have a border too.
+- A card is `card-surface`: flat, with a border. `shadow-floating` is only for menus, popups and sheets. They have a border too.
 - A finger needs 44 px: small controls get `touch-area`.
 - Everything works from 330 px. Only week views and number tables scroll sideways, inside their card.
 
@@ -69,31 +83,37 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 | The top of a page | `PageLayout`, or `PageHeader` with `PageContent` |
 | Parts of a page with their own address | `PageTabs` |
 | Another view of the same data | `ViewSwitch` |
-| Search and filters | `TableFilters` with `TableSearchInput`, `FilterSelect`, `FilterMenu`; `PeriodPicker` |
+| One of a few small choices, such as a time | `ChoiceButton` |
+| Search and filters | `TableFilters` with `TableSearchInput`, `FilterSelect`, `FilterMenu`; `PeriodPicker`. How many choices are on: `FilterCount` |
 | A list of records | `DataTable`. In a card `PagedList`, for very long ones `LongList` |
 | A list that people put in order | `SortableList` with `useSaveOrder` |
 | Headline numbers | `StatsCards` |
-| A status | `StatusLabel` |
+| A status | `StatusLabel`. How far a record is, on its own page: `StepsBar` |
 | A small label in a colour | `reui/badge`: `success-light`, `success-outline`, and the same for each colour above and `neutral` |
-| A card with a header bar above an inset panel | `reui/frame` |
+| A card with a header bar above an inset panel | `SectionCard`, `DetailsCard`; else `reui/frame` |
 | A person | `PersonName`, `PersonAvatar` |
 | A chart | `ChartCard` with `DonutChart`, `HorizontalBarChart` or `ui/chart` |
 | An add or edit form | `FormSheet` |
-| A question before delete | `ConfirmDialog`; `BulkDeleteBar` for several rows |
+| A popup | `Modal` |
+| A yes or no question | `ConfirmationModal`; before delete `DeleteConfirmationModal`, for several rows `BulkDeleteBar` |
 | More actions | `MoreMenu` |
 | Pick and upload files | `UploadButton` |
-| Fields | `ui/input`, `ComboBox`, `MultiSelect`, `DatePicker`, `TagInput`, `PasswordInput` |
+| Fields | `ui/input`, `ComboBox`, `MultiSelect`, `DatePicker`, `DateTimePicker`, `TagInput`, `PasswordInput` |
 | Loading | `RowsSkeleton`, `BoardSkeleton`, `ChartSkeleton`, `DetailPageSkeleton`. `DataTable` and `StatsCards` have `isLoading` |
 | Error, empty | `ErrorBanner`; `DetailPageProblem` when a detail page has no record; `Illustration` when a whole table or page is empty |
 
-- **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name.
-- **StatusLabel:** a bar cut into blocks when there are steps, else a dot. `needsYou` turns it amber: only when the person looking has to act.
+- **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. The title, the number of rows and `actions` stand in the header bar, the search and the filters in the `toolbar` below it, the range and the page numbers in the footer. All of them and the rows use `px-card`.
+- **StatusLabel:** with `steps` a ring that fills in teal, light teal for a step that waits for somebody, and a green check when all is done. Without them a badge: green when `isOn`, else neutral. `needsYou` turns both amber: only when the person looking has to act.
+- **StepsBar:** the same language as circles: a check for what is behind, a dot for the step it is on.
+- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, a description and a `picture`: `StatCardBar` for parts, `StatCardTrend` for a change over time.
+- **ChartCard:** the title and `action` in the header bar, the chart in the panel.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
 ### Forms
 
 - The form component holds the values and the `useMutation`, and returns a `FormSheet`. Show it only while it is open, so that it starts fresh.
+- The buttons stand in a bar at the bottom of the sheet.
 - Wrap it in `AnimatePresence`, so that it slides out. The `dialog` of `PageLayout` does this already.
 - Call `onClose` only in `onSuccess`. `FormSheet` asks before unsaved changes are lost; a page with a form uses `AskBeforeLeaving`.
 - A label is one to three words, the same in form, table, filter and message. Explain in the placeholder or a hint.
@@ -104,7 +124,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 
 The first card says without scrolling what this is, how it is going and what to do now. Copy the task page.
 
-1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and the next step with the one primary button (`DetailNextStep`).
+1. `DetailHero`: the name, one line of `DetailFact` (who, until when), how far it is, and below the panel the next step with the one primary button (`DetailNextStep`).
 2. `DetailColumns`: the work on the left, quiet facts on the right (`DetailsCard`).
 
 - Progress is a `StepsBar`, or at most four `DetailNumbers`.
@@ -114,10 +134,12 @@ The first card says without scrolling what this is, how it is going and what to 
 
 `AppLayout` is the frame of both portals. A page never draws its own navigation, except `PageTabs`.
 
-- **`AppSidebar`:** links under small headings, no folding groups. Only what the person may open. A red number only for late work.
-- **`AppHeader`:** search, New, light or dark, notifications, account.
+- **`AppSidebar`:** links under small headings, no folding groups. Only what the person may open. A red number only for late work. Its top is as high as the header, so that their lines meet.
+- **`AppHeader`:** search, New (`outline`, so that a page has one teal button), light or dark, notifications, account.
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
+- **A card of the Dashboard** is a `Frame`: in the header bar a small grey icon, the title, the count, and a link on the right. In the panel rows with thin lines between them.
+- `PageContent` sets the space between the parts of a page. A page never sets its own.
 - What you click to change the view never moves. Every tab is visible, never behind sideways scrolling.
 - Keep `env(safe-area-inset-bottom)` free in the bar and in sheets.
 
@@ -131,6 +153,6 @@ The first card says without scrolling what this is, how it is going and what to 
 
 ## Motion
 
-- `FadeIn` goes around a whole card or section, once. Shared cards and tables have it already. `FadeInOnChange` goes around what a tab shows, `FadeInOnce` around parts that replace a skeleton. `SlidingTabIndicator` moves the mark of the chosen item.
+- `FadeIn` goes around a whole card or section, once. Shared cards and tables have it already. `FadeInOnChange` goes around what a tab shows, `FadeInOnce` around parts that replace a skeleton.
 - Rows, fields, sheets, skeletons and errors stand still. Typing, filtering and reloading move nothing.
 - With reduced motion nothing moves. An animation in JavaScript asks `REDUCED_MOTION_QUERY`.
