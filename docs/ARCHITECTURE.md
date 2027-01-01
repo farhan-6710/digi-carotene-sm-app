@@ -175,7 +175,7 @@ After a change the server sends a short message without content to the team of t
 - A click rate target is a part of 1. Older saved values of 1 and more are read as percent.
 - `dc_growth_benchmarks.item_id` is the id at Meta or Google. In the Instagram posts and followers, `account_id` is our id of the **profile**.
 - **Pulse** asks Gemini, runs the tools it wants, and repeats until there is an answer, at most 8 times. A new tool needs its text and its function, both in `server/assistant/`.
-- The model is free and fixed in `askGemini.js`. All organisations share its daily quota. Chats live only in the browser.
+- The model is free and fixed in `askGemini.js`. Each organisation uses its own key, from Settings → Organisation (`geminiKey.js`). Without one, or when Google refuses it, the answer says who can fix it and where. Chats live only in the browser.
 
 ## Database
 

@@ -65,7 +65,7 @@ export const formLimit = rateLimit({
   message,
 });
 
-// Questions to Pulse, because Gemini's free quota is shared by everyone. Counted per signed-in user, not per address
+// Questions to Pulse, because everyone in an organisation shares the quota of its Gemini key. Counted per signed-in user, not per address
 export const assistantLimit = rateLimit({
   windowMs: FIFTEEN_MINUTES,
   limit: 100,

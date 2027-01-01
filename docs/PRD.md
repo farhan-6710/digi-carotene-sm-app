@@ -18,7 +18,7 @@ Roles and access: [SECURITY](./SECURITY.md). Manager specs: [product/specs/](./p
 
 - Everyone with a confirmed email may create one, without approval, and becomes its admin. It starts with six roles, CRM settings and the choices of the lead form.
 - One email belongs to one organisation, as a team member or a client.
-- Settings → Organisation (admins): name, contact details that clients see, the logo, and the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md).
+- Settings → Organisation (admins): name, contact details that clients see, the logo, the [Meta and Google Ads keys](./CONNECT_META_AND_GOOGLE.md), and the Gemini API key for Pulse.
 - **"Digi Carotene"** with its logo stands on the website, the sign-in page and at the top of both portals, for everyone. **The organisation's name** stands in the small line under it, the browser tab, shared pages, the client report and emails.
 - An admin can delete the organisation by typing its name. Everything in it is gone for ever. Its people keep their login and can create or join another one.
 - The owner of the app sees all organisations and can pause them. People of a paused one see "Your organisation is paused", and nothing is lost.

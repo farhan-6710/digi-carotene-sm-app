@@ -1,5 +1,5 @@
-import { ASSISTANT_NAME } from "../lib/brand";
-import { getKey, providerError } from "../lib/providerError";
+import { providerError } from "../lib/providerError";
+import { answerWithText } from "./geminiKey";
 import { appendPart, readReply } from "./geminiReply";
 import { ORGANIC_TOOL_TEXTS } from "./organicToolTexts";
 import { PAID_TOOL_TEXTS } from "./paidToolTexts";
@@ -14,8 +14,11 @@ const SETTINGS = {
 };
 
 const UNAVAILABLE = "The assistant is unavailable right now. Try again in a moment.";
-const OUT_OF_QUOTA = "The assistant has used today's free quota. Try again later.";
+const OUT_OF_QUOTA = "The Gemini API key has reached its limit. Try again later.";
 const BLOCKED = "That message was blocked. Try rephrasing it.";
+
+// Google answers a wrong or expired key with a 400 that names the reason, and a blocked one with a 401 or 403
+const isKeyRefused = (status, text) => status === 401 || status === 403 || text.includes("API_KEY_INVALID");
 
 // Reads the parts of the reply as they arrive. `onText` gets each piece of the answer, but not the thoughts
 async function readParts(body, onText) {
@@ -32,9 +35,8 @@ async function readParts(body, onText) {
 }
 
 // Sends the chat to Gemini. `onText` gets each piece of the answer. Returns the whole reply for the history,
-// which can also hold questions for our tools. `signal` stops the call
-export async function askGemini({ instructions, contents, signal, onText }) {
-  const key = getKey(ASSISTANT_NAME, "GEMINI_API_KEY");
+// which can also hold questions for our tools. `signal` stops the call. replaceHelp: the answer when Google refuses the key
+export async function askGemini({ key, replaceHelp, instructions, contents, signal, onText }) {
   try {
     const response = await fetch(GEMINI_ADDRESS, {
       method: "POST",
@@ -44,8 +46,9 @@ export async function askGemini({ instructions, contents, signal, onText }) {
     });
     if (!response.ok) {
       // Some of Gemini's errors repeat the key
-      const text = (await response.text()).replaceAll(key, "").slice(0, 300);
-      console.error(`Gemini error ${response.status}: ${text}`);
+      const text = (await response.text()).replaceAll(key, "");
+      console.error(`Gemini error ${response.status}: ${text.slice(0, 300)}`);
+      if (isKeyRefused(response.status, text)) return answerWithText(replaceHelp, onText);
       throw providerError(response.status === 429 ? OUT_OF_QUOTA : UNAVAILABLE);
     }
 

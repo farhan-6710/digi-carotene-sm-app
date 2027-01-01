@@ -2,6 +2,7 @@ import { decodeJwt } from "jose";
 
 import { answerQuestion } from "../assistant/answerQuestion";
 import { buildInstructions } from "../assistant/buildInstructions";
+import { answerWithText, getKeyHelp, readGeminiKey } from "../assistant/geminiKey";
 import { findQuestionProblem, toContents } from "../assistant/readQuestion";
 import { getOrganisationName } from "../lib/organisation";
 import { can, NOT_ALLOWED } from "../lib/permissions";
@@ -31,9 +32,18 @@ export async function askAssistant(req, res) {
   const problem = findQuestionProblem(req.body);
   if (problem) return res.status(400).json({ error: problem });
 
+  // Without a key that we can read, the answer says who adds it and where
+  const { isSaved, key } = await readGeminiKey(supabase);
+  const help = getKeyHelp(member);
+  if (!key) {
+    const text = isSaved ? help.replace : help.add;
+    return sendSteps(res, ({ send }) => answerWithText(text, (piece) => send({ text: piece })));
+  }
+
   const paths = isTeam ? TEAM_PATHS : CLIENT_PATHS;
   const caller = { supabase, paths };
   const userName = decodeJwt(token).email?.split("@")[0];
   const instructions = buildInstructions(req.body.page, userName, paths, await getOrganisationName(supabase));
-  await sendSteps(res, (reply) => answerQuestion({ caller, instructions, contents: toContents(req.body) }, reply));
+  const question = { key, replaceHelp: help.replace, caller, instructions, contents: toContents(req.body) };
+  await sendSteps(res, (reply) => answerQuestion(question, reply));
 }

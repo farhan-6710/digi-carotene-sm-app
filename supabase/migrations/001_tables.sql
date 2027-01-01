@@ -45,12 +45,13 @@ create table public.dc_organisations (
 );
 alter table public.dc_organisations enable row level security;
 
--- The Meta and Google keys of an organisation. The server encrypts them
+-- The Meta, Google Ads and Gemini keys of an organisation. The server encrypts them
 create table public.dc_organisation_keys (
   organisation_id uuid primary key default public.dc_current_organisation_id()
     references public.dc_organisations (id) on delete cascade,
   meta_key text,
   google_ads_key text,
+  gemini_key text,
   updated_at timestamptz not null default now()
 );
 alter table public.dc_organisation_keys enable row level security;

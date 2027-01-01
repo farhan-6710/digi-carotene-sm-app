@@ -20,11 +20,10 @@ export const GOOGLE_KEY = JSON.stringify(googleKeyFile);
 export const GOOGLE_SECRETS = [GOOGLE_KEY, googleKeyFile.private_key.split("\n")[1], "GOOGLE-ACCESS"];
 
 const KEYS = {
-  GEMINI_API_KEY: GEMINI_KEY,
   ORGANISATION_KEYS_SECRET: "ab".repeat(32),
 };
 
-// The address of the saved keys, and the answer of the database for these two
+// The address of the saved keys, and the answer of the database for these two. The Gemini key is always there
 export const SAVED_KEYS = "GET /rest/v1/dc_organisation_keys";
 export const saveKeys = (metaKey, googleKey, organisationId = ORGANISATION_ID) => [
   200,
@@ -32,6 +31,7 @@ export const saveKeys = (metaKey, googleKey, organisationId = ORGANISATION_ID) =
     organisation_id: organisationId,
     meta_key: metaKey && encryptText(metaKey, organisationId),
     google_ads_key: googleKey && encryptText(googleKey, organisationId),
+    gemini_key: encryptText(GEMINI_KEY, organisationId),
   },
 ];
 
@@ -40,7 +40,7 @@ export const geminiReply = (...parts) =>
   new Response(parts.map((part) => `data: ${JSON.stringify({ candidates: [{ content: { parts: [part] } }] })}\n\n`).join(""));
 
 // Stands in for Supabase, Meta, Google and Gemini. `meta(url)`, `google(query, options)`, `googleSignIn(note)` and `gemini(body, options)`
-// give the answer for a call, or throw. The organisation has both keys, unless `supabase` says something else. Returns the calls each of them got. Everything is made up: no test reaches the real ones
+// give the answer for a call, or throw. The organisation has all keys, unless `supabase` says something else. Returns the calls each of them got. Everything is made up: no test reaches the real ones
 export function fakeProviders({
   supabase = {},
   meta = () => ({ data: [] }),

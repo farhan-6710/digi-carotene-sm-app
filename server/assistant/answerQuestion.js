@@ -8,10 +8,11 @@ const MAX_STEPS = 8;
 // Answers one question. Gemini may first ask for data: we run those tools as the signed-in user and send it the
 // result. `send` gets { text } for each piece of the answer, and { contents } after each step with tools, so the
 // browser keeps those steps when a later one fails. Returns Gemini's last reply
-export async function answerQuestion({ caller, instructions, contents }, { signal, send }) {
+export async function answerQuestion({ key, replaceHelp, caller, instructions, contents }, { signal, send }) {
   let chat = contents;
   for (let step = 0; step < MAX_STEPS; step += 1) {
-    const reply = await askGemini({ instructions, contents: chat, signal, onText: (text) => send({ text }) });
+    const onText = (text) => send({ text });
+    const reply = await askGemini({ key, replaceHelp, instructions, contents: chat, signal, onText });
     const calls = reply.parts.filter((part) => part.functionCall);
     if (!calls.length) return reply;
 

@@ -11,8 +11,9 @@ import { updateOrganisationKeys } from "@/services/organisation/organisationServ
 import { showToast } from "@/utils/shared/showToast";
 
 // One key: "Saved" or "Not set", a field for a new one, and Remove. The saved key never comes back, so the field starts
-// empty. name: "meta_key" or "google_ads_key"
-export function OrganisationKeyRow({ name, label, placeholder, isSaved }) {
+// empty. name: "meta_key", "google_ads_key" or "gemini_key". removeText: what stops working without the key. note: a line
+// under the name, if it needs one
+export function OrganisationKeyRow({ name, label, placeholder, isSaved, removeText, note }) {
   const queryClient = useQueryClient();
   const [newKey, setNewKey] = useState("");
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
@@ -42,6 +43,7 @@ export function OrganisationKeyRow({ name, label, placeholder, isSaved }) {
         </label>
         <StatusLabel label={isSaved ? "Saved" : "Not set"} isOn={isSaved} />
       </div>
+      {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
       <div className="flex flex-wrap items-center justify-end gap-2">
         {/* new-password keeps the browser from filling in the password of the login */}
         <Input
@@ -68,7 +70,7 @@ export function OrganisationKeyRow({ name, label, placeholder, isSaved }) {
         open={isRemoveOpen}
         onOpenChange={setIsRemoveOpen}
         title={`Remove ${label}?`}
-        description="New results can't be loaded without this key. Results you already have stay."
+        description={removeText}
         confirmLabel="Remove key"
         loading={saveMutation.isPending}
         onConfirm={() => saveMutation.mutate(null)}

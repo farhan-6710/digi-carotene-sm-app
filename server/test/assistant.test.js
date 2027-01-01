@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { answerQuestion } from "../assistant/answerQuestion";
 import { sendSteps } from "../lib/sendSteps";
-import { fakeProviders, geminiReply, GEMINI_KEY, lastLine, readLines } from "./fakeProviders";
+import { fakeProviders, geminiReply, GEMINI_KEY, lastLine, readLines, SAVED_KEYS, saveKeys } from "./fakeProviders";
 import { memberWith } from "./roles";
 import { makeToken, send } from "./testApp";
 
@@ -188,9 +188,9 @@ describe("when Gemini fails", () => {
     return lastLine(res);
   };
 
-  test("today's free quota has its own text", async () => {
+  test("a used-up limit has its own text", async () => {
     expect(await failWith(() => new Response("{}", { status: 429 }))).toEqual({
-      error: "The assistant has used today's free quota. Try again later.",
+      error: "The Gemini API key has reached its limit. Try again later.",
     });
   });
 
@@ -200,7 +200,7 @@ describe("when Gemini fails", () => {
   });
 
   test.each([
-    ["a wrong key", () => new Response(`{"error":"key ${GEMINI_KEY} is not valid"}`, { status: 401 })],
+    ["a request Gemini refuses", () => new Response(`{"error":"${GEMINI_KEY} sent a wrong field"}`, { status: 400 })],
     ["a fault", () => new Response("<html>", { status: 503 })],
     ["an error in the middle", () => new Response('data: {"candidates":[{"content":{"parts":[{"text":"Hi"}]}}]}\n\ndata: {"error":{"code":500}}\n\n')],
     ["a broken line", () => new Response("data: {oops\n")],
@@ -211,20 +211,62 @@ describe("when Gemini fails", () => {
     expect(await failWith(gemini)).toEqual({ error: UNAVAILABLE });
   });
 
-  test("without our key it says what an admin must set", async () => {
-    const calls = fakeProviders({ supabase: TEAM });
-    vi.stubEnv("GEMINI_API_KEY", "");
-    const expected = "Pulse is not set up on the server yet. An admin needs to set GEMINI_API_KEY.";
-    expect(lastLine(await ask())).toEqual({ error: expected });
-    expect(calls.gemini).toHaveLength(0);
-  });
-
   test("the steps before the failure were already sent, so the chat can go on from there", async () => {
     const gemini = inTurn(() => geminiReply(CALL), () => new Response("", { status: 500 }));
     fakeProviders({ supabase: { ...TEAM, ...ACCOUNTS }, gemini });
     const lines = readLines(await ask());
     expect(lines[0].contents).toHaveLength(2);
     expect(lines[1]).toEqual({ error: UNAVAILABLE });
+  });
+});
+
+describe("the Gemini key of the organisation", () => {
+  const ADMIN = { "/rest/v1/dc_profiles": [200, { client_id: null, team_members: memberWith("m1", "Admin") }] };
+  const LINK = "[Settings → Organisation](/team-portal/settings/organisation)";
+  let saved;
+  beforeEach(() => {
+    vi.stubEnv("ORGANISATION_KEYS_SECRET", "ab".repeat(32));
+    [, saved] = saveKeys(null, null);
+  });
+  const INVALID = { error: { code: 400, details: [{ reason: "API_KEY_INVALID" }], message: `${GEMINI_KEY} expired` } };
+  const answerOf = async (supabase, gemini) => {
+    const calls = fakeProviders({ supabase, gemini });
+    const res = await ask();
+    expect(res.statusCode).toBe(200);
+    expect(res.body).not.toContain(GEMINI_KEY);
+    const [{ text }, { result }] = readLines(res);
+    expect(result).toEqual({ role: "model", parts: [{ text }] });
+    return [text, calls];
+  };
+
+  test.each([
+    ["an admin", ADMIN, `To use the assistant, add your Gemini API key in ${LINK}.`],
+    ["the team", TEAM, "The assistant needs a Gemini API key. Ask an admin to add it in Settings → Organisation."],
+    ["a client", CLIENT, "The assistant is not set up yet. Ask your agency to add its Gemini API key."],
+  ])("without one the answer tells %s what to do, and our server's own key is never used", async (_who, access, expected) => {
+    for (const row of [[], { ...saved, gemini_key: null }]) {
+      vi.stubEnv("GEMINI_API_KEY", "KEY-OF-THE-SERVER");
+      const [text, calls] = await answerOf({ ...access, [SAVED_KEYS]: [200, row] });
+      expect(text).toBe(expected);
+      expect(calls.gemini).toHaveLength(0);
+    }
+  });
+
+  test.each([
+    ["an admin", ADMIN, `The saved Gemini API key does not work. It may be wrong or expired. Replace it in ${LINK}.`],
+    ["the team", TEAM, "The saved Gemini API key does not work. Ask an admin to replace it in Settings → Organisation."],
+    ["a client", CLIENT, "The assistant does not work right now. Ask your agency to replace its Gemini API key."],
+  ])("a wrong, expired or blocked one tells %s to replace it", async (_who, access, expected) => {
+    for (const refuse of [() => Response.json(INVALID, { status: 400 }), () => new Response("{}", { status: 401 }), () => new Response("{}", { status: 403 })]) {
+      expect((await answerOf(access, refuse))[0]).toBe(expected);
+    }
+  });
+
+  test("one of another organisation can't be read, and is never sent", async () => {
+    const other = { ...saved, organisation_id: "6f1c1d5e-0000-4000-8000-0000000000f1" };
+    const [text, calls] = await answerOf({ ...ADMIN, [SAVED_KEYS]: [200, other] });
+    expect(text).toContain("does not work");
+    expect(calls.gemini).toHaveLength(0);
   });
 });
 

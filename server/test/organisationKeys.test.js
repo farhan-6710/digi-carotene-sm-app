@@ -6,6 +6,7 @@ import { memberWith } from "./roles";
 import { makeToken, ORGANISATION_ID, send } from "./testApp";
 
 const KEY = "EAABsecretMetaKeyOfTheAgency123";
+const GEMINI = "AIzaSecretGeminiKeyOfTheAgency-_123";
 const SAVE = "POST /rest/v1/dc_organisation_keys";
 const token = await makeToken();
 const signedInAs = (role) => ({ "/rest/v1/dc_profiles": [200, { team_members: role && memberWith("m1", role) }] });
@@ -26,7 +27,7 @@ beforeEach(() => {
 afterEach(() => {
   // No key may ever be in an answer or a log line
   const text = answers.join("") + JSON.stringify(console.error.mock.calls);
-  for (const secret of [KEY, ...GOOGLE_SECRETS]) expect(text).not.toContain(secret);
+  for (const secret of [KEY, GEMINI, ...GOOGLE_SECRETS]) expect(text).not.toContain(secret);
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
@@ -47,22 +48,22 @@ test.each([["Manager"], [null]])("the role %s neither sees nor changes them", as
 
 describe("which keys are saved", () => {
   test.each([
-    ["both", () => saveKeys(KEY, GOOGLE_KEY), true, true],
-    ["one", () => saveKeys(null, GOOGLE_KEY), false, true],
-    ["none yet", () => [200, []], false, false],
-  ])("%s", async (_name, saved, has_meta_key, has_google_ads_key) => {
+    ["all", () => saveKeys(KEY, GOOGLE_KEY), true, true, true],
+    ["two", () => saveKeys(null, GOOGLE_KEY), false, true, true],
+    ["none yet", () => [200, []], false, false, false],
+  ])("%s", async (_name, saved, has_meta_key, has_google_ads_key, has_gemini_key) => {
     vi.stubEnv("ORGANISATION_KEYS_SECRET", "ab".repeat(32));
     fakeProviders({ supabase: { ...ADMIN, [SAVED_KEYS]: saved() } });
-    expect(await call("GET")).toEqual([200, { has_meta_key, has_google_ads_key }]);
+    expect(await call("GET")).toEqual([200, { has_meta_key, has_google_ads_key, has_gemini_key }]);
   });
 });
 
 describe("saving a key", () => {
-  const saved = { ...ADMIN, [SAVE]: [201, { meta_key: "x", google_ads_key: null }] };
+  const saved = { ...ADMIN, [SAVE]: [201, { meta_key: "x", google_ads_key: null, gemini_key: null }] };
 
   test("stores the Meta key encrypted, and does not touch the other one", async () => {
     const calls = fakeProviders({ supabase: saved });
-    expect(await put({ meta_key: ` ${KEY}\n` })).toEqual([200, { has_meta_key: true, has_google_ads_key: false }]);
+    expect(await put({ meta_key: ` ${KEY}\n` })).toEqual([200, { has_meta_key: true, has_google_ads_key: false, has_gemini_key: false }]);
     const [change] = writes(calls);
     expect(decodeURIComponent(change.path)).toContain("on_conflict=organisation_id");
     expect(Object.keys(change.body)).toEqual(["meta_key"]);
@@ -86,6 +87,14 @@ describe("saving a key", () => {
     expect(JSON.parse(decryptText(body.google_ads_key, ORGANISATION_ID))).toEqual({ client_email, private_key });
   });
 
+  test("stores the Gemini key encrypted, and does not touch the others", async () => {
+    const calls = fakeProviders({ supabase: saved });
+    expect((await put({ gemini_key: ` ${GEMINI}\n` }))[0]).toBe(200);
+    const [{ body }] = writes(calls);
+    expect(Object.keys(body)).toEqual(["gemini_key"]);
+    expect(decryptText(body.gemini_key, ORGANISATION_ID)).toBe(GEMINI);
+  });
+
   test("null removes one", async () => {
     const calls = fakeProviders({ supabase: saved });
     expect((await put({ google_ads_key: null }))[0]).toBe(200);
@@ -98,6 +107,7 @@ describe("saving a key", () => {
   const IS_GOOGLE = "This is a Google key. Paste it as the Google Ads key.";
   const IN_BASE64 = "This key is in base64. Paste the JSON key file from Google Cloud instead.";
   const NOT_WHOLE = "This is not a complete JSON key file. Paste the whole file from Google Cloud.";
+  const NOT_GEMINI = "This is not a Gemini API key. Paste the whole key from Google AI Studio.";
   const NOT_SERVICE =
     "This JSON file is not a service account key. Create a JSON key for your service account in Google Cloud.";
   test.each([
@@ -118,7 +128,12 @@ describe("saving a key", () => {
     ["a file without the email", { google_ads_key: googleFile({ client_email: undefined }) }, NOT_SERVICE],
     ["a file without the private key", { google_ads_key: googleFile({ private_key: undefined }) }, NOT_SERVICE],
     ["a file with a broken private key", { google_ads_key: googleFile({ private_key: "abc" }) }, NOT_SERVICE],
+    ["an empty Gemini key", { gemini_key: " " }, NOT_GEMINI],
+    ["two Gemini keys", { gemini_key: `${GEMINI} ${GEMINI}` }, NOT_GEMINI],
+    ["a Gemini key that is no text", { gemini_key: [GEMINI] }, NOT_GEMINI],
+    ["a Google key file as the Gemini key", { gemini_key: GOOGLE_KEY }, NOT_GEMINI],
     ["no key", {}, "Send one key at a time."],
+    ["a Gemini key with another one", { gemini_key: GEMINI, meta_key: KEY }, "Send one key at a time."],
     ["both keys", { meta_key: KEY, google_ads_key: null }, "Send one key at a time."],
   ])("refuses %s and says what is wrong", async (_name, body, error) => {
     const calls = fakeProviders({ supabase: ADMIN });

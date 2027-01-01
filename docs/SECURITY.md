@@ -34,10 +34,11 @@ The tests in `server/test/database/` try every table and function as another org
 
 ### Keys of an organisation
 
-- The Meta and Google Ads keys are in `dc_organisation_keys`, encrypted with AES-256-GCM (`server/lib/secretText.js`).
+- The Meta, Google Ads and Gemini keys are in `dc_organisation_keys`, encrypted with AES-256-GCM (`server/lib/secretText.js`).
 - Reading them needs `ORGANISATION_KEYS_SECRET`, which only the server has. The id of the organisation is part of the encryption, so a copied key is useless elsewhere.
 - Only admins save, replace or remove a key. The server says only which ones are saved, never the key.
-- A key can read the accounts of all clients of an agency. So the server takes the account id from our own row, read with the person's login, never from the browser.
+- Pulse uses only the Gemini key of the person's organisation. The server has none of its own.
+- A Meta or Google Ads key can read the accounts of all clients of an agency. So the server takes the account id from our own row, read with the person's login, never from the browser.
 
 ## Login
 

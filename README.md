@@ -32,8 +32,7 @@ Open http://localhost:5173. The server accepts only this address.
 |------|-------|-----|-------------|------------|
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | server | database and login | Supabase → Project Settings → API | the server does not start |
 | `CLIENT_ORIGIN` | server | web addresses that may call the server, split by commas. The first one is the website: buttons in emails open it | — | only `http://localhost:5173` works |
-| `ORGANISATION_KEYS_SECRET` | server | encrypts the Meta and Google keys of the organisations | `openssl rand -hex 32` ([read this first](docs/DEPLOY.md#the-secret-for-organisation-keys)) | no keys can be saved, no results load |
-| `GEMINI_API_KEY` | server | Pulse, the assistant | [Google AI Studio](https://aistudio.google.com/apikey) | Pulse does not answer |
+| `ORGANISATION_KEYS_SECRET` | server | encrypts the Meta, Google Ads and Gemini keys of the organisations | `openssl rand -hex 32` ([read this first](docs/DEPLOY.md#the-secret-for-organisation-keys)) | no keys can be saved, no results load |
 | `RESEND_API_KEY` | server | invites, alerts and reports by email | Resend → API Keys, sending access | no emails |
 | `EMAIL_FROM` | server | their sender, such as `Digi Carotene <hello@example.com>` | a domain verified in Resend | no emails |
 | `BUN_VERSION` | Render only | the Bun version to install | `bun --version` | Render picks one |
