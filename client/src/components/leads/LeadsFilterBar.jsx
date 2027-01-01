@@ -54,7 +54,7 @@ export function LeadsFilterBar({ filters, onChange, onClear }) {
         variant="outline"
         size="sm"
         aria-pressed={filters.starred}
-        className={cn(filters.starred && "border-primary bg-secondary bg-none text-secondary-foreground")}
+        className={cn(filters.starred && "border-primary bg-secondary text-secondary-foreground")}
         onClick={() => onChange({ starred: !filters.starred })}
       >
         <Star className={cn(filters.starred && "fill-current")} aria-hidden="true" />

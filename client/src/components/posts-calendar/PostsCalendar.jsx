@@ -31,7 +31,7 @@ export function PostsCalendar({ view, onViewChange, selectedDate, onSelectDate, 
     <div className="grid grid-cols-1 gap-4 xl:h-[max(32rem,calc(100dvh-20rem))] xl:grid-cols-[minmax(0,1.75fr)_minmax(20rem,1fr)]">
       <FadeIn
         as="section"
-        className="flex min-h-0 min-w-0 flex-col overflow-hidden raised-card p-3 sm:h-160 sm:p-5 xl:h-auto"
+        className="flex min-h-0 min-w-0 flex-col overflow-hidden card-surface p-3 sm:h-160 sm:p-5 xl:h-auto"
       >
         <PostsCalendarToolbar view={view} onViewChange={onViewChange} selectedDate={selectedDate} onSelectDate={onSelectDate} />
         <FadeInOnChange tab={getCalendarTitle(view, selectedDate)} className="flex min-h-0 flex-1 flex-col">

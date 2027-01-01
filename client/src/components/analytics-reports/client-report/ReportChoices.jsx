@@ -11,7 +11,7 @@ export function ReportChoices({ clients, isLoading, client, leftOutIds, periodPr
   const id = useId();
 
   return (
-    <FadeIn as="section" aria-label="Report options" className="space-y-5 raised-card p-4 sm:p-5">
+    <FadeIn as="section" aria-label="Report options" className="space-y-5 card-surface p-4 sm:p-5">
       <div className="space-y-2">
         <label htmlFor={`${id}-client`} className="text-sm font-semibold">
           Client

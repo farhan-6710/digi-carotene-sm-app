@@ -45,7 +45,7 @@ export function ClientAccountPage() {
           <SignInCard emailHelp="Your access belongs to this email. To use another one, contact us." />
         </div>
         {isLoading ? (
-          <div className="raised-card px-4 py-2 sm:px-5">
+          <div className="card-surface px-4 py-2 sm:px-5">
             <RowsSkeleton rows={5} />
           </div>
         ) : null}

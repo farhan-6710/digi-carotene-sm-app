@@ -56,7 +56,7 @@ export function RolesPage() {
           emptyPicture="no-team-members"
           emptyMessage="No roles yet. Add the first one, then give it to people in Team."
           actions={
-            <Button type="button" variant="accent" size="sm" onClick={() => openForm(null)} disabled={!rolesQuery.data}>
+            <Button type="button" variant="primary" size="sm" onClick={() => openForm(null)} disabled={!rolesQuery.data}>
               <Plus aria-hidden="true" />
               Add role
             </Button>

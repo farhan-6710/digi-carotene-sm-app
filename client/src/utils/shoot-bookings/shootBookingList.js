@@ -23,7 +23,7 @@ export function isShootToComplete(booking, now = new Date()) {
   return booking.status === "booked" && hasShootStarted(booking.shoot_date, booking.start_time, now);
 }
 
-// The status of a shoot, for StatusLabel. It is orange when the person looking still has to mark it as completed
+// The status of a shoot, for StatusLabel. It is amber when the person looking still has to mark it as completed
 export function getShootStatus(booking, canComplete, now = new Date()) {
   if (canComplete && isShootToComplete(booking, now)) return { label: "To complete", needsYou: true };
   return { label: SHOOT_BOOKING_STATUS_LABELS[booking.status], isOn: booking.status === "booked" };

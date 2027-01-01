@@ -36,7 +36,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
   }
 
   return (
-    <FadeIn as="section" className="raised-card">
+    <FadeIn as="section" className="card-surface">
       <h2 className="border-b px-4 py-3 section-title sm:px-5">Projects</h2>
       <PagedList
         rows={all}

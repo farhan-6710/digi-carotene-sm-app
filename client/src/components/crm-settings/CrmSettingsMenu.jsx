@@ -22,7 +22,7 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
       <FadeIn
         as="nav"
         aria-label="CRM settings sections"
-        className="sticky top-6 hidden flex-col gap-0.5 self-start raised-card p-2 lg:flex"
+        className="sticky top-6 hidden flex-col gap-0.5 self-start card-surface p-2 lg:flex"
       >
         {sections.map(({ id, label, Icon }) => (
           <button
@@ -32,10 +32,10 @@ export function CrmSettingsMenu({ sections, activeId, onSelect }) {
             onClick={() => onSelect(id)}
             className={cn(
               "relative isolate flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary",
-              id === activeId ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              id === activeId ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {id === activeId ? <SlidingTabIndicator id={indicatorId} className="raised-button [--face:var(--primary)]" /> : null}
+            {id === activeId ? <SlidingTabIndicator id={indicatorId} className="border bg-secondary" /> : null}
             <Icon className="size-4 shrink-0" aria-hidden="true" />
             {label}
           </button>

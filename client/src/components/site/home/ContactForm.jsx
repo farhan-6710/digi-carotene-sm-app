@@ -27,7 +27,7 @@ export function ContactForm() {
   };
 
   return (
-    <FadeIn as="form" onSubmit={openApp} className="space-y-5 self-start raised-card p-4 sm:p-6">
+    <FadeIn as="form" onSubmit={openApp} className="space-y-5 self-start card-surface p-4 sm:p-6">
       <div className="space-y-2">
         <Label htmlFor="contact-name">Name</Label>
         <Input
@@ -73,7 +73,7 @@ export function ContactForm() {
           The buttons open your own email app or WhatsApp with this message filled in. You press Send there.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button type="submit" name="app" value="email" variant="accent" className="sm:flex-1">
+          <Button type="submit" name="app" value="email" variant="primary" className="sm:flex-1">
             <Mail aria-hidden="true" />
             Open in email app
           </Button>

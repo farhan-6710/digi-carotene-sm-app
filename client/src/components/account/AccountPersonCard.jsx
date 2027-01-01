@@ -7,7 +7,7 @@ export function AccountPersonCard({ about, children }) {
   const { name, role, picture } = useSignedInPerson();
 
   return (
-    <FadeIn as="section" className="flex flex-wrap items-center gap-4 raised-card px-4 py-5 sm:px-5">
+    <FadeIn as="section" className="flex flex-wrap items-center gap-4 card-surface px-4 py-5 sm:px-5">
       <PersonAvatar name={name} src={picture} className="size-14 text-xl" />
       <div className="min-w-0 flex-1 basis-52">
         <h2 className="section-title wrap-anywhere">{name}</h2>

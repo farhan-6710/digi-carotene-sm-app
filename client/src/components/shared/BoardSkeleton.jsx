@@ -7,7 +7,7 @@ export function BoardSkeleton() {
   return (
     <div className="flex gap-3 overflow-hidden pb-2">
       {COLUMNS.map((column) => (
-        <div key={column} className="w-full shrink-0 raised-card px-3 max-md:not-first:hidden md:w-68">
+        <div key={column} className="w-full shrink-0 card-surface px-3 max-md:not-first:hidden md:w-68">
           <RowsSkeleton rows={6} />
         </div>
       ))}

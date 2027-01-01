@@ -22,7 +22,7 @@ export function NoAccountsYet({ kind }) {
   const { title, description } = TEXTS[kind];
 
   return (
-    <FadeIn className="flex min-h-[40vh] flex-col items-center justify-center gap-4 raised-card px-6 py-16 text-center">
+    <FadeIn className="flex min-h-[40vh] flex-col items-center justify-center gap-4 card-surface px-6 py-16 text-center">
       <Illustration name="no-accounts" />
       <div className="max-w-md space-y-2">
         <h2 className="section-title text-foreground">

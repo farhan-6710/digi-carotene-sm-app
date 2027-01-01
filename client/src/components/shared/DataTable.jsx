@@ -55,7 +55,7 @@ export function DataTable({
   const tableId = useId();
 
   return (
-    <FadeIn as="section" className="w-full min-w-0 overflow-hidden raised-card">
+    <FadeIn as="section" className="w-full min-w-0 overflow-hidden card-surface">
       <DataTableTitleBar title={title} description={description} actions={actions} count={count} />
 
       <style>{getPhoneTableStyles(tableId, columns)}</style>

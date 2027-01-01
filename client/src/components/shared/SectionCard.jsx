@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 // little room: say in description what is missing
 export function SectionCard({ title, count, description, aside, children }) {
   return (
-    <section aria-label={title} className="min-w-0 raised-card">
-      <div className={cn("flex min-h-13 items-center justify-between gap-3 px-4 sm:px-5", children ? "pt-3 pb-2" : "py-3")}>
+    <section aria-label={title} className="min-w-0 card-surface">
+      <div className={cn("flex min-h-13 items-center justify-between gap-3 px-card", children ? "pt-3 pb-2" : "py-3")}>
         <div className="min-w-0">
           <h2 className="section-title">
             {title}
@@ -16,7 +16,7 @@ export function SectionCard({ title, count, description, aside, children }) {
         </div>
         {aside}
       </div>
-      {children ? <div className="space-y-3 px-4 pb-4 sm:px-5">{children}</div> : null}
+      {children ? <div className="space-y-3 px-card pb-4">{children}</div> : null}
     </section>
   );
 }

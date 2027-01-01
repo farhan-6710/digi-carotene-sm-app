@@ -2,7 +2,7 @@
 // only a search has a row of its own
 export function SettingsCard({ title, description, actions, children }) {
   return (
-    <section className="overflow-hidden raised-card">
+    <section className="overflow-hidden card-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b max-sm:gap-y-2 px-4 py-3 sm:px-5">
         <div className="min-w-0 flex-1 basis-64 max-sm:contents">
           <h2 className="min-w-0 section-title max-sm:flex-1">{title}</h2>

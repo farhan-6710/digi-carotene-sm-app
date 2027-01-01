@@ -66,20 +66,20 @@ export function NotificationsList() {
       </div>
       {query.isError ? <ErrorBanner message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {query.isPending ? (
-        <div className="raised-card px-4 sm:px-5">
+        <div className="card-surface px-4 sm:px-5">
           <RowsSkeleton rows={5} />
         </div>
       ) : null}
       <FadeInOnChange tab={tab} className="space-y-4">
         {query.data && days.length === 0 ? (
-          <div className="raised-card">
+          <div className="card-surface">
             <EmptyState picture="all-caught-up" message="Nothing new here. You are all caught up." />
           </div>
         ) : null}
         {days.map(({ label, rows }) => (
           <section key={label} aria-label={label} className="space-y-2">
             <h2 className="section-title">{label}</h2>
-            <ul className="divide-y overflow-hidden raised-card">
+            <ul className="divide-y overflow-hidden card-surface">
               {rows.map((notification) => (
                 <NotificationRow key={notification.id} notification={notification} />
               ))}

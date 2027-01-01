@@ -7,7 +7,7 @@ import { loadLogo } from "@/utils/analytics-reports/client-report/loadLogo";
 
 const LONG_WORD = 16;
 
-// The font of the app, and one that has ₹, which Ovo does not
+// The font of the website, and one that has ₹, which Ovo does not
 Font.register({ family: "Ovo", src: ovo });
 Font.register({ family: "Merriweather", src: merriweather });
 // Words stay whole. Only a very long one, such as the technical name of a campaign, may break

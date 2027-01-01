@@ -29,7 +29,7 @@ export function OrganisationSettingsPage() {
     >
       <div className="max-w-2xl space-y-6">
         {organisationQuery.isPending ? (
-          <div className="raised-card px-4 py-2 sm:px-5">
+          <div className="card-surface px-4 py-2 sm:px-5">
             <RowsSkeleton rows={6} />
           </div>
         ) : null}

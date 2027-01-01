@@ -35,7 +35,7 @@ function SalesReportContent({ isLoading, report, scope, members }) {
 
   if (report.leads.length === 0) {
     return (
-      <FadeIn as="section" className="raised-card">
+      <FadeIn as="section" className="card-surface">
         <EmptyState
           picture="no-leads"
           message={`No leads yet.${canAddLead ? " Add the first one to see sales numbers here." : ""}`}

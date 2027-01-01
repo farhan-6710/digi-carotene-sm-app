@@ -18,9 +18,9 @@ export function NumbersAgeNotice({ lastSyncedAt, isStale, isUpdating, hasFailed 
   return (
     <p
       role="status"
-      className="flex items-start gap-2 rounded-md border border-attention-line bg-attention-soft px-4 py-2.5"
+      className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/10 px-4 py-2.5"
     >
-      <Clock className="mt-0.5 size-4 shrink-0 text-attention-text" aria-hidden="true" />
+      <Clock className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
       {lastSyncedAt ? `These numbers are from ${formatSyncAge(lastSyncedAt)}.` : "No numbers yet."}{" "}
       {getNextStep({ lastSyncedAt, isUpdating, hasFailed })}
     </p>

@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 // A card on the account page: a title, then label and value in rows. rows: { label, value, hint }. children: below them
 export function AccountCard({ title, rows, children }) {
   return (
-    <FadeIn as="section" className="raised-card">
+    <FadeIn as="section" className="card-surface">
       <h2 className="border-b px-4 py-4 section-title sm:px-5">{title}</h2>
       <dl className="divide-y">
         {rows.map(({ label, value, hint }) => (

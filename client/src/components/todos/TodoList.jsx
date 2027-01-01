@@ -41,7 +41,7 @@ export function TodoList({ isOnDashboard = false }) {
   const renderTodo = (todo) => <TodoRow key={todo.id} todo={todo} onEdit={setEditingTodo} onDelete={setDeletingTodo} />;
 
   return (
-    <FadeIn as="section" aria-labelledby="my-todos" className={cn("flex min-w-0 flex-col raised-card", isOnDashboard && "h-full")}>
+    <FadeIn as="section" aria-labelledby="my-todos" className={cn("flex min-w-0 flex-col card-surface", isOnDashboard && "h-full")}>
       <DashboardCardHeading id="my-todos" icon={SquareCheckBig} title="My to-dos" count={openTodos.length}>
         {isOnDashboard ? (
           <CardLink to={TODOS_PATH}>All to-dos</CardLink>

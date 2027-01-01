@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 // The top card of the page of one record. From top to bottom: what it is, how far it is, and what to do next.
 // back: { to, label }. picture: a DetailPicture or PersonAvatar. eyebrow: the small line above the title, such as where it belongs.
 // title: a text, or a heading of its own. facts: a line of DetailFact below the title. actions: Edit, Share and More.
-// children: how far it is, such as StepsBar or DetailNumbers. nextStep: the last row, which is orange when needsYou
+// children: how far it is, such as StepsBar or DetailNumbers. nextStep: the last row, which is amber when needsYou
 export function DetailHero({ back, picture, eyebrow, title, facts, actions, children, nextStep, needsYou = false }) {
   const { organisation_name } = useOrganisation();
   usePageInfo(typeof title === "string" ? title : null, { siteName: organisation_name });
@@ -23,17 +23,17 @@ export function DetailHero({ back, picture, eyebrow, title, facts, actions, chil
           <BackLink {...back} />
         </FadeIn>
       ) : null}
-      <FadeIn className="@container raised-card">
-        <div className="space-y-5 p-4 sm:p-5">
+      <FadeIn className="@container card-surface">
+        <div className="space-y-5 p-card">
           <div className="flex items-start justify-between gap-x-4 gap-y-3">
             <DetailHeroTitle picture={picture} eyebrow={eyebrow} title={title} />
-            {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+            {actions ? <div className="flex shrink-0 items-center gap-controls">{actions}</div> : null}
           </div>
           {facts ? <div className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">{facts}</div> : null}
           {children}
         </div>
         {nextStep ? (
-          <div className={cn("rounded-b-xl border-t px-4 py-3.5 sm:px-5", needsYou && "border-attention-line bg-attention-soft")}>
+          <div className={cn("rounded-b-xl border-t px-card py-3.5", needsYou && "border-warning/30 bg-warning/10")}>
             {nextStep}
           </div>
         ) : null}

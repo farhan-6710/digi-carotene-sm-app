@@ -33,7 +33,7 @@ export function NotificationsPage() {
           <h2 id="waiting-approvals" className="section-title">
             Waiting for your approval
           </h2>
-          <div className="overflow-hidden raised-card">
+          <div className="overflow-hidden card-surface">
             <PagedList
               className="divide-y px-4 sm:px-5"
               rows={approvals.data}

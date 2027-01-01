@@ -27,7 +27,7 @@ const DAYS = Array.from({ length: 28 }, (_, index) => index + 1);
 // posts, so it says "Example" and has no buttons
 export function ExampleCalendar() {
   return (
-    <div role="img" aria-label="Example of a content calendar with posts on several days of a month" className="mx-6 raised-card p-4 shadow-floating sm:mx-10 sm:p-5">
+    <div role="img" aria-label="Example of a content calendar with posts on several days of a month" className="mx-6 card-surface p-4 shadow-floating sm:mx-10 sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className="section-title">Content calendar</span>
         <span className="rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground">Example</span>

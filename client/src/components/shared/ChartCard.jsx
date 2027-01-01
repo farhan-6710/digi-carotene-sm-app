@@ -13,7 +13,7 @@ export function ChartCard({
   children,
 }) {
   return (
-    <FadeIn className="flex min-w-0 flex-col raised-card p-4 sm:p-5">
+    <FadeIn className="flex min-w-0 flex-col card-surface p-card">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="section-title">{title}</h2>

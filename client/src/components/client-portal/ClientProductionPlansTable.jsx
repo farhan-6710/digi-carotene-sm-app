@@ -34,7 +34,7 @@ function ClientProductionPlansTableRow({ plan }) {
       <div>
         <StatusLabel {...getPlanProgress(plan.contents, CLIENT_PLAN_ACCESS)} />
       </div>
-      <p className={toApprove ? "font-semibold text-attention-text" : "text-muted-foreground"}>
+      <p className={toApprove ? "font-semibold text-warning" : "text-muted-foreground"}>
         {toApprove ? `${toApprove} to approve` : "Nothing"}
       </p>
       <div className="text-muted-foreground">{formatPlanDeliverables(plan) || <EmptyCell />}</div>

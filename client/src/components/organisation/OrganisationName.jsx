@@ -4,7 +4,7 @@ export function OrganisationName({ name }) {
 
   return (
     <span title={name} className="truncate font-logo text-lg leading-tight font-bold">
-      <span className="text-primary">{firstWord}</span> <span className="text-attention">{otherWords.join(" ")}</span>
+      <span className="text-primary">{firstWord}</span> <span className="text-logo-orange">{otherWords.join(" ")}</span>
     </span>
   );
 }

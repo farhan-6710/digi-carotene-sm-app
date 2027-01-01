@@ -15,7 +15,7 @@ export function AddPostsForm({ form, setForm, isProjectLocked, count, canSave, i
   const needsApproval = !can("posts.approve") && isPlannedInPast(form);
 
   return (
-    <FadeIn as="section" className="raised-card">
+    <FadeIn as="section" className="card-surface">
       <div className="space-y-5 p-4 sm:p-5">
         <PostFormFields form={form} setForm={setForm} disabled={isSaving} lockProject={isProjectLocked} />
         {needsApproval ? (

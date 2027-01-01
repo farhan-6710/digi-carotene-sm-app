@@ -5,9 +5,9 @@ import { FadeIn } from "@/components/shared/FadeIn";
 // action: a button that belongs to the fact. text: a longer text below them
 export function DetailsCard({ title = "Details", details, text }) {
   return (
-    <FadeIn as="section" className="raised-card">
-      <h2 className="px-4 pt-4 pb-1 section-title sm:px-5">{title}</h2>
-      <dl className="px-4 pb-3 sm:px-5">
+    <FadeIn as="section" className="card-surface">
+      <h2 className="px-card pt-4 pb-1 section-title">{title}</h2>
+      <dl className="px-card pb-3">
         {details.map(({ label, value, icon: Icon, hint, action }) => (
           <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-x-3 py-2">
             <dt className="flex items-baseline gap-2 text-xs text-muted-foreground">
@@ -23,7 +23,7 @@ export function DetailsCard({ title = "Details", details, text }) {
         ))}
       </dl>
       {text?.trim() ? (
-        <p className="border-t px-4 py-4 wrap-anywhere whitespace-pre-wrap text-muted-foreground sm:px-5">{text.trim()}</p>
+        <p className="border-t px-card py-4 wrap-anywhere whitespace-pre-wrap text-muted-foreground">{text.trim()}</p>
       ) : null}
     </FadeIn>
   );

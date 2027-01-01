@@ -77,7 +77,7 @@ export function RoleFormSheet({ role, onClose }) {
           </Button>
         </div>
         {opensNothing ? (
-          <p className="mt-2 text-attention-text">
+          <p className="mt-2 text-warning">
             This role opens nothing. People with it see only their account, notifications, to-dos and general settings.
           </p>
         ) : null}

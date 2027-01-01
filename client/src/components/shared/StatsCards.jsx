@@ -24,7 +24,7 @@ export function StatsCards({ cards, isLoading = false }) {
   const grid = (
     <div
       className={cn(
-        "grid grid-cols-2 gap-3 sm:gap-4",
+        "grid grid-cols-2 gap-section",
         shown.length === 6 && "lg:grid-cols-3",
         shown.length > MAX_IN_ONE_ROW && shown.length !== 6 && "lg:grid-cols-4",
         shown.length <= MAX_IN_ONE_ROW && "lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none",

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { cn } from "@/lib/utils";
 
-const CARD_CLASS = "relative isolate block h-full raised-card p-3 sm:p-4";
+const CARD_CLASS = "relative isolate block h-full card-surface p-card";
 const CELL_CLASS = "min-w-0 last:odd:col-span-2 lg:last:odd:col-span-1";
 const LINK_CLASS =
   "outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none";
@@ -13,7 +13,7 @@ const LINK_CLASS =
 function StatChange({ text, isGood, direction }) {
   const Arrow = direction === "up" ? ArrowUp : ArrowDown;
   return (
-    <span className={cn("mr-1 font-semibold whitespace-nowrap", isGood ? "text-status-done" : "text-destructive")}>
+    <span className={cn("mr-1 font-semibold whitespace-nowrap", isGood ? "text-success" : "text-destructive")}>
       {direction ? (
         <>
           <Arrow className="mr-0.5 inline size-3 align-[-1px]" aria-hidden="true" />

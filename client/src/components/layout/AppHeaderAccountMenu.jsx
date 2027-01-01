@@ -32,9 +32,9 @@ export function AppHeaderAccountMenu({
             variant="outline"
             size="icon"
             aria-label={`Account menu for ${name}`}
-            className="rounded-full shadow-none lg:w-auto lg:justify-start lg:gap-2 lg:pr-2.5 lg:pl-1"
+            className="rounded-full lg:w-auto lg:justify-start lg:gap-2 lg:pr-2.5 lg:pl-1"
           >
-            <PersonAvatar name={name} src={picture} className="shadow-none" />
+            <PersonAvatar name={name} src={picture} />
             <span className="hidden max-w-32 min-w-0 text-left leading-tight lg:block">
               <span className="block truncate">{name}</span>
               <span className="block truncate text-xs leading-tight font-normal text-muted-foreground">{role}</span>

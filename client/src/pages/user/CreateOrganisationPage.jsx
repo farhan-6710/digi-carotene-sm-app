@@ -36,7 +36,7 @@ export function CreateOrganisationPage() {
 
   return (
     <LogoPage>
-      <div className="raised-card space-y-6 p-5 sm:p-7">
+      <div className="card-surface space-y-6 p-5 sm:p-7">
         <div className="space-y-1.5 text-center">
           <h1 className="page-title">Create your organisation</h1>
           <p className="text-pretty text-muted-foreground">You become its admin. Then you add your team and clients.</p>

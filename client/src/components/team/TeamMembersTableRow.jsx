@@ -31,7 +31,7 @@ export function TeamMembersTableRow({ member, gridClass, isAdmin, isSelected, on
       </div>
       <div>
         <span className="block">{getRoleName(member.role)}</span>
-        {!member.role && isAdmin ? <span className="block text-xs text-attention-text">Give them a role</span> : null}
+        {!member.role && isAdmin ? <span className="block text-xs text-warning">Give them a role</span> : null}
         {member.on_leave ? <span className="block text-xs text-muted-foreground">On leave</span> : null}
       </div>
       <div>{member.mobile_number || <EmptyCell />}</div>

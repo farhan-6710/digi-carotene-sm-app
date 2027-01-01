@@ -52,7 +52,7 @@ export function PostsOnTime() {
     : null;
 
   return (
-    <FadeIn as="section" aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col raised-card">
+    <FadeIn as="section" aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col card-surface">
       <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
         <div className="grid w-full grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
@@ -80,11 +80,11 @@ export function PostsOnTime() {
                 value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
                 label="Posted on time"
               />
-              <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-(--chart-1)" />
+              <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-chart-1" />
               <ChartNumber
                 value={chart.compareTotal}
                 label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
-                dot="bg-attention"
+                dot="bg-chart-2"
               />
             </dl>
           </div>

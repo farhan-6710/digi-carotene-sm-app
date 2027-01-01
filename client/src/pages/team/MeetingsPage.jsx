@@ -57,7 +57,7 @@ export function MeetingsPage() {
         void members.reload();
       }}
       actions={
-        <PermissionButton permission="leads.update" variant="accent" type="button" onClick={planMeeting}>
+        <PermissionButton permission="leads.update" variant="primary" type="button" onClick={planMeeting}>
           <Plus aria-hidden="true" />
           Plan meeting
         </PermissionButton>

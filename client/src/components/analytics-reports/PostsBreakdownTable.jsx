@@ -30,7 +30,7 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
               className={cn(
                 "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                 index === 0
-                  ? "raised-icon [--face:var(--primary)] text-primary-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground",
               )}
             >
@@ -54,7 +54,7 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
           <div className="text-right text-sm text-foreground">
             {row.scheduled}
           </div>
-          <div className={cn("text-right text-sm", row.notPosted > 0 ? "text-attention-text" : "text-muted-foreground")}>
+          <div className={cn("text-right text-sm", row.notPosted > 0 ? "text-warning" : "text-muted-foreground")}>
             {row.notPosted}
           </div>
         </div>

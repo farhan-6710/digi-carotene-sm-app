@@ -11,7 +11,7 @@ export function OrganisationLogo({ organisation }) {
     return (
       <span
         aria-hidden="true"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md raised-icon [--face:var(--primary)] font-logo text-lg leading-none font-bold text-primary-foreground"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-logo text-lg leading-none font-bold text-primary-foreground"
       >
         {getFirstLetter(organisation_name)}
       </span>

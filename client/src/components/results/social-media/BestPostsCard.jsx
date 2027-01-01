@@ -54,7 +54,7 @@ export function BestPostsCard({ posts, sortBy, isFacebook = false }) {
   const best = sortPosts(posts, sortBy.value).slice(0, SHOWN_POSTS);
 
   return (
-    <FadeIn as="section" aria-labelledby="best-posts" className="flex min-w-0 flex-col raised-card">
+    <FadeIn as="section" aria-labelledby="best-posts" className="flex min-w-0 flex-col card-surface">
       <DashboardCardHeading id="best-posts" icon={Trophy} title="Best posts">
         {best.length > 0 ? <CardLink to={`${postsPath}?${params}`}>All posts</CardLink> : null}
       </DashboardCardHeading>

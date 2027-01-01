@@ -30,7 +30,7 @@ export function AppSidebarHeader({ homePath, portalName, isCollapsed, onNavigate
       >
         <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap">
           <span className="pl-2.5 font-logo text-lg leading-tight font-bold">
-            <span className="text-primary">{FIRST_WORD}</span> <span className="text-attention">{SECOND_WORD}</span>
+            <span className="text-primary">{FIRST_WORD}</span> <span className="text-logo-orange">{SECOND_WORD}</span>
           </span>
           <span title={smallText} className="truncate pl-2.5 text-xs leading-tight text-muted-foreground">
             {smallText}

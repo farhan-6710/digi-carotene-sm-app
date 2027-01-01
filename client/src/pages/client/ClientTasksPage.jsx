@@ -23,7 +23,7 @@ const EMPTY_MESSAGES = {
   closed: "No finished tasks yet.",
 };
 
-// The tasks of the signed-in client, view only. Those that wait for them stand first and are orange
+// The tasks of the signed-in client, view only. Those that wait for them stand first and are amber
 export function ClientTasksPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [show, setShow] = useUrlParam(CLIENT_LIST_PARAM, "open", SHOW_VALUES);

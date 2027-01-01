@@ -8,7 +8,7 @@ export function ConnectAccountMenu({ onChoose }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="accent">
+        <Button type="button" variant="primary">
           <Plus aria-hidden="true" />
           {/* On a phone the short text fits beside the title, so the tabs of Settings do not move down */}
           <span>

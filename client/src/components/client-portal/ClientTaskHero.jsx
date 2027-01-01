@@ -7,7 +7,7 @@ import { DetailHero } from "@/components/shared/DetailHero";
 import { StepsBar } from "@/components/shared/StepsBar";
 import { CLIENT_TASK_STEP_NAMES, getClientNextStepText, getClientTaskStatus } from "@/utils/client-portal/clientTasks";
 
-// The top card of a task or subtask for a client: what it is, who does it until when, how far it is, and in orange
+// The top card of a task or subtask for a client: what it is, who does it until when, how far it is, and in amber
 // what the team needs from them. answerButton: the way to answer
 export function ClientTaskHero({ task, back, eyebrow, answerButton }) {
   const { label, done, isWaiting, needsYou } = getClientTaskStatus(task);
@@ -39,7 +39,7 @@ export function ClientTaskHero({ task, back, eyebrow, answerButton }) {
       nextStep={
         <section aria-label="Next step" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="min-w-0 flex-1 basis-60">
-            <h2 className={needsYou ? "font-semibold text-attention-text" : "text-xs text-muted-foreground"}>
+            <h2 className={needsYou ? "font-semibold text-warning" : "text-xs text-muted-foreground"}>
               {needsYou ? "This waits for you" : "Next step"}
             </h2>
             <p className="mt-0.5 font-medium whitespace-pre-wrap wrap-anywhere">{getClientNextStepText(task)}</p>

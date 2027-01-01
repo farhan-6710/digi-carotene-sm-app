@@ -13,7 +13,7 @@ export function ViewSwitch({ label, items, value, onChange }) {
     <div
       role="group"
       aria-label={label}
-      className="flex min-h-10 w-fit max-w-full flex-wrap gap-y-1 rounded-[12px] border border-border bg-card p-1 sm:gap-1"
+      className="flex min-h-9 w-fit max-w-full flex-wrap gap-y-1 rounded-md border border-input bg-card p-0.5 sm:gap-0.5"
     >
       {items.map(({ id, label: text, icon: Icon, count, disabled }) => {
         const isActive = id === value;
@@ -25,11 +25,11 @@ export function ViewSwitch({ label, items, value, onChange }) {
             disabled={disabled}
             onClick={() => onChange(id)}
             className={cn(
-              "relative isolate inline-flex min-h-7.25 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2.5 font-medium sm:px-3.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
-              isActive ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              "relative isolate inline-flex min-h-7.25 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm px-2.5 font-medium sm:px-3 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4",
+              isActive ? "text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
-            {isActive ? <SlidingTabIndicator id={indicatorId} radius={8} className="raised-button raised-pill [--face:var(--primary)]" /> : null}
+            {isActive ? <SlidingTabIndicator id={indicatorId} radius={6} className="border bg-secondary" /> : null}
             {Icon ? <Icon aria-hidden="true" /> : null}
             {text}
             {count === undefined ? null : <span className="tabular-nums">{count}</span>}

@@ -29,7 +29,7 @@ export function PlanContentsList({ plan, contents, access, onAddContent, onOpen 
   const shown = filterContents(sortedItems, show);
 
   return (
-    <FadeIn as="section" className="overflow-hidden raised-card">
+    <FadeIn as="section" className="overflow-hidden card-surface">
       <DataTableTitleBar
         title="Contents"
         count={contents.length}

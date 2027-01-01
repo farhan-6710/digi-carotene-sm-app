@@ -3,10 +3,10 @@ import { BenchmarkTargets } from "@/components/results/learning/BenchmarkTargets
 import { FadeIn } from "@/components/shared/FadeIn";
 import { cn } from "@/lib/utils";
 
-// A new benchmark that waits for approval. It is orange only for the people who can answer
+// A new benchmark that waits for approval. It is amber only for the people who can answer
 export function PendingBenchmarkNotice({ benchmark, kpiKeys, currencyCode, canApprove, item }) {
   return (
-    <FadeIn as="section" className={cn("space-y-3 raised-card p-4 sm:p-5", canApprove && "border-attention-line [--face:var(--attention-soft)]")}>
+    <FadeIn as="section" className={cn("space-y-3 card-surface p-4 sm:p-5", canApprove && "border-warning/30 bg-warning/10")}>
       <div>
         <h2 className="section-title">
           {canApprove ? "A new benchmark waits for your answer" : "A new benchmark waits for approval"}

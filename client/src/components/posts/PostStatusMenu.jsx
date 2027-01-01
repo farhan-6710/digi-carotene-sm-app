@@ -27,7 +27,7 @@ export function PostStatusMenu({ post, hasSteps = true }) {
           type="button"
           variant="outline"
           size={hasSteps ? "sm" : "default"}
-          className={cn("font-normal", hasSteps && "h-auto min-h-8.5 py-1 text-left")}
+          className={cn("font-normal", hasSteps && "h-auto min-h-8 py-1 text-left")}
           disabled={changeStatus.isPending}
           aria-label={`Status: ${statusLabels[post.status]}. Change it`}
         >

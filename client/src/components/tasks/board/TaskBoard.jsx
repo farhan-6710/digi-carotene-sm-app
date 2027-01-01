@@ -39,7 +39,7 @@ export function TaskBoard({ tasks, isLoading, emptyMessage, tools, changes, onEd
     <FadeIn className="space-y-3">
       {tools}
       {tasks.length === 0 ? (
-        <p className="raised-card px-4 py-6 text-center text-muted-foreground">{emptyMessage}</p>
+        <p className="card-surface px-4 py-6 text-center text-muted-foreground">{emptyMessage}</p>
       ) : null}
       <div className="hidden gap-3 overflow-x-auto pb-2 md:flex">
         {TASK_STATUSES.map((status) => (

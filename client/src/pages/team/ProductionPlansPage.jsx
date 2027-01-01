@@ -70,7 +70,7 @@ export function ProductionPlansPage() {
       error={(plans.error ?? clients.error)?.message}
       onRetry={reload}
       actions={
-        <PermissionButton permission="productionPlans.create" variant="accent" onClick={() => setIsFormOpen(true)}>
+        <PermissionButton permission="productionPlans.create" variant="primary" onClick={() => setIsFormOpen(true)}>
           <Plus aria-hidden="true" />
           Add plan
         </PermissionButton>

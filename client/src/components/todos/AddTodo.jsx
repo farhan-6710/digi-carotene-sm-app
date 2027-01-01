@@ -65,7 +65,7 @@ export function AddTodo({ label = "Add a to-do for today", isInHeader = false, o
         aria-label={label}
         enterKeyHint="done"
       />
-      <Button type="submit" variant="accent" size="icon" aria-label="Add to-do" disabled={addMutation.isPending}>
+      <Button type="submit" variant="primary" size="icon" aria-label="Add to-do" disabled={addMutation.isPending}>
         {addMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Plus />}
       </Button>
     </form>

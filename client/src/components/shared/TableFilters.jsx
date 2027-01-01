@@ -14,10 +14,10 @@ const ICON_SIZES = { sm: "icon-sm", default: "icon" };
 export function TableFilters({ search, activeCount = 0, size = "sm", children }) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const hasFilters = Children.toArray(children).length > 0;
-  const buttonClass = activeCount > 0 && "border-primary bg-secondary bg-none text-secondary-foreground";
+  const buttonClass = activeCount > 0 && "border-primary bg-secondary text-secondary-foreground";
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+    <div className="flex min-w-0 flex-1 items-center gap-controls sm:flex-none">
       {search}
 
       {hasFilters ? (
