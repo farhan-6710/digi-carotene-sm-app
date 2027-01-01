@@ -1,8 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 
-import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
-
-// A page for the route tables that is only downloaded when it is opened. A spinner shows meanwhile
+// A page for the route tables that is only downloaded when it is opened. The page before it stays until then.
+// When there is none yet, the Suspense around the pages shows a spinner: in AppLayout, and in router.jsx for the others
 export function lazyPage(loader, exportName) {
   const LazyPage = lazy(() =>
     loader().then((module) => {
@@ -14,14 +13,10 @@ export function lazyPage(loader, exportName) {
     }),
   );
 
-  // A component of its own for every page, so the next page starts with the spinner and not with the page before it
-  function PageWithSpinner() {
-    return (
-      <Suspense fallback={<FullPageSpinner />}>
-        <LazyPage />
-      </Suspense>
-    );
+  // A component of its own for every address. Without it, two addresses with the same page would share what was typed
+  function Page() {
+    return <LazyPage />;
   }
 
-  return <PageWithSpinner />;
+  return <Page />;
 }

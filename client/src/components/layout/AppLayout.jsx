@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { m } from "framer-motion";
 import { Outlet } from "react-router";
 
@@ -6,6 +6,7 @@ import { AppBottomNav } from "@/components/layout/AppBottomNav";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AppMobileSidebar } from "@/components/layout/AppMobileSidebar";
 import { AppSidebar } from "@/components/layout/AppSidebar";
+import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 import { useScrollPosition } from "@/hooks/layout/useScrollPosition";
 import { getBottomNavLinks } from "@/utils/layout/sidebarLinks";
 import { startsWithCompactSidebar } from "@/utils/settings/compactSidebar";
@@ -38,7 +39,10 @@ export function AppLayout({ homePath, portalName, sidebar, hasNewMenu = false, h
           {...scrollPosition}
           className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-section pb-14 sm:px-6 md:pb-6"
         >
-          <Outlet />
+          {/* A spinner only for the first page. After that the open page stays until the next one is downloaded */}
+          <Suspense fallback={<FullPageSpinner />}>
+            <Outlet />
+          </Suspense>
         </m.main>
         <AppBottomNav
           links={getBottomNavLinks(sidebar, hasNewMenu)}

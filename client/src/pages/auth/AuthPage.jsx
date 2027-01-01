@@ -3,6 +3,7 @@ import { Link, Navigate, useSearchParams } from "react-router";
 import { AuthFormCard } from "@/components/auth/AuthFormCard";
 import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { ProfileLoadError } from "@/components/auth/ProfileLoadError";
+import { Redirect } from "@/components/auth/Redirect";
 import { FullPageSpinner } from "@/components/shared/FullPageSpinner";
 import { LogoPage } from "@/components/site/LogoPage";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,7 @@ export function AuthPage() {
   // Recovery session must stay on this page to set a new password.
   if (user && !showResetPassword) {
     const page = getPageAfterSignIn({ requestedPath: safeNextPath(nextParam), homePath, isTeam, isClient });
-    return <Navigate to={page} replace />;
+    return <Redirect to={page} />;
   }
 
   // Signed out, nobody can set a new password: send them to forgot-password.

@@ -10,11 +10,11 @@ const page = vi.hoisted(() => ({ onlyAppOwner: false }));
 // Each of these only says that it is on the screen
 vi.mock("react-router", () => ({
   Outlet: () => "the page",
-  Navigate: ({ to }) => `go to ${to}`,
   useLocation: () => ({ pathname: "/leads", search: "" }),
   useMatches: () => [{ handle: { onlyAppOwner: page.onlyAppOwner } }],
 }));
 vi.mock("@/components/auth/ProfileLoadError", () => ({ ProfileLoadError: () => "profile error" }));
+vi.mock("@/components/auth/Redirect", () => ({ Redirect: ({ to }) => `go to ${to}` }));
 vi.mock("@/components/shared/FullPageSpinner", () => ({ FullPageSpinner: () => "spinner" }));
 vi.mock("@/pages/NotFoundPage", () => ({ NotFoundPage: () => "not found" }));
 vi.mock("@/utils/auth/authUrlParams", () => ({ buildLoginRedirect: (path) => `login from ${path}` }));
