@@ -28,7 +28,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
           >
             <Frame>
               <FrameHeader className="flex-row flex-wrap items-center justify-between gap-x-2 py-2">
-                <span className="font-medium">{kpi.label}</span>
+                <span className="font-semibold">{kpi.label}</span>
                 {kpi.primary ? <span className="text-xs text-muted-foreground">key metric</span> : null}
               </FrameHeader>
               <FramePanel className="flex flex-col items-start gap-1">

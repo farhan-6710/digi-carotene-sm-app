@@ -14,7 +14,7 @@ const TWO_ROWS = "row-span-2 grid min-w-0 grid-rows-subgrid gap-0";
 function StatChange({ text, isGood, direction }) {
   const Arrow = direction === "up" ? ArrowUp : ArrowDown;
   return (
-    <span className={cn("font-medium whitespace-nowrap", isGood ? "text-success" : "text-destructive")}>
+    <span className={cn("font-semibold whitespace-nowrap", isGood ? "text-success" : "text-destructive")}>
       {direction ? (
         <>
           <Arrow className="mr-0.5 inline size-3.5 align-[-2px]" aria-hidden="true" />
@@ -33,7 +33,7 @@ function StatCardFrame({ card }) {
     <Frame className={TWO_ROWS}>
       <FrameHeader className="flex-row flex-wrap items-center gap-x-2 py-2 max-sm:px-3">
         <Icon className="size-4 shrink-0 text-muted-foreground max-sm:hidden" aria-hidden="true" />
-        <span className="min-w-0 leading-tight font-medium wrap-anywhere sm:flex-1">{card.label}</span>
+        <span className="min-w-0 leading-tight font-semibold wrap-anywhere sm:flex-1">{card.label}</span>
         {card.note ? <span className="text-xs text-muted-foreground">{card.note}</span> : null}
       </FrameHeader>
       <FramePanel className="flex flex-col max-sm:px-3">

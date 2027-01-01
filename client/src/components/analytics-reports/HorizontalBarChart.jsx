@@ -40,7 +40,7 @@ export function HorizontalBarChart({
           <YAxis type="category" dataKey="label" width={120} {...CHART_AXIS} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <Bar dataKey="value" fill={color} radius={CHART_BAR_CORNERS} barSize={20}>
-            <LabelList dataKey="value" position="right" className="fill-foreground font-medium" />
+            <LabelList dataKey="value" position="right" className="fill-foreground font-semibold" />
           </Bar>
         </BarChart>
       </ChartContainer>

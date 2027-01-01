@@ -22,7 +22,7 @@ export function StatCardBar({ parts }) {
           <div key={part.key} className="flex items-baseline gap-1.5">
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: part.color }} />
             <dt className="min-w-0 text-muted-foreground wrap-anywhere">{part.label}</dt>
-            <dd className="ml-auto font-medium tabular-nums">{part.value}</dd>
+            <dd className="ml-auto font-semibold tabular-nums">{part.value}</dd>
           </div>
         ))}
       </dl>

@@ -74,7 +74,7 @@ function LegendDots({ data }) {
             style={{ backgroundColor: entry.color }}
           />
           <span className="text-muted-foreground">{entry.label}</span>
-          <span className="ml-auto pl-4 font-medium text-foreground tabular-nums">{entry.value}</span>
+          <span className="ml-auto pl-4 font-semibold text-foreground tabular-nums">{entry.value}</span>
         </div>
       ))}
     </div>
