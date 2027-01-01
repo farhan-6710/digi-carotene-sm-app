@@ -1,12 +1,21 @@
 import { useRowLink } from "@/hooks/shared/useRowLink";
 import { cn } from "@/lib/utils";
 
-// A table row that opens `to` when it is clicked. Buttons and links inside it use `stopRowClick`
-export function DataTableRow({ to, className, children }) {
+// A row of a DataTable, with one cell for every column. className: the columns, such as the gridClass of the table.
+// With `to` a click opens that page. Buttons and links inside it then use `stopRowClick`
+export function DataTableRow({ to, className, style, children }) {
   const rowLink = useRowLink(to);
 
   return (
-    <div {...rowLink} className={cn("cursor-pointer transition-colors hover:bg-muted/40", className)}>
+    <div
+      {...(to ? rowLink : null)}
+      className={cn(
+        "grid items-center gap-4 px-card py-2.5 transition-colors hover:bg-accent/50",
+        to && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset",
+        className,
+      )}
+      style={style}
+    >
       {children}
     </div>
   );

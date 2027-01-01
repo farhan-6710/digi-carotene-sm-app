@@ -4,7 +4,6 @@ import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENT_PRODUCTION_PLANS_TABLE } from "@/constants/client-portal/clientTables";
 import { buildClientProductionPlanDetailPath } from "@/constants/routes/clientPortalRoutes";
-import { cn } from "@/lib/utils";
 import { countToApprove } from "@/utils/client-portal/clientPlans";
 import { CLIENT_PLAN_ACCESS } from "@/utils/production-plans/productionPlanAccess";
 import { getPlanProgress } from "@/utils/production-plans/productionPlanProgress";
@@ -18,7 +17,7 @@ function ClientProductionPlansTableRow({ plan }) {
   return (
     <DataTableRow
       to={buildClientProductionPlanDetailPath(plan.id)}
-      className={cn("grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5", CLIENT_PRODUCTION_PLANS_TABLE.gridClass)}
+      className={CLIENT_PRODUCTION_PLANS_TABLE.gridClass}
     >
       <p className="font-semibold wrap-anywhere">{plan.plan_name}</p>
       <div>
@@ -54,7 +53,7 @@ export function ClientProductionPlansTable({ plans, isLoading, emptyPicture, emp
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={plans.length === 0}
-      actions={filters}
+      toolbar={filters}
     >
       {plans.map((plan) => (
         <ClientProductionPlansTableRow key={plan.id} plan={plan} />

@@ -4,7 +4,6 @@ import { EmptyCell } from "@/components/shared/EmptyCell";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { PROMISED_POSTS_GRID_CLASS } from "@/constants/projects/promisedPosts";
 import { buildProjectDetailPath } from "@/constants/routes/projectsRoutes";
-import { cn } from "@/lib/utils";
 import { getProgressLabel } from "@/utils/projects/monthProgress";
 
 // One social media project: "8 of 12 done", whether it is behind, and the same per type of post
@@ -16,7 +15,7 @@ export function PromisedPostsTableRow({ project, progress }) {
   return (
     <DataTableRow
       to={buildProjectDetailPath(project.id)}
-      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", PROMISED_POSTS_GRID_CLASS)}
+      className={PROMISED_POSTS_GRID_CLASS}
     >
       <div>
         <p className="font-semibold">{project.project_name}</p>
@@ -25,7 +24,7 @@ export function PromisedPostsTableRow({ project, progress }) {
       <div>
         {promised > 0 ? (
           <>
-            <p className="mb-2 w-full font-medium tabular-nums">
+            <p className="mb-2 w-full font-semibold tabular-nums">
               {done} of {promised} done
             </p>
             <PromisedPostsBar promised={promised} done={done} expected={expected} />

@@ -31,7 +31,7 @@ export function CampaignsTable({ campaigns, filters, adAccountId, isGoogle, curr
         { label: "Key metric", align: "right", title: "The number that matters most for this kind of campaign" },
         { label: "Performance", title: "How far the key metric is from the benchmark, or from a usual day" },
       ]}
-      actions={
+      toolbar={
         <TableFilters
           activeCount={(status !== ALL ? 1 : 0) + (result !== ALL ? 1 : 0)}
           search={<TableSearchInput value={search} onChange={filters.setSearch} placeholder="Search campaigns" />}

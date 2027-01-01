@@ -14,7 +14,9 @@ export function MoreMenu({ actions, rowName, isBusy = false }) {
   const shownActions = actions.filter(Boolean);
   if (shownActions.length === 0) return null;
 
-  const buttonStyle = rowName ? { variant: "ghost", size: "icon-sm" } : { variant: "outline" };
+  const buttonStyle = rowName
+    ? { variant: "ghost", size: "icon-sm", className: "text-muted-foreground hover:text-foreground" }
+    : { variant: "outline" };
 
   if (shownActions.length === 1) {
     const [{ label, name = label, Icon, onSelect, to, isDelete }] = shownActions;
@@ -29,7 +31,7 @@ export function MoreMenu({ actions, rowName, isBusy = false }) {
         {...buttonStyle}
         asChild={Boolean(to)}
         type={to ? undefined : "button"}
-        className={isDelete ? "text-destructive" : undefined}
+        className={isDelete ? "text-destructive" : buttonStyle.className}
         aria-label={name}
         onClick={onSelect}
       >

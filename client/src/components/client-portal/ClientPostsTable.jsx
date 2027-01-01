@@ -44,7 +44,7 @@ export function ClientPostsTable({ posts, isLoading, emptyMessage, hasStatusFilt
       emptyMessage={isFiltered ? "No posts match these filters." : emptyMessage}
       isLoading={isLoading}
       isEmpty={shown.length === 0}
-      actions={
+      toolbar={
         <TableFilters
           activeCount={status === ALL ? 0 : 1}
           search={

@@ -1,8 +1,8 @@
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { PermissionLink } from "@/components/shared/PermissionLink";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildProductionPlanDetailPath } from "@/constants/routes/productionPlansRoutes";
-import { cn } from "@/lib/utils";
 import { daysAwayText, formatShootDay } from "@/utils/production-plans/shootDay";
 import { getShootStatus } from "@/utils/shoot-bookings/shootBookingList";
 import { formatDuration, formatShootTime } from "@/utils/shoot-bookings/shootTimes";
@@ -10,7 +10,7 @@ import { formatDuration, formatShootTime } from "@/utils/shoot-bookings/shootTim
 // One shoot in the list. isTeamView: with the client, and a link to the plan. actions: the buttons, or null
 export function ShootsTableRow({ booking, gridClass, isTeamView, canComplete, actions }) {
   return (
-    <div className={cn("grid items-center gap-2 px-4 py-3 text-sm sm:gap-4 sm:px-5", gridClass)}>
+    <DataTableRow className={gridClass}>
       {isTeamView ? <p className="font-semibold wrap-anywhere">{booking.client_name || <EmptyCell />}</p> : null}
       <div>
         <p className={isTeamView ? undefined : "font-semibold"}>{formatShootDay(booking.shoot_date)}</p>
@@ -38,6 +38,6 @@ export function ShootsTableRow({ booking, gridClass, isTeamView, canComplete, ac
         <StatusLabel {...getShootStatus(booking, canComplete)} />
       </div>
       {actions}
-    </div>
+    </DataTableRow>
   );
 }

@@ -50,7 +50,7 @@ export function TasksTable({
     <DataTable
       title={title}
       count={isLoading ? undefined : tasks.length}
-      actions={tools}
+      toolbar={tools}
       gridStyle={gridStyle}
       columns={selectAll ? [selectAll, ...headers] : headers}
       contentMinWidthPx={columnIds.length * TASK_COLUMN_MIN_PX}

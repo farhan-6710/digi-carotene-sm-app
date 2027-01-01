@@ -16,15 +16,15 @@ export function TableRowsSkeleton({ columns, gridClass, gridStyle }) {
 
   return (
     <LoadingSkeleton>
-      <div className="divide-y divide-border/60">
+      <div className="divide-y">
         {Array.from({ length: ROWS }, (_, row) => (
           <div
             key={row}
-            className={cn("grid items-center gap-4 px-4 py-3.5 text-xs leading-none sm:px-5", gridClass)}
+            className={cn("grid items-center gap-4 px-card py-3 text-xs leading-none", gridClass)}
             style={gridStyle}
           >
             {columns.map((column, index) => (
-              <div key={column.id ?? index} className="min-w-0 space-y-2">
+              <div key={column.id ?? index} className={cn("min-w-0 space-y-2", column.align === "right" && "md:flex md:justify-end")}>
                 <p className="truncate">{getCellText(index, nameIndex)}</p>
                 {index === nameIndex ? <p className="truncate">A line below it</p> : null}
               </div>

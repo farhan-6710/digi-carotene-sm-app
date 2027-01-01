@@ -32,12 +32,12 @@ export function ProductionPlansTable({ plans, person, isLoading, filters, emptyP
       emptyPicture={emptyPicture}
       emptyMessage={emptyMessage}
       emptyAction={emptyAction}
-      actions={
+      toolbar={
         <>
+          {filters}
           {canDelete ? (
             <DeleteProductionPlansBar selectedIds={selection.selectedIds} onClear={selection.clear} />
           ) : null}
-          {filters}
         </>
       }
     >

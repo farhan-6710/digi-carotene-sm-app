@@ -17,7 +17,6 @@ import {
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { cn } from "@/lib/utils";
 import { fetchLeadActivities } from "@/services/leads/leadActivitiesService";
 import { buildActivityRows } from "@/utils/follow-ups/leadActivityRows";
 import { formatIstDate } from "@/utils/leads/leadFormats";
@@ -58,7 +57,7 @@ export function LeadActivitiesTable() {
           title="Tasks, calls and meetings"
           description="What is still open comes first."
           count={activitiesQuery.isPending ? undefined : activities.length}
-          actions={
+          toolbar={
             <TableFilters
               activeCount={activeCount}
               search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search titles and leads" />}
@@ -88,7 +87,7 @@ export function LeadActivitiesTable() {
             <DataTableRow
               key={activity.id}
               to={buildLeadDetailPath(activity.leadId)}
-              className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
+              className={gridClass}
             >
               <p className="font-semibold [overflow-wrap:anywhere]">{activity.title}</p>
               <p className="[overflow-wrap:anywhere]">{activity.leadName}</p>

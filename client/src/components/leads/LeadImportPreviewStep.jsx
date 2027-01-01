@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { EmptyCell } from "@/components/shared/EmptyCell";
 import { TablePagination } from "@/components/shared/TablePagination";
 import {
   LEAD_IMPORT_DUPLICATE_LABELS,
@@ -54,32 +55,32 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
       </label>
 
       {/* The key starts every page at its first row */}
-      <div key={page} className="max-h-80 overflow-auto rounded-xl border border-border" onWheel={(event) => event.stopPropagation()}>
-        <table className="w-full min-w-[36rem] text-left text-xs">
-          <thead className="sticky top-0 bg-muted text-muted-foreground">
+      <div key={page} className="max-h-80 overflow-auto rounded-xl border" onWheel={(event) => event.stopPropagation()}>
+        <table className="w-full min-w-[36rem] text-left">
+          <thead className="sticky top-0 bg-muted text-xs text-muted-foreground">
             <tr>
               {LEAD_IMPORT_PREVIEW_HEADERS.map((label) => (
-                <th key={label} className="px-3 py-2 font-semibold">{label}</th>
+                <th key={label} className="px-3 py-2 font-normal">{label}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y">
             {sorted.slice(start, end).map((row) => (
-              <tr key={row.rowNumber}>
+              <tr key={row.rowNumber} className="transition-colors hover:bg-accent/50">
                 <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
-                <td className="px-3 py-2">{row.columns.name || "—"}</td>
+                <td className="px-3 py-2 font-semibold">{row.columns.name || <EmptyCell />}</td>
                 <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
                   {resultText(row)}
                 </td>
-                <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? "—"}</td>
-                <td className="px-3 py-2">{row.columns.email ?? "—"}</td>
-                <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || "—"}</td>
+                <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? <EmptyCell />}</td>
+                <td className="px-3 py-2">{row.columns.email ?? <EmptyCell />}</td>
+                <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || <EmptyCell />}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} />
+      <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={sorted.length} />
     </div>
   );
 }

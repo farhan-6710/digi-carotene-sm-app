@@ -5,7 +5,6 @@ import { StatusLabel } from "@/components/shared/StatusLabel";
 import { statusLabels } from "@/constants/posts/postChoices";
 import { POST_STEPS } from "@/constants/posts/postSteps";
 import { buildPostDetailPath } from "@/constants/routes/postsRoutes";
-import { cn } from "@/lib/utils";
 import { getLateNote, wasPostedLate } from "@/utils/posts/lateNote";
 import { getPostPlace, getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
@@ -19,7 +18,7 @@ export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected
   return (
     <DataTableRow
       to={buildPostDetailPath(post.id)}
-      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
+      className={gridClass}
     >
       {onToggleSelect ? (
         <RowCheckbox

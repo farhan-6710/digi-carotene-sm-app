@@ -38,10 +38,10 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDrag
         isOver && "border-primary bg-secondary",
       )}
     >
-      <header className="space-y-1 px-3 py-3">
+      <header className="space-y-0.5 px-3 py-2.5">
         <h2 className="flex items-center justify-between gap-2 font-semibold">
           <LeadStageLabel stage={stage.key} />
-          <span className="tabular-nums">{leads.length}</span>
+          <span className="text-muted-foreground tabular-nums">{leads.length}</span>
         </h2>
         <p className="text-xs text-muted-foreground">{formatDealTotals(sumDealValues(leads))}</p>
         <p className="text-xs text-muted-foreground">{stage.probability}% win chance</p>

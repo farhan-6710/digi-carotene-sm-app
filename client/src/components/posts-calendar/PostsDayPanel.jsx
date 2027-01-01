@@ -49,7 +49,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
   const tab = `${toIsoDay(day)} ${isLoading}`;
 
   return (
-    <FadeIn as="section" className="flex min-h-0 min-w-0 flex-col card-surface p-4 sm:p-5">
+    <FadeIn as="section" className="flex min-h-0 min-w-0 flex-col card-surface p-card">
       <div className="flex shrink-0 items-start justify-between gap-3">
         <FadeInOnChange tab={tab} className="min-w-0">
           <h2 className="text-lg leading-tight">{format(day, "EEEE, d MMM yyyy")}</h2>
@@ -58,7 +58,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
             {posts.length > 0 ? (
               <>
                 {" · "}
-                <Link to={buildPostsDayPath(day, searchParams)} className="font-medium text-primary hover:underline">
+                <Link to={buildPostsDayPath(day, searchParams)} className="font-semibold text-primary hover:underline">
                   Open day
                 </Link>
               </>

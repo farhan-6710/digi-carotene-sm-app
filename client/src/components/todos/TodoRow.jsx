@@ -36,7 +36,7 @@ export function TodoRow({ todo, onEdit, onDelete }) {
 
   return (
     <m.li className="overflow-hidden" {...TODO_MOTION}>
-      <div className="flex items-start gap-3 px-4 py-2.5 transition-colors hover:bg-muted/50 sm:px-5">
+      <div className="flex items-start gap-3 px-card py-1.5 transition-colors hover:bg-accent/50">
         <Checkbox
           className="mt-1.5"
           checked={isTicked}
@@ -67,7 +67,7 @@ export function TodoRow({ todo, onEdit, onDelete }) {
         </button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label={`More for ${todo.title}`}>
+            <Button type="button" variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-foreground" aria-label={`More for ${todo.title}`}>
               <MoreHorizontal />
             </Button>
           </DropdownMenuTrigger>

@@ -16,9 +16,9 @@ export function getPhoneTableStyles(tableId, columns) {
   });
 
   return `@media (width < 48rem) {
-    ${row} { display: flex; flex-wrap: wrap; align-items: start; gap: 10px 16px; }
+    ${row} { display: flex; flex-wrap: wrap; align-items: start; gap: 6px 16px; }
     ${row} > * { margin: 0; flex-wrap: wrap; text-align: left; white-space: normal; overflow-wrap: anywhere; }
-    ${row} > ::before { display: block; flex-basis: 100%; font-size: 13px; font-weight: 400; color: var(--muted-foreground); }
+    ${row} > ::before { display: block; flex-basis: 100%; font-size: var(--text-xs); font-weight: 400; color: var(--muted-foreground); }
     ${cellStyles.join("\n")}
   }`;
 }

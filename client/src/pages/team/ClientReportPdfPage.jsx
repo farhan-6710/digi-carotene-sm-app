@@ -27,7 +27,7 @@ function ClientReportContent({ isLoading, organisation, client, accounts, from, 
   if (periodProblem) return <ErrorBanner message={periodProblem} />;
   if (isLoading) {
     return (
-      <div className="card-surface px-4 sm:px-5">
+      <div className="card-surface px-card">
         <RowsSkeleton rows={6} />
       </div>
     );

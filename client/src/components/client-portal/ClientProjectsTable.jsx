@@ -4,7 +4,6 @@ import { EmptyCell } from "@/components/shared/EmptyCell";
 import { SocialProfileLinks } from "@/components/shared/SocialProfileLinks";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { CLIENT_PROJECTS_TABLE } from "@/constants/client-portal/clientTables";
-import { cn } from "@/lib/utils";
 import { projectKindLabel } from "@/utils/projects/projectKind";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
@@ -20,13 +19,13 @@ export function ClientProjectsTable({ projects, isLoading, emptyPicture, emptyMe
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={projects.length === 0}
-      actions={filters}
+      toolbar={filters}
     >
       {projects.map((project) => (
         <DataTableRow
           key={`${project.project_kind}-${project.id}`}
           to={project.detailPath}
-          className={cn("grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5", CLIENT_PROJECTS_TABLE.gridClass)}
+          className={CLIENT_PROJECTS_TABLE.gridClass}
         >
           <p className="font-semibold wrap-anywhere">{project.project_name}</p>
           <p>{projectKindLabel(project.project_kind)}</p>

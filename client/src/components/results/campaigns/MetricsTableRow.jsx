@@ -4,10 +4,10 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
   const numbers = columns.map((column) => ({ ...column, text: formatMetric(row.metrics, column) }));
 
-  const content = (
-    <>
+  return (
+    <DataTableRow to={row.to} className="block">
       <div className="hidden md:block">
-        <div className="grid items-center gap-4 px-4 py-3 sm:px-5" style={gridStyle}>
+        <div className="grid items-center gap-4" style={gridStyle}>
           {row.leading.map((cell, index) => (
             <div key={index} className={index === 0 ? "min-w-0 font-semibold wrap-anywhere" : "min-w-0"}>
               {cell}
@@ -21,7 +21,7 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
         </div>
       </div>
 
-      <div className="px-4 py-3 md:hidden">
+      <div className="md:hidden">
         <div className="flex items-start justify-between gap-3">
           {/* The genders below an age have no first text */}
           <span className="min-w-0 font-semibold wrap-anywhere">{row.leading[0] || row.leading[1]}</span>
@@ -36,8 +36,6 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
           ))}
         </dl>
       </div>
-    </>
+    </DataTableRow>
   );
-
-  return row.to ? <DataTableRow to={row.to}>{content}</DataTableRow> : <div>{content}</div>;
 }

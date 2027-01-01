@@ -61,6 +61,7 @@ export function SubtasksSection({ parentTask, buildPath, onOpenForm, readOnly = 
       {subtasksQuery.isPending ? <RowsSkeleton rows={2} /> : null}
       {subtasks?.length > 0 ? (
         <PagedList
+          isInset
           rows={subtasks}
           pageSize={SUBTASKS_PAGE_SIZE}
           renderRow={(subtask) => (

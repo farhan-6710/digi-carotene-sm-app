@@ -12,7 +12,7 @@ export function FollowUpsTableRow({ row, ownerName, gridClass, onOpen }) {
   return (
     <DataTableRow
       to={buildLeadDetailPath(row.leadId)}
-      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
+      className={gridClass}
     >
       <div>
         <span className="block font-semibold [overflow-wrap:anywhere]">{row.lead.name}</span>

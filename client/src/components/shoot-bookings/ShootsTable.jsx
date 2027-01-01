@@ -31,7 +31,7 @@ export function ShootsTable({
       emptyMessage={emptyMessage}
       isLoading={isLoading}
       isEmpty={bookings.length === 0}
-      actions={filters}
+      toolbar={filters}
       footer={footer}
     >
       {bookings.map((booking) => (

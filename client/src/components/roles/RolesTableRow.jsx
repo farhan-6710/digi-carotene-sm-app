@@ -1,16 +1,16 @@
 import { Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { RowEditButton } from "@/components/shared/RowEditButton";
 import { Button } from "@/components/ui/button";
 import { TEAM_PATH } from "@/constants/routes/teamMembersRoutes";
-import { cn } from "@/lib/utils";
 import { describeRole } from "@/utils/roles/rolePermissions";
 
 // One role in the list: its name, who has it, what it opens, and the buttons. The Admin role has none
 export function RolesTableRow({ role, gridClass, onEdit, onDelete }) {
   return (
-    <div className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}>
+    <DataTableRow className={gridClass}>
       <div className="font-semibold wrap-anywhere">{role.name}</div>
       <div>
         {role.member_count === 0 ? (
@@ -42,6 +42,6 @@ export function RolesTableRow({ role, gridClass, onEdit, onDelete }) {
           </>
         )}
       </div>
-    </div>
+    </DataTableRow>
   );
 }

@@ -41,12 +41,13 @@ export function TeamMemberProjectHistory({ assignments }) {
             <p className="text-muted-foreground">They were on no project team in this month.</p>
           ) : (
             <PagedList
+              isInset
               rows={rows}
               pageSize={PAGE_SIZE}
               resetKey={`${month.year}-${month.month}`}
               renderRow={(row) => (
                 <li key={row.key} className="py-2.5">
-                  <Link to={row.to} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+                  <Link to={row.to} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
                     {row.name}
                   </Link>
                   <p className="text-xs wrap-anywhere text-muted-foreground">{row.detail}</p>

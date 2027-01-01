@@ -1,10 +1,10 @@
-import { DataTableRow } from "@/components/shared/DataTableRow";
+import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { ProjectDueDate } from "@/components/projects/ProjectDueDate";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { ProjectStatusLabel } from "@/components/projects/ProjectStatusLabel";
 import { ProjectTeamAvatars } from "@/components/projects/ProjectTeamAvatars";
-import { cn } from "@/lib/utils";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 import { orderTeamMembersByIds } from "@/utils/team/teamMemberNames";
 
@@ -15,7 +15,7 @@ export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, is
   const teamIds = project.team_member_ids;
 
   return (
-    <DataTableRow to={to} className={cn("grid items-center gap-2 px-4 py-3 sm:gap-4 sm:px-5", gridClass)}>
+    <DataTableRow to={to} className={gridClass}>
       {onToggleSelect ? (
         <RowCheckbox
           checked={isSelected}
@@ -34,7 +34,7 @@ export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, is
       <div className="text-muted-foreground">
         <ProjectDueDate project={project} />
       </div>
-      <div className="text-muted-foreground">{project.team_members?.member_name ?? "—"}</div>
+      <div className="text-muted-foreground">{project.team_members?.member_name ?? <EmptyCell />}</div>
       <div className="text-muted-foreground">
         {members ? <ProjectTeamAvatars members={orderTeamMembersByIds(members, teamIds)} /> : `${teamIds.length} people`}
       </div>

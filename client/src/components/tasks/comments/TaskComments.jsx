@@ -47,7 +47,7 @@ export function TaskComments({ task, note }) {
   });
 
   return (
-    <section className="card-surface p-4 sm:p-5">
+    <section className="card-surface p-card">
       <h2 className="section-title">Comments</h2>
       {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
 
@@ -74,6 +74,7 @@ export function TaskComments({ task, note }) {
             <p className="pt-1 text-muted-foreground">No comments yet. Write the first one.</p>
           ) : (
             <PagedList
+              isInset
               rows={threads}
               renderRow={(thread) => (
                 <CommentThread

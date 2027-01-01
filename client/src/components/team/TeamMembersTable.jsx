@@ -30,15 +30,15 @@ export function TeamMembersTable({ members, isLoading, isFiltered, isAdmin, filt
       emptyAction={isFiltered ? undefined : emptyAction}
       isLoading={isLoading}
       isEmpty={members.length === 0}
-      actions={
+      toolbar={
         <>
+          {filters}
           {isAdmin ? (
             <DeleteTeamMembersBar
               selectedMembers={members.filter((member) => selection.isSelected(member.id))}
               onClear={selection.clear}
             />
           ) : null}
-          {filters}
         </>
       }
     >

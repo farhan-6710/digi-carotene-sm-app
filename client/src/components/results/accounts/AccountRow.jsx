@@ -1,4 +1,5 @@
 import { AccountMoreMenu } from "@/components/results/accounts/AccountMoreMenu";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,10 +21,10 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
   const solveProblem = problemId === "no-client" ? onEdit : problem && onUpdateNumbers;
 
   return (
-    <div className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", ACCOUNTS_GRID_CLASS)}>
+    <DataTableRow className={ACCOUNTS_GRID_CLASS}>
       <div>
         <div className="flex items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background text-muted-foreground">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
             <Icon className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -66,6 +67,6 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
       <div className="flex justify-end">
         <AccountMoreMenu row={row} onEdit={onEdit} onUpdateNumbers={onUpdateNumbers} />
       </div>
-    </div>
+    </DataTableRow>
   );
 }

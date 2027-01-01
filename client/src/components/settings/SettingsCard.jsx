@@ -3,14 +3,14 @@
 export function SettingsCard({ title, description, actions, children }) {
   return (
     <section className="overflow-hidden card-surface">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b max-sm:gap-y-2 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b max-sm:gap-y-2 px-card py-3">
         <div className="min-w-0 flex-1 basis-64 max-sm:contents">
           <h2 className="min-w-0 section-title max-sm:flex-1">{title}</h2>
           <p className="mt-0.5 text-xs text-muted-foreground max-sm:order-1 max-sm:mt-0 max-sm:basis-full">{description}</p>
         </div>
         {actions ? <div className="flex flex-wrap gap-2 max-sm:has-[[type=search]]:order-2 max-sm:has-[[type=search]]:w-full">{actions}</div> : null}
       </div>
-      <div className="px-4 py-3 sm:px-5">{children}</div>
+      <div className="px-card py-3">{children}</div>
     </section>
   );
 }

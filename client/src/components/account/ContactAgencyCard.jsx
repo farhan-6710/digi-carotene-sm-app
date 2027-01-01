@@ -27,7 +27,7 @@ export function ContactAgencyCard({ contactName }) {
 
   if (organisationQuery.isPending) {
     return (
-      <div className="card-surface px-4 py-2 sm:px-5">
+      <div className="card-surface px-card py-2">
         <RowsSkeleton rows={5} />
       </div>
     );

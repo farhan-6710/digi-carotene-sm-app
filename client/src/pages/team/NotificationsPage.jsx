@@ -35,7 +35,7 @@ export function NotificationsPage() {
           </h2>
           <div className="overflow-hidden card-surface">
             <PagedList
-              className="divide-y px-4 sm:px-5"
+              className="divide-y px-card"
               rows={approvals.data}
               renderRow={(request) => <PostApprovalRow key={request.id} request={request} />}
             />

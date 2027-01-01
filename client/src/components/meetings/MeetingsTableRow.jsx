@@ -4,7 +4,6 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { LEAD_MEETING_VENUE_LABELS } from "@/constants/leads/leadActivities";
 import { MEETINGS_TABLE } from "@/constants/meetings/meetings";
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
-import { cn } from "@/lib/utils";
 import { meetingDayText, meetingTimeText } from "@/utils/meetings/meetings";
 import { stopRowClick } from "@/utils/shared/stopRowClick";
 
@@ -17,7 +16,7 @@ export function MeetingsTableRow({ meeting, leaderName, onOpen }) {
   return (
     <DataTableRow
       to={buildLeadDetailPath(meeting.lead_id)}
-      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", MEETINGS_TABLE.gridClass)}
+      className={MEETINGS_TABLE.gridClass}
     >
       <div>
         <span className="block font-semibold">{meetingDayText(meeting.from_date)}</span>

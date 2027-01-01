@@ -12,7 +12,6 @@ import { FOLLOW_UPS_SHOW_PARAM, LAST_CONTACT_SHOW_OPTIONS, LAST_CONTACT_TABLE } 
 import { buildLeadDetailPath } from "@/constants/routes/crmRoutes";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
-import { cn } from "@/lib/utils";
 import { byLastContact, goingCold } from "@/utils/follow-ups/followUps";
 import { formatIstDateTime } from "@/utils/leads/leadFormats";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
@@ -44,7 +43,7 @@ export function LastContactTable({ leads }) {
         isCold ? `No contact for ${settings.cold_after_days} days. The longest without contact come first.` : "The latest contact comes first."
       }
       count={leads ? shownLeads.length : undefined}
-      actions={
+      toolbar={
         <TableFilters
           activeCount={isCold ? 1 : 0}
           search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search leads" />}
@@ -63,7 +62,7 @@ export function LastContactTable({ leads }) {
         <DataTableRow
           key={lead.id}
           to={buildLeadDetailPath(lead.id)}
-          className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", gridClass)}
+          className={gridClass}
         >
           <div>
             <span className="block font-semibold [overflow-wrap:anywhere]">{lead.name}</span>

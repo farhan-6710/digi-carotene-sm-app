@@ -7,7 +7,7 @@ export function RowsSkeleton({ rows = 3, className }) {
     <LoadingSkeleton>
       <div className={cn("divide-y", className)}>
         {Array.from({ length: rows }, (_, index) => (
-          <div key={index} className="space-y-2 py-3 text-xs leading-none">
+          <div key={index} className="space-y-2 py-2.5 text-xs leading-none">
             <p>The title of the row</p>
             <p>A longer line with the details of the row</p>
           </div>

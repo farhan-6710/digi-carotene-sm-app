@@ -1,6 +1,7 @@
 import { Children, useState } from "react";
 import { ListFilter } from "lucide-react";
 
+import { FilterCount } from "@/components/shared/FilterCount";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -14,7 +15,7 @@ const ICON_SIZES = { sm: "icon-sm", default: "icon" };
 export function TableFilters({ search, activeCount = 0, size = "sm", children }) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const hasFilters = Children.toArray(children).length > 0;
-  const buttonClass = activeCount > 0 && "border-primary bg-secondary text-secondary-foreground";
+  const buttonClass = activeCount > 0 && "border-primary/50 bg-primary/5";
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-controls sm:flex-none">
@@ -26,7 +27,8 @@ export function TableFilters({ search, activeCount = 0, size = "sm", children })
             <PopoverTrigger asChild>
               <Button type="button" variant="outline" size={size} className={cn("hidden md:inline-flex", buttonClass)}>
                 <ListFilter aria-hidden="true" />
-                {activeCount > 0 ? `Filter · ${activeCount}` : "Filter"}
+                Filter
+                {activeCount > 0 ? <FilterCount count={activeCount} /> : null}
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="*:w-full *:max-w-none">
@@ -43,7 +45,7 @@ export function TableFilters({ search, activeCount = 0, size = "sm", children })
             onClick={() => setIsSheetOpen(true)}
           >
             <ListFilter aria-hidden="true" />
-            {activeCount > 0 ? activeCount : null}
+            {activeCount > 0 ? <FilterCount count={activeCount} /> : null}
           </Button>
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetContent side="bottom">
@@ -51,7 +53,7 @@ export function TableFilters({ search, activeCount = 0, size = "sm", children })
                 <SheetTitle>Filter</SheetTitle>
                 <SheetDescription className="sr-only">The list changes at once.</SheetDescription>
               </SheetHeader>
-              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5 *:w-full *:max-w-none">
+              <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-card *:w-full *:max-w-none">
                 {children}
               </div>
               <SheetFooter>

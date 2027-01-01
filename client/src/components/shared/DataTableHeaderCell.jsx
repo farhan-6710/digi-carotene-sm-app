@@ -57,7 +57,7 @@ function MovableName({ column, truncate, canMoveLeft, canMoveRight, onMove }) {
             <button
               type="button"
               className={cn(
-                "max-w-full rounded-sm text-left text-xs font-medium text-muted-foreground",
+                "max-w-full rounded-sm text-left text-xs text-muted-foreground",
                 "outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary",
                 column.align === "right" && "ml-auto text-right",
                 truncate && "block truncate",

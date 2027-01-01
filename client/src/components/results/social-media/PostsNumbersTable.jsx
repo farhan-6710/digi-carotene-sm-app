@@ -37,7 +37,7 @@ export function PostsNumbersTable({ posts, numbers, gridClass, isFacebook = fals
           ? "No posts match. Change the search or the filters."
           : "No posts in this period. Choose another period."
       }
-      actions={
+      toolbar={
         <TableFilters
           search={<TableSearchInput value={search} onChange={setSearch} placeholder="Search captions" />}
           activeCount={[order !== "newest", chosenFormat !== "all"].filter(Boolean).length}

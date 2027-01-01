@@ -71,7 +71,7 @@ export function TaskBulkBar({ tasks, onClear }) {
   }
 
   return (
-    <div role="toolbar" aria-label="Change the selected tasks" className="grid w-screen max-w-full grid-cols-[auto_auto_1fr_1fr] items-center gap-2 md:flex md:w-auto md:flex-wrap">
+    <div role="toolbar" aria-label="Change the selected tasks" className="grid w-full grid-cols-[auto_auto_1fr_1fr] items-center gap-controls md:flex md:flex-wrap">
       <span role="status" className="mr-1 font-semibold tabular-nums max-md:col-span-2 max-md:row-start-1">
         {tasks.length} selected
         {isSaving ? <LoadingSpinner size="sm" className="ml-2 inline-block" /> : null}

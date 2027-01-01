@@ -63,7 +63,11 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
         />
       ),
     },
-    ...columns.map((column) => ({ id: column, label: LEAD_COLUMN_LABELS[column] })),
+    ...columns.map((column) => ({
+      id: column,
+      label: LEAD_COLUMN_LABELS[column],
+      align: column === "deal_value" ? "right" : undefined,
+    })),
     { id: "actions", label: "", align: "right" },
   ];
 
@@ -71,7 +75,7 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
     <DataTable
       title={showDeleted ? "Deleted leads" : "Leads"}
       count={isLoading ? undefined : matchingLeads.length}
-      actions={hasSelection ? <LeadsBulkBar selection={selection} showDeleted={showDeleted} /> : tools}
+      toolbar={hasSelection ? <LeadsBulkBar selection={selection} showDeleted={showDeleted} /> : tools}
       gridStyle={gridStyle}
       columns={headers}
       isLoading={isLoading}
@@ -89,7 +93,11 @@ export function LeadsTable({ matchingLeads, list, columns, isLoading, showDelete
       emptyAction={hasFilters || showDeleted || !canCreate ? undefined : { label: "Add lead", onClick: onAdd }}
       paginated={false}
       contentMinWidthPx={columns.length * LEAD_COLUMN_MIN_PX}
-      footer={pageCount > 1 ? <TablePagination page={page} pageCount={pageCount} onPageChange={list.setPage} /> : undefined}
+      footer={
+        pageCount > 1 ? (
+          <TablePagination page={page} pageCount={pageCount} onPageChange={list.setPage} total={matchingLeads.length} />
+        ) : undefined
+      }
     >
       {pageLeads.map((lead) => (
         <LeadsTableRow

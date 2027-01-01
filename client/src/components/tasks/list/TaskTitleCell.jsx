@@ -6,7 +6,7 @@ import { TaskUnreadBadge } from "@/components/tasks/TaskUnreadBadge";
 export function TaskTitleCell({ task, detail }) {
   return (
     <div className="min-w-0">
-      <p className="flex items-center gap-1.5 font-medium">
+      <p className="flex items-center gap-1.5 font-semibold">
         <span className="min-w-0 max-md:line-clamp-2 max-md:wrap-anywhere md:truncate" title={task.title}>{task.title}</span>
         <TaskBlockedLock blockers={task.blocked_by} />
         <TaskUnreadBadge unread={task.unread ?? 0} />

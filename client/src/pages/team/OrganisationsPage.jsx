@@ -11,7 +11,8 @@ import { fetchOrganisations } from "@/services/organisation/organisationsService
 
 const GRID_CLASS = "grid-cols-[minmax(0,2fr)_minmax(0,2fr)_7rem_4rem_4rem_5rem_5rem]";
 const COLUMNS = [
-  { label: "Organisation" }, { label: "Contact email" }, { label: "Created on" }, { label: "Team" }, { label: "Clients" },
+  { label: "Organisation" }, { label: "Contact email" }, { label: "Created on" }, { label: "Team", align: "right" },
+  { label: "Clients", align: "right" },
   { label: "Status" }, { label: "" },
 ];
 

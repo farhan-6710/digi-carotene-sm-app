@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
 import { AuditChange } from "@/components/settings/AuditChange";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { AUDIT_ENTITY_OPTIONS, AUDIT_LOG_TABLE } from "@/constants/settings/auditLog";
 import { cn } from "@/lib/utils";
 import { auditActionLabel, auditEntityPath, formatAuditTime } from "@/utils/settings/auditLogText";
@@ -11,7 +12,7 @@ export function AuditLogTableRow({ entry, lookups }) {
   const entityLabel = AUDIT_ENTITY_OPTIONS.find((option) => option.value === entry.entity_type)?.label ?? entry.entity_type;
 
   return (
-    <div className={cn("grid items-start gap-4 px-4 py-3 sm:px-5", AUDIT_LOG_TABLE.gridClass)}>
+    <DataTableRow className={cn("items-start", AUDIT_LOG_TABLE.gridClass)}>
       <p className="font-semibold">{entry.actor?.member_name ?? "System"}</p>
       <div>
         {path && entry.entity_name ? (
@@ -29,6 +30,6 @@ export function AuditLogTableRow({ entry, lookups }) {
       </div>
       {/* On a phone the time has a row of its own */}
       <p className="text-muted-foreground max-md:basis-full!">{formatAuditTime(entry.created_at)}</p>
-    </div>
+    </DataTableRow>
   );
 }

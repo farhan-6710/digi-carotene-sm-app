@@ -49,7 +49,7 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
 
   return (
     <FadeIn as="section" aria-label="Report preview" className="min-w-0 card-surface">
-      <div className="flex items-start justify-between gap-3 border-b max-sm:flex-col max-sm:items-stretch px-4 py-4 sm:px-5">
+      <div className="flex items-start justify-between gap-3 border-b max-sm:flex-col max-sm:items-stretch px-card py-4">
         <div className="min-w-0">
           <h2 className="section-title break-words">{client.name}</h2>
           <p className="text-sm text-muted-foreground">{formatReportPeriod(from, to)}</p>
@@ -67,12 +67,12 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
       </div>
 
       {problem ? (
-        <p role="status" className="border-b px-4 py-3 text-sm text-muted-foreground sm:px-5">
+        <p role="status" className="border-b px-card py-3 text-sm text-muted-foreground">
           {problem}
         </p>
       ) : null}
 
-      <div className="divide-y px-4 sm:px-5">
+      <div className="divide-y px-card">
         {accounts.map((account, index) => (
           <ReportPreviewAccount key={account.id} account={account} part={parts[index]} />
         ))}

@@ -26,7 +26,7 @@ export function PlanContentsFilter({ contents, access, show, onShowChange }) {
   if (show === "all" && choices.every(({ count }) => count === contents.length)) return null;
 
   return (
-    <div className="border-b px-4 py-3 sm:px-5">
+    <div className="border-b px-card py-2.5">
       <ViewSwitch
         label="Waiting for"
         items={[{ id: "all", label: "All", count: contents.length }, ...choices]}

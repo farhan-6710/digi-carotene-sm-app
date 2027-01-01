@@ -36,9 +36,9 @@ export function TaskBoardColumn({ status, tasks, draggingId, onDropTask, isFullW
         isOver && "border-primary bg-secondary",
       )}
     >
-      <h2 className="flex items-center justify-between gap-2 px-3 py-3 font-semibold">
+      <h2 className="flex items-center justify-between gap-2 px-3 py-2.5 font-semibold">
         <StatusLabel label={TASK_STATUS_LABELS[status]} {...TASK_STEPS[status]} />
-        <span className="tabular-nums">{tasks.length}</span>
+        <span className="text-muted-foreground tabular-nums">{tasks.length}</span>
       </h2>
       <LongList
         items={tasks}

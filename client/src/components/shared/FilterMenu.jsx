@@ -1,12 +1,23 @@
 import { ChevronDown } from "lucide-react";
 
+import { FilterCount } from "@/components/shared/FilterCount";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-// A filter with several choices, or the choice of columns. The button reads "Owner · 2"
-export function FilterMenu({ label, options, value, onChange, onOpenChange, disabled = false }) {
+// A filter with several choices, or the choice of columns. The button reads "Owner 2". Icon: in front of the name, for a
+// button that stands by itself. isActive: whether it is marked as a filter that is on
+export function FilterMenu({
+  label,
+  Icon,
+  options,
+  value,
+  onChange,
+  onOpenChange,
+  disabled = false,
+  isActive = value.length > 0,
+}) {
   const toggle = (option) =>
     onChange(value.includes(option) ? value.filter((entry) => entry !== option) : [...value, option]);
 
@@ -20,21 +31,24 @@ export function FilterMenu({ label, options, value, onChange, onOpenChange, disa
           disabled={disabled}
           className={cn(
             "min-w-32 justify-between",
-            value.length > 0 && "border-primary bg-secondary text-secondary-foreground",
+            isActive && "border-primary/50 bg-primary/5",
           )}
         >
-          {label}
-          {value.length > 0 ? ` · ${value.length}` : ""}
-          <ChevronDown className="opacity-60" aria-hidden="true" />
+          <span className="flex min-w-0 items-center gap-1.5">
+            {Icon ? <Icon aria-hidden="true" /> : null}
+            {label}
+            {value.length > 0 ? <FilterCount count={value.length} /> : null}
+          </span>
+          <ChevronDown className="opacity-50" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="z-[80] w-60 gap-0 p-1">
         <div className="max-h-72 overflow-y-auto" onWheel={(event) => event.stopPropagation()}>
-          {options.length === 0 ? <p className="px-3 py-2 text-muted-foreground">No options.</p> : null}
+          {options.length === 0 ? <p className="px-2 py-1.5 text-muted-foreground">No options.</p> : null}
           {options.map((option) => (
             <label
               key={option.value}
-              className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-3 py-2 hover:bg-muted"
+              className="flex min-h-8 cursor-pointer max-md:min-h-11 items-center gap-2 rounded-md px-2 py-1.5 hover:bg-accent"
             >
               <Checkbox checked={value.includes(option.value)} onCheckedChange={() => toggle(option.value)} />
               <span className="truncate">{option.label}</span>

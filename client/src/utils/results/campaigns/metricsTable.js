@@ -11,7 +11,7 @@ import {
 const METRIC_PX = 100;
 const NAME_PX = 220;
 const SHORT_NAME_PX = 96;
-const TABLE_PADDING_PX = 40;
+const TABLE_PADDING_PX = 32;
 const GAP_PX = 16;
 
 // The columns of a table of numbers: the first ones say what the row is, one number each follows. They share the free

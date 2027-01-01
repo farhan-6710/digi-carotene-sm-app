@@ -1,4 +1,5 @@
 import { DataTable } from "@/components/shared/DataTable";
+import { DataTableRow } from "@/components/shared/DataTableRow";
 import { cn } from "@/lib/utils";
 
 const GRID_CLASS = "grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.8fr)]";
@@ -21,18 +22,13 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
       isEmpty={rows.length === 0}
     >
       {rows.map((row, index) => (
-        <div
+        <DataTableRow
           key={row.id}
-          className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", GRID_CLASS)}
+          className={GRID_CLASS}
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-foreground max-md:flex-nowrap!">
+          <div className="flex items-center gap-2 font-semibold max-md:flex-nowrap!">
             <span
-              className={cn(
-                "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
-                index === 0
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
+              className="w-5 shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
             >
               {index + 1}
             </span>
@@ -45,19 +41,19 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
               ) : null}
             </span>
           </div>
-          <div className="text-right text-sm font-semibold text-foreground">
+          <div className="text-right font-semibold tabular-nums">
             {row.total}
           </div>
-          <div className="text-right text-sm text-primary">
+          <div className="text-right tabular-nums">
             {row.posted}
           </div>
-          <div className="text-right text-sm text-foreground">
+          <div className="text-right tabular-nums">
             {row.scheduled}
           </div>
-          <div className={cn("text-right text-sm", row.notPosted > 0 ? "text-warning" : "text-muted-foreground")}>
+          <div className={cn("text-right tabular-nums", row.notPosted > 0 ? "text-warning" : "text-muted-foreground")}>
             {row.notPosted}
           </div>
-        </div>
+        </DataTableRow>
       ))}
     </DataTable>
   );

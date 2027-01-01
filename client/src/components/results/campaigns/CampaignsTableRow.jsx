@@ -6,7 +6,6 @@ import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { CAMPAIGNS_TABLE_GRID_CLASS } from "@/constants/results/campaigns/campaignTables";
 import { useResultsPaths } from "@/hooks/results/shared/useResultsPaths";
-import { cn } from "@/lib/utils";
 import { campaignTypeLabel } from "@/utils/results/campaigns/googleCampaigns";
 import { formatKpiValue, kpiLabel } from "@/utils/results/learning/kpiLabels";
 import { formatConversions, formatCurrency, formatPercent } from "@/utils/results/shared/formatters";
@@ -21,7 +20,7 @@ export function CampaignsTableRow({ campaign, adAccountId, isGoogle, currencyCod
   return (
     <DataTableRow
       to={buildCampaignDetailPath(campaign.id, adAccountId)}
-      className={cn("grid items-center gap-4 px-4 py-3 sm:px-5", CAMPAIGNS_TABLE_GRID_CLASS)}
+      className={CAMPAIGNS_TABLE_GRID_CLASS}
     >
       <div>
         <p className="font-semibold wrap-anywhere">{campaign.name}</p>

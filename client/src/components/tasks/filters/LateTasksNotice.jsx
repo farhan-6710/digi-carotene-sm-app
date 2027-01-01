@@ -7,7 +7,7 @@ export function LateTasksNotice({ count, onShowAllDates }) {
     // Stays while the notice comes and goes with the filters, so it comes in only once
     <FadeIn className="empty:hidden">
       {count > 0 ? (
-        <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 card-surface px-4 py-2 sm:px-5">
+        <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 card-surface px-card py-2">
           <p>
             <span className="font-semibold text-destructive">{count === 1 ? "1 late task" : `${count} late tasks`}</span>
             {count === 1 ? " is" : " are"} due outside these dates.
