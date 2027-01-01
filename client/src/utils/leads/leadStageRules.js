@@ -57,12 +57,12 @@ export function lostReasonOptions(items, stage) {
     .map((item) => ({ value: item.key, label: item.label }));
 }
 
-const BLOCKS = 5;
+const STEPS = 5;
 
-// The blocks of a lead in StatusLabel: its win chance, 20% for each block. So 15% fills three quarters of the first one.
-// Lost and junk leads have no blocks
-export function getLeadBlocks(stages, stage) {
+// The steps of a lead in StatusLabel: its win chance, 20% for each step. So 15% fills three quarters of the first one.
+// Lost and junk leads have no steps
+export function getLeadSteps(stages, stage) {
   if (LOST_STAGES.includes(stage)) return {};
   const winChance = stages.find((item) => item.key === stage)?.probability ?? 0;
-  return { steps: BLOCKS, done: (winChance / 100) * BLOCKS };
+  return { steps: STEPS, done: (winChance / 100) * STEPS };
 }

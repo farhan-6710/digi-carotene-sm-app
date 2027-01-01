@@ -1,4 +1,4 @@
-// The four blocks of a task in StatusLabel: To do, In progress, In review, Done. A cancelled task has no blocks
+// The four steps of a task in StatusLabel: To do, In progress, In review, Done. A cancelled task has no steps
 export const TASK_STEPS = {
   todo: { steps: 4, done: 1 },
   in_progress: { steps: 4, done: 2 },
