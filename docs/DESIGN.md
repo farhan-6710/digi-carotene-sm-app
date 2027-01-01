@@ -138,6 +138,9 @@ The first card says without scrolling what this is, how it is going and what to 
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
 - **A card of the Dashboard** is a `Frame`: icon, title, count and a link in the header bar, rows with thin lines in the panel.
+- **Number cards of the Dashboard** have the same colours in every picture (`PART_COLORS`): green posted or approved, teal upcoming or active, amber due today or to approve, red overdue, grey no date or inactive.
+- **Words on the Dashboard:** Overdue, Due today, Upcoming, No date, Posted. No other words for the same thing.
+- **Row icons on the Dashboard** have a tint (`DASHBOARD_TINTS`): amber waits for a yes or a change, blue is an appointment, teal is work to do.
 - `PageContent` sets the space between the parts of a page. A page never sets its own.
 - What you click to change the view never moves. Every tab is visible, never behind sideways scrolling.
 - Keep `env(safe-area-inset-bottom)` free in the bar and in sheets.
