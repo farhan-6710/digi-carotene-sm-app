@@ -10,10 +10,10 @@ import { getPostTitle, toDayAndTimeText } from "@/utils/posts/postText";
 // One planned post: what it is, when it goes out, and how far it is
 function renderPost(post) {
   return (
-    <li key={post.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-3">
+    <li key={post.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-2.5">
       <div className="min-w-0 flex-1 basis-52">
         <p className="font-semibold wrap-anywhere">{getPostTitle(post)}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {toDayAndTimeText(post.to_be_posted_date, post.to_be_posted_time)}
         </p>
       </div>

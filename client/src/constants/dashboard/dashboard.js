@@ -2,8 +2,11 @@ import {
   Camera, CircleCheckBig, Clapperboard, ClipboardCheck, Clock3, Handshake, ListTodo, MessageSquareWarning, PhoneCall,
 } from "lucide-react";
 
-// Two cards next to each other, equally high. The same columns in every row, so the edges line up
-export const DASHBOARD_ROW_CLASS = "grid gap-x-4 gap-y-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]";
+// A wide column with the main work and a narrow one beside it. Each stacks its own cards, so no card is stretched.
+// On a phone both columns fall away and the cards stand below each other. There "max-lg:order-…" moves a card
+export const DASHBOARD_COLUMNS_CLASS =
+  "grid grid-cols-1 items-start gap-section lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]";
+export const DASHBOARD_COLUMN_CLASS = "contents lg:flex lg:min-w-0 lg:flex-col lg:gap-section";
 
 // "Needs attention" shows up to this many things of one kind one by one. More of them become one row
 export const MAX_SINGLE_ROWS = 3;
@@ -18,6 +21,9 @@ export const NEEDS_YOU_AREAS = [
   { id: "plans", label: "Plans" },
   { id: "leads", label: "Leads" },
 ];
+
+// How many days the line of "New leads" shows
+export const TREND_DAYS = 30;
 
 // How many projects "Projects behind" shows
 export const PROJECTS_BEHIND_LIMIT = 5;

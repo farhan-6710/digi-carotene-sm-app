@@ -9,7 +9,7 @@ import { ClientNumbers } from "@/components/client-portal/ClientNumbers";
 import { ClientSocialLinks } from "@/components/client-portal/ClientSocialLinks";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { Button } from "@/components/ui/button";
-import { DASHBOARD_ROW_CLASS } from "@/constants/dashboard/dashboard";
+import { DASHBOARD_COLUMN_CLASS, DASHBOARD_COLUMNS_CLASS } from "@/constants/dashboard/dashboard";
 import { CLIENT_RESULTS_PATH } from "@/constants/routes/clientPortalRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useOwnClient } from "@/hooks/client-portal/useOwnClient";
@@ -63,13 +63,20 @@ export function ClientHomePage() {
       }
     >
       <ClientNumbers posts={posts} bookings={bookings} />
-      <div className={DASHBOARD_ROW_CLASS}>
-        <ClientNeedsAttention plans={plans} tasks={tasks} />
-        <ClientNextShoots bookings={bookings} />
-      </div>
-      <div className={DASHBOARD_ROW_CLASS}>
-        <ClientNextPosts posts={posts} />
-        <ClientSocialLinks projects={smProjects} />
+      {/* On a phone: what needs attention, the next shoots, the next posts and the social profiles */}
+      <div className={DASHBOARD_COLUMNS_CLASS}>
+        <div className={DASHBOARD_COLUMN_CLASS}>
+          <ClientNeedsAttention plans={plans} tasks={tasks} />
+          <div className="max-lg:order-1">
+            <ClientNextPosts posts={posts} />
+          </div>
+        </div>
+        <div className={DASHBOARD_COLUMN_CLASS}>
+          <ClientNextShoots bookings={bookings} />
+          <div className="max-lg:order-2">
+            <ClientSocialLinks projects={smProjects} />
+          </div>
+        </div>
       </div>
     </PageLayout>
   );

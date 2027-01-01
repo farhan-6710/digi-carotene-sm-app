@@ -5,6 +5,7 @@ import { ChartSpline } from "lucide-react";
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
 import { LoadErrors } from "@/components/dashboard/LoadErrors";
 import { PostsOnTimeChart } from "@/components/dashboard/PostsOnTimeChart";
+import { Frame, FramePanel } from "@/components/reui/frame";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { PeriodPicker } from "@/components/shared/PeriodPicker";
@@ -21,15 +22,15 @@ function postsOfMonthQuery({ year, month }) {
   return { queryKey: QUERY_KEYS.REPORT_POSTS(from, to), queryFn: () => fetchPosts({ from, to }) };
 }
 
-// One number below the chart. dot: the colour of its line in the chart
-function ChartNumber({ value, label, dot }) {
+// One number above the chart. dot: the colour of its line. isMain: the largest one
+function ChartNumber({ label, value, dot, isMain }) {
   return (
-    <div className="min-w-0 px-3 first:pl-0 last:pr-0 sm:px-4">
-      <dd className="flex items-center gap-2 big-number tabular-nums">
-        {dot ? <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", dot)} /> : null}
-        {value}
-      </dd>
-      <dt className="mt-1 text-xs text-muted-foreground max-sm:text-pretty">{label}</dt>
+    <div className="flex min-w-0 flex-col justify-between gap-1 px-3 py-3 first:pl-card last:pr-card sm:px-card">
+      <dt className="text-xs text-pretty text-muted-foreground">
+        {dot ? <span aria-hidden="true" className={cn("mr-1.5 inline-block size-2 rounded-full", dot)} /> : null}
+        {label}
+      </dt>
+      <dd className={cn("font-semibold tabular-nums", isMain ? "big-number" : "text-base")}>{value}</dd>
     </div>
   );
 }
@@ -52,44 +53,52 @@ export function PostsOnTime() {
     : null;
 
   return (
-    <FadeIn as="section" aria-labelledby="posts-on-time-title" className="flex h-full min-w-0 flex-col card-surface">
-      <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
-        <div className="grid w-full grid-cols-[1fr_auto] items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
-          <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
-          <span className="text-xs text-muted-foreground">vs</span>
-          <PeriodPicker label="Second month" value={compare} onChange={setCompare} presets={[]} hasDates={false} />
-        </div>
-      </DashboardCardHeading>
-
-      <LoadErrors parts={parts} />
-
-      <FadeInOnChange tab={JSON.stringify([primary, compare, Boolean(chart)])} className="flex flex-1 flex-col">
-        {isLoading && !chart ? (
-          <LoadingSkeleton>
-            <div className="mx-4 mb-4 h-80 rounded-lg sm:mx-5 sm:mb-5" />
-          </LoadingSkeleton>
-        ) : null}
-
-        {chart ? (
-          <div className="flex flex-1 flex-col gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
-            <div className="h-60 lg:h-auto lg:min-h-60 lg:flex-1">
-              <PostsOnTimeChart chart={chart} />
-            </div>
-            <dl className="grid grid-cols-3 divide-x">
-              <ChartNumber
-                value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
-                label="Posted on time"
-              />
-              <ChartNumber value={chart.primaryTotal} label={`Posted in ${chart.primaryLabel}`} dot="bg-chart-1" />
-              <ChartNumber
-                value={chart.compareTotal}
-                label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
-                dot="bg-chart-2"
-              />
-            </dl>
+    <FadeIn as="section" aria-labelledby="posts-on-time-title" className="min-w-0">
+      <Frame>
+        <DashboardCardHeading id="posts-on-time-title" icon={ChartSpline} title="Posts on time">
+          {/* On a phone without the calendar icons, so that both months fit in one line */}
+          <div className="flex flex-wrap items-center gap-controls max-sm:[&>button>svg:first-child]:hidden">
+            <PeriodPicker label="First month" value={primary} onChange={setPrimary} presets={[]} hasDates={false} />
+            <span className="text-xs text-muted-foreground">vs</span>
+            <PeriodPicker label="Second month" value={compare} onChange={setCompare} presets={[]} hasDates={false} />
           </div>
-        ) : null}
-      </FadeInOnChange>
+        </DashboardCardHeading>
+
+        <FramePanel className="p-0">
+          <LoadErrors parts={parts} />
+
+          <FadeInOnChange tab={JSON.stringify([primary, compare, Boolean(chart)])}>
+            {isLoading && !chart ? (
+              <div className="p-card">
+                <LoadingSkeleton>
+                  <div className="h-80 rounded-lg" />
+                </LoadingSkeleton>
+              </div>
+            ) : null}
+
+            {chart ? (
+              <>
+                <dl className="grid grid-cols-3 divide-x border-b">
+                  <ChartNumber
+                    label="Posted on time"
+                    value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
+                    isMain
+                  />
+                  <ChartNumber label={`Posted in ${chart.primaryLabel}`} value={chart.primaryTotal} dot="bg-chart-1" />
+                  <ChartNumber
+                    label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
+                    value={chart.compareTotal}
+                    dot="bg-chart-2"
+                  />
+                </dl>
+                <div className="p-card">
+                  <PostsOnTimeChart chart={chart} />
+                </div>
+              </>
+            ) : null}
+          </FadeInOnChange>
+        </FramePanel>
+      </Frame>
     </FadeIn>
   );
 }

@@ -58,8 +58,7 @@ export function TodoRow({ todo, onEdit, onDelete }) {
             ) : null}
           </span>
           <span className={cn("flex shrink-0 gap-1 text-xs sm:block sm:pt-0.5 sm:text-right", isLate ? "font-semibold text-destructive" : "text-muted-foreground")}>
-            {isLate ? <span className="sr-only">Late since </span> : null}
-            <span className="block first-letter:uppercase">{dayText(todo.eta_date)}</span>
+            <span className="block first-letter:uppercase">{isLate ? `Late, ${dayText(todo.eta_date)}` : dayText(todo.eta_date)}</span>
             {todo.eta_time && todo.eta_time !== END_OF_DAY_TIME ? (
               <span className="max-sm:before:mr-1 max-sm:before:content-['·'] sm:block">{keepTimeTogether(todo.eta_time)}</span>
             ) : null}

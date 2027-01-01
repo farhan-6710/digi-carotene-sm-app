@@ -11,13 +11,18 @@ import { formatShortDays, getDaysBefore, periodInWords } from "@/utils/dashboard
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
 import { toIsoDay } from "@/utils/shared/isoDay";
+import { formatPeriod } from "@/utils/shared/periods";
 
 // A number as text. What did not load is undefined: its card shows "—", never 0
 const countText = (count) => String(count ?? "—");
 
-const card = (id, icon, label, count, description, href) => ({
-  id, icon, label, value: countText(count), href, ...description,
+// note: for which time the number is
+const card = (id, icon, label, note, count, description, href) => ({
+  id, icon, label, note, value: countText(count), href, ...description,
 });
+
+// Own dates are short, so that they fit on the card: "Dec 1 – Dec 7"
+const getPeriodNote = ({ period, range }) => (period.mode === "range" ? formatShortDays(range) : formatPeriod(period));
 
 // How many of these were added in the period. For "All" it says what the number means
 function describeAdded(rows, { period, range }, meaning) {
@@ -57,7 +62,6 @@ function describeOpenTasks(tasks, today) {
 }
 
 const MAX_CARDS = 4;
-
 // The names of the number cards for a role: the first four whose pages it may open. can: from usePermission
 export function chooseNumberCards(can) {
   return [
@@ -81,33 +85,36 @@ export function buildDashboardNumbers({ clients, teamMembers, leadCounts, tasks,
 
   return {
     teamMembers: card(
-      "team-members", Users, "Team members",
+      "team-members", Users, "Team members", "Now",
       teamMembers?.length, describeAdded(teamMembers, chosen, "On the team now"), TEAM_PATH,
     ),
     clients: card(
-      "clients", Building2, "Active clients",
+      "clients", Building2, "Active clients", "Now",
       activeClients?.length, describeAdded(activeClients, chosen, "Marked active"), CLIENTS_PATH,
     ),
     newLeads: card(
-      "new-leads", UserPlus, "New leads",
+      "new-leads", UserPlus, "New leads", getPeriodNote(chosen),
       leadCounts?.new_leads, describeNewLeads(leadCounts, chosen, now), LEADS_PATH,
     ),
     lateFollowUps: card(
-      "late-follow-ups", CalendarClock, "Late follow-ups",
+      "late-follow-ups", CalendarClock, "Late follow-ups", "Now",
       leadCounts?.overdue, describeLate(leadCounts, chosen), FOLLOW_UPS_PATH,
     ),
-    openTasks: card("open-tasks", ListTodo, "Open tasks", ownTasks?.length, describeOpenTasks(ownTasks, today), TASKS_PATH),
+    openTasks: card(
+      "open-tasks", ListTodo, "Open tasks", "Now",
+      ownTasks?.length, describeOpenTasks(ownTasks, today), TASKS_PATH,
+    ),
     dueToday: card(
-      "due-today", Sun, "Due today",
+      "due-today", Sun, "Due today", "Today",
       ownTasks?.filter((task) => task.eta_date === today).length, { description: "Your tasks" }, TASKS_PATH,
     ),
     toReview: card(
-      "to-review", ClipboardCheck, "To review",
+      "to-review", ClipboardCheck, "To review", "Now",
       tasks?.filter((task) => isReviewer(task, memberId)).length, { description: "Tasks that wait for you" }, buildWaitingTasksPath("reviews"),
     ),
     shoots: card(
-      "next-shoots", Camera, "Next shoots",
-      plans && getNextShoots(plans, now).length, { description: `In the next ${NEXT_SHOOTS_DAYS} days` }, SHOOTS_PATH,
+      "next-shoots", Camera, "Next shoots", `${NEXT_SHOOTS_DAYS} days`,
+      plans && getNextShoots(plans, now).length, { description: "Production plans" }, SHOOTS_PATH,
     ),
   };
 }

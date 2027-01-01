@@ -53,6 +53,12 @@ describe("the number cards of the Dashboard", () => {
     expect(clients.change).toBeUndefined();
   });
 
+  test("say for which time the number is: leads follow the period, people and late work are as of now", () => {
+    const notes = (period) => [numbersOf(LISTS, period).newLeads.note, numbersOf(LISTS, period).teamMembers.note];
+    expect(notes(THIS_MONTH)).toEqual(["This month", "Now"]);
+    expect(notes({ mode: "range", from: new Date(2026, 11, 1), to: new Date(2026, 11, 7) })).toEqual(["Dec 1 – Dec 7", "Now"]);
+  });
+
   test("say what is new in another period, and what the number means for All", () => {
     expect(numbersOf(LISTS, { mode: "period", period: "last_month" }).teamMembers.description).toBe("last month");
     expect(numbersOf(LISTS, { mode: "month", year: 2026, month: 9 }).teamMembers.description).toBe("None new in September 2026");
