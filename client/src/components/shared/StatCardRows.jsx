@@ -4,7 +4,7 @@ export function StatCardRows({ rows }) {
   const largest = Math.max(...rows.map((row) => row.value), 1);
 
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 text-xs">
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 text-xs leading-none">
       {rows.map((row) => (
         <div key={row.label} className="contents">
           <dt className="whitespace-nowrap text-muted-foreground">{row.label}</dt>

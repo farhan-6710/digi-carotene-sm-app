@@ -1,13 +1,14 @@
-import { PART_COLORS } from "@/constants/dashboard/dashboard";
+import { PART_COLORS, SHORT_OVERDUE_COLOR } from "@/constants/dashboard/dashboard";
 import { getNextShoots } from "@/utils/dashboard/nextShoots";
 import { isReadyToShoot } from "@/utils/dashboard/waitingPlans";
 import { istDateString } from "@/utils/leads/istDate";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { isPostLate } from "@/utils/posts/isPostLate";
-import { toIsoDay } from "@/utils/shared/isoDay";
-import { getToday, isTaskOverdue } from "@/utils/tasks/taskDue";
+import { daysUntil, getToday, isTaskOverdue } from "@/utils/tasks/taskDue";
 
-// The parts that the number of a card is made of. Every card uses the same words and colours for them
+// The parts that the number of a card is made of. Every card uses the same words and colours
+
+const DAYS_OF_WEEK = 7;
 
 const toPart = (label, value, color) => ({ label, value, color });
 
@@ -16,29 +17,34 @@ const toOverdue = (count) => toPart("Overdue", count, PART_COLORS.overdue);
 const toDueToday = (count) => toPart("Due today", count, PART_COLORS.today);
 const toUpcoming = (count) => toPart("Upcoming", count, PART_COLORS.planned);
 
-// The posts planned for a month, or for some days of it
+// The posts planned for a month, or for some days of it. One that is due later today is still upcoming
 export function getPostParts(posts, now) {
   const open = posts.filter((post) => post.status !== "posted");
-  const notOverdue = open.filter((post) => !isPostLate(post, now));
-  const today = notOverdue.filter((post) => post.to_be_posted_date === toIsoDay(now));
+  const overdue = open.filter((post) => isPostLate(post, now));
   return [
     toPart("Posted", posts.length - open.length, PART_COLORS.done),
-    toOverdue(open.length - notOverdue.length),
+    toOverdue(overdue.length),
+    toUpcoming(open.length - overdue.length),
+  ];
+}
+
+// Open tasks by when they are due. Those without a date are upcoming
+export function getTaskParts(tasks, now) {
+  const notOverdue = tasks.filter((task) => !isTaskOverdue(task, now));
+  const today = notOverdue.filter((task) => task.eta_date === getToday(now));
+  return [
+    toOverdue(tasks.length - notOverdue.length),
     toDueToday(today.length),
     toUpcoming(notOverdue.length - today.length),
   ];
 }
 
-// Open tasks by when they are due
-export function getTaskParts(tasks, now) {
-  const withDate = tasks.filter((task) => task.eta_date);
-  const notOverdue = withDate.filter((task) => !isTaskOverdue(task, now));
-  const today = notOverdue.filter((task) => task.eta_date === getToday(now));
+// Tasks that are all overdue: for more than a week, or for up to a week
+export function getOverdueTaskParts(tasks, now) {
+  const long = tasks.filter((task) => daysUntil(task.eta_date, now) < -DAYS_OF_WEEK);
   return [
-    toOverdue(withDate.length - notOverdue.length),
-    toDueToday(today.length),
-    toUpcoming(notOverdue.length - today.length),
-    toPart("No date", tasks.length - withDate.length, PART_COLORS.noDate),
+    toPart("Over a week", long.length, PART_COLORS.overdue),
+    toPart("Up to a week", tasks.length - long.length, SHORT_OVERDUE_COLOR),
   ];
 }
 
@@ -64,6 +70,6 @@ export function getClientParts(clients) {
   const active = clients.filter((client) => client.is_active);
   return [
     toPart("Active", active.length, PART_COLORS.planned),
-    toPart("Inactive", clients.length - active.length, PART_COLORS.noDate),
+    toPart("Inactive", clients.length - active.length, PART_COLORS.inactive),
   ];
 }

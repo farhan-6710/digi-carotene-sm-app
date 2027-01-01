@@ -11,8 +11,8 @@ export const buttonVariants = cva(
       variant: {
         // Teal, the main action of a page
         primary: `raised-primary text-primary-foreground ${RAISED_MOVES}`,
-        // Orange, only for New in the header
-        accent: `raised-orange text-white ${RAISED_MOVES}`,
+        // Flat orange, only for New in the header
+        accent: "bg-orange text-white hover:bg-orange/90",
         // Grey, without a border
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline: "border-input bg-card text-foreground hover:bg-accent aria-expanded:bg-accent",

@@ -7,9 +7,11 @@ import { POSTS_PATH } from "@/constants/routes/postsRoutes";
 import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { ALL_TASKS_PATH, buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { getLeadsPerDay } from "@/utils/dashboard/leadsPerDay";
-import { getFollowUpDay, getOverdueAges, getPostWeeks, getTaskPriorityColumns } from "@/utils/dashboard/numberGroups";
-import { getClientParts, getFollowUpParts, getPostParts, getShootParts, getTaskParts } from "@/utils/dashboard/numberParts";
-import { describeNewLeads, describeNextSteps, describePosts, getPeriodNote } from "@/utils/dashboard/numbersPeriod";
+import { getPostWeeks, getTaskPriorityColumns } from "@/utils/dashboard/numberGroups";
+import {
+  getClientParts, getFollowUpParts, getOverdueTaskParts, getPostParts, getShootParts, getTaskParts,
+} from "@/utils/dashboard/numberParts";
+import { describeLeadsLine, getNewLeadsChange, getPeriodNote } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 
 const MAX_CARDS = 4;
@@ -30,7 +32,7 @@ export function chooseNumberCards(can, getScope) {
 
 // A card whose number is the sum of its parts, with the overdue ones beside it in red. graph: its picture, see NumberPicture.
 // A list that did not load is undefined, and so are its parts: the card then shows "—", never 0
-function partsCard(card, parts, description, getGraph) {
+function partsCard(card, parts, description, graph) {
   if (!parts) return { ...card, value: "—" };
   const overdue = parts.find((part) => part.label === "Overdue")?.value;
   return {
@@ -38,76 +40,74 @@ function partsCard(card, parts, description, getGraph) {
     value: String(parts.reduce((sum, part) => sum + part.value, 0)),
     change: overdue ? { text: `${overdue} overdue`, isGood: false } : undefined,
     description,
-    graph: getGraph(parts),
+    graph,
   };
 }
 
-// Tasks by when they are due. When all are overdue that would be one red block, so it shows for how long instead
-function tasksCard(card, tasks, description, now) {
+// Open tasks by when they are due. When all are overdue that would be one red block, so it shows for how long instead
+function tasksCard(card, tasks, now) {
   const parts = tasks && getTaskParts(tasks, now);
   const isAllOverdue = tasks?.length > 0 && parts[0].value === tasks.length;
-  if (!isAllOverdue) return partsCard(card, parts, description, () => ({ bar: parts }));
-  return partsCard(card, parts, "By how long they are overdue", () => ({
-    bar: getOverdueAges(tasks.map((task) => task.eta_date), now),
-  }));
+  if (!isAllOverdue) return partsCard(card, parts, parts && `${parts[1].value} due today`, { bar: parts });
+  const ages = getOverdueTaskParts(tasks, now);
+  return partsCard(card, parts, `${ages[0].value} for more than a week`, { bar: ages });
 }
 
 // The tasks that are not done yet, as "Open" on the page of all tasks counts them
 const getOpenTasks = (tasks) => tasks?.filter((task) => task.status !== "done" && task.status !== "cancelled");
 
-// Every number card the Dashboard can show, by its name in chooseNumberCards.
+// Every number card the Dashboard can show, by its name in chooseNumberCards: a number, one line of words and a graph.
 // chosen: { period, range } from usePeriod, only for the new leads. The rest is about now, or about this month
 export function buildDashboardNumbers(data, memberId, chosen, now = new Date()) {
-  const { posts, postsBefore, todaysPosts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients } = data;
-  const openTasks = getOpenTasks(allTasks);
+  const { posts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients } = data;
   const reviews = myTasks?.filter((task) => isReviewer(task, memberId));
   // My tasks also lists those to review, and not those that this person only follows
   const ownTasks = myTasks?.filter((task) => isAssigned(task, memberId) || isReviewer(task, memberId));
+  const postParts = posts && getPostParts(posts, now);
+  const leadsPerDay = leads && getLeadsPerDay(leads, chosen.range, now);
+  const followUpParts = followUps && leads && getFollowUpParts(followUps, leads, now);
+  const shootParts = plans && getShootParts(plans, now);
+  const clientParts = clients && getClientParts(clients);
 
   return {
     posts: partsCard(
       { id: "posts", icon: CalendarDays, label: "Posts", note: "This month", href: POSTS_PATH },
-      posts && getPostParts(posts, now),
-      describePosts(todaysPosts, postsBefore, now),
-      (parts) => ({ columns: getPostWeeks(posts, now), legend: parts }),
+      postParts, `${postParts?.[0].value} posted`, { columns: posts && getPostWeeks(posts, now) },
     ),
     allTasks: tasksCard(
-      { id: "all-tasks", icon: ListTodo, label: "Open tasks", note: "Now", href: ALL_TASKS_PATH },
-      openTasks, `${openTasks?.filter((task) => task.status === "in_review").length} in review`, now,
+      { id: "all-tasks", icon: ListTodo, label: "Open tasks", note: "Now", href: ALL_TASKS_PATH }, getOpenTasks(allTasks), now,
     ),
-    myTasks: tasksCard(
-      { id: "my-tasks", icon: ListTodo, label: "My open tasks", note: "Now", href: TASKS_PATH },
-      ownTasks, `${reviews?.length} to review`, now,
-    ),
+    myTasks: tasksCard({ id: "my-tasks", icon: ListTodo, label: "My open tasks", note: "Now", href: TASKS_PATH }, ownTasks, now),
     newLeads: {
       id: "new-leads", icon: UserPlus, label: "New leads", note: getPeriodNote(chosen), href: LEADS_PATH,
       value: String(leadCounts?.new_leads ?? "—"),
-      ...describeNewLeads(leadCounts, chosen, now),
-      graph: leads && { trend: getLeadsPerDay(leads, chosen.range, now) },
+      change: getNewLeadsChange(leadCounts, chosen, now),
+      description: leadsPerDay && describeLeadsLine(leadsPerDay, chosen, now),
+      graph: leadsPerDay && { trend: leadsPerDay },
     },
-    followUps: partsCard(
-      { id: "follow-ups", icon: CalendarClock, label: "Follow-ups", note: "Now", href: FOLLOW_UPS_PATH },
-      followUps && leads && getFollowUpParts(followUps, leads, now),
-      describeNextSteps(leads),
-      ([, ...notOverdue]) => ({ rows: [...getOverdueAges(followUps.overdue.map(getFollowUpDay), now), ...notOverdue] }),
-    ),
+    // Its rows already say how many are overdue
+    followUps: {
+      ...partsCard(
+        { id: "follow-ups", icon: CalendarClock, label: "Follow-ups", note: "Now", href: FOLLOW_UPS_PATH },
+        followUpParts, undefined, { rows: followUpParts },
+      ),
+      change: undefined,
+    },
     toReview: partsCard(
       { id: "to-review", icon: ClipboardCheck, label: "To review", note: "Now", href: buildWaitingTasksPath("reviews") },
-      reviews && getTaskParts(reviews, now),
-      "By priority",
-      (parts) => ({ columns: getTaskPriorityColumns(reviews, now), legend: parts }),
+      reviews && getTaskParts(reviews, now), "By priority", { columns: reviews && getTaskPriorityColumns(reviews, now) },
     ),
     shoots: partsCard(
       { id: "next-shoots", icon: Camera, label: "Next shoots", note: `${NEXT_SHOOTS_DAYS} days`, href: SHOOTS_PATH },
-      plans && getShootParts(plans, now), "Is the content approved?", (parts) => ({ rows: parts }),
+      shootParts, undefined, { rows: shootParts },
     ),
     // The Clients page opens with the active ones, so they are the number
     clients: {
       ...partsCard(
         { id: "clients", icon: Building2, label: "Active clients", note: "Now", href: CLIENTS_PATH },
-        clients && getClientParts(clients), `${clients?.length} in total`, (parts) => ({ bar: parts }),
+        clientParts, `${clientParts?.[1].value} inactive`, { bar: clientParts },
       ),
-      value: String(clients?.filter((client) => client.is_active).length ?? "—"),
+      value: String(clientParts?.[0].value ?? "—"),
     },
   };
 }

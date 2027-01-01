@@ -1,6 +1,6 @@
 # Design
 
-Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. Only the teal and the orange of New are raised. For both portals and the website.
+Flat and dense, in the style of [ReUI](https://reui.io) (example: scout-recruiting.reui.io): neutral surfaces, thin borders, small text. Only the teal is raised, and the orange of New is flat. For both portals and the website.
 
 ## Colours and type
 
@@ -43,7 +43,7 @@ Where one of a group is chosen, the teal slides to it with `SlidingTabIndicator`
 
 - Titles: `page-title` 20 px, `section-title` 15 px, `big-number` 24 px. Text is `text-sm`, small text `text-xs`, nothing smaller.
 - Controls are 32 px, in rows and toolbars 28 px. Set it with `size`, never with a height in `className`.
-- Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `accent` (the same in orange, only for New), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
+- Button variants: `primary` (the default, once per page, raised teal: it lifts on hover and sinks when pressed), `accent` (flat orange, only for New), `secondary`, `outline`, `ghost`, `destructive` (soft red), `link`.
 - Corners: `rounded-md` (8 px) for controls, `rounded-xl` (12 px) for cards and popups. Only people, dots, small counts and bars are round.
 - A card is `card-surface`: flat, with a border. `shadow-floating` is only for menus, popups and sheets. They have a border too.
 - A finger needs 44 px: small controls get `touch-area`.
@@ -108,7 +108,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 - **TableFilters:** the popup, on a phone a sheet, starts with "Filters", how many are on and "Clear all" (`onClear`). Each filter has its name above a box of one line, which shows only the value; a long value is cut and stands whole in its `title`. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal, light teal for a step that waits for somebody, and a green check when all is done. Without them a badge: green when `isOn`, else neutral. `needsYou` turns both amber: only when the person looking has to act.
 - **StepsBar:** the same language as circles: a check for what is behind, a dot for the step it is on.
-- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, a description and a `picture`: `StatCardBar` for parts, `StatCardTrend` for a change over time.
+- **StatsCards:** the label in the header bar with a quiet `note` such as the period, in the panel the number with its `change`, one line of words and a `picture` without a legend: `StatCardBar` for parts, `StatCardColumns` for weeks or groups, `StatCardRows` to compare a few groups, `StatCardTrend` for a change over time. Green is done, teal upcoming, amber due today, red overdue.
 - **ChartCard:** the title and `action` in the header bar, the chart in the panel.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.

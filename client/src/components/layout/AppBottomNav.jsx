@@ -49,7 +49,7 @@ export function AppBottomNav({ links, hasNewMenu, onOpenMenu }) {
           <button type="button" className={cn(ITEM_CLASS, "group justify-end pb-1.5 text-foreground focus-visible:ring-0")}>
             {/* The edge in the colour of the page cuts the circle out of the bar */}
             <span className="absolute -top-8 left-1/2 -translate-x-1/2 rounded-full bg-background p-1 ring-primary group-focus-visible:ring-2">
-              <span className="grid size-14 place-items-center rounded-full raised-orange text-white">
+              <span className="grid size-14 place-items-center rounded-full bg-orange text-white">
                 <Plus className="size-6" aria-hidden="true" />
               </span>
             </span>

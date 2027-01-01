@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { describePosts, formatShortDays, getDaysBefore } from "@/utils/dashboard/numbersPeriod";
+import { formatShortDays, getDaysBefore } from "@/utils/dashboard/numbersPeriod";
 import { getPeriodRange } from "@/utils/shared/periods";
 
 const NOW = new Date(2026, 11, 23, 14, 0);
@@ -28,18 +28,5 @@ describe("the days a period is compared with", () => {
   test("nothing for All and for a period that has not begun", () => {
     expect(before({ mode: "all" })).toBeNull();
     expect(before({ mode: "month", year: 2027, month: 1 })).toBeNull();
-  });
-});
-
-describe("the line below the posts of this month", () => {
-  const post = (to_be_posted_date, status = "scheduled") => ({ to_be_posted_date, status });
-
-  test("counts the overdue posts of earlier months, without those of this month and posted ones", () => {
-    const posts = [post("2026-10-05"), post("2026-11-30"), post("2026-11-30", "posted"), post("2026-12-01"), post("2026-12-22")];
-    expect(describePosts(posts, [], NOW)).toBe("2 overdue from earlier months");
-  });
-
-  test("says how many the month before had when nothing older is late", () => {
-    expect(describePosts([post("2026-12-01")], [post("2026-11-02", "posted")], NOW)).toBe("November had 1");
   });
 });
