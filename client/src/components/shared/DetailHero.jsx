@@ -1,3 +1,4 @@
+import { Frame, FrameFooter, FramePanel } from "@/components/reui/frame";
 import { BackLink } from "@/components/shared/BackLink";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
@@ -17,26 +18,25 @@ export function DetailHero({ back, picture, eyebrow, title, facts, actions, chil
   const isSameBackLink = useIsSamePage(back?.label);
 
   return (
-    <header className="space-y-3">
+    <header className="space-y-controls">
       {back ? (
         <FadeIn kind="heading" isStill={isSameBackLink}>
           <BackLink {...back} />
         </FadeIn>
       ) : null}
-      <FadeIn className="@container card-surface">
-        <div className="space-y-5 p-card">
-          <div className="flex items-start justify-between gap-x-4 gap-y-3">
-            <DetailHeroTitle picture={picture} eyebrow={eyebrow} title={title} />
-            {actions ? <div className="flex shrink-0 items-center gap-controls">{actions}</div> : null}
-          </div>
-          {facts ? <div className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">{facts}</div> : null}
-          {children}
-        </div>
-        {nextStep ? (
-          <div className={cn("rounded-b-xl border-t px-card py-3.5", needsYou && "border-warning/30 bg-warning/10")}>
-            {nextStep}
-          </div>
-        ) : null}
+      <FadeIn>
+        {/* The next step stands on the frame below the panel. Its colour is the one of the frame */}
+        <Frame className={cn(nextStep && needsYou && "border-warning/30 bg-warning/10")}>
+          <FramePanel className="@container space-y-4">
+            <div className="flex items-start justify-between gap-x-4 gap-y-3">
+              <DetailHeroTitle picture={picture} eyebrow={eyebrow} title={title} />
+              {actions ? <div className="flex shrink-0 items-center gap-controls">{actions}</div> : null}
+            </div>
+            {facts ? <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">{facts}</div> : null}
+            {children}
+          </FramePanel>
+          {nextStep ? <FrameFooter className="py-3">{nextStep}</FrameFooter> : null}
+        </Frame>
       </FadeIn>
     </header>
   );
@@ -45,9 +45,9 @@ export function DetailHero({ back, picture, eyebrow, title, facts, actions, chil
 // What the record is: the picture, and the title with the small line above it
 function DetailHeroTitle({ picture, eyebrow, title }) {
   return (
-    <div className="flex min-w-0 items-start gap-4">
+    <div className="flex min-w-0 items-center gap-3">
       {picture ? <span className="shrink-0 max-sm:hidden">{picture}</span> : null}
-      <div className="min-w-0 space-y-1.5">
+      <div className="min-w-0 space-y-0.5">
         {eyebrow ? <p className="text-xs text-muted-foreground wrap-anywhere">{eyebrow}</p> : null}
         {typeof title === "string" ? <h1 className="page-title wrap-anywhere">{title}</h1> : title}
       </div>

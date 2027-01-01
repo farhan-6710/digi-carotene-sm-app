@@ -3,7 +3,7 @@ import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 import { toExternalUrl } from "@/utils/shared/externalUrl";
 
-const BUTTON_CLASS = "inline-flex size-8 items-center justify-center rounded-md border transition-colors";
+const BUTTON_CLASS = "relative touch-area inline-flex size-8 items-center justify-center rounded-md border transition-colors";
 
 // A button for each social network, faded when it has no link
 export function SocialProfileLinks({ socials }) {
