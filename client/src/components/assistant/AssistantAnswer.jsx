@@ -17,7 +17,7 @@ function renderLine(line, onNavigate) {
       parts.push(<strong key={match.index} className="font-semibold">{renderLine(bold, onNavigate)}</strong>);
     } else if (IN_APP_LINK.test(href)) {
       parts.push(
-        <Link key={match.index} to={href} onClick={onNavigate} className="font-medium text-primary underline underline-offset-4">
+        <Link key={match.index} to={href} onClick={onNavigate} className="text-primary underline underline-offset-4">
           {label}
         </Link>,
       );

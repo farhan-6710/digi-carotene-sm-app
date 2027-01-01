@@ -27,7 +27,7 @@ export function PlanContentApprovalRow({ content, approval, personName, canChang
   return (
     <li className="space-y-2 py-3">
       <p>
-        <span className="font-medium">{approval.label}</span>
+        <span className="font-semibold">{approval.label}</span>
         {personName ? <span className="text-muted-foreground"> · {personName}</span> : null}
       </p>
       {canChange ? (

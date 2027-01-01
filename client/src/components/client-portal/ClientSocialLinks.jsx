@@ -28,7 +28,7 @@ export function ClientSocialLinks({ projects }) {
             href={toExternalUrl(links[id])}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 items-center gap-3 font-medium hover:underline"
+            className="flex min-h-11 items-center gap-3 hover:underline"
           >
             <Icon className="size-4.5" aria-hidden="true" />
             {label}

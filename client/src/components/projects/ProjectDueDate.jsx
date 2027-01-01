@@ -9,5 +9,5 @@ export function ProjectDueDate({ project }) {
 
   const day = formatDate(project.eta_date);
   const isLate = getProjectStatus(project) === "active" && project.eta_date < toIsoDay(new Date());
-  return isLate ? <span className="font-medium text-destructive">{day}, late</span> : day;
+  return isLate ? <span className="font-semibold text-destructive">{day}, late</span> : day;
 }

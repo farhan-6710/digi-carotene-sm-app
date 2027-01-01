@@ -62,7 +62,7 @@ export function AssignmentRuleFormSheet({ rule, memberOptions, onClose }) {
         memberOptions={memberOptions}
       />
 
-      <label className="flex items-center gap-3 text-sm font-medium">
+      <label className="flex items-center gap-3 text-sm">
         <Switch
           checked={values.active}
           onCheckedChange={(checked) => changeField("active", checked)}

@@ -16,7 +16,7 @@ export function PipelineStageRow({ stage, readOnly, disabled, onChange }) {
   if (readOnly) {
     return (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="min-w-40 flex-1 font-medium">{stage.label}</span>
+        <span className="min-w-40 flex-1 font-semibold">{stage.label}</span>
         <span className="w-32 text-muted-foreground tabular-nums">{stage.probability}% win chance</span>
         {isLostStage ? (
           <span className="w-44 text-muted-foreground">{LOST_STAGE_TEXT}</span>

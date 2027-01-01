@@ -26,7 +26,7 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
           {nextItem ? (
             <LeadOpenItem item={nextItem} isNext onDone={canEdit ? () => onCloseItem(nextItem) : undefined} />
           ) : (
-            <p className="font-medium wrap-anywhere">{text}</p>
+            <p className="font-semibold wrap-anywhere">{text}</p>
           )}
         </div>
 

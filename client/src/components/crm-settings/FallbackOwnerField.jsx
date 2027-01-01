@@ -31,7 +31,7 @@ export function FallbackOwnerField({ options, isLoading, readOnly }) {
     <div className="mb-2 max-w-sm space-y-2 pb-2">
       <span className={FIELD_LABEL_CLASS}>Fallback owner *</span>
       {readOnly ? (
-        <p className="font-medium">{isLoading ? "Loading…" : (ownerName ?? "—")}</p>
+        <p className="font-semibold">{isLoading ? "Loading…" : (ownerName ?? "—")}</p>
       ) : (
         <ComboBox
           value={ownerId ?? ""}

@@ -48,7 +48,7 @@ export function FollowUpDefaultsCard({ readOnly, draft, hasUnsavedChanges, onCha
         {FOLLOW_UP_DEFAULT_FIELDS.map(({ name, label, hint, unit, min, max }) => (
           <label key={name} className="flex items-center justify-between gap-4 py-2.5">
             <span className="min-w-0">
-              <span className="block font-medium">{label}</span>
+              <span className="block font-semibold">{label}</span>
               <span className="block text-xs text-muted-foreground">{hint}</span>
             </span>
             {readOnly ? (
