@@ -8,7 +8,7 @@ import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchClients } from "@/services/clients/clientsService";
-import { fetchTodaysPlans } from "@/services/dashboard/dashboardService";
+import { fetchTodaysPlans, fetchTodaysPosts } from "@/services/dashboard/dashboardService";
 import { fetchFollowUps } from "@/services/follow-ups/followUpsService";
 import { fetchLeadCounts } from "@/services/leads/leadCountsService";
 import { fetchLeads } from "@/services/leads/leadsService";
@@ -16,6 +16,7 @@ import { fetchPosts } from "@/services/posts/postsService";
 import { fetchNeedsAttention, fetchTasks } from "@/services/tasks/tasksService";
 import { buildDashboardNumbers, chooseNumberCards } from "@/utils/dashboard/dashboardNumbers";
 import { getDaysBefore } from "@/utils/dashboard/numbersPeriod";
+import { toIsoDay } from "@/utils/shared/isoDay";
 import { getDaysOfMonth } from "@/utils/projects/monthProgress";
 
 // Up to four numbers at the top of the Dashboard, each with a picture of what it is made of: the posts, tasks and leads of
@@ -32,6 +33,8 @@ export function DashboardNumbers({ period, range }) {
   // Fetch only what the shown cards count. The cards below use most of the same lists, and those load once
   const posts = useQuery({ queryKey: QUERY_KEYS.REPORT_POSTS(month.from, month.to), queryFn: () => fetchPosts(month), enabled: shows("posts") });
   const postsBefore = useQuery({ queryKey: QUERY_KEYS.REPORT_POSTS(monthBefore.from, monthBefore.to), queryFn: () => fetchPosts(monthBefore), enabled: shows("posts") });
+  // The same list as "Needs attention", so both say the same number of late posts
+  const todaysPosts = useQuery({ queryKey: QUERY_KEYS.TODAYS_POSTS(toIsoDay(new Date())), queryFn: fetchTodaysPosts, enabled: shows("posts") });
   const allTasks = useQuery({ queryKey: QUERY_KEYS.ALL_TASKS, queryFn: fetchTasks, enabled: shows("allTasks") });
   const myTasks = useQuery({ queryKey: QUERY_KEYS.NEEDS_ATTENTION, queryFn: fetchNeedsAttention, enabled: shows("myTasks", "toReview") });
   const leadCounts = useQuery({
@@ -48,6 +51,7 @@ export function DashboardNumbers({ period, range }) {
   const data = {
     posts: posts.data,
     postsBefore: postsBefore.data,
+    todaysPosts: todaysPosts.data,
     allTasks: allTasks.data,
     myTasks: myTasks.data,
     leadCounts: leadCounts.data,
@@ -58,7 +62,7 @@ export function DashboardNumbers({ period, range }) {
     clients: clients.data,
   };
   const numbers = buildDashboardNumbers(data, teamMemberId, { period, range });
-  const lists = [posts, postsBefore, allTasks, myTasks, leadCounts, leads, followUps, plans, clients];
+  const lists = [posts, postsBefore, todaysPosts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients];
   const isLoading = lists.some((list) => list.isLoading);
   const cards = names.map((name) => {
     const { parts, trend, ...card } = numbers[name];

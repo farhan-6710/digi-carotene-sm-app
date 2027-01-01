@@ -43,11 +43,6 @@ export function DashboardPage() {
           <div className="max-lg:order-first">
             <NeedsAttention />
           </div>
-          {can("projects.read") && canReadPosts ? (
-            <div className="max-lg:order-3">
-              <ProjectsBehind />
-            </div>
-          ) : null}
           {canReadPosts ? null : todos}
         </div>
         <div className={DASHBOARD_COLUMN_CLASS}>
@@ -56,6 +51,11 @@ export function DashboardPage() {
           {can("productionPlans.read") ? (
             <div className="max-lg:order-2">
               <NextShoots />
+            </div>
+          ) : null}
+          {can("projects.read") && canReadPosts ? (
+            <div className="max-lg:order-3">
+              <ProjectsBehind />
             </div>
           ) : null}
         </div>

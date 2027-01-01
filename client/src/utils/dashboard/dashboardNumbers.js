@@ -8,7 +8,7 @@ import { SHOOTS_PATH } from "@/constants/routes/shootsRoutes";
 import { ALL_TASKS_PATH, buildWaitingTasksPath, TASKS_PATH } from "@/constants/routes/tasksRoutes";
 import { getLeadsPerDay } from "@/utils/dashboard/leadsPerDay";
 import { getClientParts, getFollowUpParts, getPostParts, getShootParts, getTaskParts } from "@/utils/dashboard/numberParts";
-import { describeNewLeads, getPeriodNote, getPreviousMonthName } from "@/utils/dashboard/numbersPeriod";
+import { describeNewLeads, describePosts, getPeriodNote } from "@/utils/dashboard/numbersPeriod";
 import { isAssigned, isReviewer } from "@/utils/dashboard/waitingTasks";
 import { noNextStep } from "@/utils/follow-ups/followUps";
 
@@ -57,7 +57,7 @@ function describeNextSteps(leads) {
 // Every number card the Dashboard can show, by its name in chooseNumberCards. Each has `parts` for a bar, or `trend` for a
 // line. chosen: { period, range } from usePeriod, only for the new leads. The rest is about now, or about this month
 export function buildDashboardNumbers(data, memberId, chosen, now = new Date()) {
-  const { posts, postsBefore, allTasks, myTasks, leadCounts, leads, followUps, plans, clients } = data;
+  const { posts, postsBefore, todaysPosts, allTasks, myTasks, leadCounts, leads, followUps, plans, clients } = data;
   const openTasks = getOpenTasks(allTasks);
   const reviews = myTasks?.filter((task) => isReviewer(task, memberId));
   // My tasks also lists those to review, and not those that this person only follows
@@ -68,7 +68,7 @@ export function buildDashboardNumbers(data, memberId, chosen, now = new Date()) 
     posts: partsCard(
       { id: "posts", icon: CalendarDays, label: "Posts", note: "This month", href: POSTS_PATH },
       posts && getPostParts(posts, now),
-      postsBefore && `${getPreviousMonthName(now)} had ${postsBefore.length}`,
+      describePosts(todaysPosts, postsBefore, now),
     ),
     allTasks: partsCard(
       { id: "all-tasks", icon: ListTodo, label: "Open tasks", note: "Now", href: ALL_TASKS_PATH },
