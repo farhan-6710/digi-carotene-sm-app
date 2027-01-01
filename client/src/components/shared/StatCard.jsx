@@ -39,6 +39,7 @@ function StatCardFrame({ card }) {
       <FramePanel className="flex flex-col max-sm:px-3">
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className="big-number tabular-nums wrap-anywhere max-sm:text-xl">{card.value}</span>
+          {card.valueNote ? <span className="text-sm text-muted-foreground">{card.valueNote}</span> : null}
           {card.change ? <StatChange {...card.change} /> : null}
         </p>
         {card.description ? (
@@ -47,9 +48,9 @@ function StatCardFrame({ card }) {
           </p>
         ) : null}
         {card.picture ? (
-          // Every picture has the same height, so the row is calm
-          <div className="mt-auto pt-3">
-            <div className="@container flex h-18 flex-col justify-end">{card.picture}</div>
+          // Every picture has the same height, so the row is calm. A narrow card needs more lines for the words
+          <div className="@container mt-auto pt-3">
+            <div className="flex h-24 flex-col justify-end @max-[11rem]:h-36">{card.picture}</div>
           </div>
         ) : null}
       </FramePanel>

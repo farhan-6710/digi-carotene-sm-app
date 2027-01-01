@@ -58,26 +58,22 @@ describe("which number cards a role gets", () => {
 });
 
 describe("the number cards of the Dashboard", () => {
-  test("posts of this month: how many are posted, also before their day, and how many overdue", () => {
+  test("posts of this month: how many of them are posted, also before their day, and what is left", () => {
     const { posts } = numbersOf(LISTS);
-    expect(posts).toMatchObject({ value: "5", change: { text: "1 overdue", isGood: false }, description: "2 posted" });
+    expect(posts).toMatchObject({ value: "2", valueNote: "of 5 posted" });
+    expect(textOf(posts.graph.progress)).toBe("Posted 2, Overdue 1, Upcoming 2");
   });
 
   test("all tasks: only the open ones, by when they are due", () => {
     const { allTasks } = numbersOf(LISTS);
-    expect(textOf(allTasks.graph.bar)).toBe("Overdue 1, Due today 1, Upcoming 2");
-    expect(allTasks).toMatchObject({ value: "4", description: "1 due today" });
-  });
-
-  test("tasks that are all overdue: for how long, because one red bar says nothing", () => {
-    const { allTasks } = numbersOf({ allTasks: [task("2026-12-22"), task("2026-11-01")] });
-    expect(allTasks).toMatchObject({ value: "2", change: { text: "2 overdue" }, description: "1 for more than a week" });
-    expect(textOf(allTasks.graph.bar)).toBe("Over a week 1, Up to a week 1");
+    expect(textOf(allTasks.graph.donut)).toBe("Overdue 1, Due today 1, Upcoming 2");
+    expect(allTasks.value).toBe("4");
   });
 
   test("own tasks: those to do and to review, as on My tasks, without the ones only followed", () => {
     const { myTasks, toReview } = numbersOf(LISTS);
     expect([myTasks.value, toReview.value]).toEqual(["2", "1"]);
+    expect(textOf(toReview.graph.rows)).toBe("Overdue 1, Due today 0, Upcoming 0");
   });
 
   test("follow-ups: overdue and due today from the Follow-ups page, upcoming from the open leads", () => {
@@ -88,19 +84,20 @@ describe("the number cards of the Dashboard", () => {
 
   test("shoots of the next 7 days by approval, and the active clients", () => {
     const { shoots, clients } = numbersOf(LISTS);
-    expect([shoots.value, textOf(shoots.graph.rows)]).toEqual(["2", "Approved 1, To approve 1"]);
-    expect([clients.value, textOf(clients.graph.bar)]).toEqual(["2", "Active 2, Inactive 1"]);
+    expect(shoots).toMatchObject({ value: "1", valueNote: "of 2 approved" });
+    expect(textOf(shoots.graph.progress)).toBe("Approved 1, To approve 1");
+    expect([clients.value, textOf(clients.graph.donut)]).toEqual(["2", "Active 2, Inactive 1"]);
   });
 
   test("a colour means the same in every card", () => {
-    const parts = Object.values(numbersOf(LISTS)).flatMap(({ graph }) => graph.bar ?? graph.rows ?? []);
+    const parts = Object.values(numbersOf(LISTS)).flatMap(({ graph }) => graph.donut ?? graph.progress ?? graph.rows ?? []);
     const colorsOf = (label) => [...new Set(parts.filter((part) => part.label === label).map((part) => part.color))];
     expect(["Overdue", "Due today", "Upcoming"].map(colorsOf)).toEqual([["var(--destructive)"], ["var(--warning)"], ["var(--chart-1)"]]);
   });
 
-  test("an empty list is 0 with an empty bar, and a list that did not load is never 0", () => {
+  test("an empty list is 0 and says so, and a list that did not load is never 0", () => {
     const { posts } = numbersOf({ posts: [] });
-    expect(posts).toMatchObject({ value: "0", change: undefined, description: "0 posted" });
+    expect(posts).toMatchObject({ value: "0", valueNote: "posts planned" });
     expect(Object.values(numbersOf({})).every((card) => card.value === "—" && !card.graph)).toBe(true);
   });
 });
@@ -110,7 +107,7 @@ describe("the card of new leads", () => {
     numbersOf({ ...LISTS, leadCounts: { new_leads, new_leads_before } }, period).newLeads;
 
   test("compares with the same days of last month: more is good, fewer is bad, nothing before has no percent", () => {
-    expect(newLeads(12, 10)).toMatchObject({ change: { text: "20%", isGood: true, direction: "up" }, description: "6 in the last 30 days" });
+    expect(newLeads(12, 10)).toMatchObject({ value: "12", change: { text: "20%", isGood: true, direction: "up" } });
     expect(newLeads(5, 10).change).toEqual({ text: "50%", isGood: false, direction: "down" });
     expect(newLeads(10, 10).change).toBeUndefined();
     expect(newLeads(4, 0).change).toBeUndefined();

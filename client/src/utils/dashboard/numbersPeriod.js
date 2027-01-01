@@ -2,7 +2,6 @@ import {
   differenceInCalendarDays, differenceInCalendarMonths, endOfMonth, format, isSameDay, startOfMonth, subDays, subMonths,
 } from "date-fns";
 
-import { TREND_DAYS } from "@/constants/dashboard/dashboard";
 import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
 import { formatPeriod } from "@/utils/shared/periods";
 
@@ -40,11 +39,4 @@ export function getNewLeadsChange(leadCounts, { range }, now) {
   const percent = getChangePercent(leadCounts.new_leads, leadCounts.new_leads_before);
   if (!percent) return undefined;
   return { text: `${Math.abs(percent)}%`, isGood: percent > 0, direction: percent > 0 ? "up" : "down" };
-}
-
-// In words what the line of new leads shows. points: from getLeadsPerDay
-export function describeLeadsLine(points, { range }, now) {
-  const total = points.reduce((sum, { value }) => sum + value, 0);
-  const days = range && range.to < now ? `${TREND_DAYS} days to ${points.at(-1).label}` : `the last ${TREND_DAYS} days`;
-  return `${total} in ${days}`;
 }
