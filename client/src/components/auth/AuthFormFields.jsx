@@ -52,7 +52,7 @@ export function AuthFormError({ message }) {
 // The one main button of a sign-in form
 export function AuthSubmitButton({ isSaving, savingLabel, children }) {
   return (
-    <Button type="submit" className="w-full" disabled={isSaving}>
+    <Button type="submit" variant="accent" className="w-full" disabled={isSaving}>
       {isSaving ? <LoadingSpinner size="sm" className="text-current" /> : null}
       {isSaving ? savingLabel : children}
     </Button>

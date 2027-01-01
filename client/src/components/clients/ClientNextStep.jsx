@@ -11,11 +11,11 @@ export function ClientNextStep({ client, step, onEdit }) {
   const canEdit = !step.to && can("clients.update", client);
 
   const button = canOpen ? (
-    <Button asChild variant="primary">
+    <Button asChild variant="accent">
       <Link to={step.to}>{step.action}</Link>
     </Button>
   ) : (
-    <Button type="button" variant="primary" onClick={onEdit}>
+    <Button type="button" variant="accent" onClick={onEdit}>
       {step.action}
     </Button>
   );

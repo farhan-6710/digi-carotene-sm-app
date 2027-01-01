@@ -73,7 +73,7 @@ export function ContactForm() {
           The buttons open your own email app or WhatsApp with this message filled in. You press Send there.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button type="submit" name="app" value="email" variant="primary" className="sm:flex-1">
+          <Button type="submit" name="app" value="email" variant="accent" className="sm:flex-1">
             <Mail aria-hidden="true" />
             Open in email app
           </Button>

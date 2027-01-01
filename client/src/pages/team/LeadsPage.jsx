@@ -81,7 +81,7 @@ export function LeadsPage() {
       onRetry={loadAgain}
       actions={
         showDeleted ? null : (
-          <PermissionButton permission="leads.create" variant="primary" type="button" onClick={() => setForm({ lead: null })}>
+          <PermissionButton permission="leads.create" variant="accent" type="button" onClick={() => setForm({ lead: null })}>
             <Plus aria-hidden="true" />
             Add lead
           </PermissionButton>

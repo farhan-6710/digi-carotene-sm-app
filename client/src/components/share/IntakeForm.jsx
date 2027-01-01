@@ -62,7 +62,7 @@ export function IntakeForm({ token, organisationName, onSent }) {
         <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0">
           <input name="topic" value={form.topic} onChange={change} tabIndex={-1} autoComplete="off" />
         </div>
-        <Button type="submit" variant="primary" className="w-full" disabled={sendMutation.isPending || !canSend}>
+        <Button type="submit" variant="accent" className="w-full" disabled={sendMutation.isPending || !canSend}>
           {sendMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Send
         </Button>

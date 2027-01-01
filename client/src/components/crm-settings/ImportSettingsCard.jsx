@@ -31,7 +31,7 @@ export function ImportSettingsCard() {
       ) : null}
       <div className="grid gap-2 sm:flex sm:flex-wrap">
         {/* Duplicate detection needs the current leads, so wait for them. */}
-        <Button type="button" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setIsImportOpen(true)}>
+        <Button type="button" variant="accent" disabled={leadsQuery.isFetching || leadsQuery.isError} onClick={() => setIsImportOpen(true)}>
           <Upload aria-hidden="true" />
           Choose file
         </Button>

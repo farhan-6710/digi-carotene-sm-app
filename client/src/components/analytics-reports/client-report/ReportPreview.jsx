@@ -59,7 +59,7 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
             <Mail className="max-sm:hidden" aria-hidden="true" />
             Send by email
           </Button>
-          <Button type="button" variant="primary" disabled={Boolean(problem) || download.isPending} onClick={() => download.mutate()}>
+          <Button type="button" variant="accent" disabled={Boolean(problem) || download.isPending} onClick={() => download.mutate()}>
             {download.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Download aria-hidden="true" />}
             Download
           </Button>

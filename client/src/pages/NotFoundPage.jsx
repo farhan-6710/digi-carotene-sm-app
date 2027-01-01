@@ -16,7 +16,7 @@ export function NotFoundPage() {
         title="Page not found"
         text="There is no page at this address. Maybe it has a typing mistake, or the page was moved."
       >
-        <Button asChild>
+        <Button asChild variant="accent">
           <Link to="/">Go to the home page</Link>
         </Button>
       </MessageCard>

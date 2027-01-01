@@ -12,7 +12,7 @@ export function RouteErrorPage() {
         title="This page did not open"
         text="Load it again. If that does not help, tell the person who looks after the app."
       >
-        <Button type="button" onClick={() => window.location.reload()}>
+        <Button type="button" variant="accent" onClick={() => window.location.reload()}>
           Load again
         </Button>
       </MessageCard>

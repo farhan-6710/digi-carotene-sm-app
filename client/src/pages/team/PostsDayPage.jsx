@@ -57,7 +57,7 @@ export function PostsDayPage() {
         back={back}
         oneSmallAction
         actions={
-          <PermissionButton permission="posts.create" variant="primary" asChild>
+          <PermissionButton permission="posts.create" variant="accent" asChild>
             <Link to={addPath}>
               <Plus aria-hidden="true" />
               Add posts

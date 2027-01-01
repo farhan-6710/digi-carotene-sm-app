@@ -13,7 +13,7 @@ export function AccessChoices({ checkButton }) {
       <section className={BOX_CLASS}>
         <h2 className="font-semibold">You run an agency</h2>
         <p className="text-pretty text-muted-foreground">Create an organisation for your team and clients.</p>
-        <Button asChild className="w-full">
+        <Button asChild variant="accent" className="w-full">
           <Link to={CREATE_ORGANISATION_PATH}>Create organisation</Link>
         </Button>
       </section>

@@ -29,7 +29,7 @@ export function DesktopOAuthBridgePage() {
           title={`Go back to ${BRAND.name}`}
           text="The desktop app finishes signing in. You can close this tab then."
         >
-          <Button asChild>
+          <Button asChild variant="accent">
             <a href={link}>Open the desktop app</a>
           </Button>
         </MessageCard>

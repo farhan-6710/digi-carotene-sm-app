@@ -18,7 +18,6 @@ export function SalesLostReasonsChart({ metrics, scope }) {
       description="See why you lost leads in this period."
       data={data}
       valueLabel="Leads"
-      color="var(--destructive)"
       emptyMessage="No leads lost in this period."
       action={
         <CardLink to={buildSalesLeadsLink(scope, { stages: ["lost"], becameInPeriod: ["lost"] })}>

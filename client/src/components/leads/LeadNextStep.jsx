@@ -33,13 +33,13 @@ export function LeadNextStep({ lead, canEdit, openItems, onOpen, onCloseItem }) 
         {canEdit ? (
           <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
             {isWon ? (
-              <Button type="button" variant="primary" className="max-sm:w-full" onClick={() => onOpen("convert")}>
+              <Button type="button" variant="accent" className="max-sm:w-full" onClick={() => onOpen("convert")}>
                 Convert to client
               </Button>
             ) : null}
             <Button
               type="button"
-              variant={isWon ? "outline" : "primary"}
+              variant={isWon ? "outline" : "accent"}
               className={isOpen ? "max-sm:w-full" : "max-sm:flex-1"}
               onClick={() => onOpen("log")}
             >
