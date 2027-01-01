@@ -106,7 +106,7 @@ shadcn parts are in `components/ui/`, ReUI parts in `components/reui/`, our own 
 - **DataTable:** a row has one cell per column, in the same order. On a phone each row becomes a card by itself, so a cell never writes its column name. Title, count and `actions` stand in the header bar, search and filters in the `toolbar` below it.
 - **TableFilters:** each filter has its name above a box of one line. `FilterSelect`, `FilterMenu` and `MultiSelect` do this themselves, any other field goes into a `FilterField`. Alone in a toolbar, `FilterSelect` and `FilterMenu` have `hasNameInside`: "Status: Active".
 - **StatusLabel:** with `steps` a ring that fills in teal and ends in a green check, without them a badge. `needsYou` turns both amber: only when the person looking has to act.
-- **StatsCards:** the label with a quiet `note` in the header bar. In the panel the number, its `valueNote` and the icon tile on the right, below them one line of words or small `badges`, each a number and a word. No graphs. On the Dashboard the tile has the `color` of the card, which is that of its most urgent part: red overdue, amber due today or to approve, else its quiet colour, and grey when the number did not load. Everywhere else the tile is teal.
+- **StatsCards:** the label with a quiet `note` in the header bar. In the panel the number, its `valueNote` and the icon tile on the right, below them one line of words or small `badges`, each a number and a word, teal for upcoming and green for posted or approved. No graphs. On the Dashboard the tile has the `color` of the card, which is that of its most urgent part: red overdue, amber due today or to approve, else its quiet colour, and grey when the number did not load. Everywhere else the tile is teal.
 - **SortableList:** only the handle moves a row, by mouse, finger or keyboard. It shows all rows. Switch it off while a filter hides rows.
 - **An icon alone** shows its name on hover: give `Button` a `title` or `aria-label`.
 
@@ -138,7 +138,6 @@ The first card says without scrolling what this is, how it is going and what to 
 - **`AppBottomNav`** on a phone: at most five, with New in the middle and Menu at the end. What floats stands above it.
 - **Search** finds pages and records. A page that is not in the sidebar needs an entry in `constants/layout/teamSearchPages.js`.
 - **A card of the Dashboard** is a `Frame`: icon, title, count and a link in the header bar, rows with thin lines in the panel.
-- **Number cards of the Dashboard** have the same colours in every picture (`PART_COLORS`): green posted or approved, teal upcoming or active, amber due today or to approve, red overdue, grey no date or inactive.
 - **Words on the Dashboard:** Overdue, Due today, Upcoming, No date, Posted. No other words for the same thing.
 - **Row icons on the Dashboard** have a tint (`DASHBOARD_TINTS`): amber waits for a yes or a change, blue is an appointment, teal is work to do.
 - `PageContent` sets the space between the parts of a page. A page never sets its own.
