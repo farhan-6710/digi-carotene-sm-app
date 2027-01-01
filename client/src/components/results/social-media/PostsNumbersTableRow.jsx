@@ -18,7 +18,7 @@ export function PostsNumbersTableRow({ post, numbers, order, gridClass, isFacebo
         <div className="flex items-center gap-3">
           {isFacebook ? null : <PostPicture src={post.postThumbnail} className="size-11" />}
           <div className="min-w-0">
-            <p className="line-clamp-2 font-medium wrap-anywhere">{post.caption}</p>
+            <p className="line-clamp-2 font-semibold wrap-anywhere">{post.caption}</p>
             <p className="mt-0.5 text-xs font-normal text-muted-foreground">
               {isFacebook ? null : `${post.mediaType} · `}
               {format(new Date(post.postedAt), "MMM d, yyyy")}
@@ -33,7 +33,7 @@ export function PostsNumbersTableRow({ post, numbers, order, gridClass, isFacebo
           className={cn(
             "text-right tabular-nums",
             !isFacebook && "max-md:basis-[calc((100%-32px)/3)]!",
-            number.id === order && "font-medium",
+            number.id === order && "font-semibold",
           )}
         >
           {number.format(post)}

@@ -9,7 +9,7 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
       <div className="hidden md:block">
         <div className="grid items-center gap-4" style={gridStyle}>
           {row.leading.map((cell, index) => (
-            <div key={index} className={index === 0 ? "min-w-0 font-medium wrap-anywhere" : "min-w-0"}>
+            <div key={index} className={index === 0 ? "min-w-0 font-semibold wrap-anywhere" : "min-w-0"}>
               {cell}
             </div>
           ))}
@@ -24,7 +24,7 @@ export function MetricsTableRow({ row, columns, formatMetric, gridStyle }) {
       <div className="md:hidden">
         <div className="flex items-start justify-between gap-3">
           {/* The genders below an age have no first text */}
-          <span className="min-w-0 font-medium wrap-anywhere">{row.leading[0] || row.leading[1]}</span>
+          <span className="min-w-0 font-semibold wrap-anywhere">{row.leading[0] || row.leading[1]}</span>
           {row.leading[0] && row.leading[1] ? <span className="shrink-0">{row.leading[1]}</span> : null}
         </div>
         <dl className="mt-1.5 flex flex-wrap gap-y-1.5">

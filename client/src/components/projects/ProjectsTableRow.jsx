@@ -25,7 +25,7 @@ export function ProjectsTableRow({ project, to, gridClass, members, hasLinks, is
         />
       ) : null}
       <div>
-        <p className="font-medium">{project.project_name}</p>
+        <p className="font-semibold">{project.project_name}</p>
         <p className="text-xs font-normal text-muted-foreground">{project.clients?.client_name}</p>
       </div>
       <div>

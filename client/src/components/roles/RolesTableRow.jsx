@@ -11,7 +11,7 @@ import { describeRole } from "@/utils/roles/rolePermissions";
 export function RolesTableRow({ role, gridClass, onEdit, onDelete }) {
   return (
     <DataTableRow className={gridClass}>
-      <div className="font-medium wrap-anywhere">{role.name}</div>
+      <div className="font-semibold wrap-anywhere">{role.name}</div>
       <div>
         {role.member_count === 0 ? (
           <span className="text-muted-foreground">Nobody</span>

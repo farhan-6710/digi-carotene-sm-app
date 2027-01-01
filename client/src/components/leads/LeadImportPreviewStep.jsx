@@ -68,7 +68,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
             {sorted.slice(start, end).map((row) => (
               <tr key={row.rowNumber} className="transition-colors hover:bg-accent/50">
                 <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
-                <td className="px-3 py-2 font-medium">{row.columns.name || <EmptyCell />}</td>
+                <td className="px-3 py-2 font-semibold">{row.columns.name || <EmptyCell />}</td>
                 <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
                   {resultText(row)}
                 </td>

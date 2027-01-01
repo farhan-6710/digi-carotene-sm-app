@@ -13,7 +13,7 @@ export function AuditLogTableRow({ entry, lookups }) {
 
   return (
     <DataTableRow className={cn("items-start", AUDIT_LOG_TABLE.gridClass)}>
-      <p className="font-medium">{entry.actor?.member_name ?? "System"}</p>
+      <p className="font-semibold">{entry.actor?.member_name ?? "System"}</p>
       <div>
         {path && entry.entity_name ? (
           <Link to={path} className="block text-primary hover:underline [overflow-wrap:anywhere]">

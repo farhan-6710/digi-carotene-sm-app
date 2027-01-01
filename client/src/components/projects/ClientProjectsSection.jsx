@@ -43,7 +43,7 @@ export function ClientProjectsSection({ projects, devProjects, otherProjects }) 
         renderRow={(project) => (
           <li key={project.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-card py-2.5 transition-colors hover:bg-accent/50">
             <div className="min-w-0">
-              <Link to={PROJECT_PAGES[project.kind](project.id)} className="font-medium wrap-anywhere hover:text-primary hover:underline">
+              <Link to={PROJECT_PAGES[project.kind](project.id)} className="font-semibold wrap-anywhere hover:text-primary hover:underline">
                 {project.project_name}
               </Link>
               <p className="text-xs text-muted-foreground">

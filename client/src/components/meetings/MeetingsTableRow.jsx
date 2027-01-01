@@ -19,13 +19,13 @@ export function MeetingsTableRow({ meeting, leaderName, onOpen }) {
       className={MEETINGS_TABLE.gridClass}
     >
       <div>
-        <span className="block font-medium">{meetingDayText(meeting.from_date)}</span>
+        <span className="block font-semibold">{meetingDayText(meeting.from_date)}</span>
         <span className="block text-xs font-normal text-muted-foreground">
           {meetingTimeText(meeting)}
         </span>
       </div>
       <div>
-        <span className="block font-medium [overflow-wrap:anywhere]">{meeting.lead?.name ?? "Lead"}</span>
+        <span className="block font-semibold [overflow-wrap:anywhere]">{meeting.lead?.name ?? "Lead"}</span>
         {meeting.lead ? <LeadStageLabel stage={meeting.lead.stage} /> : null}
       </div>
       <div className="max-md:order-1! max-md:basis-full!">

@@ -30,7 +30,7 @@ export function PostsTopClientsTable({ clients }) {
           key={client.name}
           className={GRID_CLASS}
         >
-          <div className="flex items-center gap-2 font-medium max-md:flex-nowrap! max-md:basis-full!">
+          <div className="flex items-center gap-2 font-semibold max-md:flex-nowrap! max-md:basis-full!">
             <span
               className="w-5 shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
             >
@@ -39,7 +39,7 @@ export function PostsTopClientsTable({ clients }) {
             {client.name}
           </div>
           <div
-            className={cn(PHONE_CELL_CLASS, "text-right font-medium tabular-nums")}
+            className={cn(PHONE_CELL_CLASS, "text-right font-semibold tabular-nums")}
           >
             {client.posts}
           </div>

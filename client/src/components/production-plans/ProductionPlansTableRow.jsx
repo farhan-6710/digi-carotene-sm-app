@@ -29,7 +29,7 @@ export function ProductionPlansTableRow({ plan, person, isSelected, canSelect, o
         />
       ) : null}
       <div>
-        <p className="font-medium wrap-anywhere">{plan.plan_name}</p>
+        <p className="font-semibold wrap-anywhere">{plan.plan_name}</p>
         <p className="text-xs font-normal text-muted-foreground">{plan.clients?.client_name}</p>
       </div>
       <div>

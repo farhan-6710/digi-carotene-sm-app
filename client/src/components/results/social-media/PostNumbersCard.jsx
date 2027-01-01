@@ -33,7 +33,7 @@ export function PostNumbersCard({ post, usual }) {
           {NUMBERS.map(({ id, label, format }) => (
             <tr key={id} className="text-right">
               <th scope="row" className="py-2 text-left font-normal">{label}</th>
-              <td className="py-2 font-medium">{format(post[id])}</td>
+              <td className="py-2 font-semibold">{format(post[id])}</td>
               {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
               {usual ? (
                 <td className="py-2">

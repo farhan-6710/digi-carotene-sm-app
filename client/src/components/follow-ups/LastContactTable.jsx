@@ -65,7 +65,7 @@ export function LastContactTable({ leads }) {
           className={gridClass}
         >
           <div>
-            <span className="block font-medium [overflow-wrap:anywhere]">{lead.name}</span>
+            <span className="block font-semibold [overflow-wrap:anywhere]">{lead.name}</span>
             {lead.company ? <span className="block text-xs font-normal text-muted-foreground">{lead.company}</span> : null}
           </div>
           <div>

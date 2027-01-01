@@ -28,7 +28,7 @@ export function PostsTableRow({ post, gridClass, isOneDay, canUpdate, isSelected
           ariaLabel={`Select ${title}`}
         />
       ) : null}
-      <div className="font-medium">
+      <div className="font-semibold">
         <p className="wrap-anywhere">{title}</p>
         <p className="mt-0.5 text-xs font-normal wrap-anywhere text-muted-foreground">
           {[getPostPlace(post), (post.socials ?? []).join(", ")].filter(Boolean).join(" · ")}

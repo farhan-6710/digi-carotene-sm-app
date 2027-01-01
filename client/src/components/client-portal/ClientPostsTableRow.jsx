@@ -16,7 +16,7 @@ export function ClientPostsTableRow({ post }) {
   return (
     <DataTableRow className={CLIENT_POSTS_TABLE.gridClass}>
       <div>
-        <p className="font-medium wrap-anywhere">{getPostTitle(post)}</p>
+        <p className="font-semibold wrap-anywhere">{getPostTitle(post)}</p>
         <p className="text-xs font-normal text-muted-foreground">
           {[postTypeLabels[post.post_type], post.project_name].filter(Boolean).join(" · ")}
         </p>

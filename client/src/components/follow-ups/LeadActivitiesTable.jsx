@@ -89,7 +89,7 @@ export function LeadActivitiesTable() {
               to={buildLeadDetailPath(activity.leadId)}
               className={gridClass}
             >
-              <p className="font-medium [overflow-wrap:anywhere]">{activity.title}</p>
+              <p className="font-semibold [overflow-wrap:anywhere]">{activity.title}</p>
               <p className="[overflow-wrap:anywhere]">{activity.leadName}</p>
               <p>{ACTIVITY_KIND_LABELS[activity.kind]}</p>
               <div>

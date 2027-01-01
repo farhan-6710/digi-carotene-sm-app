@@ -27,7 +27,7 @@ export function ClientProjectsTable({ projects, isLoading, emptyPicture, emptyMe
           to={project.detailPath}
           className={CLIENT_PROJECTS_TABLE.gridClass}
         >
-          <p className="font-medium wrap-anywhere">{project.project_name}</p>
+          <p className="font-semibold wrap-anywhere">{project.project_name}</p>
           <p>{projectKindLabel(project.project_kind)}</p>
           <p>{project.manager_name ?? <EmptyCell />}</p>
           {project.project_kind === "sm" ? (

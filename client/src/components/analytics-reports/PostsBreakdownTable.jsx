@@ -26,7 +26,7 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
           key={row.id}
           className={GRID_CLASS}
         >
-          <div className="flex items-center gap-2 font-medium max-md:flex-nowrap!">
+          <div className="flex items-center gap-2 font-semibold max-md:flex-nowrap!">
             <span
               className="w-5 shrink-0 text-xs font-normal text-muted-foreground tabular-nums"
             >
@@ -41,7 +41,7 @@ export function PostsBreakdownTable({ title, rows, emptyMessage, nameHeader }) {
               ) : null}
             </span>
           </div>
-          <div className="text-right font-medium tabular-nums">
+          <div className="text-right font-semibold tabular-nums">
             {row.total}
           </div>
           <div className="text-right tabular-nums">

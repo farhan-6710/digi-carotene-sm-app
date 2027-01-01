@@ -11,9 +11,9 @@ import { formatDuration, formatShootTime } from "@/utils/shoot-bookings/shootTim
 export function ShootsTableRow({ booking, gridClass, isTeamView, canComplete, actions }) {
   return (
     <DataTableRow className={gridClass}>
-      {isTeamView ? <p className="font-medium wrap-anywhere">{booking.client_name || <EmptyCell />}</p> : null}
+      {isTeamView ? <p className="font-semibold wrap-anywhere">{booking.client_name || <EmptyCell />}</p> : null}
       <div>
-        <p className={isTeamView ? undefined : "font-medium"}>{formatShootDay(booking.shoot_date)}</p>
+        <p className={isTeamView ? undefined : "font-semibold"}>{formatShootDay(booking.shoot_date)}</p>
         {/* How far away it is only matters while the shoot is still open */}
         {booking.status === "booked" ? (
           <p className="text-xs font-normal text-muted-foreground">{daysAwayText(booking.shoot_date)}</p>

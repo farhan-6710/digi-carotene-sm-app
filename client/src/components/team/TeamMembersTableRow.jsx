@@ -23,7 +23,7 @@ export function TeamMembersTableRow({ member, gridClass, isAdmin, isSelected, on
         <div className="flex items-center gap-3">
           <PersonAvatar name={member.member_name} />
           <div className="min-w-0">
-            <span className="block font-medium">{member.member_name}</span>
+            <span className="block font-semibold">{member.member_name}</span>
             <span className="block text-xs font-normal wrap-anywhere text-muted-foreground">{member.email}</span>
           </div>
         </div>

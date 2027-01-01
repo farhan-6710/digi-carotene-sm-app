@@ -42,7 +42,7 @@ export function ClientProductionPlansSection({ plans }) {
             <div className="min-w-0">
               <Link
                 to={buildProductionPlanDetailPath(plan.id)}
-                className="font-medium wrap-anywhere hover:text-primary hover:underline"
+                className="font-semibold wrap-anywhere hover:text-primary hover:underline"
               >
                 {plan.plan_name}
               </Link>

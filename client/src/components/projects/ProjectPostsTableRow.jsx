@@ -23,7 +23,7 @@ export function ProjectPostsTableRow({ post, isSelected, canSelect, onToggleSele
           ariaLabel={`Select ${title}`}
         />
       ) : null}
-      <div className="font-medium">{title}</div>
+      <div className="font-semibold">{title}</div>
       <div>
         <StatusLabel label={statusLabels[post.status]} {...POST_STEPS[post.status]} />
       </div>

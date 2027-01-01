@@ -19,7 +19,7 @@ function ClientProductionPlansTableRow({ plan }) {
       to={buildClientProductionPlanDetailPath(plan.id)}
       className={CLIENT_PRODUCTION_PLANS_TABLE.gridClass}
     >
-      <p className="font-medium wrap-anywhere">{plan.plan_name}</p>
+      <p className="font-semibold wrap-anywhere">{plan.plan_name}</p>
       <div>
         {plan.shoot_date ? (
           <>

@@ -23,7 +23,7 @@ export function CampaignsTableRow({ campaign, adAccountId, isGoogle, currencyCod
       className={CAMPAIGNS_TABLE_GRID_CLASS}
     >
       <div>
-        <p className="font-medium wrap-anywhere">{campaign.name}</p>
+        <p className="font-semibold wrap-anywhere">{campaign.name}</p>
         <p className="text-xs text-muted-foreground">{campaignTypeLabel(isGoogle, campaign.objective)}</p>
       </div>
       <div>

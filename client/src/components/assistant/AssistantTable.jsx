@@ -8,7 +8,7 @@ export function AssistantTable({ head, rows, renderCell }) {
       <ul className="divide-y rounded-md border">
         {rows.map(([name, ...values], rowIndex) => (
           <li key={rowIndex} className="px-3 py-2.5">
-            <p className="font-medium">{renderCell(name)}</p>
+            <p className="font-semibold">{renderCell(name)}</p>
             <dl className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
               {values.map((value, index) => (
                 <div key={index} className="flex justify-between gap-2">

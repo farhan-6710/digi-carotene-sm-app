@@ -18,7 +18,7 @@ export function ClientTasksTableRow({ task }) {
       className={CLIENT_TASKS_TABLE.gridClass}
     >
       <div>
-        <p className="font-medium wrap-anywhere">{task.title}</p>
+        <p className="font-semibold wrap-anywhere">{task.title}</p>
         {note ? <p className="mt-0.5 line-clamp-2 text-xs font-normal text-muted-foreground">{note}</p> : null}
       </div>
       <p className="wrap-anywhere">{task.projects?.project_name ?? <EmptyCell />}</p>

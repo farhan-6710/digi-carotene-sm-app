@@ -39,7 +39,7 @@ export function NotificationRow({ notification }) {
   });
 
   const targetName = (
-    <span className="font-medium">
+    <span className="font-semibold">
       {target.key ? <span className="whitespace-nowrap">{target.key} </span> : null}
       {getTargetName(notification, isClient)}
     </span>
@@ -50,7 +50,7 @@ export function NotificationRow({ notification }) {
       {isUnread ? <span className="sr-only">Unread: </span> : null}
       {actor ? (
         <>
-          <span className="font-medium">{actor.name}</span> {words} {targetName}
+          <span className="font-semibold">{actor.name}</span> {words} {targetName}
         </>
       ) : (
         <>

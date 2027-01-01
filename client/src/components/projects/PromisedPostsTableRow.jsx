@@ -18,13 +18,13 @@ export function PromisedPostsTableRow({ project, progress }) {
       className={PROMISED_POSTS_GRID_CLASS}
     >
       <div>
-        <p className="font-medium">{project.project_name}</p>
+        <p className="font-semibold">{project.project_name}</p>
         <p className="text-xs font-normal text-muted-foreground">{project.clients?.client_name}</p>
       </div>
       <div>
         {promised > 0 ? (
           <>
-            <p className="mb-2 w-full font-medium tabular-nums">
+            <p className="mb-2 w-full font-semibold tabular-nums">
               {done} of {promised} done
             </p>
             <PromisedPostsBar promised={promised} done={done} expected={expected} />

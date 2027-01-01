@@ -25,7 +25,7 @@ export function ClientsTableRow({ client, gridClass, isSelected, canSelect, onTo
         />
       ) : null}
       <div>
-        <span className="block font-medium">{client.client_name}</span>
+        <span className="block font-semibold">{client.client_name}</span>
         {client.primary_contact_name ? (
           <span className="block text-xs font-normal text-muted-foreground">{client.primary_contact_name}</span>
         ) : null}

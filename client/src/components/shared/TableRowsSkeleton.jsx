@@ -24,7 +24,7 @@ export function TableRowsSkeleton({ columns, gridClass, gridStyle }) {
             style={gridStyle}
           >
             {columns.map((column, index) => (
-              <div key={column.id ?? index} className={cn("min-w-0 space-y-2", column.align === "right" && "md:text-right")}>
+              <div key={column.id ?? index} className={cn("min-w-0 space-y-2", column.align === "right" && "md:flex md:justify-end")}>
                 <p className="truncate">{getCellText(index, nameIndex)}</p>
                 {index === nameIndex ? <p className="truncate">A line below it</p> : null}
               </div>

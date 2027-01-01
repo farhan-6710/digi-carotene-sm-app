@@ -10,7 +10,7 @@ export function OrganisationsTableRow({ organisation, gridClass, isOwn, onChange
 
   return (
     <DataTableRow className={gridClass}>
-      <div className="font-medium wrap-anywhere">{name}</div>
+      <div className="font-semibold wrap-anywhere">{name}</div>
       <div className="wrap-anywhere">{organisation.email ?? <EmptyCell />}</div>
       <div>{formatDate(organisation.created_at)}</div>
       <div className="text-right tabular-nums">{organisation.member_count}</div>

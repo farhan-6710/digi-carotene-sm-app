@@ -58,7 +58,7 @@ export function PostsDayPanel({ day, posts, isLoading }) {
             {posts.length > 0 ? (
               <>
                 {" · "}
-                <Link to={buildPostsDayPath(day, searchParams)} className="font-medium text-primary hover:underline">
+                <Link to={buildPostsDayPath(day, searchParams)} className="font-semibold text-primary hover:underline">
                   Open day
                 </Link>
               </>

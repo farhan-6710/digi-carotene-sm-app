@@ -41,7 +41,7 @@ export function ClientsReportTable({ summaries, isLoading, periodLabel, statuses
       {cutSummaries(summaries, start, end).map((summary) => (
         <div key={summary.clientName}>
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-muted/50 px-card py-2">
-            <span className="font-medium">{summary.clientName}</span>
+            <span className="font-semibold">{summary.clientName}</span>
             <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span>{summary.totalPosts} posts</span>
               <span>{summary.postedCount} posted</span>

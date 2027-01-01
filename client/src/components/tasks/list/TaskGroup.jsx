@@ -54,7 +54,7 @@ export function TaskGroup({ group, filterKey, onDropTask, rowProps }) {
         <span className={cn("truncate font-semibold", group.id === "overdue" && "text-destructive")}>{group.label}</span>
         <span className="text-muted-foreground tabular-nums">{tasks.length}</span>
         {lateCount > 0 && group.id !== "overdue" ? (
-          <span className="ml-auto shrink-0 text-xs font-medium text-destructive tabular-nums">{lateCount} late</span>
+          <span className="ml-auto shrink-0 text-xs font-semibold text-destructive tabular-nums">{lateCount} late</span>
         ) : null}
       </button>
       {isOpen ? (

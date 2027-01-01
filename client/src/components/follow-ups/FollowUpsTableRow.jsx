@@ -15,7 +15,7 @@ export function FollowUpsTableRow({ row, ownerName, gridClass, onOpen }) {
       className={gridClass}
     >
       <div>
-        <span className="block font-medium [overflow-wrap:anywhere]">{row.lead.name}</span>
+        <span className="block font-semibold [overflow-wrap:anywhere]">{row.lead.name}</span>
         <LeadStageLabel stage={row.lead.stage} />
       </div>
       <div>

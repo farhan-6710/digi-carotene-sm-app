@@ -28,7 +28,7 @@ export function AccountRow({ row, onEdit, onUpdateNumbers }) {
             <Icon className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="font-medium wrap-anywhere">{name}</p>
+            <p className="font-semibold wrap-anywhere">{name}</p>
             <p className="mt-0.5 text-xs font-normal wrap-anywhere text-muted-foreground">
               {[ACCOUNT_KIND_LABEL[platform], externalId, getAccountDetail(account)].filter(Boolean).join(" · ")}
             </p>

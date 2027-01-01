@@ -39,7 +39,7 @@ export function LeadsBoardColumn({ stage, leads, isFullWidth, isDragging, onDrag
       )}
     >
       <header className="space-y-0.5 px-3 py-2.5">
-        <h2 className="flex items-center justify-between gap-2 font-medium">
+        <h2 className="flex items-center justify-between gap-2 font-semibold">
           <LeadStageLabel stage={stage.key} />
           <span className="text-muted-foreground tabular-nums">{leads.length}</span>
         </h2>
