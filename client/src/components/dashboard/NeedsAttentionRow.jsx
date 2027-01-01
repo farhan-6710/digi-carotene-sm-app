@@ -9,7 +9,8 @@ import { daysFromToday } from "@/utils/shared/dayText";
 
 // One thing that waits for the person looking: what, for whom and since when. What is overdue has a red badge, what is
 // for today an amber one. day: such as "2026-12-23", if it has one.
-// action: where the row leads. The whole row is the link, and a phone shows only an arrow.
+// action: where the row leads. The whole row is the link, and a phone shows only an arrow. A click on the arrow's button
+// goes through it to the link below.
 // children: buttons that solve it right here
 export function NeedsAttentionRow({ kind, title, detail, since, day, isLate, to, action, children }) {
   const Icon = DASHBOARD_ICONS[kind];
@@ -48,7 +49,7 @@ export function NeedsAttentionRow({ kind, title, detail, since, day, isLate, to,
           aria-hidden="true"
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
-            "font-normal group-hover:bg-accent max-sm:size-8 max-sm:px-0",
+            "pointer-events-none font-normal group-hover:bg-accent max-sm:size-8 max-sm:px-0",
           )}
         >
           <span className="max-sm:hidden">{action}</span>
