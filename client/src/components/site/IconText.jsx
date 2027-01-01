@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/shared/FadeIn";
 export function IconText({ icon: Icon, title, text }) {
   return (
     <FadeIn className="flex gap-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg raised-icon [--face:var(--primary)] text-primary-foreground">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <Icon className="size-4.5" aria-hidden="true" />
       </span>
       <div className="space-y-1">

@@ -33,7 +33,7 @@ export function BenchmarkCard({ view, item, canApprove, onEdit, onHistory }) {
   const { benchmark } = view;
 
   return (
-    <FadeIn as="section" className="space-y-3 raised-card p-4 sm:p-5">
+    <FadeIn as="section" className="space-y-3 card-surface p-4 sm:p-5">
       <h2 className="section-title">Benchmark</h2>
 
       {benchmark ? (

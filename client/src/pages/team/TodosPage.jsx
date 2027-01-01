@@ -20,7 +20,7 @@ export function TodosPage() {
       actions={
         <>
           <TodosQuickAddBar />
-          <Button variant="accent" onClick={() => setIsFormOpen(true)}>
+          <Button variant="primary" onClick={() => setIsFormOpen(true)}>
             <Plus aria-hidden="true" /> Add to-do
           </Button>
         </>

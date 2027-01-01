@@ -5,7 +5,7 @@ import { ButtonTooltip } from "@/components/shared/ButtonTooltip";
 import { cn } from "@/lib/utils";
 
 const FIELD_CLASS = cn(
-  "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1.5 text-sm transition-colors",
+  "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border border-input bg-card px-2 py-1 text-sm transition-colors",
   "focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30",
 );
 

@@ -1,134 +1,154 @@
+@import "@fontsource-variable/inter";
 @import "@fontsource/ovo";
 @import "@fontsource/merriweather/latin-700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./styles/theme-transition.css";
-@import "./styles/raised.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* Every colour of the app. The exact logo teal (#028595) is also in client/brand_manifest.js, which can't read these.
    What each token is for: docs/DESIGN.md */
 :root {
-  /* The brand teal, for buttons, bars, lines and the focus ring. One step darker than the logo, so that white text on it is readable */
+  /* The brand teal: the main action, what is chosen, progress and the focus ring. One step darker than the logo, so that white text on it is readable */
   --primary: #027482;
   --primary-foreground: #ffffff;
   /* Links and other teal text. In dark mode text must be lighter than a button with white text on it */
   --primary-text: #027482;
-  --secondary: #dcedef;
-  --secondary-foreground: #10282c;
 
-  /* Orange, for the most important button. One step darker than the logo, so that its text is readable */
-  --accent: #c94a00;
-  --accent-foreground: #ffffff;
-
-  /* The orange of the logo: what waits for you */
-  --attention: #e25505;
-  --attention-text: #b04200;
-  --attention-soft: #fdeee4;
-  --attention-line: #f3c7ab;
-
-  /* Red: late, errors and delete */
-  --destructive: #b3261e;
-  --destructive-text: #b3261e;
-  --destructive-foreground: #ffffff;
-
-  --background: #f5f7f7;
-  --foreground: #10282c;
-  --card: #ffffff;
-  --popover: #ffffff;
-  --muted: #edf1f1;
-  --muted-foreground: #4f666a;
-  --border: #e2e7e7;
-  /* The empty part of a bar, and the scrollbar */
-  --track: #d5dfe0;
-
+  /* The colours with a meaning. Each is readable on a card as text, such as text-success. Its -foreground is the stronger text on a light tint of it, as in a badge */
   /* Green: done, or better than before */
-  --status-done: #2a7038;
+  --success: #147a3a;
+  --success-foreground: #14532d;
+  /* Amber: waits for you, or soon due. Its text is darker, because amber is too light to read on white */
+  --warning: #d97706;
+  --warning-text: #9c5600;
+  --warning-foreground: #78350f;
+  /* Blue: information, or planned */
+  --info: #1d5fd1;
+  --info-foreground: #1e3a8a;
+  /* Red: late, errors and delete */
+  --destructive: #b82424;
+  --destructive-foreground: #991b1b;
+
+  /* Neutral surfaces. secondary: a chosen item. accent: under the mouse. muted: a quiet area */
+  --background: #f7f7f7;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --secondary: #ededed;
+  --secondary-foreground: #171717;
+  --accent: #f1f1f1;
+  --accent-foreground: #171717;
+  --muted: #f1f1f1;
+  --muted-foreground: #636363;
+  --border: #e5e5e5;
+  /* The border of a field or an outline button, a little stronger than that of a card */
+  --input: #d9d9d9;
+  --ring: var(--primary);
+  /* The empty part of a bar, and the scrollbar */
+  --track: #dedede;
+
+  /* The orange of the logo. Only for the logo and the second chart colour */
+  --logo-orange: #e25505;
 
   /* The two brand colours: teal for the main numbers, orange for what they are compared with */
   --chart-1: #028595;
-  --chart-2: #e25505;
+  --chart-2: var(--logo-orange);
 
-  /* The light on the edge of a card, and the shadows of cards and of what floats.
-     No light here: on a white card it can only be a darker line, which looks like a dirty edge */
-  --shine: transparent;
-  --card-shadow: 0 1px 2px 0 rgb(16 40 44 / 0.04), 0 8px 24px -8px rgb(16 40 44 / 0.1);
-  --floating-shadow: 0 16px 40px -12px rgb(16 40 44 / 0.28);
+  /* The shadow of what floats: menus, popups and sheets */
+  --floating-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.22);
 }
 
 .dark {
   --primary: #028090;
-  --primary-foreground: #ffffff;
   --primary-text: #00b6cf;
-  --secondary: #12363c;
-  --secondary-foreground: #e8f0f0;
 
-  --accent: #c94a00;
-  --accent-foreground: #ffffff;
+  --success: #34c77b;
+  --success-foreground: #5bd998;
+  --warning: #f0b429;
+  --warning-text: #f0b429;
+  --warning-foreground: #f6c851;
+  --info: #6ba6ff;
+  --info-foreground: #93bfff;
+  --destructive: #f87171;
+  --destructive-foreground: #fca5a5;
 
-  --attention: #ff7a2e;
-  --attention-text: #ffa267;
-  --attention-soft: #2d1d13;
-  --attention-line: #5b3520;
-
-  --destructive: #cc3a30;
-  --destructive-foreground: #ffffff;
-  --destructive-text: #ff8a80;
-
-  /* The surfaces are the neutral greys of DayFlow */
-  --background: #131313;
-  --foreground: #e8f0f0;
-  --card: #1a1a1a;
-  --popover: #141414;
-  --muted: #2a2a2a;
-  --muted-foreground: #9bafb2;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #171717;
+  --card-foreground: #f5f5f5;
+  --popover: #1c1c1c;
+  --popover-foreground: #f5f5f5;
+  --secondary: #2e2e2e;
+  --secondary-foreground: #f5f5f5;
+  --accent: #262626;
+  --accent-foreground: #f5f5f5;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
   --border: #2c2c2c;
-  --track: #363636;
+  --input: #3a3a3a;
+  --track: #383838;
 
-  --status-done: #7fcf8c;
-
+  --logo-orange: #ff7a2e;
   --chart-1: #00a3b9;
-  --chart-2: #ff7a2e;
 
-  --shine: rgb(232 240 240 / 0.09);
-  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.4), 0 6px 16px -6px rgb(0 0 0 / 0.6);
-  --floating-shadow: 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --floating-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.6);
 }
 
 /* One step of every height, width, padding and gap: h-10 is 36 px. Change it here to make the whole app tighter or wider */
 @theme {
   --spacing: 0.225rem;
+
+  /* The three named spaces, such as p-card, gap-section and gap-controls */
+  /* Inside a card */
+  --spacing-card: 1rem;
+  /* Between the cards and parts of a page */
+  --spacing-section: 1rem;
+  /* Between the buttons of a toolbar */
+  --spacing-controls: 0.5rem;
 }
 
 @theme inline {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-attention: var(--attention);
-  --color-attention-text: var(--attention-text);
-  --color-attention-soft: var(--attention-soft);
-  --color-attention-line: var(--attention-line);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  /* text-primary and text-destructive take these, everything else takes the colour of the button */
-  --text-color-primary: var(--primary-text);
-  --text-color-destructive: var(--destructive-text);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-popover: var(--popover);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-track: var(--track);
-  --color-status-done: var(--status-done);
+  --color-logo-orange: var(--logo-orange);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  /* text-primary and text-warning take these, everything else takes the colour of the button or the bar */
+  --text-color-primary: var(--primary-text);
+  --text-color-warning: var(--warning-text);
 
-  --font-sans: "Ovo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Only for the public website */
+  --font-website: "Ovo", ui-serif, serif;
   /* Only for the name in the logo of the sidebar */
   --font-logo: "Merriweather", ui-serif, serif;
 
@@ -138,20 +158,19 @@
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.45;
 
-  /* 10 px for controls (md, lg), 16 px for cards (xl and up) */
+  /* 8 px for controls (md, lg), 12 px for cards (xl and up), 6 px for badges */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 10px;
-  --radius-xl: 16px;
-  --radius-2xl: 16px;
-  --radius-3xl: 16px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
 
   /* Moves that change the size of something, such as the sidebar: a quick start and a soft end */
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Cards: shadow-card, already in raised-card. What floats: shadow-floating */
+  /* The only shadow. Everything that does not float is flat */
   --shadow-*: initial;
-  --shadow-card: var(--card-shadow);
   --shadow-floating: var(--floating-shadow);
 }
 
@@ -167,24 +186,31 @@
   }
 }
 
+/* A card: flat, with a thin border. In this layer classes such as border-primary or rounded-lg win over it */
+@layer components {
+  .card-surface {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background-color: var(--card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+  }
+}
+
 /* The one title of a page */
 @utility page-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  @media (width >= 48rem) {
-    font-size: 1.75rem;
-  }
 }
 
 /* The title of a section, a card, a sheet or a popup */
 @utility section-title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 /* A line that is drawn through a text when it is done. Turn it on with data-done="true" */
@@ -205,11 +231,8 @@
 @utility big-number {
   font-size: 1.5rem;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.015em;
-  @media (width >= 48rem) {
-    font-size: 1.75rem;
-  }
 }
 
 /* Lets a finger hit a small control: the area around it grows to 44 px. The element needs a position, such as `relative` */

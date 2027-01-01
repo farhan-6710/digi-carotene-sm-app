@@ -47,7 +47,7 @@ export function TaskComments({ task, note }) {
   });
 
   return (
-    <section className="raised-card p-4 sm:p-5">
+    <section className="card-surface p-4 sm:p-5">
       <h2 className="section-title">Comments</h2>
       {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
 

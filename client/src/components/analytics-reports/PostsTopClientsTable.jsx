@@ -34,7 +34,7 @@ export function PostsTopClientsTable({ clients }) {
               className={cn(
                 "inline-flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                 index === 0
-                  ? "raised-icon [--face:var(--primary)] text-primary-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground",
               )}
             >
@@ -54,7 +54,7 @@ export function PostsTopClientsTable({ clients }) {
           <div className={cn(PHONE_CELL_CLASS, "text-right text-sm text-primary")}>
             {client.posted}
           </div>
-          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm", client.backlogs > 0 ? "text-attention-text" : "text-muted-foreground")}>
+          <div className={cn(PHONE_CELL_CLASS, "text-right text-sm", client.backlogs > 0 ? "text-warning" : "text-muted-foreground")}>
             {client.backlogs}
           </div>
         </div>

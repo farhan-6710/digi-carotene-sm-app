@@ -64,7 +64,7 @@ export function PostActivityGraph({ posts }) {
   const { year, weeks, monthLabels } = useMemo(() => buildYearActivity(posts), [posts]);
 
   return (
-    <FadeIn className="raised-card p-4 sm:p-5">
+    <FadeIn className="card-surface p-4 sm:p-5">
       <h2 className="section-title">{year} posts per day</h2>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">
         Each square is one day. A darker teal means more posts published.

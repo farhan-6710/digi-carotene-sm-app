@@ -14,7 +14,7 @@ For every change, in `client/` and `server/`. If a rule blocks you, ask the owne
 - A tiny file with one importer belongs in that importer, unless a test covers it.
 - **Every value is written once:** brand, colours, page addresses, API addresses, query keys, limits.
 - Same problem, same solution. Copy the pattern that is already there.
-- Files stay under 120 lines (not `components/ui/` and tests). Split by job; never squeeze code to fit.
+- Files stay under 120 lines (not `components/ui/`, `components/reui/` and tests). Split by job; never squeeze code to fit.
 - Plain JavaScript (`.js`, `.jsx`), also for shadcn components. Never change an object in place, make a new one.
 - Delete unused code, files and packages at once. Git keeps the history.
 

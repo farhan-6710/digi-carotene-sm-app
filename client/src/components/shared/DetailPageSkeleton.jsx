@@ -17,12 +17,12 @@ export function DetailPageSkeleton({ back, hasPicture = false }) {
   // From one record to the next the link back stays
   const isSameBackLink = useIsSamePage(back?.label);
   const work = (
-    <div className="raised-card px-4 sm:px-5">
+    <div className="card-surface px-card">
       <RowsSkeleton rows={6} />
     </div>
   );
   const facts = (
-    <div className="raised-card px-4 sm:px-5">
+    <div className="card-surface px-card">
       <RowsSkeleton rows={4} />
     </div>
   );

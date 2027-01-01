@@ -15,7 +15,7 @@ export function AddProjectPostButton({ project }) {
   });
 
   return (
-    <PermissionButton permission="posts.create" variant="accent" asChild>
+    <PermissionButton permission="posts.create" variant="primary" asChild>
       <Link to={addPostPath}>
         <Plus aria-hidden="true" />
         Add post

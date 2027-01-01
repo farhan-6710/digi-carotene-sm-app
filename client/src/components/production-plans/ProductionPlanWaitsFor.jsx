@@ -18,7 +18,7 @@ export function ProductionPlanWaitsFor({ contents, access }) {
   if (!ownCount && !others.length) return <EmptyCell />;
   return (
     <>
-      {ownCount > 0 ? <p className="font-semibold text-attention-text">You: {ownCount}</p> : null}
+      {ownCount > 0 ? <p className="font-semibold text-warning">You: {ownCount}</p> : null}
       {others.length > 0 ? <p className="text-xs text-muted-foreground">{others.join(" · ")}</p> : null}
     </>
   );

@@ -11,7 +11,7 @@ const isOpen = (task) => task.status !== "done" && task.status !== "cancelled";
 // A task waits for the client when the team asked them something
 export const isWaitingForClient = (task) => task.status === "waiting_on_client";
 
-// The status of a task for StatusLabel, orange when it waits for the client
+// The status of a task for StatusLabel, amber when it waits for the client
 export function getClientTaskStatus(task) {
   const needsYou = isWaitingForClient(task);
   return {

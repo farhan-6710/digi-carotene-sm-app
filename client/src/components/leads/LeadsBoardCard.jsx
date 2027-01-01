@@ -29,7 +29,7 @@ export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
       }}
       onDragEnd={() => onDraggingChange(false)}
       className={cn(
-        "space-y-3 raised-card rounded-lg p-3 transition-colors hover:border-primary",
+        "space-y-3 card-surface rounded-lg p-3 transition-colors hover:border-primary",
         canMove && "md:cursor-grab md:active:cursor-grabbing",
       )}
     >
@@ -43,7 +43,7 @@ export function LeadsBoardCard({ lead, canMove, onMove, onDraggingChange }) {
           <LeadNextFollowUp lead={lead} />
         </p>
       </div>
-      <div className="flex min-h-8.5 items-center gap-2">
+      <div className="flex min-h-8 items-center gap-2">
         {lead.owner ? (
           <span title={lead.owner.member_name}>
             <PersonAvatar name={lead.owner.member_name} className="size-6 text-xs" />

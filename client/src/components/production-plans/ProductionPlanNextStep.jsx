@@ -12,7 +12,7 @@ export function ProductionPlanNextStep({ step, onAddContent, onOpenContents }) {
         step.action ? (
           <Button
             type="button"
-            variant="accent"
+            variant="primary"
             onClick={() => (step.action === "add" ? onAddContent() : onOpenContents(step.contents))}
           >
             {BUTTON_LABELS[step.action]}

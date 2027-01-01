@@ -36,7 +36,7 @@ export function IntakeForm({ token, organisationName, onSent }) {
   }
 
   return (
-    <FadeIn className="mx-auto max-w-lg raised-card p-5 sm:p-6">
+    <FadeIn className="mx-auto max-w-lg card-surface p-5 sm:p-6">
       <h1 className="page-title wrap-anywhere">Contact {organisationName}</h1>
       <p className="mt-2 text-muted-foreground">Tell us how to reach you. A phone number or an email is enough.</p>
       {/* noValidate: the server checks the values */}
@@ -62,7 +62,7 @@ export function IntakeForm({ token, organisationName, onSent }) {
         <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0">
           <input name="topic" value={form.topic} onChange={change} tabIndex={-1} autoComplete="off" />
         </div>
-        <Button type="submit" variant="accent" className="w-full" disabled={sendMutation.isPending || !canSend}>
+        <Button type="submit" variant="primary" className="w-full" disabled={sendMutation.isPending || !canSend}>
           {sendMutation.isPending ? <LoadingSpinner size="sm" className="text-current" /> : null}
           Send
         </Button>

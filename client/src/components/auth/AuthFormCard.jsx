@@ -17,7 +17,7 @@ export function AuthFormCard({ view }) {
   const Form = FORMS[view];
 
   return (
-    <div className="raised-card p-5 sm:p-7">
+    <div className="card-surface p-5 sm:p-7">
       <FadeInOnChange tab={view} className="space-y-6">
         <Form />
       </FadeInOnChange>

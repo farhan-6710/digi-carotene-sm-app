@@ -38,7 +38,7 @@ export function DeleteOrganisationCard({ organisation }) {
       title="Delete organisation"
       description="Deletes all data for everyone. This cannot be undone."
       actions={
-        <Button type="button" variant="destructive-outline" onClick={openDialog}>
+        <Button type="button" variant="destructive" onClick={openDialog}>
           Delete organisation
         </Button>
       }

@@ -48,7 +48,7 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
   });
 
   return (
-    <FadeIn as="section" aria-label="Report preview" className="min-w-0 raised-card">
+    <FadeIn as="section" aria-label="Report preview" className="min-w-0 card-surface">
       <div className="flex items-start justify-between gap-3 border-b max-sm:flex-col max-sm:items-stretch px-4 py-4 sm:px-5">
         <div className="min-w-0">
           <h2 className="section-title break-words">{client.name}</h2>
@@ -59,7 +59,7 @@ export function ReportPreview({ organisation, client, accounts, from, to }) {
             <Mail className="max-sm:hidden" aria-hidden="true" />
             Send by email
           </Button>
-          <Button type="button" variant="accent" disabled={Boolean(problem) || download.isPending} onClick={() => download.mutate()}>
+          <Button type="button" variant="primary" disabled={Boolean(problem) || download.isPending} onClick={() => download.mutate()}>
             {download.isPending ? <LoadingSpinner size="sm" className="text-current" /> : <Download aria-hidden="true" />}
             Download
           </Button>

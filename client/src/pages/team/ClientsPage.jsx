@@ -60,7 +60,7 @@ export function ClientsPage() {
       error={clients.error?.message}
       onRetry={() => void clients.refetch()}
       actions={
-        <PermissionButton permission="clients.create" variant="accent" onClick={() => setIsFormOpen(true)}>
+        <PermissionButton permission="clients.create" variant="primary" onClick={() => setIsFormOpen(true)}>
           <Plus aria-hidden="true" />
           Add client
         </PermissionButton>

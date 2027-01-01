@@ -60,7 +60,7 @@ export function TaskNextStep({ task, reviewerName }) {
           {mainStep ? (
             <Button
               type="button"
-              variant={task.status === "done" ? "outline" : "accent"}
+              variant={task.status === "done" ? "outline" : "primary"}
               disabled={isSaving}
               aria-busy={isSaving}
               onClick={() => changeStatus(mainStep)}

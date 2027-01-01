@@ -1,7 +1,7 @@
 import { compareWithUsual } from "@/utils/results/social-media/usualPost";
 import { cn } from "@/lib/utils";
 
-const COLORS = { up: "font-semibold text-status-done", down: "font-semibold text-destructive" };
+const COLORS = { up: "font-semibold text-success", down: "font-semibold text-destructive" };
 
 // How a number of a post does next to a usual post: "45% more" in green, "32% less" in red. A small difference has no colour
 export function UsualText({ now, usual }) {

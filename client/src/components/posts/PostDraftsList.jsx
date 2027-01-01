@@ -12,7 +12,7 @@ export function PostDraftsList({ drafts, activeId, disabled, onSelect, onRemove 
   const indicatorId = useId();
 
   return (
-    <FadeIn as="aside" className="self-start raised-card p-3 lg:sticky lg:top-6">
+    <FadeIn as="aside" className="self-start card-surface p-3 lg:sticky lg:top-6">
       <h2 className="px-1 pb-2 section-title">{drafts.length} posts to save</h2>
       <ul className="space-y-1">
         {drafts.map((draft, index) => {

@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 function getStepColor({ isDone, isCurrent, needsYou }) {
   if (isDone) return "bg-primary";
   if (!isCurrent) return "bg-track";
-  return needsYou ? "bg-attention" : "bg-primary/45";
+  return needsYou ? "bg-warning" : "bg-primary/45";
 }
 
 // How far something is, as named steps over the full width. names: one for each step. done: how many are filled.
-// isWaiting: the next step waits for somebody. needsYou: it waits for the person looking, so it is orange.
+// isWaiting: the next step waits for somebody. needsYou: it waits for the person looking, so it is amber.
 // currentName: other words for the step it is on, such as "Blocked"
 export function StepsBar({ names, done, isWaiting = false, needsYou = false, currentName }) {
   const current = isWaiting ? done : done - 1;

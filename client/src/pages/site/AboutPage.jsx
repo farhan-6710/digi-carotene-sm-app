@@ -33,7 +33,7 @@ export function AboutPage() {
 
       <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2">
         {ABOUT_TEXTS.map(({ title, text }) => (
-          <FadeIn key={title} className="space-y-3 raised-card p-5 sm:p-7">
+          <FadeIn key={title} className="space-y-3 card-surface p-5 sm:p-7">
             <h2 className="text-xl font-semibold">{title}</h2>
             <p className="text-base leading-relaxed text-muted-foreground">{text}</p>
           </FadeIn>

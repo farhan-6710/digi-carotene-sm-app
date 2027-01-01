@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button";
 // step: made by getMemberNextStep. onAct: what the button does when the step opens no page, for those who manage the team
 export function TeamMemberNextStep({ step, canManage, onAct }) {
   const button = step.to ? (
-    <Button asChild variant="accent">
+    <Button asChild variant="primary">
       <Link to={step.to}>{step.action}</Link>
     </Button>
   ) : (
-    <Button type="button" variant="accent" onClick={onAct}>
+    <Button type="button" variant="primary" onClick={onAct}>
       {step.action}
     </Button>
   );

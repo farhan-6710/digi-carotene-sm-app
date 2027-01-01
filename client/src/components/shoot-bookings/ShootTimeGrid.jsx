@@ -44,7 +44,7 @@ export function ShootTimeGrid({
               onClick={() => onSelect(time)}
             >
               {time === selected ? (
-                <SlidingTabIndicator id={indicatorId} className="-inset-px raised-button [--face:var(--primary)]" />
+                <SlidingTabIndicator id={indicatorId} className="-inset-px bg-primary" />
               ) : null}
               {formatClock(time)}
             </Button>

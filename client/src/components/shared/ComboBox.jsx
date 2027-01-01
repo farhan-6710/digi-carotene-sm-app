@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
 
 const INPUT_CLASS = cn(
-  "h-10 w-full cursor-text rounded-md border border-border bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
+  "h-9 w-full cursor-text rounded-md border border-input bg-card pl-3 pr-10 text-base font-normal text-foreground outline-none transition-colors sm:text-sm",
   "placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
 );
 

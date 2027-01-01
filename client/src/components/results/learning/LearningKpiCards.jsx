@@ -23,7 +23,7 @@ export function LearningKpiCards({ view, selectedKey, onSelect }) {
             aria-pressed={isSelected}
             onClick={() => onSelect(kpi.key)}
             className={cn(
-              "relative isolate flex min-w-0 cursor-pointer flex-col gap-1 raised-card p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              "relative isolate flex min-w-0 cursor-pointer flex-col gap-1 card-surface p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary",
               STAT_CARD_COLORS[index % STAT_CARD_COLORS.length].line,
             )}
           >

@@ -33,7 +33,7 @@ export function TaskActivityList({ taskId, version }) {
   return (
     <div className="space-y-3">
       {errorBanner}
-      <div className="raised-card">
+      <div className="card-surface">
         <PagedList
           rows={entries}
           renderRow={(entry) => (

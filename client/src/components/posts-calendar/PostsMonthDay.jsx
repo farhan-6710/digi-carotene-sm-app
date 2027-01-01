@@ -42,7 +42,7 @@ export function PostsMonthDay({ day, posts, selectedDate, indicatorId, onSelect 
         )}
       >
         {isSelected ? (
-          <SlidingTabIndicator id={`${indicatorId}-number`} radius={16} className="raised-icon [--face:var(--primary)]" />
+          <SlidingTabIndicator id={`${indicatorId}-number`} radius={16} className="bg-primary" />
         ) : null}
         {format(day, "d")}
       </span>

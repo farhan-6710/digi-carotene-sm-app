@@ -30,7 +30,7 @@ export function ClientProjectHero({ project, eyebrow, back, actions, hasDueDate,
           <DetailNextStep
             title={waiting.length === 1 ? "This task waits for you" : `${waiting.length} tasks wait for you. The first one`}
             button={
-              <Button variant="accent" asChild>
+              <Button variant="primary" asChild>
                 <Link to={buildClientTaskDetailPath(firstTask.id)}>Open task</Link>
               </Button>
             }

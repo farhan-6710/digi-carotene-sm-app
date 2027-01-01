@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { friendlyErrorText } from "@/utils/shared/friendlyErrorText";
 
 const TOAST_STYLES = {
-  success: { icon: CircleCheckIcon, iconClass: "text-status-done", borderClass: "border-status-done/40" },
+  success: { icon: CircleCheckIcon, iconClass: "text-success", borderClass: "border-success/40" },
   error: { icon: OctagonXIcon, iconClass: "text-destructive", borderClass: "border-destructive/40" },
   info: { icon: InfoIcon, iconClass: "text-primary", borderClass: "border-primary/30" },
 };

@@ -43,7 +43,7 @@ export function AppHeader({
       <div className="flex shrink-0 items-center gap-2 md:ml-auto">
         {hasNewMenu ? (
           <NewMenu align="end">
-            <Button type="button" variant="accent" className="hidden md:inline-flex">
+            <Button type="button" variant="primary" className="hidden md:inline-flex">
               <Plus aria-hidden="true" />
               New
             </Button>
