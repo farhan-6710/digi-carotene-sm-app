@@ -64,7 +64,7 @@ export function DevProjectDetailPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ProjectTasksHero
         project={project}
         tasks={tasks.data}

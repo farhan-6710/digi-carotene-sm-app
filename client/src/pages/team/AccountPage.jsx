@@ -34,10 +34,10 @@ export function AccountPage() {
         ) : null}
       </AccountPersonCard>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-section lg:grid-cols-2">
         {/* A role may leave out projects and plans */}
         {can("projects.read") || can("productionPlans.read") ? (
-          <div className="min-w-0 space-y-6">
+          <div className="min-w-0 space-y-section">
             <AccountWork />
           </div>
         ) : null}

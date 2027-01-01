@@ -36,7 +36,7 @@ export function AppLayout({ homePath, portalName, sidebar, hasNewMenu = false, h
         <m.main
           layoutScroll
           {...scrollPosition}
-          className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-6 pb-14 sm:px-6 md:pb-6 lg:px-8"
+          className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-section pb-14 sm:px-6 md:pb-6"
         >
           <Outlet />
         </m.main>

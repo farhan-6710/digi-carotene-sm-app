@@ -40,7 +40,7 @@ export function ClientProductionPlanDetailPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ProductionPlanDetail
         plan={plan}
         contents={plan.contents}

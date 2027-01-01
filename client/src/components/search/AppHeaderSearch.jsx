@@ -58,11 +58,11 @@ export function AppHeaderSearch({ pages, findsRecords = false }) {
         aria-label={label}
         aria-keyshortcuts="Meta+K Control+K"
         onClick={() => changeOpen(true)}
-        className="touch-area relative ml-auto w-10 px-0 font-normal text-muted-foreground md:ml-0 md:w-full md:min-w-0 md:max-w-sm md:shrink md:justify-start md:px-3"
+        className="ml-auto w-9 px-0 font-normal text-muted-foreground md:ml-0 md:w-full md:max-w-sm md:min-w-0 md:shrink md:justify-start md:px-2.5"
       >
         <Search aria-hidden="true" />
         <span className="hidden min-w-0 flex-1 truncate text-left md:block">{label}</span>
-        <kbd className="hidden rounded border px-1.5 text-xs lg:block">⌘K</kbd>
+        <kbd className="hidden rounded-sm border bg-muted px-1.5 text-xs lg:block">⌘K</kbd>
       </Button>
 
       <Dialog open={isOpen} onOpenChange={changeOpen}>

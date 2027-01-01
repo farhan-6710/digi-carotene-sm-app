@@ -23,9 +23,9 @@ export function AppHeader({
   onToggleSidebar,
 }) {
   return (
-    <FadeIn as="header" kind="header" className="flex h-16 shrink-0 items-center gap-2 border-b bg-card px-4 sm:px-6">
+    <FadeIn as="header" kind="header" className="flex h-14 shrink-0 items-center gap-controls border-b bg-card px-4 sm:px-6">
       <Link to={homePath} className="mr-1 shrink-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden">
-        <img src={BRAND.logo.mark} alt={`${BRAND.name}, start page`} className="h-8 w-auto" />
+        <img src={BRAND.logo.mark} alt={`${BRAND.name}, start page`} className="h-7 w-auto" />
       </Link>
       <Button
         type="button"
@@ -40,10 +40,10 @@ export function AppHeader({
 
       <AppHeaderSearch {...search} />
 
-      <div className="flex shrink-0 items-center gap-2 md:ml-auto">
+      <div className="flex shrink-0 items-center gap-controls md:ml-auto">
         {hasNewMenu ? (
           <NewMenu align="end">
-            <Button type="button" variant="primary" className="hidden md:inline-flex">
+            <Button type="button" variant="outline" className="hidden md:inline-flex">
               <Plus aria-hidden="true" />
               New
             </Button>

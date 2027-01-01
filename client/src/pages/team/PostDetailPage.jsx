@@ -66,7 +66,7 @@ export function PostDetailPage() {
   ];
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <PostHero post={post} back={back} canUpdate={can("posts.update", post)} onEdit={() => setIsFormOpen(true)} onDeleted={leave} />
       {error ? <ErrorBanner message={error} onRetry={retry} /> : null}
       <DetailColumns side={<DetailsCard details={details} />}>

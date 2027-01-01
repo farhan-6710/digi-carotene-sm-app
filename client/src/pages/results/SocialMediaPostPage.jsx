@@ -40,7 +40,7 @@ export function SocialMediaPostPage() {
   }
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <PostResults
         key={page.post.id}
         post={page.post}

@@ -17,7 +17,7 @@ export function SearchResults({ results, activeIndex, isLoading, onSelect, onHov
       {results.map((result, index) => (
         <div key={`${result.kind}-${result.id}`} role="presentation">
           {results[index - 1]?.kind === result.kind ? null : (
-            <p className="px-2 pt-2 pb-1 text-xs font-semibold text-muted-foreground">{SEARCH_KIND_LABELS[result.kind]}</p>
+            <p className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">{SEARCH_KIND_LABELS[result.kind]}</p>
           )}
           <button
             type="button"
@@ -28,11 +28,11 @@ export function SearchResults({ results, activeIndex, isLoading, onSelect, onHov
             onMouseEnter={() => onHover(index)}
             onClick={() => onSelect(result)}
             className={cn(
-              "flex min-h-12.5 w-full md:min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-left md:min-h-9.5",
+              "flex min-h-12.5 w-full cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-left md:min-h-9",
               index === activeIndex && "bg-secondary text-secondary-foreground",
             )}
           >
-            <span className="truncate font-medium">{result.label}</span>
+            <span className="truncate">{result.label}</span>
             <span className="shrink-0 text-xs text-muted-foreground">{result.hint}</span>
           </button>
         </div>

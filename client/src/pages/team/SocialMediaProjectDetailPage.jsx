@@ -65,7 +65,7 @@ export function SocialMediaProjectDetailPage() {
   const canSeePosts = can("posts.read");
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <SocialMediaProjectHero
         project={project}
         posts={canSeePosts ? posts : null}

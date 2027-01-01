@@ -63,7 +63,7 @@ export function ProductionPlanDetailPage() {
   const access = getTeamPlanAccess(person, plan);
 
   return (
-    <PageContent className="space-y-5">
+    <PageContent>
       <ProductionPlanDetail
         plan={plan}
         contents={plan.contents}

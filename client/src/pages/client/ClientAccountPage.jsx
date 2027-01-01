@@ -39,8 +39,8 @@ export function ClientAccountPage() {
     >
       <AccountPersonCard about="You can follow your posts, projects and results, approve plans and book shoots." />
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <div className="min-w-0 space-y-6">
+      <div className="grid items-start gap-section lg:grid-cols-2">
+        <div className="min-w-0 space-y-section">
           <ContactAgencyCard contactName={client?.account_owner?.member_name} />
           <SignInCard emailHelp="Your access belongs to this email. To use another one, contact us." />
         </div>

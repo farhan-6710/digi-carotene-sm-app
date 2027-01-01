@@ -19,9 +19,9 @@ export function AppSidebarHeader({ homePath, portalName, isCollapsed, onNavigate
       to={homePath}
       onClick={onNavigate}
       aria-label={`${BRAND.name} ${smallText}, start page`}
-      className="flex h-16 shrink-0 items-center justify-center border-b px-3 outline-none max-md:px-12 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+      className="flex h-14 shrink-0 items-center justify-center border-b px-3 outline-none max-md:px-12 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
     >
-      <img src={BRAND.logo.mark} alt="" className="h-8 w-auto max-w-none shrink-0" />
+      <img src={BRAND.logo.mark} alt="" className="h-7 w-auto max-w-none shrink-0" />
       <span
         className={cn(
           "grid min-w-0 transition-[grid-template-columns,opacity] duration-500 ease-smooth",
@@ -29,7 +29,7 @@ export function AppSidebarHeader({ homePath, portalName, isCollapsed, onNavigate
         )}
       >
         <span className="flex min-w-0 flex-col overflow-hidden whitespace-nowrap">
-          <span className="pl-2.5 font-logo text-lg leading-tight font-bold">
+          <span className="pl-2.5 font-logo text-base leading-tight font-bold">
             <span className="text-primary">{FIRST_WORD}</span> <span className="text-logo-orange">{SECOND_WORD}</span>
           </span>
           <span title={smallText} className="truncate pl-2.5 text-xs leading-tight text-muted-foreground">

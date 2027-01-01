@@ -16,10 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 // The signed-in person in the header with the menu behind it: account, settings and sign out. On a small screen only the picture
-export function AppHeaderAccountMenu({
-  accountPath,
-  settingsPath,
-}) {
+export function AppHeaderAccountMenu({ accountPath, settingsPath }) {
   const { name, role, picture } = useSignedInPerson();
   const signOut = useSignOutConfirm();
 
@@ -32,12 +29,12 @@ export function AppHeaderAccountMenu({
             variant="outline"
             size="icon"
             aria-label={`Account menu for ${name}`}
-            className="rounded-full lg:w-auto lg:justify-start lg:gap-2 lg:pr-2.5 lg:pl-1"
+            className="lg:w-auto lg:justify-start lg:gap-2 lg:pr-2 lg:pl-1"
           >
-            <PersonAvatar name={name} src={picture} />
-            <span className="hidden max-w-32 min-w-0 text-left leading-tight lg:block">
+            <PersonAvatar name={name} src={picture} className="size-7" />
+            <span className="hidden max-w-32 min-w-0 text-left text-xs leading-tight lg:block">
               <span className="block truncate">{name}</span>
-              <span className="block truncate text-xs leading-tight font-normal text-muted-foreground">{role}</span>
+              <span className="block truncate font-normal text-muted-foreground">{role}</span>
             </span>
             <ChevronDown className="hidden text-muted-foreground lg:block" aria-hidden="true" />
           </Button>
