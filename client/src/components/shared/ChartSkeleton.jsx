@@ -1,3 +1,4 @@
+import { Frame, FrameHeader, FramePanel, FrameTitle } from "@/components/reui/frame";
 import { LoadingSkeleton } from "@/components/shared/LoadingSkeleton";
 import { cn } from "@/lib/utils";
 
@@ -5,12 +6,16 @@ import { cn } from "@/lib/utils";
 export function ChartSkeleton({ count = 1, chartClassName = "h-64" }) {
   return (
     <LoadingSkeleton>
-      <div className={cn("grid gap-6", count > 1 && "lg:grid-cols-2")}>
+      <div className={cn("grid gap-section", count > 1 && "lg:grid-cols-2")}>
         {Array.from({ length: count }, (_, index) => (
-          <div key={index} className="card-surface p-card">
-            <h3 className="mb-4 section-title">Chart title here</h3>
-            <div className={cn("rounded-lg", chartClassName)} />
-          </div>
+          <Frame key={index}>
+            <FrameHeader>
+              <FrameTitle>Chart title here</FrameTitle>
+            </FrameHeader>
+            <FramePanel>
+              <div className={cn("rounded-lg", chartClassName)} />
+            </FramePanel>
+          </Frame>
         ))}
       </div>
     </LoadingSkeleton>

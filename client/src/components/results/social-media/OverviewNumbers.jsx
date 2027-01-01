@@ -1,9 +1,9 @@
 import { Eye, Heart, UserPlus, Users } from "lucide-react";
 
-import { ChangeText } from "@/components/results/social-media/ChangeText";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { dayLabel, formatCompact } from "@/utils/results/shared/formatters";
+import { getChangePercent } from "@/utils/results/social-media/comparePeriods";
 
 function getComparedText(hasNumbers, periodBefore) {
   if (!hasNumbers) return "There are no numbers for these days yet. Choose an older period.";
@@ -13,6 +13,17 @@ function getComparedText(hasNumbers, periodBefore) {
   const { days, from, to } = periodBefore;
   const length = days === 1 ? "day" : `${days} days`;
   return `Compared with the ${length} before: ${dayLabel(from)} – ${dayLabel(to)}.`;
+}
+
+// How much a number changed, for its card: "↑ 12%" and "from 1,240". before: the number of the period before
+function describeChange(now, before) {
+  const percent = getChangePercent(now, before);
+  if (percent === null) return { description: `${formatCompact(before)} before` };
+  if (percent === 0) return { description: "Same as before" };
+  return {
+    change: { text: `${Math.abs(percent)}%`, isGood: percent > 0, direction: percent > 0 ? "up" : "down" },
+    description: `from ${formatCompact(before)}`,
+  };
 }
 
 // The four numbers of the overview, each next to the one of the period before.
@@ -25,8 +36,7 @@ export function OverviewNumbers({ followers, now, before, periodBefore, hasNumbe
     icon,
     label,
     value: shown?.[id] === undefined ? "—" : formatCompact(shown[id]),
-    description:
-      shown?.[id] === undefined || before?.[id] === undefined ? null : <ChangeText now={shown[id]} before={before[id]} />,
+    ...(shown?.[id] === undefined || before?.[id] === undefined ? {} : describeChange(shown[id], before[id])),
   });
 
   const cards = [

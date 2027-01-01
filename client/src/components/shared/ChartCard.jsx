@@ -1,7 +1,9 @@
+import { Frame, FrameDescription, FrameHeader, FramePanel, FrameTitle } from "@/components/reui/frame";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { FadeInOnChange } from "@/components/shared/FadeInOnChange";
 
-// A card with a title around a chart. Without data it shows emptyMessage.
+// A card around a chart: the title, a quiet line and `action` in the header bar, the chart in the panel.
+// Without data it shows emptyMessage.
 // contentOf: what the chart is of, such as the chosen number. It comes in softly when that changes
 export function ChartCard({
   title,
@@ -13,26 +15,26 @@ export function ChartCard({
   children,
 }) {
   return (
-    <FadeIn className="flex min-w-0 flex-col card-surface p-card">
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="section-title">{title}</h2>
-          {description ? (
-            <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-          ) : null}
-        </div>
-        {action}
-      </div>
-
-      <FadeInOnChange tab={contentOf} className="flex flex-1 flex-col">
-        {isEmpty ? (
-          <div className="flex min-h-[200px] flex-1 items-center justify-center text-sm text-muted-foreground">
-            {emptyMessage}
+    <FadeIn as="section" className="grid min-w-0">
+      <Frame>
+        <FrameHeader className="flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="min-w-0">
+            <FrameTitle>{title}</FrameTitle>
+            {description ? <FrameDescription>{description}</FrameDescription> : null}
           </div>
-        ) : (
-          <div className="flex-1">{children}</div>
-        )}
-      </FadeInOnChange>
+          {action}
+        </FrameHeader>
+
+        <FramePanel className="flex flex-col">
+          <FadeInOnChange tab={contentOf} className="flex min-w-0 flex-1 flex-col">
+            {isEmpty ? (
+              <p className="flex min-h-50 flex-1 items-center justify-center text-center text-muted-foreground">{emptyMessage}</p>
+            ) : (
+              <div className="min-w-0 flex-1">{children}</div>
+            )}
+          </FadeInOnChange>
+        </FramePanel>
+      </Frame>
     </FadeIn>
   );
 }
