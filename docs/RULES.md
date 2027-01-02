@@ -90,7 +90,7 @@ Vitest, in `client/test/<area>/` and `server/test/`. Logic with edge cases (date
 ## Safety
 
 - Ask before a change of schema, access rules, login or integrations. [SECURITY](./SECURITY.md)
-- A refactor keeps behaviour, texts and design.
+- A refactor of the code keeps the behaviour, texts and design, unless the owner asks to change them too. A design refactor changes the look and keeps the behaviour.
 - The repository is public. Never commit `.env`, keys, or details of an open weakness. No secret in a `VITE_*` value.
 - Commit and push only when asked. A push to `main` changes the live site. [DEPLOY](./DEPLOY.md)
 
