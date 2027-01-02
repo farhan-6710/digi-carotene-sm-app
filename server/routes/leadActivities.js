@@ -9,7 +9,7 @@ import {
 import { checkId } from "../lib/checkId";
 
 // Addresses for what happens on a lead, under /lead-activities.
-// The kind is call, meeting, task, follow_up or attachment
+// The kind is call, meeting, task or follow_up
 const router = Router();
 router.param("kind", checkKind);
 router.param("id", checkId);
