@@ -1,12 +1,30 @@
-import { RenewalHint } from "@/components/clients/RenewalHint";
 import { DataTableRow } from "@/components/shared/DataTableRow";
 import { EmptyCell } from "@/components/shared/EmptyCell";
 import { RowCheckbox } from "@/components/shared/RowCheckbox";
 import { StatusLabel } from "@/components/shared/StatusLabel";
 import { buildClientDetailPath } from "@/constants/routes/clientsRoutes";
-import { getClientStatus } from "@/utils/clients/clientStatus";
+import { cn } from "@/lib/utils";
+import { getClientStatus, getRenewal } from "@/utils/clients/clientStatus";
 import { formatDate } from "@/utils/shared/formatDate";
 import { formatInr } from "@/utils/shared/formatInr";
+
+// How close the renewal of a client is, such as "In 12 days". Red when it is late, dark when it is soon
+function RenewalHint({ client }) {
+  const renewal = getRenewal(client);
+  if (!renewal) return null;
+
+  return (
+    <span
+      className={cn(
+        "text-xs text-muted-foreground",
+        renewal.isSoon && "font-semibold text-foreground",
+        renewal.isLate && "font-semibold text-destructive",
+      )}
+    >
+      {renewal.text}
+    </span>
+  );
+}
 
 // One client in the list. A click opens the client. Without onToggleSelect there is no check box, and without
 // canSelect it can't be ticked

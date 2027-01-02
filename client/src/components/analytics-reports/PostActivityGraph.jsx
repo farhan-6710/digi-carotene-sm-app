@@ -1,11 +1,16 @@
 import { useMemo } from "react";
 import { format, getDayOfYear, parseISO } from "date-fns";
 
-import { PostActivityLegend } from "@/components/analytics-reports/PostActivityLegend";
 import { ChartCard } from "@/components/shared/ChartCard";
-import { POST_ACTIVITY_CELL_CLASS, POST_ACTIVITY_COLORS, WEEKDAY_LABELS } from "@/constants/analytics-reports/postActivity";
 import { cn } from "@/lib/utils";
 import { buildYearActivity } from "@/utils/analytics-reports/postActivityGrid";
+
+const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// The colours of the squares, from no posts to 7 or more on a day
+const POST_ACTIVITY_COLORS = ["bg-track", "bg-primary/25", "bg-primary/50", "bg-primary/75", "bg-primary"];
+
+const POST_ACTIVITY_CELL_CLASS = "size-[11px] shrink-0";
 
 // On a phone only a part of the year fits, so the graph starts with the weeks before today, not with January
 function showThisMonth(graph) {
@@ -55,6 +60,21 @@ function WeekdayNames() {
           {label}
         </span>
       ))}
+    </div>
+  );
+}
+
+// "Less" to "More" with the colours of the activity graph
+function PostActivityLegend() {
+  return (
+    <div className="flex items-center justify-end gap-2 text-xs text-muted-foreground">
+      <span>Less</span>
+      <div className="flex items-center gap-1">
+        {POST_ACTIVITY_COLORS.map((color) => (
+          <span key={color} className={`size-[11px] rounded-[3px] ${color}`} />
+        ))}
+      </div>
+      <span>More</span>
     </div>
   );
 }

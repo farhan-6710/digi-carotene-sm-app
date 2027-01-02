@@ -35,6 +35,30 @@ function ChartNumber({ label, value, dot, isMain }) {
   );
 }
 
+// The numbers of both months, and their chart below
+function NumbersAndChart({ chart }) {
+  return (
+    <>
+      <dl className="grid grid-cols-3 divide-x border-b">
+        <ChartNumber
+          label="Posted on time"
+          value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
+          isMain
+        />
+        <ChartNumber label={`Posted in ${chart.primaryLabel}`} value={chart.primaryTotal} dot="bg-chart-1" />
+        <ChartNumber
+          label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
+          value={chart.compareTotal}
+          dot="bg-chart-2"
+        />
+      </dl>
+      <div className="p-card">
+        <PostsOnTimeChart chart={chart} />
+      </div>
+    </>
+  );
+}
+
 // Do posts go out on the day they were planned for, and are there more than in the month before?
 export function PostsOnTime() {
   const [primary, setPrimary] = useState(() => getFirstMonths().primary);
@@ -76,26 +100,7 @@ export function PostsOnTime() {
               </div>
             ) : null}
 
-            {chart ? (
-              <>
-                <dl className="grid grid-cols-3 divide-x border-b">
-                  <ChartNumber
-                    label="Posted on time"
-                    value={chart.onTimePercent === null ? "—" : `${chart.onTimePercent}%`}
-                    isMain
-                  />
-                  <ChartNumber label={`Posted in ${chart.primaryLabel}`} value={chart.primaryTotal} dot="bg-chart-1" />
-                  <ChartNumber
-                    label={`Posted in ${chart.compareLabel}, ${chart.comparedDays}`}
-                    value={chart.compareTotal}
-                    dot="bg-chart-2"
-                  />
-                </dl>
-                <div className="p-card">
-                  <PostsOnTimeChart chart={chart} />
-                </div>
-              </>
-            ) : null}
+            {chart ? <NumbersAndChart chart={chart} /> : null}
           </FadeInOnChange>
         </FramePanel>
       </Frame>

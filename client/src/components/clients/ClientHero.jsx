@@ -1,15 +1,38 @@
+import { Link } from "react-router";
+
 import { ClientDetailActions } from "@/components/clients/ClientDetailActions";
-import { ClientNextStep } from "@/components/clients/ClientNextStep";
 import { ContactButtons } from "@/components/shared/ContactButtons";
 import { PersonAvatar } from "@/components/shared/PersonAvatar";
 import { PersonName } from "@/components/shared/PersonName";
 import { DetailFact } from "@/components/shared/DetailFact";
 import { DetailHero } from "@/components/shared/DetailHero";
+import { DetailNextStep } from "@/components/shared/DetailNextStep";
 import { DetailNumbers } from "@/components/shared/DetailNumbers";
 import { StatusLabel } from "@/components/shared/StatusLabel";
+import { Button } from "@/components/ui/button";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
+import { usePermission } from "@/hooks/shared/usePermission";
 import { getClientStatus } from "@/utils/clients/clientStatus";
 import { buildClientNumbers } from "@/utils/clients/clientNumbers";
+
+// What to do next for a client, with one button. It is the last row of the top card. step: made by getClientNextStep
+function ClientNextStep({ client, step, onEdit }) {
+  const { can } = usePermission();
+  const canOpen = step.to && (!step.permission || can(step.permission));
+  const canEdit = !step.to && can("clients.update", client);
+
+  const button = canOpen ? (
+    <Button asChild variant="accent">
+      <Link to={step.to}>{step.action}</Link>
+    </Button>
+  ) : (
+    <Button type="button" variant="accent" onClick={onEdit}>
+      {step.action}
+    </Button>
+  );
+
+  return <DetailNextStep button={canOpen || canEdit ? button : null}>{step.text}</DetailNextStep>;
+}
 
 // The top card of a client: who they are, how to reach them, how it goes this month and what to do next.
 // posts: undefined when they did not load, null for a person who may not see them. nextStep: made by getClientNextStep

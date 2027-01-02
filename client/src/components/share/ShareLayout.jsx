@@ -2,15 +2,34 @@ import { Eye } from "lucide-react";
 
 import { PageContent } from "@/components/layout/PageContent";
 import { OrganisationLogo } from "@/components/organisation/OrganisationLogo";
-import { OrganisationName } from "@/components/organisation/OrganisationName";
-import { IntakeFormSkeleton } from "@/components/share/IntakeFormSkeleton";
 import { DetailPageSkeleton } from "@/components/shared/DetailPageSkeleton";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { RowsSkeleton } from "@/components/shared/RowsSkeleton";
 import { ThemeModeToggle } from "@/components/shared/ThemeModeToggle";
 import { MessageCard } from "@/components/site/MessageCard";
 import { Button } from "@/components/ui/button";
+
+// The name of an organisation as it stands next to its logo: the first word teal, the others orange. A long name is cut off
+function OrganisationName({ name }) {
+  const [firstWord, ...otherWords] = name.split(" ");
+
+  return (
+    <span title={name} className="truncate font-logo text-lg leading-tight font-bold">
+      <span className="text-primary">{firstWord}</span> <span className="text-logo-orange">{otherWords.join(" ")}</span>
+    </span>
+  );
+}
+
+// The card of the public form while it loads
+function IntakeFormSkeleton() {
+  return (
+    <div className="mx-auto max-w-lg card-surface p-5 sm:p-6">
+      <RowsSkeleton rows={5} />
+    </div>
+  );
+}
 
 // What stands in the middle of a shared page: its content, or why there is none
 function SharedContent({ shared, heading, isForm, children }) {

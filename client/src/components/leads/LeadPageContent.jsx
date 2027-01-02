@@ -3,20 +3,51 @@ import { useState } from "react";
 import { CloseActivityDialog } from "@/components/leads/CloseActivityDialog";
 import { ConvertedLeadNotice } from "@/components/leads/ConvertedLeadNotice";
 import { LeadDealCard } from "@/components/leads/LeadDealCard";
-import { LeadDetailsCard } from "@/components/leads/LeadDetailsCard";
 import { LeadHero } from "@/components/leads/LeadHero";
 import { LeadNextStep } from "@/components/leads/LeadNextStep";
-import { LeadOpenItems } from "@/components/leads/LeadOpenItems";
+import { LeadOpenItem } from "@/components/leads/LeadOpenItem";
 import { LeadPageForms } from "@/components/leads/LeadPageForms";
 import { LeadTimeline } from "@/components/leads/LeadTimeline";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { DetailColumns } from "@/components/shared/DetailColumns";
+import { DetailsCard } from "@/components/shared/DetailsCard";
+import { SectionCard } from "@/components/shared/SectionCard";
 import { useCrmSettings } from "@/hooks/crm-settings/useCrmSettings";
 import { useCrmMembers } from "@/hooks/leads/useCrmMembers";
 import { usePermission } from "@/hooks/shared/usePermission";
+import { buildLeadDetails, missingLeadFields } from "@/utils/leads/leadDetails";
 import { isOpenStage } from "@/utils/leads/leadStageRules";
 import { openTimelineItems } from "@/utils/leads/leadTimelineDays";
 import { buildLeadTimeline } from "@/utils/leads/leadTimeline";
+
+// What else is planned with a lead, after the next step in the top card. Without onCloseItem they can only be read
+function LeadOpenItems({ items, onCloseItem }) {
+  return (
+    <SectionCard title="Other open activities" count={items.length}>
+      <ul className="divide-y">
+        {items.map((item) => (
+          <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+            <LeadOpenItem item={item} onDone={onCloseItem && (() => onCloseItem(item))} />
+          </li>
+        ))}
+      </ul>
+    </SectionCard>
+  );
+}
+
+// What else is known about a lead. The empty fields stand together in one row, so the team knows what to ask
+function LeadDetailsCard({ lead }) {
+  const { picklistLabel } = useCrmSettings();
+  const missing = missingLeadFields(lead, picklistLabel);
+  const details = [
+    ...buildLeadDetails(lead, picklistLabel),
+    ...(missing.length > 0
+      ? [{ label: "Missing details", value: <span className="text-muted-foreground">{missing.join(", ")}</span> }]
+      : []),
+  ];
+
+  return <DetailsCard details={details} />;
+}
 
 // The page of a lead once it has loaded: who it is and the next step, then what happened, with the facts on the right.
 // data is the lead with everything on its timeline. errorBanner: shown when it did not load again

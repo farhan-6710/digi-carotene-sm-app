@@ -10,17 +10,26 @@ import { ShootsFilters } from "@/components/shoot-bookings/ShootsFilters";
 import { ShootsTable } from "@/components/shoot-bookings/ShootsTable";
 import { Button } from "@/components/ui/button";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
+import { SHOOT_BOOKING_STATUS_PARAM } from "@/constants/shoot-bookings/shootBookings";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useShootFilters } from "@/hooks/shoot-bookings/useShootFilters";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchProductionPlansByClientId } from "@/services/production-plans/productionPlansService";
 import { fetchShootBookings } from "@/services/shoot-bookings/shootBookingsService";
+import { matchesTableSearch } from "@/utils/shared/tableSearch";
+import { sortShootBookings } from "@/utils/shoot-bookings/shootBookingList";
 import { isUpcomingShoot } from "@/utils/shoot-bookings/shootTimes";
+
+const STATUS_VALUES = ["all", "booked", "completed", "cancelled"];
 
 // The shoots of the signed-in client, who can book and cancel them
 export function ClientShootsPage() {
   const { clientId } = useAuth();
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [statusChange, setStatusChange] = useState(null);
+
+  // The status filter, kept in the address, and the search on plan and notes
+  const [status, setStatus] = useUrlParam(SHOOT_BOOKING_STATUS_PARAM, "all", STATUS_VALUES);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Fetch the shoots, and the plans to link a new shoot to. Without the plans, booking still works
   const bookings = useQuery({ queryKey: QUERY_KEYS.SHOOT_BOOKINGS, queryFn: fetchShootBookings });
@@ -29,7 +38,12 @@ export function ClientShootsPage() {
     queryFn: () => fetchProductionPlansByClientId(clientId),
     enabled: Boolean(clientId),
   });
-  const filters = useShootFilters(bookings.data ?? []);
+
+  const shownBookings = (bookings.data ?? []).filter(
+    (booking) =>
+      (status === "all" || booking.status === status) &&
+      matchesTableSearch(searchQuery, [booking.plan_name, booking.notes]),
+  );
 
   return (
     <PageLayout
@@ -55,7 +69,7 @@ export function ClientShootsPage() {
       {bookings.isLoadingError ? null : (
         <ShootsTable
           title="Your shoots"
-          bookings={filters.filtered}
+          bookings={sortShootBookings(shownBookings)}
           isLoading={bookings.isPending}
           emptyPicture={bookings.data?.length ? "nothing-found" : "no-shoots"}
           emptyMessage={
@@ -72,7 +86,15 @@ export function ClientShootsPage() {
               ) : null}
             </div>
           )}
-          filters={<ShootsFilters filters={filters} isLoading={bookings.isPending} />}
+          filters={
+            <ShootsFilters
+              isLoading={bookings.isPending}
+              status={status}
+              onStatusChange={setStatus}
+              searchQuery={searchQuery}
+              onSearchQueryChange={setSearchQuery}
+            />
+          }
         />
       )}
     </PageLayout>

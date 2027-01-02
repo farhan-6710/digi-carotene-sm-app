@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { FollowUpsOwnerFilter } from "@/components/follow-ups/FollowUpsOwnerFilter";
 import { FollowUpsToDo } from "@/components/follow-ups/FollowUpsToDo";
 import { LastContactTable } from "@/components/follow-ups/LastContactTable";
 import { LeadActivitiesTable } from "@/components/follow-ups/LeadActivitiesTable";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { FilterSelect } from "@/components/shared/FilterSelect";
 import { PageTabs } from "@/components/shared/PageTabs";
 import { FOLLOW_UPS_TAB_PARAM, FOLLOW_UPS_TABS, SCOPE_ALL, SCOPE_ME } from "@/constants/follow-ups/followUps";
 import { FOLLOW_UPS_OWNER_PARAM } from "@/constants/routes/crmRoutes";
@@ -22,6 +22,24 @@ const TAB_IDS = FOLLOW_UPS_TABS.map((item) => item.id);
 function getScope({ canViewAll, pickedScope, teamMemberId }) {
   if (!canViewAll || pickedScope === teamMemberId) return SCOPE_ME;
   return pickedScope;
+}
+
+// Whose follow-ups to show. scope: "me", "all" or the id of a member
+function FollowUpsOwnerFilter({ scope, onChange }) {
+  const { teamMemberId } = useAuth();
+  const { ownerOptions, memberName, isLoading } = useCrmMembers();
+  const people = [
+    { value: SCOPE_ALL, label: "Everyone" },
+    { value: SCOPE_ME, label: "Me" },
+    ...ownerOptions.filter((option) => option.value !== teamMemberId),
+  ];
+  // Someone who left the team can still be in the address
+  const isListed = people.some((option) => option.value === scope);
+  const options = isListed ? people : [...people, { value: scope, label: memberName(scope) }];
+
+  return (
+    <FilterSelect hasNameInside label="Owner" value={scope} options={options} onChange={onChange} disabled={isLoading} />
+  );
 }
 
 // The first page of the CRM: who to contact today, and which leads go quiet

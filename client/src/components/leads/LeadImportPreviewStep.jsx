@@ -20,6 +20,22 @@ function resultText(row) {
   return row.duplicateOf ? "Already here" : "New";
 }
 
+// One row of the file, and what happens to it
+function PreviewRow({ row, picklistLabel }) {
+  return (
+    <tr className="transition-colors hover:bg-accent/50">
+      <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
+      <td className="px-3 py-2 font-semibold">{row.columns.name || <EmptyCell />}</td>
+      <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
+        {resultText(row)}
+      </td>
+      <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? <EmptyCell />}</td>
+      <td className="px-3 py-2">{row.columns.email ?? <EmptyCell />}</td>
+      <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || <EmptyCell />}</td>
+    </tr>
+  );
+}
+
 // Per-row validation and the duplicate mode, before anything is written
 export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChange }) {
   const { picklistLabel } = useCrmSettings();
@@ -67,16 +83,7 @@ export function LeadImportPreviewStep({ rows, duplicateMode, onDuplicateModeChan
           </thead>
           <tbody className="divide-y">
             {sorted.slice(start, end).map((row) => (
-              <tr key={row.rowNumber} className="transition-colors hover:bg-accent/50">
-                <td className="px-3 py-2 text-muted-foreground">{row.rowNumber}</td>
-                <td className="px-3 py-2 font-semibold">{row.columns.name || <EmptyCell />}</td>
-                <td className={cn("px-3 py-2", row.errors.length > 0 ? "text-destructive" : "text-muted-foreground")}>
-                  {resultText(row)}
-                </td>
-                <td className="px-3 py-2">{row.columns.phone_e164 ?? row.columns.phone ?? <EmptyCell />}</td>
-                <td className="px-3 py-2">{row.columns.email ?? <EmptyCell />}</td>
-                <td className="px-3 py-2">{picklistLabel("source", row.columns.source) || <EmptyCell />}</td>
-              </tr>
+              <PreviewRow key={row.rowNumber} row={row} picklistLabel={picklistLabel} />
             ))}
           </tbody>
         </table>

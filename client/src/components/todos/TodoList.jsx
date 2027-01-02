@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import { SquareCheckBig } from "lucide-react";
 
 import { DashboardCardHeading } from "@/components/dashboard/DashboardCardHeading";
+import { DashboardEmpty } from "@/components/dashboard/DashboardEmpty";
 import { Frame, FramePanel } from "@/components/reui/frame";
 import { CardLink } from "@/components/shared/CardLink";
 import { ErrorBanner } from "@/components/shared/ErrorBanner";
@@ -14,7 +15,6 @@ import { TableSearchInput } from "@/components/shared/TableSearchInput";
 import { AddTodo } from "@/components/todos/AddTodo";
 import { DeleteTodoDialog } from "@/components/todos/DeleteTodoDialog";
 import { DoneTodos } from "@/components/todos/DoneTodos";
-import { NoOpenTodos } from "@/components/todos/NoOpenTodos";
 import { TodoFormSheet } from "@/components/todos/TodoFormSheet";
 import { TodoRow } from "@/components/todos/TodoRow";
 import { DASHBOARD_PAGE_SIZE } from "@/constants/dashboard/dashboard";
@@ -22,6 +22,18 @@ import { TODOS_PATH } from "@/constants/routes/tasksRoutes";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { fetchTodos } from "@/services/todos/todosService";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
+
+// The low row when no to-do is open: all done, none written yet, or none found
+function NoOpenTodos({ isSearching, hasDone }) {
+  if (isSearching) return <p className="px-card py-4 text-muted-foreground">No open to-do matches that search.</p>;
+
+  return (
+    <DashboardEmpty picture={hasDone ? "all-caught-up" : "no-todos"}>
+      <span className="font-semibold text-foreground">{hasDone ? "All done." : "Nothing on your list."}</span> Write down what
+      you don't want to forget.
+    </DashboardEmpty>
+  );
+}
 
 // The signed-in member's own to-dos, on the tab My to-dos of Tasks. On the Dashboard five on a page, with a line to add one
 // instead of the search

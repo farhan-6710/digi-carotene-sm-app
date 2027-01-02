@@ -3,12 +3,33 @@ import { useQuery } from "@tanstack/react-query";
 import { DeleteProjectsBar } from "@/components/projects/DeleteProjectsBar";
 import { ProjectsTableRow } from "@/components/projects/ProjectsTableRow";
 import { DataTable } from "@/components/shared/DataTable";
-import { OTHER_PROJECTS_TABLE, PROJECTS_TABLE } from "@/constants/projects/projectsTable";
 import { QUERY_KEYS } from "@/constants/shared/queryKeys";
 import { useBulkSelectColumns } from "@/hooks/shared/useBulkSelectColumns";
 import { useBulkSelection } from "@/hooks/shared/useBulkSelection";
 import { usePermission } from "@/hooks/shared/usePermission";
 import { fetchTeamMembers } from "@/services/team/teamMembersService";
+
+// Columns and their widths (without and with the check box) of the lists of projects
+const PROJECTS_TABLE = {
+  gridClass: "grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(12rem,1.2fr)]",
+  bulkGridClass:
+    "grid-cols-[2.5rem_minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(12rem,1.2fr)]",
+  columns: [
+    { label: "Project" },
+    { label: "Status" },
+    { label: "Due date" },
+    { label: "Manager" },
+    { label: "Team" },
+    { label: "Links" },
+  ],
+};
+
+// Other projects have no links
+const OTHER_PROJECTS_TABLE = {
+  gridClass: "grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]",
+  bulkGridClass: "grid-cols-[2.5rem_minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]",
+  columns: PROJECTS_TABLE.columns.slice(0, 5),
+};
 
 // The projects of one kind. A row opens the project. deleteByIds: the service function of this kind, only for those who
 // may delete. A project that this person may not delete can't be ticked. buildPath: gives the address of a project

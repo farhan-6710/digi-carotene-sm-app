@@ -16,10 +16,26 @@ import { useClearUrlParams } from "@/hooks/shared/useClearUrlParams";
 import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { fetchClients } from "@/services/clients/clientsService";
 import { getRenewal } from "@/utils/clients/clientStatus";
-import { filterClientsByStatus } from "@/utils/clients/filterClientsByStatus";
 import { matchesTableSearch } from "@/utils/shared/tableSearch";
 
 const STATUSES = CLIENT_STATUS_FILTER_OPTIONS.map((option) => option.value);
+
+function sortActiveFirst(clients) {
+  return [...clients].sort((a, b) => Number(b.is_active) - Number(a.is_active));
+}
+
+// The clients that match the active filter
+function filterClientsByStatus(clients, filter) {
+  if (filter === "all") {
+    return sortActiveFirst(clients);
+  }
+
+  if (filter === "active") {
+    return clients.filter((client) => client.is_active);
+  }
+
+  return clients.filter((client) => !client.is_active);
+}
 
 // True when the renewal is late or in the next 30 days
 const isRenewalDue = (client) => {

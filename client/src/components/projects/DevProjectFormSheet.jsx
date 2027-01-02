@@ -1,16 +1,33 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { DevProjectLinkFields } from "@/components/projects/DevProjectLinkFields";
 import { ProjectFormGroup } from "@/components/projects/ProjectFormGroup";
 import { ProjectMainFields } from "@/components/projects/ProjectMainFields";
 import { ProjectStatusField } from "@/components/projects/ProjectStatusField";
 import { FormSheet } from "@/components/shared/FormSheet";
+import { DEV_PROJECT_LINK_FIELDS } from "@/constants/projects/devProjectLinkFields";
+import { FIELD_LABEL_CLASS, formFieldClassName } from "@/constants/shared/formStyles";
 import { createDevProject, updateDevProject } from "@/services/projects/devProjectsService";
 import { toDevProjectData, toDevProjectForm } from "@/utils/projects/devProjectForm";
 import { hasRequiredProjectFields } from "@/utils/projects/projectForm";
 import { refreshProjects } from "@/utils/projects/refreshProjects";
 import { showToast } from "@/utils/shared/showToast";
+
+// The live site, staging and repository in the form of a development project
+function DevProjectLinkFields({ form, onChange, disabled }) {
+  return DEV_PROJECT_LINK_FIELDS.map(({ field, label, placeholder }) => (
+    <label key={field} className={FIELD_LABEL_CLASS}>
+      {label}
+      <input
+        value={form[field]}
+        onChange={(event) => onChange({ ...form, [field]: event.target.value })}
+        className={formFieldClassName}
+        placeholder={placeholder}
+        disabled={disabled}
+      />
+    </label>
+  ));
+}
 
 // Adds or edits a development project. project: null adds a new one
 export function DevProjectFormSheet({ project, onClose }) {
