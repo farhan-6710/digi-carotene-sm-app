@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { btree_gist } from "@electric-sql/pglite/contrib/btree_gist";
 
-export const FILES = ["001_tables.sql", "002_functions.sql", "003_access.sql", "004_starting_data.sql"];
+const FILES = ["001_tables.sql", "002_functions.sql", "003_access.sql", "004_starting_data.sql"];
 const readFile = (name) => readFileSync(new URL(`../../../supabase/migrations/${name}`, import.meta.url), "utf8");
 
 // What Supabase brings along: the roles, the logins, the storage, the timed jobs, and full rights on everything that is new.
@@ -58,7 +58,7 @@ export async function makeDatabase(files = FILES.map(readFile)) {
 }
 
 // Run SQL like the owner of the app does in the SQL Editor
-export async function runAsOwner(db, sql) {
+async function runAsOwner(db, sql) {
   await db.exec("set role owner");
   try {
     await db.exec(sql);

@@ -84,15 +84,18 @@ function getAgeGenderRows(cells, ageCells) {
   });
 }
 
-// The table for the chosen breakdowns: { rows, total }
-export function buildBreakdown(breakdowns, cells, ageCells = []) {
+function getRows(breakdowns, cells, ageCells) {
   const hasAge = breakdowns.includes("age");
   const hasGender = breakdowns.includes("gender");
 
-  let rows = [];
-  if (breakdowns.includes("placement")) rows = getPlacementRows(cells);
-  else if (hasAge && hasGender) rows = getAgeGenderRows(cells, ageCells);
-  else if (hasAge) rows = getAgeRows(cells);
-  else if (hasGender) rows = getGenderRows(cells);
-  return { rows, total: sumMetrics(cells) };
+  if (breakdowns.includes("placement")) return getPlacementRows(cells);
+  if (hasAge && hasGender) return getAgeGenderRows(cells, ageCells);
+  if (hasAge) return getAgeRows(cells);
+  if (hasGender) return getGenderRows(cells);
+  return [];
+}
+
+// The table for the chosen breakdowns: { rows, total }
+export function buildBreakdown(breakdowns, cells, ageCells = []) {
+  return { rows: getRows(breakdowns, cells, ageCells), total: sumMetrics(cells) };
 }
