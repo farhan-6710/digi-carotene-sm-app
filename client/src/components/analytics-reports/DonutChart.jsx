@@ -5,7 +5,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/
 import { CHART_BAR_CORNERS } from "@/constants/shared/chartStyle";
 
 // A card with a ring chart and its legend
-export function DonutChart({ title, description, data, centerLabel = "Total" }) {
+export function DonutChart({ title, description, data, centerLabel }) {
   const total = data.reduce((sum, entry) => sum + entry.value, 0);
 
   return (

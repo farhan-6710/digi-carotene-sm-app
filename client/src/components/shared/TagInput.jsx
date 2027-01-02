@@ -18,7 +18,7 @@ export function TagInput({
   onChange,
   disabled = false,
   label,
-  placeholder = "Type a tag and press Enter",
+  placeholder,
   inputMode,
 }) {
   const [draft, setDraft] = useState("");

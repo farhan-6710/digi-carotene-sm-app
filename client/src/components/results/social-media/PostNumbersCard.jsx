@@ -34,21 +34,30 @@ export function PostNumbersCard({ post, usual }) {
             </tr>
           </thead>
           <tbody className="divide-y">
-            {NUMBERS.map(({ id, label, format }) => (
-              <tr key={id} className="text-right">
-                <th scope="row" className="py-2 text-left font-normal">{label}</th>
-                <td className="py-2 font-semibold">{format(post[id])}</td>
-                {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
-                {usual ? (
-                  <td className="py-2">
-                    <UsualText now={post[id]} usual={usual[id]} />
-                  </td>
-                ) : null}
-              </tr>
+            {NUMBERS.map((number) => (
+              <NumberRow key={number.id} number={number} post={post} usual={usual} />
             ))}
           </tbody>
         </table>
       </div>
     </SectionCard>
+  );
+}
+
+// One number of the post, the usual one and the difference
+function NumberRow({ number, post, usual }) {
+  const { id, label, format } = number;
+
+  return (
+    <tr className="text-right">
+      <th scope="row" className="py-2 text-left font-normal">{label}</th>
+      <td className="py-2 font-semibold">{format(post[id])}</td>
+      {usual ? <td className="py-2 text-muted-foreground">{format(usual[id])}</td> : null}
+      {usual ? (
+        <td className="py-2">
+          <UsualText now={post[id]} usual={usual[id]} />
+        </td>
+      ) : null}
+    </tr>
   );
 }

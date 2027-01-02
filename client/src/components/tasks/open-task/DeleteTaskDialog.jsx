@@ -6,7 +6,7 @@ import { showToast } from "@/utils/shared/showToast";
 import { refreshTasks } from "@/utils/tasks/refreshTasks";
 
 // Asks before deleting a task or subtask
-export function DeleteTaskDialog({ taskId, isSubtask = false, open, onOpenChange, onDeleted }) {
+export function DeleteTaskDialog({ taskId, isSubtask, open, onOpenChange, onDeleted }) {
   const queryClient = useQueryClient();
   const name = isSubtask ? "subtask" : "task";
 

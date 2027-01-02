@@ -58,8 +58,6 @@ export function DataTable({
       <TablePagination page={page} pageCount={pageCount} onPageChange={setPage} total={rows.length} />
     ) : null);
 
-  const tableId = useId();
-
   return (
     <FadeIn as="section" className="w-full min-w-0">
       <Frame>
@@ -70,35 +68,48 @@ export function DataTable({
             <div className="flex flex-wrap items-center justify-between gap-controls border-b px-card py-2.5 empty:hidden">{toolbar}</div>
           ) : null}
 
-          <style>{getPhoneTableStyles(tableId, columns)}</style>
-          {/* Scrolls sideways without bouncing at the ends. `relative` keeps hidden labels inside it */}
-          <div data-table={tableId} className="relative max-w-full overflow-x-auto overscroll-x-none">
-            {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
-            <div
-              className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
-              style={{ "--table-min-width": `${Math.max(contentMinWidthPx ?? 0, TABLE_MIN_WIDTH_PX)}px` }}
-            >
-              <DataTableHeader
-                columns={columns}
-                gridClass={gridClass}
-                gridStyle={gridStyle}
-                isWide={Boolean(contentMinWidthPx)}
-                onColumnMove={onColumnMove}
-              />
+          <TableScrollArea columns={columns} contentMinWidthPx={contentMinWidthPx}>
+            <DataTableHeader
+              columns={columns}
+              gridClass={gridClass}
+              gridStyle={gridStyle}
+              isWide={Boolean(contentMinWidthPx)}
+              onColumnMove={onColumnMove}
+            />
 
-              <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
-                {isLoading ? <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} /> : null}
-                {isEmpty && !isLoading ? (
-                  <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
-                ) : null}
-                {hasRows ? <div className="divide-y">{isPaged ? rows.slice(start, end) : rows}</div> : null}
-              </FadeInOnChange>
-            </div>
-          </div>
+            <FadeInOnChange tab={`${contentOf} ${page} ${isLoading}`}>
+              {isLoading ? <TableRowsSkeleton columns={columns} gridClass={gridClass} gridStyle={gridStyle} /> : null}
+              {isEmpty && !isLoading ? (
+                <EmptyState picture={emptyPicture} message={emptyMessage} action={emptyAction} />
+              ) : null}
+              {hasRows ? <div className="divide-y">{isPaged ? rows.slice(start, end) : rows}</div> : null}
+            </FadeInOnChange>
+          </TableScrollArea>
 
           {pager ? <div className="border-t px-card py-2">{pager}</div> : null}
         </FramePanel>
       </Frame>
     </FadeIn>
+  );
+}
+
+// Around the header and the rows: makes cards of the rows on a phone, and scrolls sideways when the table is too wide
+function TableScrollArea({ columns, contentMinWidthPx, children }) {
+  const tableId = useId();
+
+  return (
+    <>
+      <style>{getPhoneTableStyles(tableId, columns)}</style>
+      {/* Scrolls sideways without bouncing at the ends. `relative` keeps hidden labels inside it */}
+      <div data-table={tableId} className="relative max-w-full overflow-x-auto overscroll-x-none">
+        {/* The header and each row are separate grids. A long text must not make the columns of its own row wider */}
+        <div
+          className={cn("md:min-w-(--table-min-width) [&_.grid]:w-full", !contentMinWidthPx && "[&_.grid>*]:min-w-0")}
+          style={{ "--table-min-width": `${Math.max(contentMinWidthPx ?? 0, TABLE_MIN_WIDTH_PX)}px` }}
+        >
+          {children}
+        </div>
+      </div>
+    </>
   );
 }
