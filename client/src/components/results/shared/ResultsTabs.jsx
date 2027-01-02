@@ -2,11 +2,18 @@ import { useSearchParams } from "react-router";
 
 import { PageTabs } from "@/components/shared/PageTabs";
 import { PERIOD_PARAM } from "@/constants/results/social-media/socialMedia";
+import { CLIENT_RESULTS_PORTAL } from "@/constants/results/shared/resultsPortals";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { useSelectedAdAccount } from "@/hooks/results/shared/useSelectedAdAccount";
 import { useSelectedSocialAccount } from "@/hooks/results/shared/useSelectedSocialAccount";
-import { getClientResultsTabs } from "@/utils/client-portal/clientResultsTabs";
+
+// The tabs of Results that fit the accounts of the client. Without any account all of them stay
+function getClientResultsTabs({ hasOrganic, hasAds }) {
+  if (hasOrganic === hasAds) return CLIENT_RESULTS_PORTAL.tabs;
+  const hiddenId = hasOrganic ? "ads" : "posts";
+  return CLIENT_RESULTS_PORTAL.tabs.filter((tab) => tab.id !== hiddenId);
+}
 
 // The tabs above the social media pages. In the client portal the ads are a tab here too, for the team a page of their own
 export function ResultsTabs({ activeId }) {
