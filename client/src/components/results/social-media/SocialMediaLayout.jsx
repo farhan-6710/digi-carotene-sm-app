@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { AskPulseButton } from "@/components/assistant/AskPulseButton";
 import { NoAccountsYet } from "@/components/results/accounts/NoAccountsYet";
 import { UpdateNumbersButton } from "@/components/results/shared/UpdateNumbersButton";
@@ -9,12 +11,30 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { ChartSkeleton } from "@/components/shared/ChartSkeleton";
 import { StatsCards } from "@/components/shared/StatsCards";
 import { FOLLOWER_DAYS_NOTE } from "@/constants/results/accounts/accounts";
+import { PERIOD_PARAM } from "@/constants/results/social-media/socialMedia";
+import { DEFAULT_PERIOD } from "@/constants/shared/periods";
 import { useAccountRefetch } from "@/hooks/results/shared/useAccountRefetch";
 import { useAutomaticUpdate } from "@/hooks/results/shared/useAutomaticUpdate";
 import { useResultsPortal } from "@/hooks/results/shared/useResultsPortal";
 import { useSelectedSocialAccount } from "@/hooks/results/shared/useSelectedSocialAccount";
-import { useSocialMediaPeriod } from "@/hooks/results/social-media/useSocialMediaPeriod";
+import { useUrlParam } from "@/hooks/shared/useUrlParam";
 import { isSyncStale } from "@/utils/results/shared/syncAge";
+import { readPeriodParam, toPeriodParam } from "@/utils/results/social-media/periodParam";
+import { toIsoDay } from "@/utils/shared/isoDay";
+import { getPeriodRange } from "@/utils/shared/periods";
+
+// The period of the social media pages. It is in the address, so the tabs, a post and Back keep it.
+// range: { from, to } as text, or {} for "All"
+function useSocialMediaPeriod() {
+  const [param, setParam] = useUrlParam(PERIOD_PARAM, toPeriodParam(DEFAULT_PERIOD));
+  const period = useMemo(() => readPeriodParam(param), [param]);
+  const range = useMemo(() => {
+    const days = getPeriodRange(period);
+    return days ? { from: toIsoDay(days.from), to: toIsoDay(days.to) } : {};
+  }, [period]);
+
+  return { range, periodProps: { value: period, onChange: (next) => setParam(toPeriodParam(next)) } };
+}
 
 // The frame of Overview and Posts: the title, the tabs, what is chosen and how new the numbers are.
 // renderInstagram, renderFacebook: the content, with { account, profile, range }

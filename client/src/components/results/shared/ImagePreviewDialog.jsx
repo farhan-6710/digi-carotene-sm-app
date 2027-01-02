@@ -9,7 +9,7 @@ export function ImagePreviewDialog({
   open,
   onOpenChange,
   src,
-  alt = "Image preview",
+  alt,
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

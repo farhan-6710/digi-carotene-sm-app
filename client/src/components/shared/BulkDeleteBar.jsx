@@ -10,7 +10,7 @@ export function BulkDeleteBar({
   selectedCount,
   singularLabel,
   pluralLabel,
-  isDeleting = false,
+  isDeleting,
   onClear,
   onConfirmDelete,
 }) {

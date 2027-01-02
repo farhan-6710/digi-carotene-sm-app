@@ -10,7 +10,7 @@ import { formatPostScheduleLabel } from "@/utils/posts/postDateTime";
 
 // Picks a day and a time, for a post, a task, a to-do or a meeting: a month with the times beside it. It closes with the
 // time. Without `required`, it can be cleared. value: { year, month, day, time }, or null
-export function DateTimePicker({ label, value, onChange, required = false, disabled = false }) {
+export function DateTimePicker({ label, value, onChange, required = false, disabled }) {
   const [isOpen, setIsOpen] = useState(false);
   const canClear = !required && Boolean(value);
   const day = value ? new Date(value.year, value.month - 1, value.day) : undefined;

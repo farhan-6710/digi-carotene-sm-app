@@ -21,7 +21,7 @@ export function MultiSelect({
   isLoading = false,
   disabled = false,
   label,
-  placeholder = "Select options",
+  placeholder,
   emptyMessage = "No options available.",
   excludeValues = [],
   onOpenChange,

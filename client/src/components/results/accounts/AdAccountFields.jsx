@@ -1,10 +1,17 @@
 import { AccountClientField } from "@/components/results/accounts/AccountClientField";
 import { AccountTextField } from "@/components/results/accounts/AccountTextField";
-import { AdsPlatformSwitch } from "@/components/results/accounts/AdsPlatformSwitch";
 import { ComboBox } from "@/components/shared/ComboBox";
-import { currencyOptions } from "@/constants/results/accounts/accounts";
+import { ViewSwitch } from "@/components/shared/ViewSwitch";
+import { AD_PLATFORM_ICON, currencyOptions } from "@/constants/results/accounts/accounts";
+import { AD_PLATFORM_ORDER, PLATFORM_LABEL } from "@/constants/results/shared/platforms";
 import { FIELD_LABEL_CLASS } from "@/constants/shared/formStyles";
 import { useOrganisation } from "@/hooks/organisation/useOrganisation";
+
+const PLATFORMS = AD_PLATFORM_ORDER.map((platform) => ({
+  id: platform,
+  label: PLATFORM_LABEL[platform],
+  icon: AD_PLATFORM_ICON[platform],
+}));
 
 // The fields of a Meta or Google ad account. The platform of a saved one can't change
 export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) {
@@ -16,7 +23,9 @@ export function AdAccountFields({ values, isEditing, disabled, onFieldChange }) 
       {isEditing ? null : (
         <div className="space-y-2">
           <p className={FIELD_LABEL_CLASS}>Platform</p>
-          <AdsPlatformSwitch
+          <ViewSwitch
+            label="Ads platform"
+            items={PLATFORMS}
             value={values.platform}
             onChange={(platform) => onFieldChange("platform", platform)}
           />

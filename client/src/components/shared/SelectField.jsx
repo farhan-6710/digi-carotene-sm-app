@@ -8,7 +8,7 @@ export function SelectField({
   onChange,
   options,
   placeholder = "Select",
-  disabled = false,
+  disabled,
   isLoading = false,
 }) {
   return (

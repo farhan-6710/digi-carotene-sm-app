@@ -12,7 +12,27 @@ import {
 import { SlidingTabIndicator } from "@/components/shared/SlidingTabIndicator";
 import { TABLE_PAGE_SIZE } from "@/constants/shared/tablePagination";
 import { keepInPlace } from "@/utils/shared/keepInPlace";
-import { getPageNumbers } from "@/utils/shared/pageNumbers";
+
+// The page numbers to show: the first, the last and those around the open page, with "ellipsis" for the ones between
+function getPageNumbers(page, pageCount) {
+  if (pageCount <= 7) {
+    return Array.from({ length: pageCount }, (_, index) => index + 1);
+  }
+
+  const items = [1];
+
+  const start = Math.max(2, page - 1);
+  const end = Math.min(pageCount - 1, page + 1);
+
+  if (start > 2) items.push("ellipsis");
+  for (let value = start; value <= end; value += 1) {
+    items.push(value);
+  }
+  if (end < pageCount - 1) items.push("ellipsis");
+
+  items.push(pageCount);
+  return items;
+}
 
 // The page numbers below a table or a list. They stay under the pointer when the next page is longer or shorter.
 // On a phone they are one text, "2 of 9", since many numbers do not fit.

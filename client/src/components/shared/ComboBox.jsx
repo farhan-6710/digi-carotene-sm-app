@@ -18,7 +18,7 @@ export function ComboBox({
   isLoading = false,
   disabled = false,
   placeholder = "Search...",
-  listTitle = "Select option",
+  listTitle,
   emptyMessage = "No options available.",
   noMatchMessage = "No matching options found.",
   mode = "value",
